@@ -54,7 +54,7 @@
   // ---------- Daten ----------
   const prep = () => {
     D = window.WIR_ETHIK; CARDS = [];
-    D.themen.forEach(t => t.karten.forEach((k, i) => CARDS.push({ id: t.id + '-' + (i + 1), thema: t.id, q: k[0], a: k[1], s: k[2] || '', i: CARDS.length })));
+    D.themen.forEach(t => t.karten.forEach((k, i) => k && CARDS.push({ id: t.id + '-' + (i + 1), thema: t.id, q: k[0], a: k[1], s: k[2] || '', i: CARDS.length })));
   };
   const poolOf = () => CARDS.filter(c => E.thema === 'alle' || c.thema === E.thema);
   const counts = pool => { const c = { all: pool.length, neu: 0, 0: 0, 1: 0, 2: 0 }; pool.forEach(x => { const l = lvl(x); if (l === undefined) c.neu++; else c[l]++; }); return c; };
