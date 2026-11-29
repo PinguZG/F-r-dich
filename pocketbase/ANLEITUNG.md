@@ -2197,3 +2197,4 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Sicherung:** DB-Backup vor dem Rollout (siehe Workflow), da neue Migration.
 - **Notausschalter ohne App:** in PocketBase-Admin die Zeile `kuss` in `app_flags` auf `on = false` setzen.
 - **Rücksetz-Weg:** `git checkout vor-kuss -- app/index.html app/sw.js shared/changelog.js`, `app/kuss.js`, `app/kuss.css` löschen; die Collection darf bleiben.
+- **Nachtrag (wir-v137):** Ethik: Die Karten „Lebensdaten“ (Platon, Aristoteles) sind raus, die Sokrates-Karte heißt „Sokrates – Vorgehen“ ohne Jahreszahlen. In `ethik-data.js` stehen an den Stellen `null` (Platzhalter, damit die Karten-IDs stabil bleiben; Code überspringt `null`). Lernen NEW räumt die entfernten Karten beim Öffnen des Fachs automatisch auf. Die Übersicht (Abschnittsüberschriften) nennt die Jahreszahlen weiterhin. Rücksetz-Weg: `git revert` dieses Commits.

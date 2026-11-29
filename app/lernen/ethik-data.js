@@ -160,7 +160,7 @@ window.WIR_ETHIK = {
     ["Von welchen drei Denkern wurden Tugend und Eudaimonie geprägt?", "Sokrates, Platon und Aristoteles.", "SPA S.4"],
     ["Was heißt „teleologische Ethik“ (Antike)?", "Das Ziel einer Handlung ist entscheidend (Schule -> Lernen -> Beruf -> Geld -> Glück -> Glückseligkeit).", "SPA S.4"],
     ["Was ist in der Antike das Ziel – und wie wird es erreicht?", "Die Glückseligkeit zu erreichen, und zwar durch 1. einen guten Charakter und 2. ein gelungenes Leben.", "SPA S.4"],
-    ["Sokrates – Lebensdaten und Vorgehen", "ca. 469–399 v. Chr. Stellte in Gesprächen scheinbar selbstverständliche Überzeugungen infrage; wollte herausfinden, was Begriffe wie Gerechtigkeit, Mut oder Frömmigkeit wirklich bedeuten; stellte Fragen und prüfte die Begründungen seiner Gesprächspartner (sokratische Gesprächsführung).", "SPA S.11"],
+    ["Sokrates – Vorgehen", "Stellte in Gesprächen scheinbar selbstverständliche Überzeugungen infrage; wollte herausfinden, was Begriffe wie Gerechtigkeit, Mut oder Frömmigkeit wirklich bedeuten; stellte Fragen und prüfte die Begründungen seiner Gesprächspartner (sokratische Gesprächsführung).", "SPA S.11"],
     ["Sokrates: Was ist der höchste Wert?", "Das gerechte und gute Leben.", "SPA S.6"],
     ["Sokrates: Was fordert er vom Menschen (Vernunft)?", "Dass der Mensch mit Hilfe seiner Vernunft ein möglichst „gutes“ Leben führen sollte. Er fordert seine Mitbürger auf, mit Hilfe ihrer Vernunft eine neue, für alle verbindliche Orientierungsbasis zu finden.", "SPA S.6"],
     ["Sokrates: Welches Ziel hat er?", "Die Menschen zum kritischen und konstruktiven Gebrauch der eigenen Vernunft zu bewegen.", "SPA S.6"],
@@ -171,7 +171,7 @@ window.WIR_ETHIK = {
     ["Sokrates: „Niemand tut absichtlich Böses“ – was bedeutet das?", "Wer Gutes wirklich erkennt, wird gut handeln. Böses Handeln = Folge von Unwissenheit. Menschen handeln falsch, weil sie denken, es sei gut für sie (Fehleinschätzung).", "EZ S.2"],
     ["Sokrates: „Erkenne dich selbst“ – was bedeutet das?", "Sich selbst prüfen, reflektieren -> gerechtes, glückliches Leben; Selbstkritik, eigene Motive prüfen, Charakter entwickeln.", "EZ S.2"],
     ["Sokrates: Tugend (aretē) und Glück", "Tugend ist Voraussetzung für Glück. Sie entsteht durch Erkenntnis/Wissen des Guten, kann teilweise gelehrt werden (Philosophie, Erziehung), muss aber auch eingeübt & erlebt werden. Wissen führt zum Glück.", "EZ S.2"],
-    ["Platon – Lebensdaten", "ca. 427–347 v. Chr., Schüler des Sokrates.", "SPA S.12"],
+    null,   /* Platz entfernt (Lebensdaten): Platz bleibt, damit die Karten-IDs stabil bleiben */
     ["Platon: Warum reicht es nicht, nur nach dem eigenen Vorteil oder momentanen Vergnügen zu handeln?", "Einzelne angenehme Erfahrungen sind nicht automatisch ein verlässlicher Maßstab für ein gutes Leben. Menschen können sich täuschen und etwas für gut halten, das nur kurzfristig nützlich oder angenehm erscheint.", "SPA S.12"],
     ["Platon: Was ist die Idee des Guten?", "Ein grundlegender Maßstab, der hilft, andere Dinge zu verstehen und zu beurteilen. Wer gut handeln will, soll nicht nur fragen, was ihm gerade gefällt oder einen Vorteil bringt, sondern sich um Erkenntnis des Guten bemühen. Ein gutes Leben braucht Orientierung an Gerechtigkeit und vernünftiger Einsicht.", "SPA S.12"],
     ["Platon – Merksatz", "Das Gute ist ein Maßstab, an dem Wünsche, Vorteile und Handlungen geprüft werden sollen.", "SPA S.12"],
@@ -180,7 +180,7 @@ window.WIR_ETHIK = {
     ["Platon: Die drei Seelenteile", "1. Vernunft (Logos) – will das Gute erkennen. 2. Mut/Wille (Thymos) – setzt das Erkannte durch. 3. Begehren (Epithymia) – will Lust, Genuss, Besitz.", "EZ S.2"],
     ["Platon: Glück und Gerechtigkeit", "Man ist glücklich, wenn die Seele im Gleichgewicht ist: Vernunft führt, Mut unterstützt, Begehren ist gezügelt. Gerechtigkeit = jeder Seelenteil „tut das Seine“ -> entspricht auch einem gerechten Staat (Philosophen herrschen, Wächter schützen, Bauern/Handwerker arbeiten).", "EZ S.2"],
     ["Platon: Welche Kardinaltugenden führen zur Gerechtigkeit?", "Weisheit (Vernunft), Tapferkeit/Tatkraft (Mut), Mäßigung (Beherrschung der Triebe) -> führen insgesamt zur Gerechtigkeit und zu einem gerechten Staat.", "EZ S.2"],
-    ["Aristoteles – Lebensdaten", "384–322 v. Chr., Schüler Platons.", "SPA S.13; EZ S.3"],
+    null,   /* entfernt (Lebensdaten) */
     ["Aristoteles: Was versteht er unter Eudaimonia?", "Das höchste Ziel menschlichen Handelns, häufig mit „Glückseligkeit“ übersetzt. Gemeint ist nicht einfach ein kurzer Glücksmoment oder gute Laune, sondern ein insgesamt gelingendes Leben, in dem ein Mensch seine Fähigkeiten vernünftig entfaltet und gut handelt.", "SPA S.13"],
     ["Aristoteles: Was ist das höchste Gut?", "Das wichtigste Ziel im Leben, über dem nichts mehr steht; alles andere ist nur Mittel, um dieses Ziel zu erreichen. Grundfrage: „Was ist das höchste Gut, das wir um seiner selbst willen anstreben?“ -> Antwort: Eudaimonia (Glückseligkeit).", "EZ S.3"],
     ["Aristoteles: Warum ist Geld nicht das höchste Gut?", "Geld will man nicht „um seiner selbst willen“, sondern weil man sich andere Dinge davon kaufen kann -> Geld = Mittel.", "EZ S.3"],

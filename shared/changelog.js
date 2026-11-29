@@ -5,6 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
+    { v: 137, date: '2026-11-29',
+      features: [],
+      small: ['Ethik: Karten zu Lebensdaten entfernt.'],
+      hotfix: [] },
     { v: 136, date: '2026-11-28',
       features: [],
       small: ['Neu: Fernschalter für ein Pop-up (nur für Daniel einstellbar).'],
