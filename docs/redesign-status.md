@@ -1,0 +1,8 @@
+# Redesign-Status (Hell/Dunkel Soft-UI)
+Tag Ausgangsstand: `vor-redesign-2`. Referenzen: lokale Bilder des Users (nicht im Repo).
+- [x] Etappe 1 Lernen NEW entfernt (wir-v138)
+- [ ] Etappe 2 Design-System
+- [ ] Etappe 3 Navigation/Start
+- [ ] Etappe 4 Bereiche
+- [ ] Etappe 5 Aufräumen
+Offen: DB-Backup auf VPS nicht möglich (kein ssh in der Cloud-Session) – Daniel muss `vor-redesign-2` Backup selbst anstoßen; Etappe 1 ändert keine DB.
