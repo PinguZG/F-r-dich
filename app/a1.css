@@ -53,29 +53,6 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
 .chat-top .ico-line{width:22px;height:22px}
 .chat-badge{background:var(--a1-grad);color:var(--accent-ink);border-color:var(--bg1)}
 
-/* ---------- Untere Leiste: schwebend, 5 Symbole mit Beschriftung ---------- */
-.tab-ico{font-size:0;width:44px;height:30px;border-radius:15px;color:inherit}
-.tab-ico .ico-line{width:23px;height:23px}
-.tab-btn{color:var(--ink-soft);gap:3px}
-.tab-lbl{font-size:10.5px;font-weight:700}
-.tab-btn.on{color:var(--ink)}
-.tab-btn.on .tab-ico{background:var(--a1-grad);color:var(--accent-ink);transform:none;box-shadow:0 6px 16px rgba(var(--shadow),.3)}
-.nav-dot{top:-2px;right:4px;background:var(--accent);border-color:var(--glass-strong)}
-@media (max-width:767px){
-  .tabbar{left:14px;right:14px;height:70px;border-radius:30px;padding:0 4px;
-    background:var(--glass-strong);border:1px solid var(--glass-border);
-    box-shadow:0 14px 36px rgba(var(--shadow),.18),inset 0 1px 0 rgba(255,255,255,.5)}
-  .tab-btn{height:64px}
-}
-@media (min-width:768px){
-  .tabbar{border-radius:32px;background:var(--glass-strong);box-shadow:0 14px 36px rgba(var(--shadow),.16)}
-  .tab-btn.on{background:var(--chip)}
-}
-@media (min-width:1100px){
-  .tab-btn.on{color:var(--ink)}
-  .tab-ico{width:40px;height:40px;border-radius:14px}
-}
-
 /* ---------- Unterseiten-Kopf (auch alle Spiele, Einkauf, Chat, Einstellungen, Konsole) ---------- */
 .sub-head{gap:10px;margin-bottom:14px}
 .sub-head h2{font-size:21px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -104,7 +81,7 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
 .sheet-backdrop{background:rgba(20,4,14,.28)}
 
 /* ---------- Schwebender „+“-Knopf ---------- */
-.a1-fab{position:fixed;z-index:25;right:max(18px,env(safe-area-inset-right));bottom:calc(var(--nav-h) + 22px);
+.a1-fab{position:fixed;z-index:25;right:max(18px,env(safe-area-inset-right));bottom:calc(var(--nav-h) + 40px);
   width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;
   background:var(--a1-grad);color:var(--accent-ink);font-size:30px;font-weight:600;line-height:1;
   box-shadow:0 12px 28px rgba(var(--shadow),.36),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s}
@@ -330,3 +307,10 @@ button.st-fact{cursor:pointer}
 
 .app-version{display:block;text-align:center;font-size:12px;color:var(--ink-soft,inherit);opacity:.7;margin-top:4px}
 .app-version b{font-weight:600}
+
+/* Start: einklappbares „Mehr“ (Einstellungen, Konsole) im Kachel-Stil */
+.home-more > summary{list-style:none;cursor:pointer}
+.home-more > summary::-webkit-details-marker{display:none}
+.home-more > .st-tiles{margin-top:11px}
+.more-chev{margin-left:auto;flex:none;width:10px;height:10px;border-right:2.5px solid var(--ink-soft);border-bottom:2.5px solid var(--ink-soft);transform:rotate(45deg);margin-bottom:4px;transition:transform .25s}
+.home-more[open] .more-chev{transform:rotate(-135deg);margin-bottom:-4px}

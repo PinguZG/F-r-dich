@@ -5,6 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
+    { v: 150, date: '2026-11-30',
+      features: ['Neue untere Leiste mit springendem Ball (ersetzt das Seitenmenü)', 'Start: einklappbares „Mehr“ (Einstellungen, Konsole)'],
+      small: ['Zuhause zeigt die untere Leiste wie alle Reiter'],
+      hotfix: [] },
     { v: 149, date: '2026-11-30',
       features: [],
       small: [],
