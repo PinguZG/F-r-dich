@@ -2249,3 +2249,8 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Neu:** Zuhause blendet die untere Leiste nicht mehr aus (`layout.css`: `body.zh-full` versteckt nur noch die obere Leiste; die Seite endet über der Leiste, `bottom:var(--nav-h)`).
 - **Datenbank:** keine Änderung.
 - **Rücksetz-Weg:** `git checkout vor-pink -- app/layout.css app/sw.js shared/changelog.js` (sw.js-Version danach hochzählen).
+
+## Überschriften-Schrift Fredoka (30.11.2026, wir-v146)
+- **Neu:** Überschriften jetzt in Fredoka (rund) statt Playfair Display (`app/fonts/fredoka-latin*.woff2`, `--font-head` in `shared/base.css`). Fließtext bleibt DM Sans.
+- **Datenbank:** keine Änderung.
+- **Rücksetz-Weg:** `git checkout vor-pink -- app/index.html app/sw.js shared/base.css CLAUDE.md shared/changelog.js`, `app/fonts/fredoka-*` löschen (Playfair-Dateien stehen dann wieder da); `wir-vNN` hochzählen.

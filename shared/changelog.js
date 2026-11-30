@@ -5,6 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
+    { v: 146, date: '2026-11-30',
+      features: [],
+      small: ['Neue Schrift für Überschriften: Fredoka (rund und verspielt).'],
+      hotfix: [] },
     { v: 145, date: '2026-11-30',
       features: [],
       small: [],

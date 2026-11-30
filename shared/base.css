@@ -6,8 +6,8 @@
    Bausteine: .card .card-in .btn(.primary/.soft/.ghost/.chip) .icon-bubble .tile .list-row .sheet .done-sheet
               .fab .tabbar .header .toggle .input .chip  (ganz unten in dieser Datei)
    ====================================================================== */
-@font-face{font-family:'Playfair Display';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/playfair-display-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Playfair Display';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/playfair-display-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/fredoka-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/fredoka-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('/fonts/dm-sans-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/caveat-latin-500-normal.woff2') format('woff2')}
@@ -16,7 +16,7 @@
 /* ---------- Gemeinsame Maße (gelten in Hell und Dunkel) ---------- */
 :root{
   --font-body:'DM Sans',system-ui,-apple-system,sans-serif;
-  --font-head:'Playfair Display',Georgia,'Times New Roman',serif;
+  --font-head:'Fredoka','DM Sans',system-ui,sans-serif;
   --font-hand:'Caveat',cursive;
   --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:18px; --fs-xl:22px; --fs-h2:26px; --fs-h1:32px; --fs-hero:40px;
   --r-xs:12px; --r-sm:16px; --r-md:24px; --r-lg:30px; --r-pill:999px;
@@ -331,7 +331,7 @@ textarea.mem-input{resize:none;line-height:1.45}
    Soft-UI Bausteine (Etappe 2). Alte Klassen (mem-btn, pack-btn, chip-btn, link-btn, opt, date …)
    hängen als Aliase an denselben Regeln und sehen dadurch gleich aus.
    ====================================================================== */
-h1,h2,h3,.card h1,.sub-head h2,.sheet-title,.set-card h3{font-family:var(--font-head);font-weight:600;letter-spacing:-.01em}
+h1,h2,h3,.card h1,.sub-head h2,.sheet-title,.set-card h3{font-family:var(--font-head);font-weight:600;letter-spacing:0}
 .hand{font-family:var(--font-hand)}
 
 /* Karten */
