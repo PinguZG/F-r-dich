@@ -7,8 +7,9 @@
 /* Zuhause (zuhause.js): Vollbild auf Handy und Tablet, Inhalt im Shadow-DOM von #zh (eigene Stile zuhause-tab.css / zuhause-handy.css) */
 #s-zuhause > #zh{max-width:none;width:100%}
 #zh.z-sleep{display:none}
-body.zh-full .topbar,body.zh-full .tabbar{display:none!important}
-body.zh-full #s-zuhause.page{position:fixed;inset:0;padding:0;overflow:hidden;z-index:40;background:#0b0a12;transform:none}
+body.zh-full .topbar{display:none!important}   /* Zuhause hat einen eigenen Kopf; die untere Leiste bleibt wie bei allen Reitern */
+body.zh-full #s-zuhause.page{position:fixed;left:0;right:0;top:0;bottom:var(--nav-h);padding:0;overflow:hidden;z-index:20;background:#0b0a12;transform:none}
+html[data-theme="light"] body.zh-full #s-zuhause.page{background:var(--bg1)}
 body.zh-full #s-zuhause > #zh{position:absolute;inset:0;height:100%;max-width:none}
 /* Leistungsmodus (Schalter, schwache Geräte, iPhone): kein Weichzeichner in der ganzen App */
 html.perf *,html.perf *::before,html.perf *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

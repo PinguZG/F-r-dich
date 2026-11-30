@@ -5,6 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
+    { v: 145, date: '2026-11-30',
+      features: [],
+      small: [],
+      hotfix: ['Zuhause: die untere Leiste bleibt sichtbar wie bei allen anderen Reitern.'] },
     { v: 144, date: '2026-11-30',
       features: [],
       small: [],

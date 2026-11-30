@@ -2244,3 +2244,8 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 ## Start ohne Grußspruch (30.11.2026, wir-v144)
 - **Neu:** Der Gruß „Mach den Tag schön.“ ist entfernt, die Uhrzeit steht groß oben. Sonst keine Änderung, keine Datenbank.
 - **Rücksetz-Weg:** `git checkout vor-pink -- app/index.html app/a1.css app/sw.js shared/changelog.js` (sw.js-Version danach hochzählen).
+
+## Zuhause mit unterer Leiste (30.11.2026, wir-v145)
+- **Neu:** Zuhause blendet die untere Leiste nicht mehr aus (`layout.css`: `body.zh-full` versteckt nur noch die obere Leiste; die Seite endet über der Leiste, `bottom:var(--nav-h)`).
+- **Datenbank:** keine Änderung.
+- **Rücksetz-Weg:** `git checkout vor-pink -- app/layout.css app/sw.js shared/changelog.js` (sw.js-Version danach hochzählen).
