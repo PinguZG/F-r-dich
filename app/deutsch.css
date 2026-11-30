@@ -1,0 +1,21 @@
+/* Deutsch (Lernen → Ida): Quiz, Schreibaufgabe. Farben nur über Variablen der Farbwelt. */
+.de-q{background:var(--glass-strong);border:1px solid var(--glass-border);border-radius:22px;padding:16px;margin:10px 0;display:flex;flex-direction:column;gap:10px}
+.de-qh{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.65}
+.de-qt{font-size:18px;font-weight:700;line-height:1.35;color:var(--ink)}
+.de-opts{display:flex;flex-direction:column;gap:8px}
+.de-opt{min-height:48px;padding:10px 16px;border-radius:18px;border:2px solid var(--glass-border);background:transparent;color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.de-opt:active{transform:scale(.98)}
+.de-opt[disabled]{cursor:default}
+.de-opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.de-opt.bad{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 18%,transparent)}
+.de-ex{padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.de-ex.ok b{color:var(--ok)}
+.de-ex.bad b{color:var(--warn)}
+.de-end{align-items:center;text-align:center;padding:24px 16px}
+.de-end b{font-size:22px}
+.de-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.de-ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.4}
+.de-ck{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:16px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.de-ck i{flex:0 0 24px;height:24px;border-radius:8px;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);display:grid;place-items:center;font-style:normal;font-weight:800;line-height:1}
+.de-ck.on i{background:var(--ok);border-color:var(--ok);color:#fff}
+.de-ck.on span{opacity:.6;text-decoration:line-through}

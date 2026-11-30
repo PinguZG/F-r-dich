@@ -2279,3 +2279,10 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Start:** einklappbares „Mehr“ (`<details id="homeMore">`) mit Einstellungen und Konsole im Kachel-Stil. Das Seitenmenü enthielt nur die fünf Reiter, die jetzt unten sitzen; sonst war darüber nichts erreichbar. Alle anderen Kacheln bleiben, wo sie waren.
 - **Datenbank:** keine Änderung. **Sicherung:** Tag `vor-aufraeumen`.
 - **Rücksetz-Weg:** `git checkout vor-aufraeumen -- app shared` und `app/nav.js` löschen (`drawer.js/.css` kommen zurück); `wir-vNN` danach hochzählen.
+
+## Neues Fach Deutsch bei Ida: Erörterung & Kommentar (30.11.2026, wir-v151)
+- **Neu:** Reiter „Deutsch“ in Idas Lernbereich (nach Ethik). Zuerst Erörterung oder Kommentar wählen, dann **Lernen** (Abschnitte: Grundlagen, Aufbau, Argumente/Vorbereitung, Zitieren, Formulieren/Stilmittel, Checkliste; „Gelesen“ abhakbar), **Quiz** (Mehrfachauswahl inkl. Zuordnung, „nur offene Fragen“ wiederholbar), **Schreiben** (Aufgaben mit Gliederung und abhakbarer Checkliste). Inhalte nach studyflix.de; Zitieren, Stilmittel, Quiz und Aufgaben sind Ergänzungen.
+- **Dateien:** `app/deutsch.js`, `app/deutsch.css`, `app/lernen/deutsch-data.js` (Inhalte hier ändern/ergänzen), Eintrag in `app/lernen.js` (Reiter, Ida-Karte), `app/index.html` (CSS/Script), `app/sw.js` (Cache).
+- **Datenbank:** keine Änderung. Fortschritt nur lokal im Browser (`lernen-de-v1-<uid>`).
+- **Sicherung:** Tag `vor-deutsch`; kein DB-Backup nötig (kein Schema).
+- **Rücksetz-Weg:** `git checkout vor-deutsch -- app` und `app/deutsch.js`, `app/deutsch.css`, `app/lernen/deutsch-data.js` löschen; `wir-vNN` danach hochzählen.
