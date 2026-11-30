@@ -651,8 +651,7 @@
     }
     render(); sync(true);
   }
-  // Direkt in den eigenen Bereich (Daniel -> Lernmappe, Ida -> ihr Bereich); „Wer lernt?“ nur, wenn unklar. Wechsel über den Knopf oben.
-  function open() { if (off()) { UI.show('s-home'); return; } if (uid()) pickWho(isDaniel() ? 'daniel' : 'ida'); else showWho(); }
+  function open() { if (off()) { UI.show('s-home'); return; } showWho(); }
 
   document.addEventListener('click', e => { if (e.target.closest('#s-lernen')) onClick(e); });
   document.addEventListener('change', e => {

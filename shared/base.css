@@ -1,94 +1,203 @@
 /* ======================================================================
-   Design-System „Soft-UI“ (Hell/Dunkel) – Wir und die Spiele-App (/shared/base.css)
-   ALLE Farben, Schatten, Radien, Abstände und Schriftgrößen stehen hier als CSS-Variablen.
-   Hell = :root / html[data-theme="light"], Dunkel = html[data-theme="dark"].
-   data-theme setzt look.js (Hell / Dunkel / Automatisch). Alte Variablennamen (--glass, --accent …) bleiben als Aliase.
-   Bausteine: .card .card-in .btn(.primary/.soft/.ghost/.chip) .icon-bubble .tile .list-row .sheet .done-sheet
-              .fab .tabbar .header .toggle .input .chip  (ganz unten in dieser Datei)
+   Gemeinsame Grundlage für Wir und die Spiele-App (/shared/base.css)
+   Farbwelten über CSS-Variablen (html[data-theme]), mobile first, Safe Areas.
+   Glas für Karten, runde Formen, Quicksand + Caveat.
+   App-eigene Styles liegen in app/style.css bzw. spiele/style.css.
    ====================================================================== */
-@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/fredoka-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/fredoka-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('/fonts/dm-sans-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/caveat-latin-500-normal.woff2') format('woff2')}
-@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/caveat-latin-700-normal.woff2') format('woff2')}
-
-/* ---------- Gemeinsame Maße (gelten in Hell und Dunkel) ---------- */
+/* ---------- Farbwelten ---------- */
+/* Gemeinsame Zusatz-Variablen (04.11.2026, Zuhause + Glut/Rosé-Nacht). Standard aus den Grundfarben abgeleitet,
+   jede Farbwelt kann sie unten überschreiben.
+   --accent3/--accent4  weitere Akzente (Klima-Kurve, Routinen, Szenen-Verläufe)
+   --card/--card-line   ruhige Kacheln (Zuhause)          --ok/--warn  Zustände (Sensoren, Verbindung)
+   --cloud1..4          Farbwolken im Hintergrund (a1.css) --sc-ink     Schrift auf aktiver Szene
+   --sc-mix             Deckkraft der Szenen-Verläufe      --orb-off    Kern einer ausgeschalteten Lampe
+   --switch-on          Schalter „an“ (Routinen)           --clock-to   Verlauf-Ende der großen Uhr */
 :root{
-  --font-body:'DM Sans',system-ui,-apple-system,sans-serif;
-  --font-head:'Fredoka','DM Sans',system-ui,sans-serif;
-  --font-hand:'Caveat',cursive;
-  --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:18px; --fs-xl:22px; --fs-h2:26px; --fs-h1:32px; --fs-hero:40px;
-  --r-xs:12px; --r-sm:16px; --r-md:24px; --r-lg:30px; --r-pill:999px;
-  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
-  --tap:44px;                       /* kleinste Tippfläche */
-  --nav-bar-h:68px;                 /* Höhe der unteren Leiste ohne Safe Area */
-  --ease-soft:cubic-bezier(.2,.9,.3,1);
-  --ok:#1f8a5d; --warn:#b8661a;
-  --accent3:#d24a86; --accent4:#b82a68;
+  --accent3:#a46be0; --accent4:#ff9a7a;
+  --card:var(--glass); --card-line:var(--glass-border);
+  --ok:#2fa874; --warn:#d9822b;
+  --cloud1:color-mix(in srgb,var(--accent2) 34%,transparent); --cloud2:color-mix(in srgb,var(--accent) 22%,transparent);
+  --cloud3:color-mix(in srgb,var(--glow2) 40%,transparent);   --cloud4:color-mix(in srgb,var(--glow) 20%,transparent);
+  --sc-ink:var(--accent-ink); --sc-mix:100%; --orb-off:var(--glass-strong);
+  --switch-on:linear-gradient(90deg,var(--accent),var(--accent2)); --clock-to:var(--accent);
 }
-/* ---------- HELL (Standard): Pink ---------- */
-:root, html[data-theme="light"]{
+:root, html[data-theme="rose"]{
   color-scheme: light;
-  --bg1:#fff2f8; --bg2:#fde8f2; --bg3:#fadcec;            /* Grund-Verlauf */
-  --surface:#fdeaf3; --surface-2:#fff4f9;                  /* Karten / hellere Fläche */
-  --ink:#3a1530; --ink-soft:#7a4a68; --ink-faint:#cfa0bd;
-  --accent:#b82a68; --accent2:#f3a6c8; --accent-from:#d24a86; --accent-to:#b82a68; --accent-ink:#fff;
-  --accent-grad:linear-gradient(135deg,var(--accent-from),var(--accent-to));
-  --accent-glow:0 6px 20px rgba(226,80,140,.5);
-  --rose:#b9a6ee;                                          /* zweiter Akzent (Flieder) */
-  --sh-dark:rgba(214,140,180,.32); --sh-light:rgba(255,255,255,.9);
-  --shadow:214,140,180;
-  --sh-out:7px 7px 18px var(--sh-dark),-7px -7px 18px var(--sh-light);
-  --sh-out-sm:4px 4px 10px var(--sh-dark),-4px -4px 10px var(--sh-light);
-  --sh-in:inset 4px 4px 10px var(--sh-dark),inset -4px -4px 10px var(--sh-light);
-  --sh-flat:0 2px 6px var(--sh-dark);
-  --blur:blur(14px);
-  --glass:var(--surface); --glass-strong:var(--surface-2); --glass-border:rgba(255,255,255,.7);
-  --card:var(--surface); --card-line:rgba(255,255,255,.7);
-  --input-bg:#f8e0ec; --input-ink:#3a1530; --placeholder:#9a6a88;
-  --liquid1:#f9c4dc; --liquid2:#d24a86;
-  --glow:#f3a6c8; --glow2:#b9a6ee;
-  --paper:#fffafd; --paper-line:#f3d6e6; --paper-ink:#4a1c3c; --paper-margin:#e8a0c8;
-  --chip:#f8dceb;
-  --tab-bg:#fdecf4; --scrim:rgba(58,21,48,.35);
-  --cloud1:rgba(243,166,200,.34); --cloud2:rgba(185,166,238,.26); --cloud3:rgba(243,166,200,.2); --cloud4:rgba(185,166,238,.2);
-  --sc-ink:#fff; --sc-mix:100%; --orb-off:var(--surface-2);
-  --switch-on:var(--accent-grad); --clock-to:var(--accent);
-  --swatch:linear-gradient(135deg,#fff2f8,#f3a6c8,#b82a68);
-  --theme-color:#fff2f8;
+  --bg1:#fff4f8; --bg2:#fde3ee; --bg3:#f8cfe2;
+  --ink:#b8165a; --ink-soft:#c4648c; --ink-faint:#e3a3bf;
+  --accent:#e0457b; --accent2:#f88fb5; --accent-ink:#fff;
+  --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.8); --glass-border:rgba(255,255,255,.85);
+  --shadow:224,69,123;
+  --input-bg:#fff6fa; --input-ink:#a3134f; --placeholder:#d48aa9;
+  --liquid1:#ff9cc2; --liquid2:#e0457b;
+  --glow:#ff7aa8; --glow2:#ffc2d9;
+  --paper:#fffaf5; --paper-line:#f5d3df; --paper-ink:#7a2348; --paper-margin:#f7a9c4;
+  --chip:#fde3ee;
+  --swatch:linear-gradient(135deg,#fde3ee,#f88fb5,#e0457b);
+  --accent3:#a46be0; --accent4:#ff9a7a;
 }
-/* ---------- DUNKEL: derselbe Stil, tiefes Pflaumenschwarz, Schatten invertiert ---------- */
-html[data-theme="dark"]{
+html[data-theme="gluehwein"]{
   color-scheme: dark;
-  --bg1:#261326; --bg2:#1c0e1d; --bg3:#150a16;
-  --surface:#2d1a2e; --surface-2:#37213a;
-  --ink:#ffeaf4; --ink-soft:#dcaec9; --ink-faint:#80587a;
-  --accent:#ff8cbc; --accent2:#e8609f; --accent-from:#ffa0c8; --accent-to:#ee6aa6; --accent-ink:#2a0f20;
-  --accent-glow:0 6px 22px rgba(255,140,188,.42);
-  --rose:#b9a6ee;
-  --sh-dark:rgba(10,2,10,.70); --sh-light:rgba(130,66,110,.28);
-  --shadow:10,2,10;
-  --input-bg:#1f1020; --input-ink:#ffeaf4; --placeholder:#b08aa8;
-  --liquid1:#e8609f; --liquid2:#a63a78;
-  --glow:#e8609f; --glow2:#b9a6ee;
-  --paper:#fbeff6; --paper-line:#ebd2e2; --paper-ink:#3a1530; --paper-margin:#d896bc;
-  --chip:#3b2240;
-  --tab-bg:#2a1830; --scrim:rgba(14,4,14,.6);
-  --ok:#6fe3b5; --warn:#ffc27a; --accent3:#ff8cbc; --accent4:#e8609f;
-  --cloud1:rgba(232,96,159,.14); --cloud2:rgba(185,166,238,.12); --cloud3:rgba(232,96,159,.08); --cloud4:rgba(185,166,238,.1);
-  --sc-ink:#fff; --sc-mix:72%;
-  --swatch:linear-gradient(135deg,#150a16,#a63a78,#ff8cbc);
-  --theme-color:#1c0e1d;
+  --bg1:#2e0815; --bg2:#3e0d1e; --bg3:#651129;
+  --ink:#fde9e6; --ink-soft:#eca59d; --ink-faint:#b9727a;
+  --accent:#e87d87; --accent2:#eca59d; --accent-ink:#3e0d1e;
+  --glass:rgba(255,235,235,.08); --glass-strong:rgba(255,235,235,.14); --glass-border:rgba(255,220,220,.18);
+  --shadow:10,0,4;
+  --input-bg:rgba(20,2,8,.45); --input-ink:#fde9e6; --placeholder:#c98a90;
+  --liquid1:#eca59d; --liquid2:#b4204a;
+  --glow:#e87d87; --glow2:#9d0d2f;
+  --paper:#fbefe9; --paper-line:#efcac2; --paper-ink:#4a0f22; --paper-margin:#e87d87;
+  --chip:rgba(255,235,235,.1);
+  --swatch:linear-gradient(135deg,#3e0d1e,#9d0d2f,#b4204a,#e87d87,#eca59d);
+  --accent3:#f0b37e; --accent4:#c2456a; --ok:#7fdcae; --warn:#ffc27a; --sc-ink:#fff; --sc-mix:72%; --orb-off:rgba(255,235,235,.06); --clock-to:#eca59d;
 }
-/* Leistungsmodus (Einstellungen → Schalter, html[data-perf-user]): flachere Schatten, kein Blur, kein Ballsprung.
-   html.perf (auch automatisch auf schwachen Geräten) entfernt nur Blur/Filter. */
-html[data-perf-user="1"]{
-  --sh-out:3px 3px 6px var(--sh-dark),-2px -2px 5px var(--sh-light);
-  --sh-out-sm:2px 2px 4px var(--sh-dark),-1px -1px 3px var(--sh-light);
-  --sh-in:inset 2px 2px 4px var(--sh-dark),inset -1px -1px 3px var(--sh-light);
-  --accent-glow:0 2px 6px rgba(226,80,140,.4);
-  --blur:none;
+html[data-theme="mondnacht"]{
+  color-scheme: dark;
+  --bg1:#170425; --bg2:#210635; --bg3:#420D4B;
+  --ink:#F5D5E0; --ink-soft:#c9a9dc; --ink-faint:#8f74a8;
+  --accent:#7B337E; --accent2:#6667AB; --accent-ink:#fff;
+  --glass:rgba(245,213,224,.08); --glass-strong:rgba(245,213,224,.14); --glass-border:rgba(245,213,224,.18);
+  --shadow:5,0,12;
+  --input-bg:rgba(10,2,20,.45); --input-ink:#F5D5E0; --placeholder:#a68cbd;
+  --liquid1:#F5D5E0; --liquid2:#7B337E;
+  --glow:#a98be0; --glow2:#7B337E;
+  --paper:#f8eef3; --paper-line:#e4cde0; --paper-ink:#420D4B; --paper-margin:#c49ad0;
+  --chip:rgba(245,213,224,.1);
+  --swatch:linear-gradient(135deg,#210635,#420D4B,#7B337E,#6667AB,#F5D5E0);
+  --accent3:#a98be0; --accent4:#c37fb8; --ok:#7fdcae; --warn:#ffc27a; --sc-ink:#fff; --sc-mix:72%; --orb-off:rgba(245,213,224,.06); --clock-to:#c9a9dc;
+}
+html[data-theme="zuckerwatte"]{
+  color-scheme: light;
+  --bg1:#F4E7F8; --bg2:#F2DDDC; --bg3:#C3C7F4;
+  --ink:#5d3470; --ink-soft:#86639a; --ink-faint:#b49ac4;
+  --accent:#E3AADD; --accent2:#C8A8E9; --accent-ink:#45224f;
+  --glass:rgba(255,255,255,.55); --glass-strong:rgba(255,255,255,.78); --glass-border:rgba(255,255,255,.85);
+  --shadow:150,110,190;
+  --input-bg:#fcf7fe; --input-ink:#5d3470; --placeholder:#a98bb8;
+  --liquid1:#F6BCBA; --liquid2:#C8A8E9;
+  --glow:#C8A8E9; --glow2:#F6BCBA;
+  --paper:#fffafd; --paper-line:#ead8ef; --paper-ink:#5d3470; --paper-margin:#E3AADD;
+  --chip:rgba(255,255,255,.6);
+  --swatch:linear-gradient(135deg,#F4E7F8,#F6BCBA,#E3AADD,#C8A8E9,#C3C7F4);
+  --accent3:#9fb0ef; --accent4:#F6BCBA; --ok:#3d9a74; --warn:#c7782a;
+}
+/* Pfirsich (27.10.2026): warm, Koralle -> Pfirsich, sehr heller Hintergrund, eher weiße Karten */
+html[data-theme="pfirsich"]{
+  color-scheme: light;
+  --bg1:#fffaf6; --bg2:#fff0e7; --bg3:#ffe1d2;
+  --ink:#8c3b28; --ink-soft:#b46a54; --ink-faint:#e6b8a6;
+  --accent:#f26d5b; --accent2:#f7a072; --accent-ink:#fff;
+  --glass:rgba(255,255,255,.74); --glass-strong:rgba(255,255,255,.92); --glass-border:rgba(255,255,255,.96);
+  --shadow:226,104,82;
+  --input-bg:#fff8f3; --input-ink:#7c3020; --placeholder:#d49b87;
+  --liquid1:#f7a072; --liquid2:#f26d5b;
+  --glow:#f7a072; --glow2:#ffd4bf;
+  --paper:#fffaf5; --paper-line:#f6dacb; --paper-ink:#6e2e1e; --paper-margin:#f3a48c;
+  --chip:#ffece2;
+  --swatch:linear-gradient(135deg,#fff0e7,#f7a072,#f26d5b);
+  --accent3:#e8a23c; --accent4:#e27a9a; --ok:#2f9a6c; --warn:#c96a1f;
+}
+/* Lavendel (27.10.2026): Lila -> Pink, heller lila Hintergrund, Glas mit leicht lila Rand */
+html[data-theme="lavendel"]{
+  color-scheme: light;
+  --bg1:#f8f2ff; --bg2:#efe4ff; --bg3:#e2cffd;
+  --ink:#5a2a8a; --ink-soft:#8a5db6; --ink-faint:#c7aae6;
+  --accent:#b46bff; --accent2:#ff7ab8; --accent-ink:#fff;
+  --glass:rgba(255,255,255,.6); --glass-strong:rgba(255,255,255,.84); --glass-border:rgba(212,182,255,.75);
+  --shadow:140,80,210;
+  --input-bg:#fbf7ff; --input-ink:#4f2380; --placeholder:#a98cd0;
+  --liquid1:#ff7ab8; --liquid2:#b46bff;
+  --glow:#c98bff; --glow2:#ffb8da;
+  --paper:#fffbff; --paper-line:#eadcf7; --paper-ink:#4f2380; --paper-margin:#d3a5ef;
+  --chip:#f1e6ff;
+  --swatch:linear-gradient(135deg,#efe4ff,#b46bff,#ff7ab8);
+  --accent3:#7f8cff; --accent4:#ff9ec8; --ok:#2f9a6c; --warn:#c96a1f;
+}
+
+/* Glut (04.11.2026): dunkles Nachtblau, Bernstein/Orange leuchtet, Petrol + Violett als Akzente */
+html[data-theme="glut"]{
+  color-scheme: dark;
+  --bg1:#070a16; --bg2:#090d1c; --bg3:#0f1530;
+  --ink:#f3f1ee; --ink-soft:#a3a9bf; --ink-faint:#646b86;
+  --accent:#ff8f3a; --accent2:#ffb35c; --accent-ink:#1a1206;
+  --accent3:#2fd4c4; --accent4:#9b6bff;
+  --glass:rgba(255,255,255,.055); --glass-strong:rgba(255,255,255,.1); --glass-border:rgba(255,255,255,.09);
+  --shadow:0,0,0;
+  --input-bg:rgba(0,0,0,.35); --input-ink:#f3f1ee; --placeholder:#7d84a0;
+  --liquid1:#ffb35c; --liquid2:#ff6a2b;
+  --glow:#ff9a3c; --glow2:#9b6bff;
+  --paper:#f7f1e8; --paper-line:#e6d9c6; --paper-ink:#2b2030; --paper-margin:#ff9a3c;
+  --chip:rgba(255,255,255,.07);
+  --card:rgba(255,255,255,.045); --card-line:rgba(255,255,255,.08);
+  --ok:#2fd4c4; --warn:#ffb35c;
+  --cloud1:rgba(155,107,255,.12); --cloud2:rgba(255,140,50,.24); --cloud3:rgba(155,107,255,.16); --cloud4:rgba(47,212,196,.14);
+  --sc-ink:#fff; --sc-mix:78%; --orb-off:rgba(255,255,255,.05);
+  --switch-on:#9b6bff; --clock-to:#ffd2a1;
+  --swatch:linear-gradient(135deg,#090d1c,#1b2350,#9b6bff,#ff8f3a,#ffc27a);
+}
+/* Rosé-Nacht (04.11.2026): fast schwarzes Pflaume, Pink + Lila leuchten, Koralle als Wärme */
+html[data-theme="rosenacht"]{
+  color-scheme: dark;
+  --bg1:#0f0711; --bg2:#140a16; --bg3:#1f0e22;
+  --ink:#fbeef5; --ink-soft:#bea3b8; --ink-faint:#7c6378;
+  --accent:#ff6fb5; --accent2:#b45cff; --accent-ink:#fff;
+  --accent3:#c49bff; --accent4:#ff8c78;
+  --glass:rgba(255,255,255,.055); --glass-strong:rgba(255,255,255,.1); --glass-border:rgba(255,200,230,.12);
+  --shadow:0,0,0;
+  --input-bg:rgba(0,0,0,.35); --input-ink:#fbeef5; --placeholder:#8f7489;
+  --liquid1:#ff9cd0; --liquid2:#ff6fb5;
+  --glow:#ff6fb5; --glow2:#c49bff;
+  --paper:#fbf0f6; --paper-line:#efd2e1; --paper-ink:#4a1834; --paper-margin:#ff8fc4;
+  --chip:rgba(255,111,181,.12);
+  --card:rgba(255,255,255,.05); --card-line:rgba(255,200,230,.10);
+  --ok:#6fe3b5; --warn:#ffb36b;
+  --cloud1:rgba(196,155,255,.14); --cloud2:rgba(196,155,255,.18); --cloud3:rgba(255,140,120,.10); --cloud4:rgba(255,111,181,.16);
+  --sc-ink:#fff; --sc-mix:72%; --orb-off:rgba(255,255,255,.05);
+  --switch-on:linear-gradient(90deg,#ff6fb5,#b45cff); --clock-to:#f4c6de;
+  --swatch:linear-gradient(135deg,#140a16,#3a1838,#b45cff,#ff6fb5,#ffc2df);
+}
+
+/* Pastell (13.11.2026): helle Version des Zuhause-Looks – Rosa, Flieder, Pfirsich, weiße Glas-Kacheln mit weichem Glow */
+html[data-theme="pastell"]{
+  color-scheme: light;
+  --bg1:#fff1f6; --bg2:#fbe4ef; --bg3:#efe4ff;
+  --ink:#4b2a3b; --ink-soft:#6d4558; --ink-faint:#a67c90;
+  --accent:#ff86b9; --accent2:#c3a1ff; --accent-ink:#fff;
+  --accent3:#ffb59c; --accent4:#ff86b9;
+  --glass:rgba(255,255,255,.62); --glass-strong:rgba(255,255,255,.9); --glass-border:rgba(236,130,172,.24);
+  --shadow:240,110,160;
+  --input-bg:rgba(255,255,255,.8); --input-ink:#4b2a3b; --placeholder:#b890a3;
+  --liquid1:#ff86b9; --liquid2:#c3a1ff;
+  --glow:#ff86b9; --glow2:#c3a1ff;
+  --paper:#ffffff; --paper-line:#f3d6e4; --paper-ink:#6d4558; --paper-margin:#ffb3d1;
+  --chip:rgba(255,255,255,.7);
+  --card:rgba(255,255,255,.62); --card-line:rgba(236,130,172,.24);
+  --ok:#2fa89a; --warn:#f59a4a;
+  --cloud1:rgba(255,134,185,.32); --cloud2:rgba(195,161,255,.30); --cloud3:rgba(255,181,156,.30); --cloud4:rgba(195,161,255,.18);
+  --sc-ink:#fff; --sc-mix:85%; --orb-off:rgba(255,255,255,.7);
+  --switch-on:linear-gradient(135deg,#ff86b9,#c3a1ff); --clock-to:#c3a1ff;
+  --swatch:linear-gradient(135deg,#ffd9e8,#e9dcff 60%,#ffe2d6);
+}
+/* Aurora (04.11.2026): fast schwarzer Grund, Polarlicht Türkis/Violett/Pink, dunkle Karten mit feinen Rändern (Vorlage Zuhause) */
+html[data-theme="aurora"]{
+  color-scheme: dark;
+  --bg1:#06070b; --bg2:#07080e; --bg3:#0b0c16;
+  --ink:#f2f3f7; --ink-soft:#a3a8ba; --ink-faint:#5a5f70;
+  --accent:#7b5cff; --accent2:#2fd4c4; --accent-ink:#fff;
+  --accent3:#2fd4c4; --accent4:#ff6fb5;
+  --glass:rgba(255,255,255,.045); --glass-strong:rgba(255,255,255,.09); --glass-border:rgba(255,255,255,.08);
+  --shadow:0,0,0;
+  --input-bg:rgba(255,255,255,.05); --input-ink:#f2f3f7; --placeholder:#6b7083;
+  --liquid1:#ff6fb5; --liquid2:#7b5cff;
+  --glow:#7b5cff; --glow2:#2fd4c4;
+  --paper:#f4f2fb; --paper-line:#dcd6f2; --paper-ink:#1d1640; --paper-margin:#9d86ff;
+  --chip:rgba(255,255,255,.07);
+  --card:rgba(255,255,255,.04); --card-line:rgba(255,255,255,.08);
+  --ok:#2fd4c4; --warn:#ffb36b;
+  --cloud1:rgba(47,212,196,.2); --cloud2:rgba(123,92,255,.24); --cloud3:rgba(255,95,168,.14); --cloud4:rgba(123,92,255,.12);
+  --sc-ink:#fff; --sc-mix:75%; --orb-off:rgba(255,255,255,.04);
+  --switch-on:#7b5cff; --clock-to:#c9c3ff;
+  --swatch:linear-gradient(135deg,#06070b,#2fd4c4,#7b5cff,#ff6fb5);
 }
 
 /* ---------- Grundlagen ---------- */
@@ -96,11 +205,11 @@ html[data-perf-user="1"]{
 [hidden]{display:none!important}
 html,body{height:100%}
 body{
-  font-family:var(--font-body);color:var(--ink);
+  font-family:'Quicksand',system-ui,sans-serif;color:var(--ink);
   background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);
   overflow:hidden;user-select:none;-webkit-user-select:none;
   --top-h:calc(58px + env(safe-area-inset-top));
-  --nav-h:calc(var(--nav-bar-h) + env(safe-area-inset-bottom));
+  --nav-h:calc(70px + env(safe-area-inset-bottom));
 }
 button{font-family:inherit;color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
@@ -141,13 +250,33 @@ button{font-family:inherit;color:inherit}
 .topbar h1{flex:1;text-align:center;font-size:18px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-spacer{width:44px;flex-shrink:0}
 /* Kopf: links Avatar + Sync-Herz, rechts gleich breit (z. B. Coins im Spielebereich) -> Titel bleibt mittig */
-.top-left,.top-right{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-width:var(--tap)}
+.top-left,.top-right{flex:0 0 98px;display:flex;align-items:center;gap:8px;min-width:0}
 .top-right{justify-content:flex-end}
 .topbar h1{min-width:0}
 @media (max-width:360px){.topbar{gap:8px;padding-left:12px;padding-right:12px}.topbar h1{font-size:16px}}
 body.in-app .topbar{opacity:1;pointer-events:auto}
 
-/* ---------- Unten: Navigation (Baustein .tabbar, siehe Dateiende) ---------- */
+/* ---------- Unten: Navigation ---------- */
+.tabbar{
+  position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:30;
+  max-width:460px;margin:0 auto;height:66px;padding:0 6px;border-radius:33px;
+  display:flex;align-items:center;justify-content:space-around;
+  background:var(--glass-strong);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid var(--glass-border);box-shadow:0 12px 34px rgba(var(--shadow),.22);
+  transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.9,.3,1.1);
+}
+body.in-app .tabbar{transform:none}
+.tab-btn{flex:1;min-width:0;height:62px;border:none;background:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink-soft)}
+.tab-ico{position:relative;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;transition:transform .25s,background .25s,box-shadow .25s}
+.tab-lbl{font-size:10.5px;font-weight:700;letter-spacing:.1px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tab-btn.on{color:var(--ink)}
+.tab-btn.on .tab-ico{background:linear-gradient(135deg,var(--accent2),var(--accent));transform:translateY(-3px) scale(1.06);
+  box-shadow:0 6px 16px rgba(var(--shadow),.35)}
+.tab-btn:active .tab-ico{transform:scale(.9)}
+.nav-dot{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff3b6b;border:2px solid var(--glass-strong)}
 
 /* ---------- Avatare ---------- */
 .avatar{flex-shrink:0;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;
@@ -287,6 +416,21 @@ textarea.mem-input{resize:none;line-height:1.45}
 .profile-info{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .profile-info b{font-size:20px}
 .profile-card .mem-status{flex-basis:100%;text-align:left}
+.theme-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;border:none;background:none;cursor:pointer;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.swatch i{width:56px;height:56px;border-radius:50%;box-shadow:0 6px 14px rgba(var(--shadow),.2),inset 0 0 0 2px rgba(255,255,255,.5);transition:transform .2s}
+.swatch[data-theme="rose"] i{background:linear-gradient(135deg,#fde3ee,#f88fb5,#e0457b)}
+.swatch[data-theme="gluehwein"] i{background:linear-gradient(135deg,#3e0d1e,#9d0d2f,#b4204a,#e87d87,#eca59d)}
+.swatch[data-theme="mondnacht"] i{background:linear-gradient(135deg,#210635,#420D4B,#7B337E,#6667AB,#F5D5E0)}
+.swatch[data-theme="zuckerwatte"] i{background:linear-gradient(135deg,#F4E7F8,#F6BCBA,#E3AADD,#C8A8E9,#C3C7F4)}
+.swatch[data-theme="pfirsich"] i{background:linear-gradient(135deg,#fff0e7,#f7a072,#f26d5b)}
+.swatch[data-theme="lavendel"] i{background:linear-gradient(135deg,#efe4ff,#b46bff,#ff7ab8)}
+.swatch[data-theme="glut"] i{background:linear-gradient(135deg,#090d1c,#1b2350,#9b6bff,#ff8f3a,#ffc27a)}
+.swatch[data-theme="pastell"] i{background:linear-gradient(135deg,#ffd9e8,#e9dcff 60%,#ffe2d6)}
+.swatch[data-theme="aurora"] i{background:linear-gradient(135deg,#06070b 10%,#2fd4c4,#7b5cff,#ff6fb5)}
+.swatch[data-theme="rosenacht"] i{background:linear-gradient(135deg,#140a16,#3a1838,#b45cff,#ff6fb5,#ffc2df)}
+.swatch.on{color:var(--ink)}
+.swatch.on i{transform:scale(1.06);box-shadow:0 0 0 3px var(--bg1),0 0 0 6px var(--accent),0 8px 18px rgba(var(--shadow),.3)}
 .push-state{font-size:14px;font-weight:600;color:var(--ink-soft)}
 .app-card{align-items:center}
 .app-card .pack-btn{width:100%}
@@ -319,156 +463,12 @@ textarea.mem-input{resize:none;line-height:1.45}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .bg-hearts{display:none}
 }
+@media (max-width:360px){.tab-lbl{font-size:9.5px}}
 
 .sheet-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:none;background:var(--chip);color:inherit;font-size:16px;cursor:pointer;opacity:.85}
 .set-card .mem-status:empty{display:none}
 
 /* ---------- Feinschliff 26.10.2026: schmale Handys, Tastatur ---------- */
+@media (max-width:400px){.tab-lbl{font-size:9.8px;letter-spacing:-.2px}}
 /* Bottom-Sheets über der Bildschirmtastatur halten (--kb setzt ui.js aus visualViewport) */
 .sheet{bottom:var(--kb,0px);max-height:calc(88vh - var(--kb,0px))}
-
-/* ======================================================================
-   Soft-UI Bausteine (Etappe 2). Alte Klassen (mem-btn, pack-btn, chip-btn, link-btn, opt, date …)
-   hängen als Aliase an denselben Regeln und sehen dadurch gleich aus.
-   ====================================================================== */
-h1,h2,h3,.card h1,.sub-head h2,.sheet-title,.set-card h3{font-family:var(--font-head);font-weight:600;letter-spacing:0}
-.hand{font-family:var(--font-hand)}
-
-/* Karten */
-.glass,.card{background:var(--surface);border:none;border-radius:var(--r-md);box-shadow:var(--sh-out);
-  -webkit-backdrop-filter:none;backdrop-filter:none}
-.card-in{background:var(--surface);border-radius:var(--r-sm);box-shadow:var(--sh-in);padding:var(--sp-4)}
-
-/* Knöpfe */
-.btn,.mem-btn,.pack-btn,.chip-btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;color:var(--ink);
-  background:var(--surface);box-shadow:var(--sh-out-sm);transition:transform .15s,box-shadow .15s,background .2s}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:48px;padding:0 var(--sp-6);
-  border-radius:var(--r-pill);font-size:var(--fs-md)}
-.btn:active,.pack-btn:active,.chip-btn:active{box-shadow:var(--sh-in);transform:none}
-.btn.primary,.mem-btn{background:var(--accent-grad);color:var(--accent-ink);font-size:var(--fs-lg);
-  box-shadow:var(--sh-out-sm),var(--accent-glow)}
-.btn.primary:active,.mem-btn:active{box-shadow:var(--sh-in);transform:scale(.98)}
-.btn.soft,.pack-btn{background:var(--surface);color:var(--ink)}
-.btn.ghost,.link-btn,.logout{background:none;box-shadow:none;color:var(--ink-soft)}
-.btn.chip,.chip-btn{min-height:36px;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-pill);font-size:var(--fs-sm);background:var(--surface)}
-.btn.chip.on,.chip-btn.on,.chip.on{background:var(--accent-grad);color:var(--accent-ink);box-shadow:var(--sh-out-sm),var(--accent-glow)}
-.btn:focus-visible,.chip:focus-visible,.fab:focus-visible,.list-row:focus-visible,.tile:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
-.pack-btn{border-radius:var(--r-pill)}
-.mem-btn{border-radius:var(--r-pill)}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:var(--r-pill);border:none;
-  background:var(--surface);color:var(--ink);font-size:var(--fs-sm);font-weight:600;box-shadow:var(--sh-out-sm);cursor:pointer}
-
-/* Eingabefelder (eingelassen) */
-.input,.mem-input{background:var(--input-bg);color:var(--input-ink);border:none;border-radius:var(--r-sm);
-  box-shadow:var(--sh-in);font-family:inherit}
-.input{display:block;width:100%;min-height:50px;padding:13px 16px;font-size:var(--fs-md);font-weight:500;outline:none;
-  -webkit-user-select:text;user-select:text}
-.input::placeholder{color:var(--placeholder);opacity:1}
-.input:focus,.mem-input:focus{box-shadow:var(--sh-in),0 0 0 3px color-mix(in srgb,var(--accent2) 55%,transparent)}
-.mem-input{font-weight:500}
-
-/* Runde Icon-Blase */
-.icon-bubble{flex-shrink:0;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-  background:var(--surface);color:var(--accent);box-shadow:var(--sh-out-sm);font-size:20px;border:none}
-.icon-bubble svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.icon-bubble.lg{width:56px;height:56px;font-size:26px}
-.icon-bubble.on{background:var(--accent-grad);color:var(--accent-ink);box-shadow:var(--sh-out-sm),var(--accent-glow)}
-
-/* Kachel (Startseite, Übersichten) */
-.tile,.hub-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);text-align:left;border:none;cursor:pointer;
-  background:var(--surface);color:var(--ink);border-radius:var(--r-md);padding:var(--sp-4);min-height:112px;
-  box-shadow:var(--sh-out);transition:transform .15s,box-shadow .15s;font-family:inherit}
-.tile:active,.hub-card:active{box-shadow:var(--sh-in);transform:none}
-.tile b,.hub-card b{font-family:var(--font-head);font-size:var(--fs-lg);font-weight:600;color:var(--ink)}
-.tile small,.hub-card small{font-size:var(--fs-xs);font-weight:500;color:var(--ink-soft);line-height:1.3}
-
-/* Listenzeile: Seitenbalken · Icon-Blase · Titel/Untertitel · Haken (Name .list-row, weil .row schon ein Flex-Helfer ist) */
-.list-row,.opt,.date{position:relative;display:flex;align-items:center;gap:var(--sp-3);width:100%;border:none;text-align:left;
-  background:var(--surface);color:var(--ink);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);
-  box-shadow:var(--sh-out-sm);font-family:inherit;transition:transform .15s,box-shadow .15s}
-.list-row::before{content:'';position:absolute;left:8px;top:14px;bottom:14px;width:5px;border-radius:3px;
-  background:var(--bar,var(--accent2))}
-button.list-row,.opt{cursor:pointer}
-button.list-row:active,.opt:active{box-shadow:var(--sh-in);transform:none}
-.list-row{padding-left:var(--sp-5)}
-.list-row .lr-main{flex:1;min-width:0}
-.list-row .lr-main b,.opt b,.date b{display:block;font-family:var(--font-head);font-size:var(--fs-md);font-weight:600;color:var(--ink)}
-.list-row .lr-main small,.opt small,.date small,.date em{display:block;font-style:normal;font-size:var(--fs-xs);color:var(--ink-soft);font-weight:500;margin-top:2px}
-.lr-check{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink-faint);background:none;color:transparent;
-  display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
-.lr-check.on{border-color:transparent;background:var(--accent-grad);color:var(--accent-ink);box-shadow:var(--accent-glow)}
-.opt.fresh{animation:fresh 1.2s ease-in-out 3}
-.opt-new{background:transparent;border:2px dashed var(--ink-faint);box-shadow:none}
-.date .ico,.opt .ico{font-size:26px}
-
-/* Umschalter, Schalter, Fertig-Fenster, runder Plus-Button, Kopf */
-.segmented{background:var(--surface);border:none;box-shadow:var(--sh-in);border-radius:var(--r-pill)}
-.seg{border-radius:var(--r-pill);font-weight:600}
-.seg.on{background:var(--accent-grad);color:var(--accent-ink);box-shadow:var(--sh-out-sm)}
-.switch,input.toggle{-webkit-appearance:none;appearance:none;flex-shrink:0;width:54px;height:32px;border-radius:16px;position:relative;cursor:pointer;
-  background:var(--input-bg);box-shadow:var(--sh-in);outline:none;margin:0;transition:background .2s}
-.switch::after,input.toggle::after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;
-  background:var(--surface-2);box-shadow:var(--sh-out-sm);transition:transform .2s var(--ease-soft)}
-.switch:checked,input.toggle:checked{background:var(--accent-grad);box-shadow:var(--sh-in)}
-.switch:checked::after,input.toggle:checked::after{transform:translateX(22px);background:#fff}
-.sheet{background:var(--surface);border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:0 -10px 40px var(--sh-dark)}
-.sheet-backdrop{background:var(--scrim)}
-.sheet-grip{background:var(--ink-faint)}
-.done-sheet{align-items:center;text-align:center;padding-top:14px}
-.done-ico{font-size:52px;animation:beat 1.6s ease-in-out infinite}
-.done-pts{font-family:var(--font-head);font-size:34px;font-weight:700;color:var(--accent)}
-.done-sheet .mem-note{text-align:center}
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--nav-h) + 40px);z-index:29;
-  width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
-  background:var(--accent-grad);color:var(--accent-ink);font-size:32px;line-height:1;font-weight:300;
-  box-shadow:var(--sh-out),var(--accent-glow);transition:transform .15s}
-.fab:active{transform:scale(.94)}
-.header,.topbar{background:linear-gradient(var(--bg1),transparent)}
-.header h1,.topbar h1{font-family:var(--font-head);font-weight:600}
-.back-btn,.folder-btn,.del-x{background:var(--surface);box-shadow:var(--sh-out-sm);color:var(--ink)}
-.back-btn:active,.folder-btn:active,.del-x:active{box-shadow:var(--sh-in);transform:none}
-.avatar{box-shadow:var(--sh-out-sm),0 0 0 3px var(--surface)}
-.hc-av{border-color:var(--surface)}
-.update-bar{background:var(--accent-grad);box-shadow:var(--sh-out),var(--accent-glow)}
-html.perf *,html.perf *::before,html.perf *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-
-/* ---------- Untere Navigation (nav.js): Leiste als SVG-Pfad mit Mulde, Ball trägt das Icon ---------- */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0 auto;max-width:640px;height:var(--nav-h);
-  transform:translateY(140%);transition:transform .5s var(--ease-soft);pointer-events:none}
-body.in-app .tabbar{transform:none}
-.tab-shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
-  filter:drop-shadow(0 -4px 10px var(--sh-dark)) drop-shadow(0 -2px 3px var(--sh-light))}
-html.perf .tab-shape{filter:none}
-.tab-shape path{fill:var(--tab-bg)}
-.tab-row{position:relative;display:flex;height:var(--nav-bar-h);padding:0 8px;pointer-events:auto}
-.tab-btn{flex:1;min-width:var(--tap);height:100%;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;
-  padding:10px 0 0;gap:2px;color:var(--ink-soft);font-family:inherit}
-.tab-ico{position:relative;width:44px;height:30px;display:flex;align-items:center;justify-content:center}
-.tab-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .22s,transform .3s var(--ease-soft)}
-.tab-lbl{font-size:11px;font-weight:600;letter-spacing:.1px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
-.tab-btn.on{color:var(--accent)}
-.tab-btn.on .tab-lbl{font-weight:700}
-.tab-btn.on .tab-ico svg{opacity:0;transform:scale(.6)}
-.tab-btn:active .tab-ico svg{transform:scale(.88)}
-.tab-btn:focus-visible{outline:3px solid var(--accent2);outline-offset:-3px;border-radius:var(--r-md)}
-.nav-dot{position:absolute;top:0;right:6px;width:10px;height:10px;border-radius:50%;background:var(--rose);border:2px solid var(--tab-bg)}
-.tab-ball{position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;pointer-events:none;will-change:transform,opacity;
-  background:var(--accent-grad);color:var(--accent-ink);box-shadow:var(--accent-glow),inset 0 2px 3px rgba(255,255,255,.35);
-  transform:translate3d(-80px,-29px,0);opacity:0}
-.tb-ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.55) rotate(-25deg);
-  transition:opacity .16s,transform .32s var(--ease-soft)}
-.tb-ic.on{opacity:1;transform:none}
-.tb-ic svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tabbar.simple .tab-ball{transition:transform .18s ease,opacity .15s}
-html[data-perf-user="1"] .tab-ball{box-shadow:0 2px 6px rgba(226,80,140,.4)}
-@media (prefers-reduced-motion:reduce){.tb-ic,.tab-ico svg{transition-duration:.001ms}}
-
-/* Kopf (Baustein .header = .topbar): Avatar links (Einstellungen), Titel mittig, rechts Chat-Symbol / Coins */
-.topbar h1{flex:1;text-align:center;font-size:var(--fs-lg)}
-.chat-top{position:relative;flex-shrink:0;width:var(--tap);height:var(--tap);border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;
-  background:var(--surface);color:var(--accent);box-shadow:var(--sh-out-sm);cursor:pointer}
-.chat-top:active{box-shadow:var(--sh-in)}
-.chat-top .ico-line{width:22px;height:22px}
-.chat-badge{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--accent-grad);color:var(--accent-ink);
-  font-style:normal;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg1)}
-.back-btn{font-size:22px;line-height:1}

@@ -1,4 +1,4 @@
-# Redesign-Status (Hell/Dunkel Soft-UI)
+# Redesign-Status – ZURÜCKGEROLLT am 30.11.2026 (wir-v147), Stand v146 siehe Tag vor-rueckgabe-redesign
 Tag Ausgangsstand: `vor-redesign-2`. Referenzen: lokale Bilder des Users (nicht im Repo).
 - [x] Etappe 1 Lernen NEW entfernt (wir-v138)
 - [x] Etappe 2 Design-System (wir-v139)

@@ -11,24 +11,33 @@
   // ======================================================================
   // Farbwelt
   // ======================================================================
-  // Farbmodus: 'light' | 'dark' | 'auto' (Standard). Alte Farbwelten: Mondnacht -> dunkel, alle anderen -> hell.
-  const THEME_COLOR = { light: '#fff2f8', dark: '#1c0e1d' };
-  const normMode = t => t === 'light' || t === 'dark' || t === 'auto' ? t : (t === 'mondnacht' ? 'dark' : (t ? 'light' : 'auto'));
-  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  let mode = 'auto';
+  const THEMES = {
+    pastell:     '#fff1f6',
+    rose:        '#fdeef5',
+    gluehwein:   '#3e0d1e',
+    mondnacht:   '#210635',
+    zuckerwatte: '#F4E7F8',
+    pfirsich:    '#fffaf6',
+    lavendel:    '#f8f2ff',
+    glut:        '#090d1c',
+    rosenacht:   '#140a16',
+    aurora:      '#06070b',
+  };
   function applyTheme(t) {
-    mode = normMode(t);
-    const eff = mode === 'auto' ? (mq && mq.matches ? 'dark' : 'light') : mode;
-    document.documentElement.dataset.theme = eff;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[eff]);
-    document.querySelectorAll('[data-theme-mode]').forEach(b => b.classList.toggle('on', b.dataset.themeMode === mode));
-    try { localStorage.setItem('wir-theme', mode); } catch (_) {}
+    if (!THEMES[t]) t = 'rose';
+    document.documentElement.dataset.theme = t;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES[t]);
+    document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
+    try { localStorage.setItem('wir-theme', t); } catch (_) {}
   }
-  let stored = null; try { stored = localStorage.getItem('wir-theme'); } catch (_) {}
-  applyTheme(stored);
-  if (mq) (mq.addEventListener ? mq.addEventListener('change', () => { if (mode === 'auto') applyTheme('auto'); }) : null);
-  // Nur auf diesem Gerät gespeichert (users.theme bleibt unberührt, keine Schemaänderung).
-  document.querySelectorAll('[data-theme-mode]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeMode)));
+  applyTheme(document.documentElement.dataset.theme || 'rose');
+
+  document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', async () => {
+    applyTheme(b.dataset.theme);
+    if (!myId()) return;
+    try { meUser = await pb.collection('users').update(myId(), { theme: b.dataset.theme }); }
+    catch (err) { console.error('Farbwelt speichern', err); }
+  }));
 
   // ======================================================================
   // Profilbilder
@@ -143,7 +152,7 @@
     const users = await pb.collection('users').getFullList();
     meUser = users.find(u => u.id === myId()) || null;
     partner = users.find(u => u.id !== myId()) || null;
-    if (!stored && meUser?.theme) applyTheme(meUser.theme);   // nur einmalig: alte Farbwelt des Profils übernehmen
+    if (meUser?.theme && meUser.theme !== document.documentElement.dataset.theme) applyTheme(meUser.theme);
     publish();
   }
 

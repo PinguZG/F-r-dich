@@ -553,7 +553,6 @@
   function applyPerf() {
     const on = perfOn();
     document.documentElement.classList.toggle('perf', on);
-    if (perfPref() === '1') document.documentElement.dataset.perfUser = '1'; else delete document.documentElement.dataset.perfUser;   // nur ausdrücklicher Schalter = flache Schatten/kein Sprung
     wrap?.classList.toggle('perf', on);
     const app = document.getElementById('perfSwitch'); if (app) app.checked = on;
   }
@@ -583,7 +582,7 @@
   const extraPages = [];
   function registerPage(p) { if (extraPages.some(x => x.key === p.key)) return; extraPages.push(p); if (wrap) build(true); }
 
-  // Farbwelt an den Shadow-Host melden (zuhause-pastell.css greift im Hell-Modus per :host([data-th="light"]))
+  // Farbwelt an den Shadow-Host melden (zuhause-pastell.css greift per :host([data-th="pastell"]))
   const syncTheme = () => { host.dataset.th = document.documentElement.dataset.theme || ""; };
   syncTheme();
   new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

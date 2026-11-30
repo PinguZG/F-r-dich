@@ -2,13 +2,41 @@
    Spiele – Schach, Sudoku, Tic Tac Toe. Nutzt die Farbwelt-Variablen aus /shared/base.css,
    dazu pro Farbwelt helle Brettfarben und die dunkle Figurenfarbe.
    ====================================================================== */
-:root,html[data-theme="light"]{
+:root, html[data-theme="rose"]{
   --board-light:#fff8fb; --board-dark:#f7c9dc; --piece-dark:#7a2348; --piece-light:#fffdfb;
   --tile-me:#ffd6e6; --tile-them:#dfe4ff; --tile-mid:#fff1f6;
 }
-html[data-theme="dark"]{
+html[data-theme="gluehwein"]{
+  --board-light:#fdf1ee; --board-dark:#eab0ae; --piece-dark:#4a0f22; --piece-light:#fffaf8;
+  --tile-me:rgba(232,125,135,.28); --tile-them:rgba(236,165,157,.16); --tile-mid:rgba(255,235,235,.08);
+}
+html[data-theme="mondnacht"]{
   --board-light:#f7edf4; --board-dark:#cdb6e0; --piece-dark:#420D4B; --piece-light:#fffbfd;
   --tile-me:rgba(123,51,126,.45); --tile-them:rgba(102,103,171,.35); --tile-mid:rgba(245,213,224,.08);
+}
+html[data-theme="zuckerwatte"]{
+  --board-light:#fefaff; --board-dark:#ead2f0; --piece-dark:#5d3470; --piece-light:#fffefe;
+  --tile-me:#f9d3e6; --tile-them:#dcdcfa; --tile-mid:rgba(255,255,255,.6);
+}
+html[data-theme="pfirsich"]{
+  --board-light:#fffaf6; --board-dark:#f8c9b2; --piece-dark:#7c3020; --piece-light:#fffdfb;
+  --tile-me:#ffd9c8; --tile-them:#ffe9c9; --tile-mid:#fff3ec;
+}
+html[data-theme="lavendel"]{
+  --board-light:#fcf9ff; --board-dark:#dcc6f6; --piece-dark:#4f2380; --piece-light:#fffdff;
+  --tile-me:#f3d6f0; --tile-them:#e1d8ff; --tile-mid:rgba(255,255,255,.6);
+}
+html[data-theme="glut"]{
+  --board-light:#f7f0e6; --board-dark:#e8bb8c; --piece-dark:#2b1a0c; --piece-light:#fffaf3;
+  --tile-me:rgba(255,143,58,.28); --tile-them:rgba(47,212,196,.2); --tile-mid:rgba(255,255,255,.06);
+}
+html[data-theme="aurora"]{
+  --board-light:#f2f1f8; --board-dark:#b9b0e6; --piece-dark:#1d1640; --piece-light:#fffefe;
+  --tile-me:rgba(123,92,255,.3); --tile-them:rgba(47,212,196,.22); --tile-mid:rgba(255,255,255,.05);
+}
+html[data-theme="rosenacht"]{
+  --board-light:#fbf0f6; --board-dark:#e8b4d4; --piece-dark:#4a1834; --piece-light:#fffbfd;
+  --tile-me:rgba(255,111,181,.28); --tile-them:rgba(196,155,255,.24); --tile-mid:rgba(255,255,255,.06);
 }
 
 /* ---------- Übersicht ---------- */
@@ -21,14 +49,14 @@ html[data-theme="dark"]{
 .gi-fill .dtf{fill:#fff;stroke:none}
 .gi-soft{fill:var(--glass-strong);stroke:var(--accent2);stroke-width:4}
 .gi-line{fill:none;stroke:var(--accent2);stroke-width:5;stroke-linecap:round}
-.gi-txt{font:700 17px 'DM Sans',sans-serif;fill:var(--accent);text-anchor:middle}
+.gi-txt{font:700 17px Quicksand,sans-serif;fill:var(--accent);text-anchor:middle}
 .gi-x{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round}
 .gi-o{fill:none;stroke:var(--ink-soft);stroke-width:6}
 .gc-text{flex:1;min-width:0}
 .gc-text b{display:block;font-size:18px;color:var(--ink)}
 .gc-text small{display:block;font-size:13px;font-weight:700;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gc-text small.hot{color:var(--accent)}
-html[data-theme="dark"] .gc-text small.hot{color:var(--ink)}
+html[data-theme="mondnacht"] .gc-text small.hot,html[data-theme="zuckerwatte"] .gc-text small.hot,html[data-theme="lavendel"] .gc-text small.hot{color:var(--ink)}
 .gc-play{flex:none;width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;font-size:24px;font-weight:700;padding-left:3px;
   background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--accent-ink);
   box-shadow:0 10px 22px rgba(var(--shadow),.35),inset 0 2px 0 rgba(255,255,255,.35);transition:transform .15s}
@@ -95,7 +123,7 @@ html[data-theme="dark"] .gc-text small.hot{color:var(--ink)}
 .mv-no{color:var(--ink-faint);font-size:12px}
 .mv{padding:3px 6px;border-radius:10px}
 .mv.now{background:var(--chip);color:var(--accent)}
-html[data-theme="dark"] .mv.now{color:var(--ink)}
+html[data-theme="mondnacht"] .mv.now,html[data-theme="zuckerwatte"] .mv.now{color:var(--ink)}
 .game-hist{margin-top:12px}
 
 .promo-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-bottom:6px}
@@ -111,9 +139,15 @@ html[data-theme="dark"] .mv.now{color:var(--ink)}
 .sd-chip{padding:6px 12px;border-radius:16px;background:var(--glass-strong);border:1px solid var(--glass-border);font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .sd-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-radius:20px;padding:6px;overflow:hidden}
 .sd-cell{position:relative;aspect-ratio:1;min-width:0;border:none;margin:0;padding:0;cursor:pointer;
-  background:var(--board-light);color:var(--accent);font:700 clamp(17px,5.4vw,24px)/1 'DM Sans',sans-serif;
+  background:var(--board-light);color:var(--accent);font:700 clamp(17px,5.4vw,24px)/1 Quicksand,sans-serif;
   box-shadow:inset -1px -1px 0 rgba(var(--shadow),.12)}
-html[data-theme="dark"] .sd-cell{color:#8a4fa6}
+html[data-theme="mondnacht"] .sd-cell,html[data-theme="zuckerwatte"] .sd-cell{color:#8a4fa6}
+html[data-theme="gluehwein"] .sd-cell{color:#b4204a}
+html[data-theme="pfirsich"] .sd-cell{color:#d0533f}
+html[data-theme="lavendel"] .sd-cell{color:#8a3fd6}
+html[data-theme="glut"] .sd-cell{color:#b4561a}
+html[data-theme="rosenacht"] .sd-cell{color:#c2187a}
+html[data-theme="aurora"] .sd-cell{color:#5a3fd6}
 .sd-cell.given{color:var(--piece-dark)}
 .sd-cell.br{box-shadow:inset -3px -1px 0 rgba(var(--shadow),.3)}
 .sd-cell.bb{box-shadow:inset -1px -3px 0 rgba(var(--shadow),.3)}
@@ -141,6 +175,10 @@ html[data-theme="dark"] .sd-cell{color:#8a4fa6}
 .sd-num.done{opacity:.4}
 .sd-err{margin-top:14px;font-size:14px}
 .sd-newlink{display:block;margin:6px auto 0}
+.sd-done{align-items:center;text-align:center;padding-top:14px}
+.sd-done-ico{font-size:52px;animation:beat 1.6s ease-in-out infinite}
+.sd-done-pts{font-size:34px;font-weight:700;color:var(--accent)}
+.sd-done .mem-note{text-align:center}
 .rank-card{border-radius:22px;padding:12px 14px}
 .rank-row{display:grid;grid-template-columns:76px 1fr 1fr;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--ink-faint);font-size:13px;font-weight:700}
 .rank-row:first-child{border-top:none}
@@ -317,26 +355,25 @@ html[data-theme="dark"] .sd-cell{color:#8a4fa6}
 /* ======================================================================
    Spiele-Übersicht (drei Gruppen, große ruhige Karten mit Badge) + einheitlicher Spiel-Kopf
    ====================================================================== */
-.g-group{margin:6px 0 10px;padding:0 2px;font-size:var(--fs-xl);font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.g-group{margin:6px 0 10px;padding:0 2px;font-size:15px;font-weight:700;color:var(--ink-soft);letter-spacing:.3px}
 .g-group:not(:first-child){margin-top:22px}
 .g-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .g-card{position:relative;display:grid;grid-template-columns:auto 1fr;align-content:start;column-gap:6px;row-gap:3px;min-height:148px;padding:14px 12px 14px 14px;border-radius:26px;
-  border:none;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:transform .15s,box-shadow .2s;
-  background:var(--surface);box-shadow:var(--sh-out)}
-.g-card:active{box-shadow:var(--sh-in);transform:none}
-.g-card .gc-ico{width:48px;height:48px;border-radius:50%;margin-bottom:8px;display:flex;align-items:center;justify-content:center;background:var(--surface);box-shadow:var(--sh-out-sm);color:var(--accent)}
+  border:1px solid var(--glass-border);cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:transform .15s,box-shadow .2s}
+.g-card:active{transform:scale(.96)}
+.g-card .gc-ico{width:48px;height:48px;border-radius:17px;margin-bottom:8px}
 .g-card b,.g-card small{grid-column:1/-1}
 .g-card .gc-ico svg{width:34px;height:34px}
 .gc-emoji{font-size:28px}
-.g-card b{font-family:var(--font-head);font-weight:600;font-size:var(--fs-md);line-height:1.2}
+.g-card b{font-size:16.5px;line-height:1.2}
 .g-card small{font-size:12.5px;font-weight:600;color:var(--ink-soft);line-height:1.3;min-height:16px}
 .g-badge{grid-column:2;grid-row:1;justify-self:end;align-self:start;padding:4px 9px;border-radius:12px;font-style:normal;font-size:11px;font-weight:700;
   letter-spacing:.3px;background:var(--chip);color:var(--ink-soft);white-space:nowrap}
 .g-badge:empty{display:none}
-.g-badge.hot{background:var(--accent-grad);color:var(--accent-ink);box-shadow:var(--accent-glow)}
+.g-badge.hot{background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--accent-ink);box-shadow:0 4px 12px rgba(var(--shadow),.3)}
 .g-badge.run{background:var(--tile-them,var(--chip));color:var(--ink)}
 .g-badge.new{background:linear-gradient(135deg,#ffd45c,#f0a92a);color:#5a3800}
-.g-card.hot{box-shadow:var(--sh-out),0 0 0 2px var(--accent)}
+.g-card.hot{box-shadow:0 0 0 2px var(--accent),0 10px 26px rgba(var(--shadow),.25)}
 .g-card.soon{opacity:.55;cursor:default}
 .g-card.soon:active{transform:none}
 .g-note{margin:18px 0 0;text-align:center;font-size:12px;font-weight:600;color:var(--ink-faint)}
@@ -492,7 +529,7 @@ html[data-theme="dark"] .sd-cell{color:#8a4fa6}
 @keyframes glitzer{to{background-position:0 0,2px 3px,100% 50%}}
 .deck-prev{display:flex;gap:3px;pointer-events:none}
 .mini-back,.mini-face{position:relative;display:block;width:26px;height:38px;border-radius:5px}
-.mini-face b,.mini-face i{position:absolute;left:3px;font:700 11px/1 'DM Sans',sans-serif;font-style:normal}
+.mini-face b,.mini-face i{position:absolute;left:3px;font:700 11px/1 Quicksand,sans-serif;font-style:normal}
 .mini-face b{top:3px}
 .mini-face i{top:14px;font-size:10px}
 
@@ -502,7 +539,7 @@ html[data-theme="dark"] .sd-cell{color:#8a4fa6}
 [data-sdfont="sniglet"]{--sdf:'Sniglet';--sdw:800}
 [data-sdfont="chewy"]{--sdf:'Chewy';--sdw:400}
 [data-sdfont="mali"]{--sdf:'Mali';--sdw:600}
-#s-sudoku[data-sdfont] .sd-cell,#s-sudoku[data-sdfont] .sd-num b,.font-prev{font-family:var(--sdf),'DM Sans',sans-serif;font-weight:var(--sdw)}
+#s-sudoku[data-sdfont] .sd-cell,#s-sudoku[data-sdfont] .sd-num b,.font-prev{font-family:var(--sdf),Quicksand,sans-serif;font-weight:var(--sdw)}
 #s-sudoku[data-sdfont="gaegu"] .sd-cell{font-size:clamp(20px,6.4vw,28px)}
 .font-prev{height:46px;display:flex;align-items:center;font-size:25px;letter-spacing:3px;color:var(--accent);pointer-events:none}
 
@@ -547,7 +584,7 @@ html[data-theme="dark"] .sd-cell{color:#8a4fa6}
 #s-sudoku[data-sdboard] .sd-cell:not(.err){color:var(--sdb-ink)}
 #s-sudoku[data-sdboard] .sd-cell.given:not(.err){color:var(--sdb-given)}
 .mini-grid{display:grid;grid-template-columns:repeat(3,15px);gap:1px;padding:2px;border-radius:7px;background:var(--sdb-grid,rgba(var(--shadow),.15))}
-.mini-grid i{height:15px;background:var(--board-light);color:var(--sdb-ink,var(--accent));font:700 9px/15px 'DM Sans',sans-serif;font-style:normal;text-align:center}
+.mini-grid i{height:15px;background:var(--board-light);color:var(--sdb-ink,var(--accent));font:700 9px/15px Quicksand,sans-serif;font-style:normal;text-align:center}
 .mini-grid i.g{color:var(--sdb-given,var(--piece-dark))}
 .board-prev,.frame-prev{height:46px;display:flex;align-items:center;justify-content:center;pointer-events:none}
 
@@ -576,7 +613,3 @@ html[data-theme="dark"] .sd-cell{color:#8a4fa6}
 @keyframes solPulse{50%{opacity:.15}}
 .sol-state[hidden],.sol-back2[hidden]{display:none}
 .sol-back2{display:block;width:100%;margin:0 0 10px}
-
-/* Zuletzt gespielt (app/recent.js): bis zu drei Schnellzugriffe oben in der Spiele-Übersicht */
-.g-recent{display:flex;flex-direction:column;gap:var(--sp-3)}
-.g-recent[hidden],.g-group.rec[hidden]{display:none}

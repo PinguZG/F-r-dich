@@ -191,7 +191,7 @@
   }
   function drawText(c, d) {
     c.fillStyle = d.c; c.textBaseline = 'middle';
-    c.font = `700 ${Math.max(8, d.s)}px DM Sans, system-ui, sans-serif`;
+    c.font = `700 ${Math.max(8, d.s)}px Quicksand, system-ui, sans-serif`;
     c.fillText(d.tx || '', d.p[0], d.p[1]);
   }
   // Auswahl verschieben/kopieren (auch: Ebene duplizieren / zusammenführen): Bereich aus Quell-Ebene -> Ziel-Ebene mit Matrix

@@ -167,11 +167,5 @@
     setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
   });
 
-  // Gemeinsames „Fertig“-Fenster (Snake, Solitär, Sudoku): UI.done({ ico, title, pts, text })
-  function done({ ico = '🎉', title = 'Gelöst!', pts = '', text = '' } = {}) {
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    set('doneIco', ico); set('doneTitle', title); set('donePts', pts); set('doneText', text);
-    sheet('doneSheet');
-  }
-  window.UI = { done, show, resolve, alias, burst, wait, shake, lightbox, closeLightbox, sheet, berlinWall, berlinMidnight, shrink, reduced, errText, DAY };
+  window.UI = { show, resolve, alias, burst, wait, shake, lightbox, closeLightbox, sheet, berlinWall, berlinMidnight, shrink, reduced, errText, DAY };
 })();

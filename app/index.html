@@ -6,24 +6,19 @@
 <title>Für dich 💌</title>
 <script>
   // Farbwelt sofort setzen (vor dem ersten Zeichnen), Wert kommt später auch aus der DB
-  try {
-    let t = localStorage.getItem('wir-theme');
-    t = (t === 'light' || t === 'dark' || t === 'auto') ? t : (t === 'mondnacht' ? 'dark' : (t ? 'light' : 'auto'));
-    const dark = t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    window.__wirDark = dark;
-  } catch (_) {}
-  try { if (localStorage.getItem('wir-perf') === '1') { document.documentElement.classList.add('perf'); document.documentElement.dataset.perfUser = '1'; } } catch (_) {}
+  try { const t = localStorage.getItem('wir-theme'); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+  try { if (localStorage.getItem('wir-perf') === '1') document.documentElement.classList.add('perf'); } catch (_) {}
 </script>
-<link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600&family=Inter:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Wir">
-<meta name="theme-color" content="#fff2f8">
+<meta name="theme-color" content="#fdeef5">
 <link rel="stylesheet" href="/shared/base.css">
 <link rel="stylesheet" href="/shared/activity.css">
 <link rel="stylesheet" href="/shared/fx.css">
@@ -35,6 +30,7 @@
 <link rel="stylesheet" href="/layout.css">
 <link rel="stylesheet" href="/a1.css">
 <link rel="stylesheet" href="/lernen.css">
+<link rel="stylesheet" href="/lernen-new.css">
 <link rel="stylesheet" href="/kuss.css">
 <link rel="stylesheet" href="/kunst.css">
 <link rel="stylesheet" href="/geburtstag.css">
@@ -47,6 +43,7 @@
 <link rel="stylesheet" href="/match.css">
 <link rel="stylesheet" href="/tablet.css">
 <link rel="stylesheet" href="/blume.css">
+<link rel="stylesheet" href="/drawer.css">
 </head>
 <body>
 
@@ -78,38 +75,40 @@
   </div>
 </header>
 
-<nav class="tabbar" id="tabbar" aria-label="Navigation">
-  <svg class="tab-shape" aria-hidden="true" focusable="false"><path id="tabPath" d=""/></svg>
-  <span class="tab-ball" id="tabBall" aria-hidden="true"></span>
-  <div class="tab-row">
+<button class="nav-handle" id="navHandle" aria-label="Menü öffnen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="nav-backdrop" id="navBackdrop"></div>
+<nav class="tabbar" aria-label="Navigation">
   <button class="tab-btn" data-go="s-home"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.1 5.6 5.7 2.2-5.7 2.2L12 18.8l-2.1-5.6L4.2 11l5.7-2.2z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="tab-lbl">Start</span></button>
   <button class="tab-btn" data-go="s-memories"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="3"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8.5 5.5 9.8 3.5h4.4l1.3 2"/></svg></span><span class="tab-lbl">Erinnerungen</span></button>
   <button class="tab-btn tab-house" data-go="s-zuhause"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-6h-5.6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg></span><span class="tab-lbl">Zuhause</span></button>
   <button class="tab-btn" data-go="s-games"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M7.5 12.5h3M9 11v3"/><circle cx="15.2" cy="11.4" r=".6"/><circle cx="16.8" cy="13.6" r=".6"/></svg><i class="nav-dot" id="navGameDot" hidden></i></span><span class="tab-lbl">Spiele</span></button>
   <button class="tab-btn" data-go="s-wir"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><i class="nav-dot" id="navOwDot" hidden></i></span><span class="tab-lbl">Wir zwei</span></button>
-  </div>
 </nav>
 
 <!-- ============ Start ============ -->
-<section class="screen page" id="s-home" data-title="">
+<section class="screen page" id="s-home" data-title="Start">
 <div class="st-cols">
-  <header class="home-hero">
-    <div class="home-when"><span class="st-clock" id="stClock" aria-live="off">--:--</span><span class="st-date" id="stDate"></span></div>
-  </header>
-  <button class="turn-banner glass" id="homeTurns" type="button" hidden></button>
-  <div class="st-mood glass">
+  <div class="st-left">
+    <button class="turn-banner glass" id="homeTurns" type="button" hidden></button>
+    <div class="st-clock" id="stClock" aria-live="off">--:--</div>
+    <div class="st-date" id="stDate"></div>
+    <div class="st-facts">
+      <div class="st-fact"><span class="st-ic ic-heart"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span><b><span id="dayCount">0</span> Tage zusammen</b></div>
+      <button class="st-fact" id="stMeet" data-go="s-plans" type="button"><span class="st-ic ic-cal"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b id="stMeetText">Wiedersehen</b></button>
+    </div>
+    <div class="st-mood glass">
       <div class="st-mm"><b id="stMoodName">–</b><div class="mbar"><i id="stMoodBar"></i></div></div>
       <button class="st-ask" id="askMood" type="button">Wie geht es dir?</button>
     </div>
-    
-  <span class="sr-only" id="sinceText"></span>
+    <span class="sr-only" id="sinceText"></span>
     <span class="sr-only" id="namePartner"></span><span class="sr-only" id="nameMe"></span>
     <span hidden id="avPartner"></span><span hidden id="avMe"></span>
     <div id="homeMeet" hidden></div>
     <div id="supportBox"></div>
-  <div id="homeMeet" hidden></div>
-  <div id="supportBox"></div>
-  <div class="card glass love-glass">
+  </div>
+
+  <div class="st-right">
+    <div class="card glass love-glass">
       <div class="glass-heart big" id="loveHeart" data-noswipe role="button" tabindex="0" aria-label="Liebe senden – gedrückt halten für Sync"><div class="h-num"><b class="h-count" id="loveTotal">0</b><small>heute</small></div></div>
       <div class="love-split">
         <span class="love-who" id="loveWhoPartner"><i class="dot"></i><span class="lw-name" id="lovePartnerLabel">…</span><b id="loveNumPartner">0</b></span>
@@ -118,29 +117,20 @@
       <button class="love-send" id="loveBtn" type="button">💗 Liebe senden</button>
       <div class="mem-status ping-status"></div>
     </div>
-  <div class="st-facts">
-      <div class="st-fact"><span class="st-ic ic-heart"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span><b><span id="dayCount">0</span> Tage zusammen</b></div>
-      <button class="st-fact" id="stMeet" data-go="s-plans" type="button"><span class="st-ic ic-cal"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b id="stMeetText">Wiedersehen</b></button>
+
+    <div class="st-tiles">
+      <button class="st-tile st-wide" id="lnTile" data-go="s-lernen" type="button" hidden style="--c:var(--accent3)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8v4.2c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.2M21.5 9.5v5"/></svg></span><b>Lernen</b></button>
+            <button class="st-tile st-wide" id="lnnTile" data-go="s-lernennew" type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3V6h3V4h2v2h3v3h3v6h-3v3h-3v2h-4v-2H8v-3H5z"/><path d="M9 11h1M14 11h1"/></svg></span><b>Lernen NEW</b></button>
+      <button class="st-tile st-wide" data-go="s-plans" type="button" style="--c:var(--accent2)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b>Dates</b></button>
+      <button class="st-tile" data-go="s-wir" data-scroll="owSection" type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><b>Öffne wenn</b></button>
+      <button class="st-tile" data-go="s-grocery" type="button" style="--c:var(--accent3)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h9.6L19.5 7H7"/><circle cx="9.5" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></svg></span><b>Einkauf</b><small id="homeGroceryInfo"></small></button>
+      <button class="st-tile" data-go="s-chat" type="button" style="--c:var(--accent2)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></span><b>Chat</b></button>
+      <button class="st-tile" data-support type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15.5 14.2c3 .1 5 1.8 5 4.8"/></svg></span><b>Support</b></button>
+      <button class="st-tile" data-shop type="button" style="--c:var(--accent3)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><b>Shop</b></button>
+      <button class="st-tile" data-ping="call" type="button" style="--c:var(--accent2)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></span><b>Anruf</b></button>
+      <button class="st-tile" data-go="s-draw" type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c2.5 0 4-1.2 4-3.5a2.5 2.5 0 0 0-5 0c0 1.5-.5 2.5-1 3 .5.3 1.2.5 2 .5zM9.5 14.5 19 5a1.8 1.8 0 0 1 2.5 2.5L12 17"/></svg></span><b>Zeichnen</b><small id="homeDrawInfo"></small></button>
     </div>
-  <h2 class="home-h">Täglich</h2>
-  <div class="st-tiles">
-    <button class="tile st-tile st-wide" id="lnTile" data-go="s-lernen" type="button" hidden><span class="icon-bubble lg on"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8v4.2c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.2M21.5 9.5v5"/></svg></span><b>Lernen</b></button>
-    <button class="tile st-tile" data-go="s-chat" type="button"><span class="icon-bubble lg"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></span><b>Chat</b></button>
-    <button class="tile st-tile" data-go="s-plans" type="button"><span class="icon-bubble lg"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b>Dates</b></button>
-    <button class="tile st-tile st-wide" data-go="s-grocery" type="button"><span class="icon-bubble lg"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h9.6L19.5 7H7"/><circle cx="9.5" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></svg></span><b>Einkauf</b><small id="homeGroceryInfo"></small></button>
   </div>
-  <details class="home-more" id="homeMore">
-    <summary class="list-row"><span class="icon-bubble"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg></span><span class="lr-main"><b>Mehr</b></span><i class="more-chev" aria-hidden="true"></i></summary>
-    <div class="more-list">
-      <button class="list-row st-tile" data-go="s-wir" data-scroll="owSection" type="button"><span class="icon-bubble"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span class="lr-main"><b>Öffne wenn</b></span></button>
-      <button class="list-row st-tile" data-support type="button"><span class="icon-bubble"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15.5 14.2c3 .1 5 1.8 5 4.8"/></svg></span><span class="lr-main"><b>Support</b></span></button>
-      <button class="list-row st-tile" data-shop type="button"><span class="icon-bubble"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="lr-main"><b>Shop</b></span></button>
-      <button class="list-row st-tile" data-ping="call" type="button"><span class="icon-bubble"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></span><span class="lr-main"><b>Anruf</b></span></button>
-      <button class="list-row st-tile" data-go="s-draw" type="button"><span class="icon-bubble"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c2.5 0 4-1.2 4-3.5a2.5 2.5 0 0 0-5 0c0 1.5-.5 2.5-1 3 .5.3 1.2.5 2 .5zM9.5 14.5 19 5a1.8 1.8 0 0 1 2.5 2.5L12 17"/></svg></span><span class="lr-main"><b>Zeichnen</b></span><small id="homeDrawInfo"></small></button>
-      <button class="list-row st-tile" data-go="s-settings" type="button"><span class="icon-bubble"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></svg></span><span class="lr-main"><b>Einstellungen</b></span></button>
-      <button class="list-row st-tile" data-go="s-console" type="button"><span class="icon-bubble"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m7.5 10 2.5 2-2.5 2M12.5 14.5h4"/></svg></span><span class="lr-main"><b>Konsole</b></span></button>
-    </div>
-  </details>
 </div>
 </section>
 
@@ -159,7 +149,7 @@
   </div>
   <div class="mem-status" id="memStatus"></div>
   <div class="photos polaroids" id="photos"></div>
-  <button class="fab" id="memFab" type="button" aria-label="Foto hinzufügen">＋</button>
+  <button class="a1-fab" id="memFab" type="button" aria-label="Foto hinzufügen">＋</button>
 </section>
 
 <!-- ============ Dates (Übersicht) ============ -->
@@ -182,7 +172,7 @@
   <h3 class="list-head">Listen &amp; Überraschungen</h3>
   <div class="tab-menu" id="tabMenu"></div>
   <button class="opt opt-new" id="newTabBtn" type="button"><span class="ico">➕</span><span><b>Neuer Reiter</b></span></button>
-  <button class="fab" id="dtNewBtn" type="button" aria-label="Date planen">＋</button>
+  <button class="a1-fab" id="dtNewBtn" type="button" aria-label="Date planen">＋</button>
 </section>
 
 <!-- Ein Date (dates.js) -->
@@ -756,6 +746,10 @@
 
 <!-- Einkaufsliste (grocery.js) -->
 <!-- ============ Lernen (lernen.js, nur Daniel) ============ -->
+<section class="screen page sub" id="s-lernennew" data-tab="s-home" data-title="Lernen NEW">
+  <div class="sub-head"><button class="back-btn" data-go="s-home" aria-label="Zurück">←</button><h2>Lernen NEW</h2></div>
+  <div id="lnnBody"></div>
+</section>
 
 <section class="screen page sub" id="s-lernen" data-tab="s-home" data-title="Lernen">
   <div class="sub-head"><button class="back-btn" data-go="s-home" aria-label="Zurück">←</button><h2>Lernen</h2><button class="ln-link" id="lnWhoBtn" data-act="whoback" type="button" hidden>Wechseln</button></div>
@@ -816,11 +810,18 @@
   </div>
 
   <div class="card glass set-card">
-    <h3>Darstellung</h3>
-    <div class="segmented" id="themePicker" role="group" aria-label="Darstellung">
-      <button class="seg" data-theme-mode="light" type="button">Hell</button>
-      <button class="seg" data-theme-mode="dark" type="button">Dunkel</button>
-      <button class="seg" data-theme-mode="auto" type="button">Automatisch</button>
+    <h3>Farbwelt</h3>
+    <div class="theme-picker" id="themePicker">
+      <button class="swatch" data-theme="pastell" type="button"><i></i><span>Pastell</span></button>
+      <button class="swatch" data-theme="rose" type="button"><i></i><span>Rosé</span></button>
+      <button class="swatch" data-theme="gluehwein" type="button"><i></i><span>Glühwein</span></button>
+      <button class="swatch" data-theme="mondnacht" type="button"><i></i><span>Mondnacht</span></button>
+      <button class="swatch" data-theme="zuckerwatte" type="button"><i></i><span>Zuckerwatte</span></button>
+      <button class="swatch" data-theme="pfirsich" type="button"><i></i><span>Pfirsich</span></button>
+      <button class="swatch" data-theme="lavendel" type="button"><i></i><span>Lavendel</span></button>
+      <button class="swatch" data-theme="glut" type="button"><i></i><span>Glut</span></button>
+      <button class="swatch" data-theme="rosenacht" type="button"><i></i><span>Rosé-Nacht</span></button>
+      <button class="swatch" data-theme="aurora" type="button"><i></i><span>Aurora</span></button>
     </div>
   </div>
 
@@ -849,7 +850,7 @@
 
   <div class="card glass set-card">
     <h3>⚡ Leistungsmodus</h3>
-    <label class="check"><input type="checkbox" class="switch" id="perfSwitch"><span>Leistungsmodus: flachere Schatten, ohne Unschärfe, ohne Ball-Sprung (nur auf diesem Gerät)</span></label>
+    <label class="check"><input type="checkbox" class="switch" id="perfSwitch"><span>Weniger Unschärfe und Leuchten (nur auf diesem Gerät)</span></label>
   </div>
 
   <div class="card glass set-card" id="kussCard" hidden>
@@ -1069,6 +1070,30 @@
   </div>
 </div>
 
+<div class="sheet-wrap" id="snDoneSheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet sd-done">
+    <div class="sheet-grip"></div>
+    <div class="sd-done-ico">🐍</div>
+    <h2 class="sheet-title" id="snDoneTitle">Game over</h2>
+    <div class="sd-done-pts" id="snDonePts">0</div>
+    <p class="mem-note" id="snDoneText"></p>
+    <button class="mem-btn" data-close type="button">Schön 💗</button>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="solDoneSheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet sd-done">
+    <div class="sheet-grip"></div>
+    <div class="sd-done-ico">🎉</div>
+    <h2 class="sheet-title">Gelöst!</h2>
+    <div class="sd-done-pts" id="solDonePts">+0</div>
+    <p class="mem-note" id="solDoneText"></p>
+    <button class="mem-btn" data-close type="button">Schön 💗</button>
+  </div>
+</div>
+
 <div class="sheet-wrap g-menu" id="menu-poker" hidden>
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet">
@@ -1168,15 +1193,15 @@
   </div>
 </div>
 
-<div class="sheet-wrap" id="doneSheet" hidden>
+<div class="sheet-wrap" id="sdDoneSheet" hidden>
   <div class="sheet-backdrop" data-close></div>
-  <div class="sheet done-sheet">
+  <div class="sheet sd-done">
     <div class="sheet-grip"></div>
-    <div class="done-ico" id="doneIco">🎉</div>
-    <h2 class="sheet-title" id="doneTitle">Gelöst!</h2>
-    <div class="done-pts" id="donePts">+0</div>
-    <p class="mem-note" id="doneText"></p>
-    <button class="btn primary" data-close type="button">Schön 💗</button>
+    <div class="sd-done-ico">🎉</div>
+    <h2 class="sheet-title">Gelöst!</h2>
+    <div class="sd-done-pts" id="sdDonePts">+0</div>
+    <p class="mem-note" id="sdDoneText"></p>
+    <button class="mem-btn" data-close type="button">Schön 💗</button>
   </div>
 </div>
 
@@ -1346,6 +1371,7 @@
 </div>
 
 <script src="/shared/ui.js"></script>
+<script src="/drawer.js"></script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
@@ -1419,14 +1445,13 @@
 <script src="/zuhause-claude.js"></script>
 <script src="/zuhause-verlauf.js"></script>
 <script src="/a1.js"></script>
-<script src="/nav.js"></script>
-<script src="/recent.js"></script>
 <script src="/shared/update.js"></script>
 <script src="/shared/changelog.js"></script>
 <script src="/blume.js"></script>
 <script src="/liebe.js"></script>
 <script src="/lernen.js"></script>
 <script src="/pixel.js"></script>
+<script src="/lernen-new.js"></script>
 <script src="/katzen.js"></script>
 <script src="/englisch.js"></script>
 <script src="/politik.js"></script>

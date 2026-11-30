@@ -116,7 +116,7 @@
   // ---------- Karteikarten ----------
   const FONTS = [['caveat', 'Handschrift', "Caveat,cursive", ''], ['patrick', 'Schulheft', "'Patrick Hand',cursive", 'Patrick+Hand'],
     ['shadows', 'Zart', "'Shadows Into Light',cursive", 'Shadows+Into+Light'], ['gloria', 'Verspielt', "'Gloria Hallelujah',cursive", 'Gloria+Hallelujah'],
-    ['klar', 'Klar', "DM Sans,sans-serif", '']];
+    ['klar', 'Klar', "Quicksand,sans-serif", '']];
   const PREF = 'wir-en-karten', DEF = { font: 'caveat', dir: 'ed', pics: true, sel: [0, 1, 2] };
   const prefs = () => { try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(PREF) || '{}')); } catch (_) { return Object.assign({}, DEF); } };
   let P = null;

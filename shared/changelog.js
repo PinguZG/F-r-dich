@@ -5,42 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
-    { v: 146, date: '2026-11-30',
-      features: [],
-      small: ['Neue Schrift für Überschriften: Fredoka (rund und verspielt).'],
-      hotfix: [] },
-    { v: 145, date: '2026-11-30',
+    { v: 147, date: '2026-11-30',
       features: [],
       small: [],
-      hotfix: ['Zuhause: die untere Leiste bleibt sichtbar wie bei allen anderen Reitern.'] },
-    { v: 144, date: '2026-11-30',
-      features: [],
-      small: [],
-      hotfix: ['Start: Spruch „Mach den Tag schön“ entfernt, Uhrzeit groß.'] },
-    { v: 143, date: '2026-11-30',
-      features: ['Neue Farbe: Pink statt Lavendel (Hell und Dunkel)', 'Mehr Grafik, weniger Text: große Icons auf Start und Spiele'],
-      small: ['Neue Schrift für Überschriften (Playfair Display)'],
-      hotfix: [] },
-    { v: 142, date: '2026-11-30',
-      features: [],
-      small: [],
-      hotfix: ['Aufräumen nach dem Redesign (alte Farbwelt- und Menü-Reste entfernt).'] },
-    { v: 141, date: '2026-11-30',
-      features: ['Lernen öffnet direkt deinen Bereich', 'Spiele: „Zuletzt gespielt“ oben, einheitliche Karten'],
-      small: ['Zuhause im neuen Hell/Dunkel-Look', 'Leistungsmodus: flachere Schatten und kein Ballsprung'],
-      hotfix: [] },
-    { v: 140, date: '2026-11-30',
-      features: ['Neue untere Leiste mit springendem Ball (ersetzt das Seitenmenü)', 'Neue Startseite: Täglich-Kacheln und einklappbares „Mehr“'],
-      small: [],
-      hotfix: [] },
-    { v: 139, date: '2026-11-30',
-      features: ['Neues Aussehen: weicher Lavendel-Stil in Hell und Dunkel (Einstellungen → Darstellung, Standard: Automatisch)'],
-      small: ['Neue Schriften, ein gemeinsames Fertig-Fenster für Snake, Solitär und Sudoku'],
-      hotfix: [] },
-    { v: 138, date: '2026-11-30',
-      features: [],
-      small: [],
-      hotfix: ['Lernen NEW entfernt (alter Lernbereich bleibt).'] },
+      hotfix: ['Zurück zur Oberfläche vor dem Redesign (Seitenmenü, Farbwelten, Lernen NEW).'] },
     { v: 137, date: '2026-11-29',
       features: [],
       small: ['Ethik: Karten zu Lebensdaten entfernt.'],
@@ -199,7 +167,7 @@
 .cl-back{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;
   background:rgba(20,8,16,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .cl-box{width:min(420px,100%);max-height:80vh;overflow:auto;padding:20px 20px 16px;border-radius:24px;
-  background:var(--card);border:1px solid var(--card-line);color:var(--ink);font-family:DM Sans,system-ui,sans-serif;
+  background:var(--card);border:1px solid var(--card-line);color:var(--ink);font-family:Quicksand,system-ui,sans-serif;
   box-shadow:0 20px 60px rgba(0,0,0,.25);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .cl-box h2{margin:0 0 2px;font-size:1.25rem}
 .cl-ver{margin:0 0 14px;font-size:.8rem;color:var(--ink-soft)}

@@ -380,7 +380,7 @@
     let y = gap;
     for (const s of items) {
       if (s.kind === 'draw') { try { x.fillStyle = '#fff'; x.fillRect(gap, y, pw, ph); x.drawImage(await loadImg(imgUrl(s)), gap, y, pw, ph); } catch (_) {} y += ph + gap; }
-      else { x.fillStyle = '#b8165a'; x.font = '700 26px DM Sans, system-ui, sans-serif'; x.textBaseline = 'middle'; wrapText(x, s.text, gap, y + th / 2, pw, 32); y += th + gap; }
+      else { x.fillStyle = '#b8165a'; x.font = '700 26px Quicksand, system-ui, sans-serif'; x.textBaseline = 'middle'; wrapText(x, s.text, gap, y + th / 2, pw, 32); y += th + gap; }
     }
     return new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
   }

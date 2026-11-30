@@ -1,10 +1,10 @@
 /* ======================================================================
    Design A1 · Karten (27.10.2026) – wird nach layout.css geladen und überschreibt nur die Optik.
-   Seit dem Soft-UI-Redesign: nur noch Seitenlayouts und Feinheiten; Karten/Knöpfe/Sheets kommen aus den Bausteinen in shared/base.css.
+   Helle Glas-Karten, weiche Farbwolken, große Rundungen, Verläufe in den Akzentfarben der Farbwelt.
    Farbwerte kommen ausschließlich aus den Variablen der Farbwelt (shared/base.css, Wolken: --cloud1..4).
    Zurück zur alten Oberfläche: siehe ANLEITUNG.md („Redesign A1 → Zurück“).
    ====================================================================== */
-:root{--r-card:28px;--r-tile:22px;--a1-grad:var(--accent-grad)}
+:root{--r-card:28px;--r-tile:22px;--a1-grad:linear-gradient(135deg,var(--accent2),var(--accent))}
 
 /* ---------- Hintergrund: weiche Farbwolken statt Herzchen ---------- */
 body{background:var(--bg1)}
@@ -17,33 +17,101 @@ body::before{content:'';position:fixed;inset:-15%;z-index:0;pointer-events:none;
     linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 58%,var(--bg3) 100%);
   filter:blur(8px)}
 /* Pastell: Farbverlauf/Glow unten statt oben (wie im Mockup) */
+html[data-theme="pastell"] body::before{
+  background:
+    radial-gradient(70% 34% at 20% 102%,var(--cloud1),transparent 72%),
+    radial-gradient(64% 36% at 88% 100%,var(--cloud2),transparent 72%),
+    radial-gradient(44% 24% at 50% 80%,var(--cloud3),transparent 72%),
+    radial-gradient(36% 20% at 6% 8%,var(--cloud4),transparent 70%),
+    linear-gradient(0deg,var(--bg3) 0%,var(--bg2) 42%,var(--bg1) 100%)}
 .bg-hearts{display:none}
 
 /* ---------- Glas ---------- */
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid var(--glass-border);
+  box-shadow:0 10px 30px rgba(var(--shadow),.10),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.card{border-radius:var(--r-card)}
 @media (max-width:767px){.page > *{max-width:460px}}
 
 /* ---------- Kopf: Avatar links, Titel mittig, rechts Chat/Coins ---------- */
 body{--top-h:calc(64px + env(safe-area-inset-top))}
 .topbar{gap:10px;padding:env(safe-area-inset-top) 14px 0;
   background:linear-gradient(var(--bg1) 0%,color-mix(in srgb,var(--bg1) 70%,transparent) 65%,transparent)}
+.topbar h1{font-size:19px;font-weight:700;letter-spacing:.2px}
+.top-left,.top-right{flex:0 0 106px;gap:6px}
+.top-right{min-width:106px}
 .avatar.sm{width:42px;height:42px}
+.avatar{box-shadow:0 4px 12px rgba(var(--shadow),.18),0 0 0 2.5px var(--glass-border)}
 
+.chat-top{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink);
+  background:var(--glass-strong);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 4px 14px rgba(var(--shadow),.14)}
 .ico-line{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chat-top .ico-line{width:22px;height:22px}
+.chat-badge{background:var(--a1-grad);color:var(--accent-ink);border-color:var(--bg1)}
+
+/* ---------- Untere Leiste: schwebend, 5 Symbole mit Beschriftung ---------- */
+.tab-ico{font-size:0;width:44px;height:30px;border-radius:15px;color:inherit}
+.tab-ico .ico-line{width:23px;height:23px}
+.tab-btn{color:var(--ink-soft);gap:3px}
+.tab-lbl{font-size:10.5px;font-weight:700}
+.tab-btn.on{color:var(--ink)}
+.tab-btn.on .tab-ico{background:var(--a1-grad);color:var(--accent-ink);transform:none;box-shadow:0 6px 16px rgba(var(--shadow),.3)}
+.nav-dot{top:-2px;right:4px;background:var(--accent);border-color:var(--glass-strong)}
+@media (max-width:767px){
+  .tabbar{left:14px;right:14px;height:70px;border-radius:30px;padding:0 4px;
+    background:var(--glass-strong);border:1px solid var(--glass-border);
+    box-shadow:0 14px 36px rgba(var(--shadow),.18),inset 0 1px 0 rgba(255,255,255,.5)}
+  .tab-btn{height:64px}
+}
+@media (min-width:768px){
+  .tabbar{border-radius:32px;background:var(--glass-strong);box-shadow:0 14px 36px rgba(var(--shadow),.16)}
+  .tab-btn.on{background:var(--chip)}
+}
+@media (min-width:1100px){
+  .tab-btn.on{color:var(--ink)}
+  .tab-ico{width:40px;height:40px;border-radius:14px}
+}
 
 /* ---------- Unterseiten-Kopf (auch alle Spiele, Einkauf, Chat, Einstellungen, Konsole) ---------- */
 .sub-head{gap:10px;margin-bottom:14px}
 .sub-head h2{font-size:21px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back-btn,.folder-btn,.g-menu-btn{width:44px;height:44px;background:var(--glass-strong);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 4px 14px rgba(var(--shadow),.12);color:var(--ink)}
 .list-head{margin:24px 2px 10px;font-size:13px;letter-spacing:.8px}
 
 /* ---------- Knöpfe, Felder, Chips ---------- */
+.mem-btn{border-radius:26px;background:var(--a1-grad);box-shadow:0 10px 24px rgba(var(--shadow),.26)}
+.pack-btn{background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:0 4px 14px rgba(var(--shadow),.1)}
+.chip-btn{border-radius:18px;background:var(--chip);min-height:38px;padding:8px 14px}
+.chip-btn.on{background:var(--a1-grad);color:var(--accent-ink)}
+.mem-input{border-radius:18px}
+.segmented{padding:4px;border-radius:26px;background:var(--glass);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.seg{border-radius:22px;height:40px;font-size:14.5px}
+.seg.on{background:var(--a1-grad)}
+.opt,.date,.hub-card,.ow-cat,.entry{border-radius:var(--r-tile);background:var(--glass);border:1px solid var(--glass-border);
+  box-shadow:0 8px 22px rgba(var(--shadow),.08)}
+.opt-new{background:transparent;border:2px dashed var(--ink-faint);box-shadow:none}
 .mem-status:empty{min-height:0}
 
 /* ---------- Bottom-Sheets ---------- */
+.sheet{border-radius:30px 30px 0 0;background:color-mix(in srgb,var(--bg1) 94%,transparent);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:1px solid var(--glass-border)}
+.sheet-backdrop{background:rgba(20,4,14,.28)}
 
 /* ---------- Schwebender „+“-Knopf ---------- */
-.screen:not(.active) .fab{display:none}
-@media (min-width:768px){.fab{bottom:max(26px,env(safe-area-inset-bottom));right:max(30px,env(safe-area-inset-right))}}
-@media (min-width:1100px){body.chat-docked .fab{right:430px}}
+.a1-fab{position:fixed;z-index:25;right:max(18px,env(safe-area-inset-right));bottom:calc(var(--nav-h) + 22px);
+  width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--a1-grad);color:var(--accent-ink);font-size:30px;font-weight:600;line-height:1;
+  box-shadow:0 12px 28px rgba(var(--shadow),.36),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s}
+.a1-fab:active{transform:scale(.92)}
+.screen:not(.active) .a1-fab{display:none}
+@media (min-width:768px){.a1-fab{bottom:max(26px,env(safe-area-inset-bottom));right:max(30px,env(safe-area-inset-right))}}
+@media (min-width:1100px){body.chat-docked .a1-fab{right:430px}}
 
 /* ======================================================================
    Erinnerungen
@@ -75,15 +143,55 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
 /* ======================================================================
    Spiele: Kachel-Raster mit Status-Badges
    ====================================================================== */
-.coin-chip{border:none;background:var(--surface);box-shadow:var(--sh-out-sm)}
+.g-group{margin:4px 2px 10px;font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-soft)}
+.g-group:not(:first-child){margin-top:24px}
+.g-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.g-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;min-height:118px;padding:14px 6px 10px;border-radius:var(--r-tile)}
+.g-card .gc-ico{width:48px;height:48px;border-radius:16px;margin:0 0 2px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent2) 18%,var(--glass-strong)),var(--chip))}
+.g-card .gc-ico svg{width:32px;height:32px}
+.g-card b{font-size:13.5px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-card small{font-size:11px;line-height:1.25;min-height:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-card small:empty{display:none}
+.g-badge{position:absolute;top:6px;right:6px;padding:3px 7px;font-size:10px;border-radius:10px}
+.g-card.hot{box-shadow:0 0 0 2px var(--accent),0 10px 26px rgba(var(--shadow),.22)}
+@media (max-width:359px){.g-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.coin-chip{border:1px solid var(--glass-border);background:var(--glass-strong)}
 
 /* ======================================================================
    Start (13.11.2026, nach Mockup): große Uhr, Fakten, Stimmung in %, Herz, Kacheln
    ====================================================================== */
+#s-home .st-cols{display:flex;flex-direction:column;gap:16px;width:100%;max-width:460px}
+.st-left,.st-right{display:flex;flex-direction:column;gap:14px;min-width:0}
 #s-home .turn-banner{margin:0}
+.st-clock{font-size:76px;font-weight:300;letter-spacing:-2px;line-height:1.08;font-variant-numeric:tabular-nums;color:var(--ink)}
+.st-date{font-size:19px;font-weight:500;color:var(--ink-soft);line-height:1.5;padding:2px 2px 4px;overflow:visible}
+.st-facts{display:grid;gap:12px;margin-top:4px}
+.st-fact{display:flex;align-items:center;gap:13px;min-width:0;padding:0;border:none;background:none;font:inherit;color:var(--ink);text-align:left}
+button.st-fact{cursor:pointer}
+.st-fact b{font-size:19px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glass-border);color:var(--accent);box-shadow:0 6px 16px rgba(var(--shadow),.08)}
+.st-ic.ic-cal{color:var(--accent2)}
+.st-mood{display:flex;align-items:center;gap:14px;margin-top:4px;padding:14px 16px;border-radius:26px}
+.st-mm{flex:1;min-width:0}
+.st-mm b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbar{height:10px;border-radius:10px;background:var(--chip);border:1px solid var(--glass-border);overflow:hidden;margin-top:7px}
+.mbar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.st-ask{flex:none;height:44px;padding:0 14px;border:none;border-radius:17px;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;
+  color:var(--accent-ink);background:var(--a1-grad);box-shadow:0 10px 24px rgba(var(--shadow),.24);transition:transform .15s}
+.st-ask:active{transform:scale(.96)}
+.st-ask:disabled{opacity:.6}
+.st-ask.sm{height:36px;padding:0 12px;border-radius:12px;font-size:13px}
 #s-home #supportBox:empty{display:none}
 
 /* Liebe-Herz */
+.love-glass{margin:0;padding:16px 16px 14px;border-radius:30px}
+.glass-heart.big{width:210px}
+.glass-heart.big svg{width:210px;height:194px}
+.glass-heart.big .h-num{top:58px}
+.love-split{margin-top:8px}
+.love-who{background:var(--chip);border:none}
+.love-send{height:56px;margin-top:12px;background:var(--a1-grad);box-shadow:0 10px 26px rgba(var(--shadow),.32)}
 .love-glass .ping-status{margin-top:6px}
 #loveHeart{cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:none}
 /* Sync: Herz halten -> blinkt in beiden Herzfarben, Countdown 5 -> 1, dann explodiert es (fx.js) */
@@ -105,7 +213,25 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
 @media (prefers-reduced-motion:reduce){.glass-heart.holding{animation:none}.glass-heart.holding .h-sync{animation-duration:1.4s}}
 
 /* Kacheln: Icon-Badge links, Titel, ohne Untertitel */
+.st-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.st-tile{--c:var(--accent);position:relative;min-height:74px;min-width:0;padding:12px 14px;border-radius:22px;display:flex;align-items:center;gap:12px;
+  background:var(--glass);border:1px solid var(--glass-border);box-shadow:0 8px 22px rgba(var(--shadow),.08);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:transform .15s}
+.st-tile:active{transform:scale(.97)}
+.st-di{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.st-tile b{font-size:15px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-tile small{position:absolute;top:8px;right:8px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--a1-grad);color:var(--accent-ink);
+  font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .st-tile small:empty{display:none}
+.st-wide{grid-column:1/-1}
+@media (min-width:768px) and (max-width:899px){#s-home .st-cols{max-width:560px}}
+@media (min-width:900px){
+  #s-home > .st-cols{display:grid;grid-template-columns:340px minmax(0,1fr);gap:30px;align-items:start;max-width:1080px}
+  .st-clock{font-size:118px;letter-spacing:-4px}
+  .st-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .st-wide{grid-column:1/-1}
+}
 
 /* Toast + Pop-up „Wie geht es dir?“ */
 .wir-toast{position:fixed;left:50%;bottom:calc(var(--nav-h,80px) + 18px);transform:translate(-50%,20px);opacity:0;z-index:96;max-width:calc(100% - 32px);
@@ -162,10 +288,12 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
 .gr-tile{border-radius:20px}
 .set-card{border-radius:26px;padding:18px}
 .set-card h3{font-size:15px}
+.theme-picker{grid-template-columns:repeat(3,1fr);row-gap:14px}
 .term{border-radius:24px}
 
 /* ---------- schmale Handys ---------- */
 @media (max-width:360px){
+  .top-left,.top-right{flex-basis:98px;min-width:98px}
   .glass-heart.big,.glass-heart.big svg{width:190px}
   .glass-heart.big svg{height:176px}
   .glass-heart.big .h-num{top:50px}
@@ -202,66 +330,3 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
 
 .app-version{display:block;text-align:center;font-size:12px;color:var(--ink-soft,inherit);opacity:.7;margin-top:4px}
 .app-version b{font-weight:600}
-
-/* ======================================================================
-   Start (Redesign Etappe 3): Gruß, Stimmung, Liebe, Countdown, „Täglich“-Kacheln, einklappbares „Mehr“
-   ====================================================================== */
-#s-home .st-cols{display:flex;flex-direction:column;gap:var(--sp-4);width:100%;max-width:460px}
-.home-hero{padding:var(--sp-2) 2px 0}
-.home-when{display:flex;align-items:baseline;gap:var(--sp-3);color:var(--ink-soft);font-size:var(--fs-sm)}
-.st-clock{font-family:var(--font-head);font-size:var(--fs-hero);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
-.st-date{font-size:var(--fs-sm);font-weight:500}
-#s-home .turn-banner{margin:0}
-#s-home #supportBox:empty,#s-home #homeMeet:empty{display:none}
-.st-mood{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4);border-radius:var(--r-md)}
-.st-mm{flex:1;min-width:0}
-.st-mm b{display:block;font-family:var(--font-head);font-size:var(--fs-lg);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mbar{height:12px;border-radius:var(--r-pill);background:var(--input-bg);box-shadow:var(--sh-in);overflow:hidden;margin-top:var(--sp-2)}
-.mbar i{display:block;height:100%;width:0;border-radius:var(--r-pill);background:var(--accent-grad);transition:width .4s}
-.st-ask{flex:none;min-height:var(--tap);padding:0 var(--sp-4);border:none;border-radius:var(--r-pill);font:inherit;font-size:var(--fs-sm);font-weight:700;
-  white-space:nowrap;cursor:pointer;color:var(--accent-ink);background:var(--accent-grad);box-shadow:var(--sh-out-sm),var(--accent-glow);transition:transform .15s}
-.st-ask:active{transform:scale(.96)}
-.st-ask:disabled{opacity:.6}
-.st-ask.sm{min-height:36px;padding:0 var(--sp-3)}
-.love-glass{margin:0;padding:var(--sp-4);border-radius:var(--r-lg)}
-.glass-heart.big{width:168px}
-.glass-heart.big svg{width:168px;height:155px}
-.glass-heart.big .h-num{top:46px}
-.glass-heart.big .h-count{font-size:40px}
-.love-who{background:var(--input-bg);box-shadow:var(--sh-in);border:none}
-.love-send{height:56px;margin-top:var(--sp-3);background:var(--accent-grad);color:var(--accent-ink);font-size:var(--fs-lg);box-shadow:var(--sh-out-sm),var(--accent-glow)}
-.love-send:active{box-shadow:var(--sh-in)}
-.st-facts{display:grid;gap:var(--sp-3)}
-.st-fact{display:flex;align-items:center;gap:var(--sp-3);min-width:0;padding:var(--sp-3) var(--sp-4);border:none;border-radius:var(--r-md);
-  background:var(--surface);box-shadow:var(--sh-out-sm);font:inherit;color:var(--ink);text-align:left;min-height:64px}
-button.st-fact{cursor:pointer}
-button.st-fact:active{box-shadow:var(--sh-in)}
-.st-fact b{font-family:var(--font-head);font-size:var(--fs-lg);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.st-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--accent);box-shadow:var(--sh-out-sm)}
-.st-ic.ic-cal{color:var(--accent3)}
-.home-h{font-size:var(--fs-xl);margin:var(--sp-2) 2px 0}
-.st-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
-.st-tile{position:relative;min-width:0}
-.st-tile.tile{min-height:116px;justify-content:space-between}
-.st-tile.tile.st-wide{flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--sp-4);min-height:88px}
-.st-wide{grid-column:1/-1}
-.st-tile small{position:absolute;top:10px;right:12px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--accent-grad);color:var(--accent-ink);
-  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.st-tile small:empty{display:none}
-.home-more > summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
-.home-more > summary::-webkit-details-marker{display:none}
-.more-chev{flex:none;width:10px;height:10px;border-right:2.5px solid var(--ink-soft);border-bottom:2.5px solid var(--ink-soft);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .25s var(--ease-soft)}
-.home-more[open] .more-chev{transform:rotate(-135deg);margin-bottom:-4px}
-.more-list{display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-3)}
-.more-list .st-tile small{top:50%;transform:translateY(-50%)}
-
-/* Mehr Grafik, weniger Text (Pink-Update): große Icons in den Kacheln, Zusatztexte ausgeblendet */
-.st-tile .icon-bubble.lg{width:64px;height:64px}
-.st-tile .icon-bubble.lg svg{width:32px;height:32px;stroke-width:1.6}
-.st-tile.tile b{font-size:var(--fs-lg)}
-.st-tile.tile:not(.st-wide){align-items:center;justify-content:center;text-align:center;gap:var(--sp-3)}
-.g-card small,.hub-card small{display:none}
-.g-card .gc-ico{width:60px;height:60px}
-.g-card .gc-ico svg{width:36px;height:36px}
-.gc-emoji{font-size:32px}
-.g-recent .list-row small{display:none}

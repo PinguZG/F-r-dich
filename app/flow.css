@@ -1,5 +1,10 @@
 /* Flow (17.11.2026): fließendere, organischere Bewegungen für die ganze App + kräftigerer Blur der unteren Leiste.
    Nur Variablen der Farbwelt. Aus bei „Bewegung reduzieren“. */
+.tabbar{
+  background:color-mix(in srgb,var(--bg2) 84%,transparent)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(190%)!important;backdrop-filter:blur(30px) saturate(190%)!important;
+  border:1px solid var(--glass-border)!important;
+}
 :root{--spring:cubic-bezier(.34,1.56,.64,1);--glide:cubic-bezier(.2,.8,.2,1)}
 /* Seitenwechsel: sanftes Aufschweben statt hartem Einblenden */
 .screen.page.active{animation:flowIn .5s var(--glide) both}
@@ -18,6 +23,9 @@
 .st-tile,.pack-btn,.ln-btn,.ln-go,.ln-who,.ln-nav button,.back-btn,.ln-seg button,.ln-chk,.ln-ring{transition:transform .38s var(--spring),box-shadow .25s,background .25s,opacity .25s}
 .st-tile:active,.pack-btn:active,.ln-btn:active,.ln-go:active,.ln-who:active,.ln-nav button:active,.back-btn:active,.ln-seg button:active{transform:scale(.94)}
 @media (hover:hover){.st-tile:hover,.ln-who:hover{transform:translateY(-3px)}.ln-btn:hover{box-shadow:0 12px 26px rgba(var(--shadow),.32)}}
+/* Reiter: gewählter Reiter federt hoch, Symbol kippt kurz */
+.tab-btn.on .tab-ico{animation:tabPop .55s var(--spring)}
+@keyframes tabPop{0%{transform:translateY(4px) scale(.8)}60%{transform:translateY(-6px) scale(1.12) rotate(-6deg)}100%{transform:translateY(-3px) scale(1.06)}}
 /* Tipp-Welle: weicher Ring an der Tippstelle */
 .flow-rip{position:fixed;z-index:9999;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
   background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 55%,transparent),transparent 70%);border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);

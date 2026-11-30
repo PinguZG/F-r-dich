@@ -2254,3 +2254,8 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Neu:** Überschriften jetzt in Fredoka (rund) statt Playfair Display (`app/fonts/fredoka-latin*.woff2`, `--font-head` in `shared/base.css`). Fließtext bleibt DM Sans.
 - **Datenbank:** keine Änderung.
 - **Rücksetz-Weg:** `git checkout vor-pink -- app/index.html app/sw.js shared/base.css CLAUDE.md shared/changelog.js`, `app/fonts/fredoka-*` löschen (Playfair-Dateien stehen dann wieder da); `wir-vNN` hochzählen.
+
+## Rücksetzung des Redesigns (30.11.2026, wir-v147)
+- **Was:** Auf Wunsch zurück auf den Stand vor dem Redesign: `app/`, `shared/` und `CLAUDE.md` aus Tag `vor-redesign-2` wiederhergestellt (altes Seitenmenü, zehn Farbwelten, Lernen NEW, Quicksand). Neue Dateien des Redesigns (`app/fonts/`, `app/nav.js`, `app/recent.js`) entfernt. `sw.js` auf `wir-v147` (höher als zuvor, damit die Geräte aktualisieren).
+- **Datenbank:** unverändert (keine Migration im Redesign). Alte Farbwelt-Einstellungen im Profil (`users.theme`) sind nie überschrieben worden.
+- **Redesign wiederherstellen:** `git checkout vor-rueckgabe-redesign -- app shared CLAUDE.md` (Tag zeigt auf den letzten Stand v146, siehe Git-Tag).
