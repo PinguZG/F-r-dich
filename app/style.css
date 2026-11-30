@@ -433,7 +433,6 @@
 /* ======================================================================
    Chat (chat.js)
    ====================================================================== */
-.top-right{flex:0 0 auto;min-width:98px}
 body.chat-open .tabbar{transform:translateY(140%)}
 .chat-page.page{overflow:hidden;display:flex;flex-direction:column;padding-bottom:calc(10px + env(safe-area-inset-bottom) + var(--kb,0px))}
 .chat-page .g-head{margin-bottom:6px}

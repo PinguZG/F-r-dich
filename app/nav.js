@@ -1,6 +1,6 @@
 // Untere Navigation: Ball + wellenförmige Mulde per Feder-Berechnung (requestAnimationFrame).
 // Nur der SVG-Pfad (d) und transform am Ball ändern sich – keine Layout-Animation. Bei „Bewegung reduzieren“
-// und im Leistungsmodus (html.perf) gibt es keinen Sprung, nur einen schnellen einfachen Wechsel.
+// und im Leistungsmodus (Schalter in den Einstellungen) gibt es keinen Sprung, nur einen schnellen einfachen Wechsel.
 (() => {
   const bar = document.getElementById('tabbar'), path = document.getElementById('tabPath'), ball = document.getElementById('tabBall');
   if (!bar || !path || !ball) return;
@@ -13,7 +13,7 @@
   const ics = [...ball.querySelectorAll('.tb-ic')];
 
   const D = 54, DEPTH = 30, CORNER = 26, PAD = 8, STEP = 3;     // Ballgröße, Muldentiefe, Eckenradius, Rand, Abtastschritt
-  const simple = () => document.documentElement.classList.contains('perf') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const simple = () => document.documentElement.dataset.perfUser === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   let W = 0, H = 0, idx = -2;
   // Zustand der Federn

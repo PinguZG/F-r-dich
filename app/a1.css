@@ -26,9 +26,6 @@ body::before{content:'';position:fixed;inset:-15%;z-index:0;pointer-events:none;
 body{--top-h:calc(64px + env(safe-area-inset-top))}
 .topbar{gap:10px;padding:env(safe-area-inset-top) 14px 0;
   background:linear-gradient(var(--bg1) 0%,color-mix(in srgb,var(--bg1) 70%,transparent) 65%,transparent)}
-.topbar h1{font-size:19px;font-weight:700;letter-spacing:.2px}
-.top-left,.top-right{flex:0 0 106px;gap:6px}
-.top-right{min-width:106px}
 .avatar.sm{width:42px;height:42px}
 
 .ico-line{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -78,19 +75,6 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
 /* ======================================================================
    Spiele: Kachel-Raster mit Status-Badges
    ====================================================================== */
-.g-group{margin:4px 2px 10px;font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-soft)}
-.g-group:not(:first-child){margin-top:24px}
-.g-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.g-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;min-height:118px;padding:14px 6px 10px;border-radius:var(--r-tile)}
-.g-card .gc-ico{width:48px;height:48px;border-radius:16px;margin:0 0 2px;
-  background:linear-gradient(145deg,color-mix(in srgb,var(--accent2) 18%,var(--glass-strong)),var(--chip))}
-.g-card .gc-ico svg{width:32px;height:32px}
-.g-card b{font-size:13.5px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.g-card small{font-size:11px;line-height:1.25;min-height:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.g-card small:empty{display:none}
-.g-badge{position:absolute;top:6px;right:6px;padding:3px 7px;font-size:10px;border-radius:10px}
-.g-card.hot{box-shadow:0 0 0 2px var(--accent),0 10px 26px rgba(var(--shadow),.22)}
-@media (max-width:359px){.g-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .coin-chip{border:none;background:var(--surface);box-shadow:var(--sh-out-sm)}
 
 /* ======================================================================
@@ -183,7 +167,6 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
 
 /* ---------- schmale Handys ---------- */
 @media (max-width:360px){
-  .top-left,.top-right{flex-basis:98px;min-width:98px}
   .glass-heart.big,.glass-heart.big svg{width:190px}
   .glass-heart.big svg{height:176px}
   .glass-heart.big .h-num{top:50px}

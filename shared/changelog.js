@@ -5,6 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
+    { v: 141, date: '2026-11-30',
+      features: ['Lernen öffnet direkt deinen Bereich', 'Spiele: „Zuletzt gespielt“ oben, einheitliche Karten'],
+      small: ['Zuhause im neuen Hell/Dunkel-Look', 'Leistungsmodus: flachere Schatten und kein Ballsprung'],
+      hotfix: [] },
     { v: 140, date: '2026-11-30',
       features: ['Neue untere Leiste mit springendem Ball (ersetzt das Seitenmenü)', 'Neue Startseite: Täglich-Kacheln und einklappbares „Mehr“'],
       small: [],

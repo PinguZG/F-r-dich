@@ -13,7 +13,7 @@
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     window.__wirDark = dark;
   } catch (_) {}
-  try { if (localStorage.getItem('wir-perf') === '1') document.documentElement.classList.add('perf'); } catch (_) {}
+  try { if (localStorage.getItem('wir-perf') === '1') { document.documentElement.classList.add('perf'); document.documentElement.dataset.perfUser = '1'; } } catch (_) {}
 </script>
 <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -851,7 +851,7 @@
 
   <div class="card glass set-card">
     <h3>⚡ Leistungsmodus</h3>
-    <label class="check"><input type="checkbox" class="switch" id="perfSwitch"><span>Weniger Unschärfe und Leuchten (nur auf diesem Gerät)</span></label>
+    <label class="check"><input type="checkbox" class="switch" id="perfSwitch"><span>Leistungsmodus: flachere Schatten, ohne Unschärfe, ohne Ball-Sprung (nur auf diesem Gerät)</span></label>
   </div>
 
   <div class="card glass set-card" id="kussCard" hidden>
@@ -1422,6 +1422,7 @@
 <script src="/zuhause-verlauf.js"></script>
 <script src="/a1.js"></script>
 <script src="/nav.js"></script>
+<script src="/recent.js"></script>
 <script src="/shared/update.js"></script>
 <script src="/shared/changelog.js"></script>
 <script src="/blume.js"></script>

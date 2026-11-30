@@ -81,8 +81,9 @@ html[data-theme="dark"]{
   --swatch:linear-gradient(135deg,#0f0b20,#5b4aa8,#b3a6f2);
   --theme-color:#14102a;
 }
-/* Leistungsmodus (html.perf): flachere Schatten, kein Blur */
-html.perf{
+/* Leistungsmodus (Einstellungen → Schalter, html[data-perf-user]): flachere Schatten, kein Blur, kein Ballsprung.
+   html.perf (auch automatisch auf schwachen Geräten) entfernt nur Blur/Filter. */
+html[data-perf-user="1"]{
   --sh-out:3px 3px 6px var(--sh-dark),-2px -2px 5px var(--sh-light);
   --sh-out-sm:2px 2px 4px var(--sh-dark),-1px -1px 3px var(--sh-light);
   --sh-in:inset 2px 2px 4px var(--sh-dark),inset -1px -1px 3px var(--sh-light);
@@ -140,7 +141,7 @@ button{font-family:inherit;color:inherit}
 .topbar h1{flex:1;text-align:center;font-size:18px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-spacer{width:44px;flex-shrink:0}
 /* Kopf: links Avatar + Sync-Herz, rechts gleich breit (z. B. Coins im Spielebereich) -> Titel bleibt mittig */
-.top-left,.top-right{flex:0 0 98px;display:flex;align-items:center;gap:8px;min-width:0}
+.top-left,.top-right{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-width:var(--tap)}
 .top-right{justify-content:flex-end}
 .topbar h1{min-width:0}
 @media (max-width:360px){.topbar{gap:8px;padding-left:12px;padding-right:12px}.topbar h1{font-size:16px}}
@@ -383,12 +384,13 @@ h1,h2,h3,.card h1,.sub-head h2,.sheet-title,.set-card h3{font-family:var(--font-
 
 /* Listenzeile: Seitenbalken · Icon-Blase · Titel/Untertitel · Haken (Name .list-row, weil .row schon ein Flex-Helfer ist) */
 .list-row,.opt,.date{position:relative;display:flex;align-items:center;gap:var(--sp-3);width:100%;border:none;text-align:left;
-  background:var(--surface);color:var(--ink);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-5);
+  background:var(--surface);color:var(--ink);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);
   box-shadow:var(--sh-out-sm);font-family:inherit;transition:transform .15s,box-shadow .15s}
-.list-row::before,.opt::before,.date::before{content:'';position:absolute;left:8px;top:14px;bottom:14px;width:5px;border-radius:3px;
+.list-row::before{content:'';position:absolute;left:8px;top:14px;bottom:14px;width:5px;border-radius:3px;
   background:var(--bar,var(--accent2))}
 button.list-row,.opt{cursor:pointer}
 button.list-row:active,.opt:active{box-shadow:var(--sh-in);transform:none}
+.list-row{padding-left:var(--sp-5)}
 .list-row .lr-main{flex:1;min-width:0}
 .list-row .lr-main b,.opt b,.date b{display:block;font-family:var(--font-head);font-size:var(--fs-md);font-weight:600;color:var(--ink)}
 .list-row .lr-main small,.opt small,.date small,.date em{display:block;font-style:normal;font-size:var(--fs-xs);color:var(--ink-soft);font-weight:500;margin-top:2px}
@@ -403,12 +405,12 @@ button.list-row:active,.opt:active{box-shadow:var(--sh-in);transform:none}
 .segmented{background:var(--surface);border:none;box-shadow:var(--sh-in);border-radius:var(--r-pill)}
 .seg{border-radius:var(--r-pill);font-weight:600}
 .seg.on{background:var(--accent-grad);color:var(--accent-ink);box-shadow:var(--sh-out-sm)}
-.switch,.toggle{-webkit-appearance:none;appearance:none;flex-shrink:0;width:54px;height:32px;border-radius:16px;position:relative;cursor:pointer;
+.switch,input.toggle{-webkit-appearance:none;appearance:none;flex-shrink:0;width:54px;height:32px;border-radius:16px;position:relative;cursor:pointer;
   background:var(--input-bg);box-shadow:var(--sh-in);outline:none;margin:0;transition:background .2s}
-.switch::after,.toggle::after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;
+.switch::after,input.toggle::after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;
   background:var(--surface-2);box-shadow:var(--sh-out-sm);transition:transform .2s var(--ease-soft)}
-.switch:checked,.toggle:checked{background:var(--accent-grad);box-shadow:var(--sh-in)}
-.switch:checked::after,.toggle:checked::after{transform:translateX(22px);background:#fff}
+.switch:checked,input.toggle:checked{background:var(--accent-grad);box-shadow:var(--sh-in)}
+.switch:checked::after,input.toggle:checked::after{transform:translateX(22px);background:#fff}
 .sheet{background:var(--surface);border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:0 -10px 40px var(--sh-dark)}
 .sheet-backdrop{background:var(--scrim)}
 .sheet-grip{background:var(--ink-faint)}
@@ -458,11 +460,11 @@ html.perf .tab-shape{filter:none}
 .tb-ic.on{opacity:1;transform:none}
 .tb-ic svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabbar.simple .tab-ball{transition:transform .18s ease,opacity .15s}
-html.perf .tab-ball{box-shadow:0 2px 6px rgba(139,123,216,.4)}
+html[data-perf-user="1"] .tab-ball{box-shadow:0 2px 6px rgba(139,123,216,.4)}
 @media (prefers-reduced-motion:reduce){.tb-ic,.tab-ico svg{transition-duration:.001ms}}
 
 /* Kopf (Baustein .header = .topbar): Avatar links (Einstellungen), Titel mittig, rechts Chat-Symbol / Coins */
-.topbar h1{flex:1;text-align:center}
+.topbar h1{flex:1;text-align:center;font-size:var(--fs-lg)}
 .chat-top{position:relative;flex-shrink:0;width:var(--tap);height:var(--tap);border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;
   background:var(--surface);color:var(--accent);box-shadow:var(--sh-out-sm);cursor:pointer}
 .chat-top:active{box-shadow:var(--sh-in)}
