@@ -208,11 +208,8 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
    ====================================================================== */
 #s-home .st-cols{display:flex;flex-direction:column;gap:var(--sp-4);width:100%;max-width:460px}
 .home-hero{padding:var(--sp-2) 2px 0}
-.home-greet{font-size:var(--fs-hero);line-height:1.05;font-weight:600;color:var(--ink);letter-spacing:-.02em}
-.home-greet em{font-style:normal;color:var(--accent)}
-.home-sub{margin-top:var(--sp-2);font-size:var(--fs-md);color:var(--ink-soft)}
-.home-when{display:flex;align-items:baseline;gap:var(--sp-3);margin-top:var(--sp-3);color:var(--ink-soft);font-size:var(--fs-sm)}
-.st-clock{font-family:var(--font-head);font-size:var(--fs-h2);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.home-when{display:flex;align-items:baseline;gap:var(--sp-3);color:var(--ink-soft);font-size:var(--fs-sm)}
+.st-clock{font-family:var(--font-head);font-size:var(--fs-hero);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
 .st-date{font-size:var(--fs-sm);font-weight:500}
 #s-home .turn-banner{margin:0}
 #s-home #supportBox:empty,#s-home #homeMeet:empty{display:none}

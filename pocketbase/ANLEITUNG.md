@@ -2240,3 +2240,7 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Neu:** Farbe Pink statt Lavendel (Hell: Rosa-Verlauf, Dunkel: Pflaumenschwarz; nur Variablen in `shared/base.css`, Zuhause-Hell mit umgefärbt). Überschriften in Playfair Display (statt Fraunces, `app/fonts/playfair-display-*.woff2`). Mehr Grafik: große Icon-Blasen auf Start/Spiele, Untertitel in Spiele-/Hub-Karten und im „Mehr“-Eintrag ausgeblendet, Start ohne Unterzeile.
 - **Datenbank:** keine Änderung. **Sicherung:** Tag `vor-pink`.
 - **Rücksetz-Weg:** `git checkout vor-pink -- app shared CLAUDE.md` und `app/fonts/playfair-display-*` löschen (Fraunces-Dateien stehen dann wieder da); `wir-vNN` danach hochzählen.
+
+## Start ohne Grußspruch (30.11.2026, wir-v144)
+- **Neu:** Der Gruß „Mach den Tag schön.“ ist entfernt, die Uhrzeit steht groß oben. Sonst keine Änderung, keine Datenbank.
+- **Rücksetz-Weg:** `git checkout vor-pink -- app/index.html app/a1.css app/sw.js shared/changelog.js` (sw.js-Version danach hochzählen).
