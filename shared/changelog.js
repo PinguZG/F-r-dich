@@ -5,6 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
+    { v: 142, date: '2026-11-30',
+      features: [],
+      small: [],
+      hotfix: ['Aufräumen nach dem Redesign (alte Farbwelt- und Menü-Reste entfernt).'] },
     { v: 141, date: '2026-11-30',
       features: ['Lernen öffnet direkt deinen Bereich', 'Spiele: „Zuletzt gespielt“ oben, einheitliche Karten'],
       small: ['Zuhause im neuen Hell/Dunkel-Look', 'Leistungsmodus: flachere Schatten und kein Ballsprung'],

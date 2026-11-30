@@ -1,4 +1,4 @@
-/* Zuhause · Pastell (13.11.2026): helle Version fuer html[data-theme="pastell"].
+/* Zuhause · Pastell (13.11.2026): helle Version fuer den Hell-Modus (:host([data-th="light"]), Lavendel).
    Zuhause laeuft im Shadow-DOM von #zh; zuhause.js setzt data-th am Host (#zh) -> :host([data-th="light"]).
    Gleiches Layout, nur Farben: Rosa/Flieder/Pfirsich, weisse Glas-Kacheln mit weichem Glow, Text #2b2250.
    Das Claude-Cockpit (SVG mit eigenen Farben) bleibt eine dunkle Insel mit passendem Rahmen. */

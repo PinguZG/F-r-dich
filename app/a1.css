@@ -1,10 +1,10 @@
 /* ======================================================================
    Design A1 · Karten (27.10.2026) – wird nach layout.css geladen und überschreibt nur die Optik.
-   Helle Glas-Karten, weiche Farbwolken, große Rundungen, Verläufe in den Akzentfarben der Farbwelt.
+   Seit dem Soft-UI-Redesign: nur noch Seitenlayouts und Feinheiten; Karten/Knöpfe/Sheets kommen aus den Bausteinen in shared/base.css.
    Farbwerte kommen ausschließlich aus den Variablen der Farbwelt (shared/base.css, Wolken: --cloud1..4).
    Zurück zur alten Oberfläche: siehe ANLEITUNG.md („Redesign A1 → Zurück“).
    ====================================================================== */
-:root{--r-card:28px;--r-tile:22px;--a1-grad:linear-gradient(135deg,var(--accent2),var(--accent))}
+:root{--r-card:28px;--r-tile:22px;--a1-grad:var(--accent-grad)}
 
 /* ---------- Hintergrund: weiche Farbwolken statt Herzchen ---------- */
 body{background:var(--bg1)}
@@ -162,7 +162,6 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
 .gr-tile{border-radius:20px}
 .set-card{border-radius:26px;padding:18px}
 .set-card h3{font-size:15px}
-.theme-picker{grid-template-columns:repeat(3,1fr);row-gap:14px}
 .term{border-radius:24px}
 
 /* ---------- schmale Handys ---------- */

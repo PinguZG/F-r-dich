@@ -2229,3 +2229,9 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Übrige Bereiche** (Dates, Einkauf, Chat, Erinnerungen, Wir zwei, Einstellungen) bekommen den neuen Stil über die Bausteine/Variablen aus Etappe 2 (Alias-Klassen). `.toggle` gilt nur für `input.toggle` (die Einkaufs-Kategorien nutzen `.gr-cat.toggle`).
 - **Datenbank:** keine Änderung. **Sicherung:** Tag `vor-redesign-2`.
 - **Rücksetz-Weg:** `git checkout vor-redesign-2 -- app/lernen.js app/lernen.css app/games.css app/a1.css app/match.css app/zuhause.js app/zuhause-pastell.css app/zuhause-handy.css app/zuhause-tab.css app/index.html app/sw.js shared/base.css shared/changelog.js` und `app/recent.js` löschen.
+
+## Redesign Etappe 5: Aufräumen (30.11.2026, wir-v142)
+- **Entfernt:** alte Farbwelt-Regeln (games/coins/a1.css), `.theme-picker`, Seitenmenü-Reste, doppelte Karten-/Knopf-/Sheet-Regeln in `a1.css`, `layout.css`, `flow.css`, `tablet.css`, `match.css`, `style.css`. Geprüft: keine unreferenzierten Dateien in `app/` und `shared/`.
+- **Bewusst nicht gemacht:** Umbenennen der Seiten-IDs (`s-…`), weil `data-go`, JS, `sw.js` und `activity.js` daran hängen und kein Nutzen gegen das Risiko steht; Zusammenlegen der Verlauf-Dateien (siehe Etappe 4).
+- **CLAUDE.md:** „Design-Regeln“ auf Hell/Dunkel, Soft-UI, neue Schriften und neue Navigation aktualisiert.
+- **Rücksetz-Weg:** `git checkout vor-redesign-2 -- <Datei>` je Datei (keine Datenbankänderung in allen fünf Etappen); Gesamtrücksetzung: `git checkout vor-redesign-2 -- app shared CLAUDE.md` und `app/fonts/`, `app/nav.js`, `app/recent.js` löschen, danach `wir-vNN` in `sw.js` über den aktuellen Wert setzen.
