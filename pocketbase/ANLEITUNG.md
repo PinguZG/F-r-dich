@@ -2259,3 +2259,8 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Was:** Auf Wunsch zurück auf den Stand vor dem Redesign: `app/`, `shared/` und `CLAUDE.md` aus Tag `vor-redesign-2` wiederhergestellt (altes Seitenmenü, zehn Farbwelten, Lernen NEW, Quicksand). Neue Dateien des Redesigns (`app/fonts/`, `app/nav.js`, `app/recent.js`) entfernt. `sw.js` auf `wir-v147` (höher als zuvor, damit die Geräte aktualisieren).
 - **Datenbank:** unverändert (keine Migration im Redesign). Alte Farbwelt-Einstellungen im Profil (`users.theme`) sind nie überschrieben worden.
 - **Redesign wiederherstellen:** `git checkout vor-rueckgabe-redesign -- app shared CLAUDE.md` (Tag zeigt auf den letzten Stand v146, siehe Git-Tag).
+
+## Aufräumen Etappe 1: Lernen NEW entfernt (30.11.2026, wir-v148)
+- **Neu:** Kachel `#lnnTile`, Screen `#s-lernennew`, `app/lernen-new.js/.css` samt Einträgen in `index.html`/`sw.js` entfernt, dazu die nur dafür geladenen Schriften (Pixelify Sans, Press Start 2P, Silkscreen) aus dem Google-Fonts-Link. Bleibt: `pixel.js`, `katzen.js`, alter Lernbereich inkl. Ethik. Keine Verweise (data-go, JS, sw.js) mehr auf Lernen NEW.
+- **Datenbank:** keine Änderung; Collections `lnew_faecher`/`lnew_items` bleiben mit Daten. **Sicherung:** Tag `vor-aufraeumen`; DB-Backup auf dem VPS nicht möglich (kein SSH aus der Cloud-Session), da keine DB-Änderung nicht nötig.
+- **Rücksetz-Weg:** `git checkout vor-aufraeumen -- app/index.html app/sw.js app/lernen-new.js app/lernen-new.css shared/changelog.js`

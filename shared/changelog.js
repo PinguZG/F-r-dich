@@ -5,6 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
+    { v: 148, date: '2026-11-30',
+      features: [],
+      small: [],
+      hotfix: ['Lernen NEW entfernt (alter Lernbereich bleibt).'] },
     { v: 147, date: '2026-11-30',
       features: [],
       small: [],
