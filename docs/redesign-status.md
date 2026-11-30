@@ -1,7 +1,7 @@
 # Redesign-Status (Hell/Dunkel Soft-UI)
 Tag Ausgangsstand: `vor-redesign-2`. Referenzen: lokale Bilder des Users (nicht im Repo).
 - [x] Etappe 1 Lernen NEW entfernt (wir-v138)
-- [ ] Etappe 2 Design-System
+- [x] Etappe 2 Design-System (wir-v139)
 - [ ] Etappe 3 Navigation/Start
 - [ ] Etappe 4 Bereiche
 - [ ] Etappe 5 Aufräumen

@@ -6,19 +6,24 @@
 <title>Für dich 💌</title>
 <script>
   // Farbwelt sofort setzen (vor dem ersten Zeichnen), Wert kommt später auch aus der DB
-  try { const t = localStorage.getItem('wir-theme'); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+  try {
+    let t = localStorage.getItem('wir-theme');
+    t = (t === 'light' || t === 'dark' || t === 'auto') ? t : (t === 'mondnacht' ? 'dark' : (t ? 'light' : 'auto'));
+    const dark = t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    window.__wirDark = dark;
+  } catch (_) {}
   try { if (localStorage.getItem('wir-perf') === '1') document.documentElement.classList.add('perf'); } catch (_) {}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600&family=Inter:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Wir">
-<meta name="theme-color" content="#fdeef5">
+<meta name="theme-color" content="#f3eeff">
 <link rel="stylesheet" href="/shared/base.css">
 <link rel="stylesheet" href="/shared/activity.css">
 <link rel="stylesheet" href="/shared/fx.css">
@@ -147,7 +152,7 @@
   </div>
   <div class="mem-status" id="memStatus"></div>
   <div class="photos polaroids" id="photos"></div>
-  <button class="a1-fab" id="memFab" type="button" aria-label="Foto hinzufügen">＋</button>
+  <button class="fab" id="memFab" type="button" aria-label="Foto hinzufügen">＋</button>
 </section>
 
 <!-- ============ Dates (Übersicht) ============ -->
@@ -170,7 +175,7 @@
   <h3 class="list-head">Listen &amp; Überraschungen</h3>
   <div class="tab-menu" id="tabMenu"></div>
   <button class="opt opt-new" id="newTabBtn" type="button"><span class="ico">➕</span><span><b>Neuer Reiter</b></span></button>
-  <button class="a1-fab" id="dtNewBtn" type="button" aria-label="Date planen">＋</button>
+  <button class="fab" id="dtNewBtn" type="button" aria-label="Date planen">＋</button>
 </section>
 
 <!-- Ein Date (dates.js) -->
@@ -804,18 +809,11 @@
   </div>
 
   <div class="card glass set-card">
-    <h3>Farbwelt</h3>
-    <div class="theme-picker" id="themePicker">
-      <button class="swatch" data-theme="pastell" type="button"><i></i><span>Pastell</span></button>
-      <button class="swatch" data-theme="rose" type="button"><i></i><span>Rosé</span></button>
-      <button class="swatch" data-theme="gluehwein" type="button"><i></i><span>Glühwein</span></button>
-      <button class="swatch" data-theme="mondnacht" type="button"><i></i><span>Mondnacht</span></button>
-      <button class="swatch" data-theme="zuckerwatte" type="button"><i></i><span>Zuckerwatte</span></button>
-      <button class="swatch" data-theme="pfirsich" type="button"><i></i><span>Pfirsich</span></button>
-      <button class="swatch" data-theme="lavendel" type="button"><i></i><span>Lavendel</span></button>
-      <button class="swatch" data-theme="glut" type="button"><i></i><span>Glut</span></button>
-      <button class="swatch" data-theme="rosenacht" type="button"><i></i><span>Rosé-Nacht</span></button>
-      <button class="swatch" data-theme="aurora" type="button"><i></i><span>Aurora</span></button>
+    <h3>Darstellung</h3>
+    <div class="segmented" id="themePicker" role="group" aria-label="Darstellung">
+      <button class="seg" data-theme-mode="light" type="button">Hell</button>
+      <button class="seg" data-theme-mode="dark" type="button">Dunkel</button>
+      <button class="seg" data-theme-mode="auto" type="button">Automatisch</button>
     </div>
   </div>
 
@@ -1064,30 +1062,6 @@
   </div>
 </div>
 
-<div class="sheet-wrap" id="snDoneSheet" hidden>
-  <div class="sheet-backdrop" data-close></div>
-  <div class="sheet sd-done">
-    <div class="sheet-grip"></div>
-    <div class="sd-done-ico">🐍</div>
-    <h2 class="sheet-title" id="snDoneTitle">Game over</h2>
-    <div class="sd-done-pts" id="snDonePts">0</div>
-    <p class="mem-note" id="snDoneText"></p>
-    <button class="mem-btn" data-close type="button">Schön 💗</button>
-  </div>
-</div>
-
-<div class="sheet-wrap" id="solDoneSheet" hidden>
-  <div class="sheet-backdrop" data-close></div>
-  <div class="sheet sd-done">
-    <div class="sheet-grip"></div>
-    <div class="sd-done-ico">🎉</div>
-    <h2 class="sheet-title">Gelöst!</h2>
-    <div class="sd-done-pts" id="solDonePts">+0</div>
-    <p class="mem-note" id="solDoneText"></p>
-    <button class="mem-btn" data-close type="button">Schön 💗</button>
-  </div>
-</div>
-
 <div class="sheet-wrap g-menu" id="menu-poker" hidden>
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet">
@@ -1187,15 +1161,15 @@
   </div>
 </div>
 
-<div class="sheet-wrap" id="sdDoneSheet" hidden>
+<div class="sheet-wrap" id="doneSheet" hidden>
   <div class="sheet-backdrop" data-close></div>
-  <div class="sheet sd-done">
+  <div class="sheet done-sheet">
     <div class="sheet-grip"></div>
-    <div class="sd-done-ico">🎉</div>
-    <h2 class="sheet-title">Gelöst!</h2>
-    <div class="sd-done-pts" id="sdDonePts">+0</div>
-    <p class="mem-note" id="sdDoneText"></p>
-    <button class="mem-btn" data-close type="button">Schön 💗</button>
+    <div class="done-ico" id="doneIco">🎉</div>
+    <h2 class="sheet-title" id="doneTitle">Gelöst!</h2>
+    <div class="done-pts" id="donePts">+0</div>
+    <p class="mem-note" id="doneText"></p>
+    <button class="btn primary" data-close type="button">Schön 💗</button>
   </div>
 </div>
 

@@ -2204,3 +2204,12 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Datenbank:** keine Änderung. Collections `lnew_faecher`/`lnew_items` bleiben unangetastet (Daten erhalten, Migration bleibt).
 - **Sicherung:** Git-Tag `vor-redesign-2` (der ältere Tag `vor-redesign` zeigt auf einen alten Stand, nicht verwenden). DB-Backup auf dem VPS siehe Statusdatei `docs/redesign-status.md`.
 - **Rücksetz-Weg:** `git checkout vor-redesign-2 -- app/index.html app/sw.js app/lernen-new.js app/lernen-new.css shared/changelog.js`
+
+## Redesign Etappe 2: Design-System Soft-UI Hell/Dunkel (30.11.2026, wir-v139)
+- **Neu:** `shared/base.css` hat jetzt nur noch zwei Farbwelten: Hell (`:root`/`data-theme="light"`) und Dunkel (`data-theme="dark"`). Alle Farben, Schatten (`--sh-out/--sh-out-sm/--sh-in`), Radien (`--r-*`), Abstände (`--sp-*`), Schriftgrößen (`--fs-*`) stehen als Variablen dort. Bausteine am Dateiende: `.card .card-in .btn(.primary/.soft/.ghost/.chip) .icon-bubble .tile .list-row .sheet .done-sheet .fab .toggle .input .chip .segmented`. Alte Klassen (`mem-btn`, `pack-btn`, `chip-btn`, `link-btn`, `opt`, `date`, `hub-card`) sind Aliase auf dieselben Regeln. Neue Zeilenklasse heißt `.list-row` (`.row` bleibt der alte Flex-Helfer).
+- **Einstellungen:** „Darstellung“ = Hell / Dunkel / Automatisch (Standard). Wird nur lokal gespeichert (`localStorage wir-theme`), keine Schemaänderung. Alte Werte: `mondnacht` → dunkel, alle anderen → hell. `look.js` + Inline-Skript in `index.html` (kein Aufblitzen); `theme-color`, `manifest.json` angepasst. Leistungsmodus (`html.perf`): flachere Schatten, kein Blur.
+- **Schriften:** selbst gehostet in `app/fonts/` (Fraunces, DM Sans, Caveat), in `sw.js` gecacht. Quicksand/Pixel-Schriften und der Google-Fonts-Link entfallen.
+- **Fertig-Fenster:** `snDoneSheet/solDoneSheet/sdDoneSheet` → ein `#doneSheet`, Aufruf `UI.done({ico,title,pts,text})` (`shared/ui.js`).
+- **Spielfarben:** Brettfarben bleiben (`games.css`: Hell = bisher Rosé, Dunkel = bisher Mondnacht). Alte Farbwelt-Regeln entfernt. `.a1-fab` → `.fab`.
+- **Datenbank:** keine Änderung. **Sicherung:** Tag `vor-redesign-2`.
+- **Rücksetz-Weg:** `git checkout vor-redesign-2 -- app shared` (danach `app/fonts/` löschen, sw.js-Version höher als aktuell setzen).

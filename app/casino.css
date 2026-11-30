@@ -39,7 +39,7 @@
 .bj-cards{display:flex;justify-content:center;min-height:96px;padding-left:30px}
 .bj-hands.two .bj-cards{padding-left:24px}
 .pcard{position:relative;flex-shrink:0;width:66px;height:96px;margin-left:-30px;border-radius:10px;background:#fffdfb;color:#2a1a24;
-  box-shadow:0 4px 10px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,0,0,.06);font-family:'Quicksand',system-ui,sans-serif}
+  box-shadow:0 4px 10px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,0,0,.06);font-family:'DM Sans',system-ui,sans-serif}
 .bj-hands.two .pcard{width:56px;height:82px;margin-left:-24px}
 .bj-hands.two .bj-cards{min-height:82px}
 .pcard.red{color:#d42a5c}

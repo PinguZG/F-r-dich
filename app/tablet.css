@@ -16,7 +16,7 @@
   /* größere Touch-Ziele */
   .tab-btn{min-height:64px}
   .opt,.g-card,.pack-btn,.logout{min-height:48px}
-  .a1-fab{width:60px;height:60px}
+  .fab{width:60px;height:60px}
   /* Tastatur (Magic Keyboard) und Maus */
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .tab-btn:focus-visible{outline-offset:-3px}

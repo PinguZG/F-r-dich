@@ -124,7 +124,7 @@
     if (E.dpos >= d.length) { b.innerHTML = chips + `<div class="kk kk-none">${tabsHtml()}<div class="kk-empty"><b>Runde geschafft</b><button type="button" class="ln-btn" data-po="again">Nochmal</button></div></div>`; return; }
     const c = CARDS[d[E.dpos]], l = lvl(c), n = E.dpos + 1;
     const face = (cls, side, body) => `<div class="kk-face ${cls}"><div class="kk-head"><span>${side}</span><span>${n} / ${d.length}</span></div><div class="kk-mid">${body}</div></div>`;
-    b.innerHTML = chips + `<div class="kk" id="poKK" data-l="${l === undefined ? 'n' : l}" style="--kf:Quicksand,sans-serif">${tabsHtml()}
+    b.innerHTML = chips + `<div class="kk" id="poKK" data-l="${l === undefined ? 'n' : l}" style="--kf:DM Sans,sans-serif">${tabsHtml()}
       <div class="kk-card" id="poCard" data-po="kflip" role="button" tabindex="0" aria-label="Karte umdrehen"><div class="kk-in">
         ${face('', 'Frage', `<div class="kk-big kk-txt">${esc(c.q)}</div>`)}${face('kk-back', 'Antwort', `<div class="kk-txt kk-ans">${esc(c.a)}</div>`)}
       </div></div></div>

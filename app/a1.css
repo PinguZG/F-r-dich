@@ -17,23 +17,9 @@ body::before{content:'';position:fixed;inset:-15%;z-index:0;pointer-events:none;
     linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 58%,var(--bg3) 100%);
   filter:blur(8px)}
 /* Pastell: Farbverlauf/Glow unten statt oben (wie im Mockup) */
-html[data-theme="pastell"] body::before{
-  background:
-    radial-gradient(70% 34% at 20% 102%,var(--cloud1),transparent 72%),
-    radial-gradient(64% 36% at 88% 100%,var(--cloud2),transparent 72%),
-    radial-gradient(44% 24% at 50% 80%,var(--cloud3),transparent 72%),
-    radial-gradient(36% 20% at 6% 8%,var(--cloud4),transparent 70%),
-    linear-gradient(0deg,var(--bg3) 0%,var(--bg2) 42%,var(--bg1) 100%)}
 .bg-hearts{display:none}
 
 /* ---------- Glas ---------- */
-.glass{
-  background:var(--glass);
-  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
-  border:1px solid var(--glass-border);
-  box-shadow:0 10px 30px rgba(var(--shadow),.10),inset 0 1px 0 rgba(255,255,255,.45);
-}
-.card{border-radius:var(--r-card)}
 @media (max-width:767px){.page > *{max-width:460px}}
 
 /* ---------- Kopf: Avatar links, Titel mittig, rechts Chat/Coins ---------- */
@@ -44,7 +30,6 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
 .top-left,.top-right{flex:0 0 106px;gap:6px}
 .top-right{min-width:106px}
 .avatar.sm{width:42px;height:42px}
-.avatar{box-shadow:0 4px 12px rgba(var(--shadow),.18),0 0 0 2.5px var(--glass-border)}
 
 .chat-top{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink);
   background:var(--glass-strong);border:1px solid var(--glass-border);
@@ -79,39 +64,17 @@ body{--top-h:calc(64px + env(safe-area-inset-top))}
 /* ---------- Unterseiten-Kopf (auch alle Spiele, Einkauf, Chat, Einstellungen, Konsole) ---------- */
 .sub-head{gap:10px;margin-bottom:14px}
 .sub-head h2{font-size:21px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.back-btn,.folder-btn,.g-menu-btn{width:44px;height:44px;background:var(--glass-strong);border:1px solid var(--glass-border);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 4px 14px rgba(var(--shadow),.12);color:var(--ink)}
 .list-head{margin:24px 2px 10px;font-size:13px;letter-spacing:.8px}
 
 /* ---------- Knöpfe, Felder, Chips ---------- */
-.mem-btn{border-radius:26px;background:var(--a1-grad);box-shadow:0 10px 24px rgba(var(--shadow),.26)}
-.pack-btn{background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:0 4px 14px rgba(var(--shadow),.1)}
-.chip-btn{border-radius:18px;background:var(--chip);min-height:38px;padding:8px 14px}
-.chip-btn.on{background:var(--a1-grad);color:var(--accent-ink)}
-.mem-input{border-radius:18px}
-.segmented{padding:4px;border-radius:26px;background:var(--glass);border:1px solid var(--glass-border);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.seg{border-radius:22px;height:40px;font-size:14.5px}
-.seg.on{background:var(--a1-grad)}
-.opt,.date,.hub-card,.ow-cat,.entry{border-radius:var(--r-tile);background:var(--glass);border:1px solid var(--glass-border);
-  box-shadow:0 8px 22px rgba(var(--shadow),.08)}
-.opt-new{background:transparent;border:2px dashed var(--ink-faint);box-shadow:none}
 .mem-status:empty{min-height:0}
 
 /* ---------- Bottom-Sheets ---------- */
-.sheet{border-radius:30px 30px 0 0;background:color-mix(in srgb,var(--bg1) 94%,transparent);
-  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:1px solid var(--glass-border)}
-.sheet-backdrop{background:rgba(20,4,14,.28)}
 
 /* ---------- Schwebender „+“-Knopf ---------- */
-.a1-fab{position:fixed;z-index:25;right:max(18px,env(safe-area-inset-right));bottom:calc(var(--nav-h) + 22px);
-  width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;
-  background:var(--a1-grad);color:var(--accent-ink);font-size:30px;font-weight:600;line-height:1;
-  box-shadow:0 12px 28px rgba(var(--shadow),.36),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s}
-.a1-fab:active{transform:scale(.92)}
-.screen:not(.active) .a1-fab{display:none}
-@media (min-width:768px){.a1-fab{bottom:max(26px,env(safe-area-inset-bottom));right:max(30px,env(safe-area-inset-right))}}
-@media (min-width:1100px){body.chat-docked .a1-fab{right:430px}}
+.screen:not(.active) .fab{display:none}
+@media (min-width:768px){.fab{bottom:max(26px,env(safe-area-inset-bottom));right:max(30px,env(safe-area-inset-right))}}
+@media (min-width:1100px){body.chat-docked .fab{right:430px}}
 
 /* ======================================================================
    Erinnerungen

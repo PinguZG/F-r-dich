@@ -13,7 +13,7 @@
 .bdp{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 12px calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(165deg,#ffe9f3 0%,#f1e6ff 58%,#e4f0ff 100%);opacity:0;transition:opacity .5s ease,background 1.8s ease}
 .bdp.on{opacity:1}.bdp.out{opacity:0}
 .bdp-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 64px) 26px calc(env(safe-area-inset-bottom) + 40px);overflow:hidden;pointer-events:none;z-index:0}
-.bdp-t{max-width:520px;text-align:center;white-space:pre-wrap;font:600 clamp(27px,7.8vw,40px)/1.42 Caveat,Quicksand,system-ui,sans-serif;color:transparent;text-shadow:0 0 3px rgba(160,60,125,.9),0 0 9px rgba(224,100,170,.5);transition:color 1.6s ease,text-shadow 1.6s ease}
+.bdp-t{max-width:520px;text-align:center;white-space:pre-wrap;font:600 clamp(27px,7.8vw,40px)/1.42 Caveat,'DM Sans',system-ui,sans-serif;color:transparent;text-shadow:0 0 3px rgba(160,60,125,.9),0 0 9px rgba(224,100,170,.5);transition:color 1.6s ease,text-shadow 1.6s ease}
 .bdp-t .rest{opacity:0}
 .bdp-t .cur{display:inline-block;width:2px;height:1em;margin:0 1px;background:rgba(160,60,125,.85);vertical-align:-3px;animation:bdc 1s steps(1) infinite}
 /* Lesephase: Blur weg, Text scharf, Kamera blendet langsam aus */
@@ -34,6 +34,6 @@
 .bd-f::before,.bd-f::after{content:"";position:absolute;left:0;right:0;height:3.2%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.88) 0 3.4%,transparent 3.4% 7%)}
 .bd-f::before{top:1.9%}.bd-f::after{bottom:1.9%}
 .bdp-txt{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:#5b2b57;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-.bdp-txt b{font-family:Caveat,'Quicksand',cursive;font-size:36px;line-height:1.1;font-weight:700}
+.bdp-txt b{font-family:Caveat,'DM Sans',cursive;font-size:36px;line-height:1.1;font-weight:700}
 .bdp-txt span{font-size:15px;font-weight:600;opacity:.92}
 @media (prefers-reduced-motion:reduce){.bd-track{transition:none}.bdp-in{transition:none}}

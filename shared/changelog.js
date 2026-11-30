@@ -5,6 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
+    { v: 139, date: '2026-11-30',
+      features: ['Neues Aussehen: weicher Lavendel-Stil in Hell und Dunkel (Einstellungen → Darstellung, Standard: Automatisch)'],
+      small: ['Neue Schriften, ein gemeinsames Fertig-Fenster für Snake, Solitär und Sudoku'],
+      hotfix: [] },
     { v: 138, date: '2026-11-30',
       features: [],
       small: [],
@@ -167,7 +171,7 @@
 .cl-back{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;
   background:rgba(20,8,16,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .cl-box{width:min(420px,100%);max-height:80vh;overflow:auto;padding:20px 20px 16px;border-radius:24px;
-  background:var(--card);border:1px solid var(--card-line);color:var(--ink);font-family:Quicksand,system-ui,sans-serif;
+  background:var(--card);border:1px solid var(--card-line);color:var(--ink);font-family:DM Sans,system-ui,sans-serif;
   box-shadow:0 20px 60px rgba(0,0,0,.25);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .cl-box h2{margin:0 0 2px;font-size:1.25rem}
 .cl-ver{margin:0 0 14px;font-size:.8rem;color:var(--ink-soft)}
