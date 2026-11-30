@@ -12,7 +12,7 @@
   // Farbwelt
   // ======================================================================
   // Farbmodus: 'light' | 'dark' | 'auto' (Standard). Alte Farbwelten: Mondnacht -> dunkel, alle anderen -> hell.
-  const THEME_COLOR = { light: '#f3eeff', dark: '#14102a' };
+  const THEME_COLOR = { light: '#fff2f8', dark: '#1c0e1d' };
   const normMode = t => t === 'light' || t === 'dark' || t === 'auto' ? t : (t === 'mondnacht' ? 'dark' : (t ? 'light' : 'auto'));
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   let mode = 'auto';

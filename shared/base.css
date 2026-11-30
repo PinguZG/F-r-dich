@@ -6,8 +6,8 @@
    Bausteine: .card .card-in .btn(.primary/.soft/.ghost/.chip) .icon-bubble .tile .list-row .sheet .done-sheet
               .fab .tabbar .header .toggle .input .chip  (ganz unten in dieser Datei)
    ====================================================================== */
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/fraunces-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/fraunces-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/playfair-display-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/playfair-display-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('/fonts/dm-sans-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/caveat-latin-500-normal.woff2') format('woff2')}
@@ -16,7 +16,7 @@
 /* ---------- Gemeinsame Maße (gelten in Hell und Dunkel) ---------- */
 :root{
   --font-body:'DM Sans',system-ui,-apple-system,sans-serif;
-  --font-head:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-head:'Playfair Display',Georgia,'Times New Roman',serif;
   --font-hand:'Caveat',cursive;
   --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:18px; --fs-xl:22px; --fs-h2:26px; --fs-h1:32px; --fs-hero:40px;
   --r-xs:12px; --r-sm:16px; --r-md:24px; --r-lg:30px; --r-pill:999px;
@@ -25,20 +25,20 @@
   --nav-bar-h:68px;                 /* Höhe der unteren Leiste ohne Safe Area */
   --ease-soft:cubic-bezier(.2,.9,.3,1);
   --ok:#1f8a5d; --warn:#b8661a;
-  --accent3:#8f6fe0; --accent4:#e7a6d8;
+  --accent3:#d24a86; --accent4:#b82a68;
 }
-/* ---------- HELL (Standard) ---------- */
+/* ---------- HELL (Standard): Pink ---------- */
 :root, html[data-theme="light"]{
   color-scheme: light;
-  --bg1:#f3eeff; --bg2:#ece5fc; --bg3:#e6ddfa;            /* Grund-Verlauf */
-  --surface:#efe9fb; --surface-2:#f6f2ff;                  /* Karten / hellere Fläche */
-  --ink:#2b2250; --ink-soft:#655b8c; --ink-faint:#a49bc6;
-  --accent:#6a58c0; --accent2:#a99be8; --accent-from:#8b7bd8; --accent-to:#6a58c0; --accent-ink:#fff;
+  --bg1:#fff2f8; --bg2:#fde8f2; --bg3:#fadcec;            /* Grund-Verlauf */
+  --surface:#fdeaf3; --surface-2:#fff4f9;                  /* Karten / hellere Fläche */
+  --ink:#3a1530; --ink-soft:#7a4a68; --ink-faint:#cfa0bd;
+  --accent:#b82a68; --accent2:#f3a6c8; --accent-from:#d24a86; --accent-to:#b82a68; --accent-ink:#fff;
   --accent-grad:linear-gradient(135deg,var(--accent-from),var(--accent-to));
-  --accent-glow:0 6px 20px rgba(139,123,216,.55);
-  --rose:#e7a6d8;                                          /* zweiter Akzent */
-  --sh-dark:rgba(160,140,210,.30); --sh-light:rgba(255,255,255,.85);
-  --shadow:160,140,210;
+  --accent-glow:0 6px 20px rgba(226,80,140,.5);
+  --rose:#b9a6ee;                                          /* zweiter Akzent (Flieder) */
+  --sh-dark:rgba(214,140,180,.32); --sh-light:rgba(255,255,255,.9);
+  --shadow:214,140,180;
   --sh-out:7px 7px 18px var(--sh-dark),-7px -7px 18px var(--sh-light);
   --sh-out-sm:4px 4px 10px var(--sh-dark),-4px -4px 10px var(--sh-light);
   --sh-in:inset 4px 4px 10px var(--sh-dark),inset -4px -4px 10px var(--sh-light);
@@ -46,40 +46,40 @@
   --blur:blur(14px);
   --glass:var(--surface); --glass-strong:var(--surface-2); --glass-border:rgba(255,255,255,.7);
   --card:var(--surface); --card-line:rgba(255,255,255,.7);
-  --input-bg:#ebe4fa; --input-ink:#2b2250; --placeholder:#8a80b0;
-  --liquid1:#c9bff3; --liquid2:#8b7bd8;
-  --glow:#a99be8; --glow2:#e7a6d8;
-  --paper:#fbf9ff; --paper-line:#e4dcf7; --paper-ink:#3a2f66; --paper-margin:#d9a6e0;
-  --chip:#e8e1f9;
-  --tab-bg:#f1ebfd; --scrim:rgba(43,34,80,.35);
-  --cloud1:rgba(231,166,216,.32); --cloud2:rgba(169,155,232,.30); --cloud3:rgba(231,166,216,.2); --cloud4:rgba(169,155,232,.2);
+  --input-bg:#f8e0ec; --input-ink:#3a1530; --placeholder:#9a6a88;
+  --liquid1:#f9c4dc; --liquid2:#d24a86;
+  --glow:#f3a6c8; --glow2:#b9a6ee;
+  --paper:#fffafd; --paper-line:#f3d6e6; --paper-ink:#4a1c3c; --paper-margin:#e8a0c8;
+  --chip:#f8dceb;
+  --tab-bg:#fdecf4; --scrim:rgba(58,21,48,.35);
+  --cloud1:rgba(243,166,200,.34); --cloud2:rgba(185,166,238,.26); --cloud3:rgba(243,166,200,.2); --cloud4:rgba(185,166,238,.2);
   --sc-ink:#fff; --sc-mix:100%; --orb-off:var(--surface-2);
   --switch-on:var(--accent-grad); --clock-to:var(--accent);
-  --swatch:linear-gradient(135deg,#f3eeff,#a99be8,#6a58c0);
-  --theme-color:#f3eeff;
+  --swatch:linear-gradient(135deg,#fff2f8,#f3a6c8,#b82a68);
+  --theme-color:#fff2f8;
 }
-/* ---------- DUNKEL: derselbe Stil, tiefes Violettschwarz, Schatten invertiert ---------- */
+/* ---------- DUNKEL: derselbe Stil, tiefes Pflaumenschwarz, Schatten invertiert ---------- */
 html[data-theme="dark"]{
   color-scheme: dark;
-  --bg1:#1a1530; --bg2:#14102a; --bg3:#0f0b20;
-  --surface:#1f1a3a; --surface-2:#262046;
-  --ink:#efeaff; --ink-soft:#b4abdb; --ink-faint:#6f6697;
-  --accent:#b3a6f2; --accent2:#8b7bd8; --accent-from:#b9acf5; --accent-to:#8b7bd8; --accent-ink:#17122e;
-  --accent-glow:0 6px 22px rgba(169,155,232,.45);
-  --rose:#d98fc9;
-  --sh-dark:rgba(6,3,18,.70); --sh-light:rgba(76,64,128,.30);
-  --shadow:6,3,18;
-  --input-bg:#171233; --input-ink:#efeaff; --placeholder:#8a80b8;
-  --liquid1:#8b7bd8; --liquid2:#5b4aa8;
-  --glow:#8b7bd8; --glow2:#d98fc9;
-  --paper:#f3effc; --paper-line:#dcd3f2; --paper-ink:#2b2250; --paper-margin:#c28fd0;
-  --chip:#2a2450;
-  --tab-bg:#221c40; --scrim:rgba(5,2,16,.6);
-  --ok:#6fe3b5; --warn:#ffc27a; --accent3:#b39cff; --accent4:#d98fc9;
-  --cloud1:rgba(217,143,201,.12); --cloud2:rgba(139,123,216,.18); --cloud3:rgba(217,143,201,.08); --cloud4:rgba(139,123,216,.12);
+  --bg1:#261326; --bg2:#1c0e1d; --bg3:#150a16;
+  --surface:#2d1a2e; --surface-2:#37213a;
+  --ink:#ffeaf4; --ink-soft:#dcaec9; --ink-faint:#80587a;
+  --accent:#ff8cbc; --accent2:#e8609f; --accent-from:#ffa0c8; --accent-to:#ee6aa6; --accent-ink:#2a0f20;
+  --accent-glow:0 6px 22px rgba(255,140,188,.42);
+  --rose:#b9a6ee;
+  --sh-dark:rgba(10,2,10,.70); --sh-light:rgba(130,66,110,.28);
+  --shadow:10,2,10;
+  --input-bg:#1f1020; --input-ink:#ffeaf4; --placeholder:#b08aa8;
+  --liquid1:#e8609f; --liquid2:#a63a78;
+  --glow:#e8609f; --glow2:#b9a6ee;
+  --paper:#fbeff6; --paper-line:#ebd2e2; --paper-ink:#3a1530; --paper-margin:#d896bc;
+  --chip:#3b2240;
+  --tab-bg:#2a1830; --scrim:rgba(14,4,14,.6);
+  --ok:#6fe3b5; --warn:#ffc27a; --accent3:#ff8cbc; --accent4:#e8609f;
+  --cloud1:rgba(232,96,159,.14); --cloud2:rgba(185,166,238,.12); --cloud3:rgba(232,96,159,.08); --cloud4:rgba(185,166,238,.1);
   --sc-ink:#fff; --sc-mix:72%;
-  --swatch:linear-gradient(135deg,#0f0b20,#5b4aa8,#b3a6f2);
-  --theme-color:#14102a;
+  --swatch:linear-gradient(135deg,#150a16,#a63a78,#ff8cbc);
+  --theme-color:#1c0e1d;
 }
 /* Leistungsmodus (Einstellungen → Schalter, html[data-perf-user]): flachere Schatten, kein Blur, kein Ballsprung.
    html.perf (auch automatisch auf schwachen Geräten) entfernt nur Blur/Filter. */
@@ -87,7 +87,7 @@ html[data-perf-user="1"]{
   --sh-out:3px 3px 6px var(--sh-dark),-2px -2px 5px var(--sh-light);
   --sh-out-sm:2px 2px 4px var(--sh-dark),-1px -1px 3px var(--sh-light);
   --sh-in:inset 2px 2px 4px var(--sh-dark),inset -1px -1px 3px var(--sh-light);
-  --accent-glow:0 2px 6px rgba(139,123,216,.4);
+  --accent-glow:0 2px 6px rgba(226,80,140,.4);
   --blur:none;
 }
 
@@ -460,7 +460,7 @@ html.perf .tab-shape{filter:none}
 .tb-ic.on{opacity:1;transform:none}
 .tb-ic svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabbar.simple .tab-ball{transition:transform .18s ease,opacity .15s}
-html[data-perf-user="1"] .tab-ball{box-shadow:0 2px 6px rgba(139,123,216,.4)}
+html[data-perf-user="1"] .tab-ball{box-shadow:0 2px 6px rgba(226,80,140,.4)}
 @media (prefers-reduced-motion:reduce){.tb-ic,.tab-ico svg{transition-duration:.001ms}}
 
 /* Kopf (Baustein .header = .topbar): Avatar links (Einstellungen), Titel mittig, rechts Chat-Symbol / Coins */

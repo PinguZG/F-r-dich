@@ -30,10 +30,10 @@ Frontend: plain JS/CSS (kein Build). Backend: PocketBase 0.40.5 + JS-Hooks, dazu
 - JS-Syntax vor dem Push prüfen: `node --check <datei>` (Hooks/Node-Dienste).
 
 ## Design-Regeln
-- Soft-UI/Neumorphism, zwei Darstellungen: **Hell** (Lavendel) und **Dunkel** (Violettschwarz), in den Einstellungen Hell/Dunkel/Automatisch (`html[data-theme="light|dark"]`, gesetzt von `shared/look.js`). Keine Farbwelten mehr.
+- Soft-UI/Neumorphism, zwei Darstellungen: **Hell** (Pink) und **Dunkel** (Pflaumenschwarz), in den Einstellungen Hell/Dunkel/Automatisch (`html[data-theme="light|dark"]`, gesetzt von `shared/look.js`). Keine Farbwelten mehr.
 - **Alles als CSS-Variablen in `shared/base.css`** (Farben `--bg*/--surface/--ink*/--accent*`, Schatten `--sh-out/--sh-out-sm/--sh-in`, Radien `--r-*`, Abstände `--sp-*`, Größen `--fs-*`, Schriften `--font-*`). Keine hartcodierten Farben/Inline-Styles; Spielfarben (Brett, Karten), Herzfarbe pro Person und Online-Punkt bleiben.
 - Bausteine am Ende von `shared/base.css`: `.card .card-in .btn(.primary/.soft/.ghost/.chip) .icon-bubble .tile .list-row .sheet .done-sheet .fab .tabbar .header .input .chip`; alte Klassen (`mem-btn`, `pack-btn`, `chip-btn`, `opt` …) sind Aliase. Neues zuerst aus diesen Bausteinen bauen. „Fertig“-Fenster: `UI.done({ico,title,pts,text})`.
-- Schriften (selbst gehostet in `app/fonts/`, in `sw.js` gecacht): Fraunces (Überschriften), DM Sans (Text), Caveat nur für Handschrift. Keine Google-Fonts-Links.
+- Schriften (selbst gehostet in `app/fonts/`, in `sw.js` gecacht): Playfair Display (Überschriften), DM Sans (Text), Caveat nur für Handschrift. Keine Google-Fonts-Links.
 - Mobile first (iPhone-PWA), Safe Areas (`env(safe-area-inset-*)`), Tippflächen mind. 44 px, Text-Kontrast mind. 4,5:1; aktiver Zustand nie nur über Schatten.
 - Navigation: untere Leiste mit 5 Reitern (Start · Erinnerungen · Zuhause · Spiele · Wir zwei) und springendem Ball (`app/nav.js`, SVG-Pfad per Feder-Berechnung, nur `transform`/`d`). Kein Seitenmenü mehr, keine neuen Reiter – Neues in bestehende Bereiche; Seltenes unter Start → „Mehr“. Hinzufügen-Aktionen mit dem runden `.fab`.
 - Leistungsmodus (Einstellungen): flachere Schatten, kein Blur, kein Ballsprung. `prefers-reduced-motion` ebenso.

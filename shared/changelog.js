@@ -5,6 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
+    { v: 143, date: '2026-11-30',
+      features: ['Neue Farbe: Pink statt Lavendel (Hell und Dunkel)', 'Mehr Grafik, weniger Text: große Icons auf Start und Spiele'],
+      small: ['Neue Schrift für Überschriften (Playfair Display)'],
+      hotfix: [] },
     { v: 142, date: '2026-11-30',
       features: [],
       small: [],

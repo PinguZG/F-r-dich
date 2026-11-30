@@ -2235,3 +2235,8 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Bewusst nicht gemacht:** Umbenennen der Seiten-IDs (`s-…`), weil `data-go`, JS, `sw.js` und `activity.js` daran hängen und kein Nutzen gegen das Risiko steht; Zusammenlegen der Verlauf-Dateien (siehe Etappe 4).
 - **CLAUDE.md:** „Design-Regeln“ auf Hell/Dunkel, Soft-UI, neue Schriften und neue Navigation aktualisiert.
 - **Rücksetz-Weg:** `git checkout vor-redesign-2 -- <Datei>` je Datei (keine Datenbankänderung in allen fünf Etappen); Gesamtrücksetzung: `git checkout vor-redesign-2 -- app shared CLAUDE.md` und `app/fonts/`, `app/nav.js`, `app/recent.js` löschen, danach `wir-vNN` in `sw.js` über den aktuellen Wert setzen.
+
+## Pink-Update (30.11.2026, wir-v143)
+- **Neu:** Farbe Pink statt Lavendel (Hell: Rosa-Verlauf, Dunkel: Pflaumenschwarz; nur Variablen in `shared/base.css`, Zuhause-Hell mit umgefärbt). Überschriften in Playfair Display (statt Fraunces, `app/fonts/playfair-display-*.woff2`). Mehr Grafik: große Icon-Blasen auf Start/Spiele, Untertitel in Spiele-/Hub-Karten und im „Mehr“-Eintrag ausgeblendet, Start ohne Unterzeile.
+- **Datenbank:** keine Änderung. **Sicherung:** Tag `vor-pink`.
+- **Rücksetz-Weg:** `git checkout vor-pink -- app shared CLAUDE.md` und `app/fonts/playfair-display-*` löschen (Fraunces-Dateien stehen dann wieder da); `wir-vNN` danach hochzählen.

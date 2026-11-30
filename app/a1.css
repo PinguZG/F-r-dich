@@ -257,4 +257,14 @@ button.st-fact:active{box-shadow:var(--sh-in)}
 .home-more[open] .more-chev{transform:rotate(-135deg);margin-bottom:-4px}
 .more-list{display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-3)}
 .more-list .st-tile small{top:50%;transform:translateY(-50%)}
-.st-tile .icon-bubble.lg{width:48px;height:48px}
+
+/* Mehr Grafik, weniger Text (Pink-Update): große Icons in den Kacheln, Zusatztexte ausgeblendet */
+.st-tile .icon-bubble.lg{width:64px;height:64px}
+.st-tile .icon-bubble.lg svg{width:32px;height:32px;stroke-width:1.6}
+.st-tile.tile b{font-size:var(--fs-lg)}
+.st-tile.tile:not(.st-wide){align-items:center;justify-content:center;text-align:center;gap:var(--sp-3)}
+.g-card small,.hub-card small{display:none}
+.g-card .gc-ico{width:60px;height:60px}
+.g-card .gc-ico svg{width:36px;height:36px}
+.gc-emoji{font-size:32px}
+.g-recent .list-row small{display:none}
