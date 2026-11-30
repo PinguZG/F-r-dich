@@ -5,6 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
+    { v: 149, date: '2026-11-30',
+      features: [],
+      small: [],
+      hotfix: ['Aufgeräumt: gemeinsames Fertig-Fenster für Snake, Solitär und Sudoku, ungenutzte Stile entfernt.'] },
     { v: 148, date: '2026-11-30',
       features: [],
       small: [],

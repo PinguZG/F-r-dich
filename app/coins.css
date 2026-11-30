@@ -71,30 +71,15 @@ html[data-theme="gluehwein"] .lr-amt.plus,html[data-theme="mondnacht"] .lr-amt.p
 .lr-amt.minus{color:var(--ink-soft)}
 
 /* ---------- Casino-Bereich im Sheet ---------- */
-.casino-game{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:22px;cursor:pointer;text-align:left;color:var(--ink)}
-.casino-game:active{transform:scale(.97)}
-.cg-ico{width:52px;height:52px;flex-shrink:0;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;
-  background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 6px 16px rgba(var(--shadow),.3)}
-.cg-text{flex:1;display:flex;flex-direction:column;gap:2px}
-.cg-text b{font-size:17px}
-.cg-text small{font-size:13px;font-weight:600;color:var(--ink-soft)}
-.casino-game .gc-play{pointer-events:none}
+
 
 @media (max-width:360px){
   .coin-chip{padding:0 9px 0 6px;font-size:13px}
 }
 
 /* ---------- Shop ---------- */
-.pill-row{display:flex;gap:8px;justify-content:center}
-.pill-row .chip-btn.on{background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--accent-ink)}
-.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.shop-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 12px;border-radius:20px;cursor:pointer;text-align:center;
-  border:1px dashed var(--ink-faint);background:var(--glass-strong);box-shadow:0 6px 16px rgba(var(--shadow),.1);transition:transform .15s}
-.shop-item:active{transform:scale(.96)}
-.si-emoji{font-size:30px;line-height:1}
-.si-name{font-size:13.5px;line-height:1.25;min-height:34px;display:flex;align-items:center}
+
 .si-price{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:12px;background:var(--chip);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.shop-item.short{opacity:.6}
 
 /* ---------- Gutschein-Karte ---------- */
 .voucher{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 18px 14px 22px;border-radius:20px;overflow:hidden;
@@ -105,26 +90,10 @@ html[data-theme="gluehwein"] .lr-amt.plus,html[data-theme="mondnacht"] .lr-amt.p
   background:radial-gradient(circle at 0 8px,var(--bg1) 5px,transparent 5.5px) 0 0/10px 16px repeat-y}
 .voucher::after{content:'';position:absolute;right:-26px;top:-26px;width:80px;height:80px;border-radius:50%;
   background:radial-gradient(circle,var(--accent2),transparent 70%);opacity:.35}
-.vc-top{display:flex;align-items:center;gap:10px}
-.vc-emoji{font-size:30px;line-height:1}
-.vc-from{font-family:'Caveat',cursive;font-size:22px;font-weight:700;color:var(--paper-ink);opacity:.8}
-.vc-name{font-size:18px;line-height:1.2}
-.vc-desc{font-size:13.5px;font-weight:600;line-height:1.4;opacity:.85}
-.vc-note{font-family:'Caveat',cursive;font-size:20px;line-height:1.2}
-.vc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
-.vc-state{font-size:13px;font-weight:700;opacity:.75}
-.vc-state.hot{opacity:1;color:var(--accent)}
-.vc-btn.mem-btn{width:auto;min-height:40px;padding:8px 18px;font-size:15px;margin-left:auto}
 .voucher.redeemed{opacity:.92}
 .voucher.big{padding:22px 22px 18px 26px}
-.voucher.big .vc-emoji{font-size:44px}
-.voucher.big .vc-name{font-size:22px}
 #vForMe,#vFromMe{display:flex;flex-direction:column;gap:10px}
-.gift-sheet .voucher.big{margin-top:30px}
 #giftBtn:disabled{opacity:.6}
 
 /* ---------- Casino (bald) ---------- */
-.casino-soon{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 20px;border-radius:24px;text-align:center}
-.cs-ico{font-size:46px;animation:idle 3s ease-in-out infinite}
-.casino-soon b{font-size:18px}
-.casino-soon p{font-size:14px;font-weight:600;color:var(--ink-soft);line-height:1.45}
+

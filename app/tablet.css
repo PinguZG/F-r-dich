@@ -7,10 +7,7 @@
   .page > *{max-width:min(860px,100%)}
   .page.sub[data-area="games"] > *{max-width:min(760px,100%)}
   /* Start: Karten in zwei Spalten */
-  #s-home > .home-cols{display:block;max-width:1000px;columns:2 320px;column-gap:18px}
-  .home-cols > *{break-inside:avoid;margin:0 0 14px!important;width:100%}
-  .home-cols > .opt{display:flex}
-  .home-cols > #homeMeet:empty{display:none}
+  
   .photos{grid-template-columns:repeat(4,1fr)}
   .g-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   /* größere Touch-Ziele */
@@ -23,7 +20,6 @@
   @media (hover:hover){.opt:hover,.g-card:hover{transform:translateY(-1px);transition:transform .15s}}
 }
 @media (min-width:1024px) and (max-width:1180px){
-  #s-home > .home-cols{columns:3 280px;max-width:1100px}
   .photos{grid-template-columns:repeat(5,1fr)}
 }
 @media (min-width:1181px){

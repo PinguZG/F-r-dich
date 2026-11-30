@@ -1,5 +1,5 @@
 /* Mockup-Abgleich 2026-11-13: Überschriften, Stimmung, Schicken-Kacheln, Balken wie im Mockup */
-.list-head,.g-group,.hd-h{font-size:18px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+.list-head,.g-group{font-size:18px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
 .list-head{margin:22px 2px 11px}
 .g-group{margin:4px 2px 11px}
 .g-group:not(:first-child){margin-top:22px}

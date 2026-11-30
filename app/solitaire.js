@@ -520,9 +520,7 @@
     clearTimeout(chkT); solveRun++; $('solStuck').hidden = true;
     try {
       const r = await post(`/api/games/solitaire/${g.id}/finish`, { seconds: g.secs, moves: g.moves });
-      $('solDonePts').textContent = `+${r.game.points} Punkte`;
-      $('solDoneText').textContent = `${g.draw === 3 ? '3 Karten' : '1 Karte'} in ${fmtTime(r.game.seconds)} min · ${g.moves} Züge` + (r.game.hints ? ' · 💡' : '') + (r.coins ? ` · +${r.coins} Coins` : '');
-      UI.sheet('solDoneSheet');
+      UI.done({ title: 'Gelöst!', pts: `+${r.game.points} Punkte`, text: `${g.draw === 3 ? '3 Karten' : '1 Karte'} in ${fmtTime(r.game.seconds)} min · ${g.moves} Züge` + (r.game.hints ? ' · 💡' : '') + (r.coins ? ` · +${r.coins} Coins` : '') });
       UI.burst(window.innerWidth / 2, window.innerHeight / 2, 30);
       g = null; save();
       loadRank().catch(() => {});

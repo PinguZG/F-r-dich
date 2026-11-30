@@ -1,10 +1,7 @@
 /* ======================================================================
    Casino: Blackjack-Tisch (Samt in der Farbwelt, goldener Rand), Karten, Chips
    ====================================================================== */
-.casino-game .gc-play{width:44px;height:44px;font-size:18px;display:flex;align-items:center;justify-content:center}
 
-.bj-bal{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:16px;background:var(--glass-strong);
-  font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* ---------- Tisch ---------- */
 .bj-table{position:relative;display:flex;flex-direction:column;gap:14px;min-height:410px;padding:18px 14px 20px;border-radius:30px;color:#fff;
@@ -95,8 +92,6 @@
 #bjMsg{margin-top:8px}
 #bjMsg:empty{display:none}
 .bj-note{margin-top:12px;font-size:12px;font-weight:600;color:var(--ink-soft);text-align:center;line-height:1.4}
-.bj-rules{margin-top:12px}
-.bj-rules li{grid-template-columns:28px 1fr}
 
 @media (max-width:360px){
   .pcard{width:58px;height:84px;margin-left:-26px}

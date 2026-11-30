@@ -756,10 +756,8 @@
       const score = await post('/api/games/sudoku/finish', { cells: done.cells.join(''), elapsed: done.elapsed, mistakes: done.mistakes });
       sd = null;
       try { localStorage.removeItem(sdKey()); } catch (_) {}
-      $('sdDonePts').textContent = '+' + score.points + ' Punkte';
-      $('sdDoneText').textContent = `${LEVELS[score.difficulty]} in ${fmtTime(score.seconds)} min` +
-        (score.mistakes ? ` · ${score.mistakes} ${score.mistakes === 1 ? 'Fehler' : 'Fehler'}` : ' · ohne Fehler ✨');
-      UI.sheet('sdDoneSheet');
+      UI.done({ title: 'Gelöst!', pts: '+' + score.points + ' Punkte', text: `${LEVELS[score.difficulty]} in ${fmtTime(score.seconds)} min` +
+        (score.mistakes ? ` · ${score.mistakes} ${score.mistakes === 1 ? 'Fehler' : 'Fehler'}` : ' · ohne Fehler ✨') });
       UI.burst(window.innerWidth / 2, window.innerHeight / 2, 30);
       await loadSudoku();
     } catch (err) {

@@ -248,7 +248,6 @@ button{font-family:inherit;color:inherit}
   opacity:0;pointer-events:none;transition:opacity .4s;
 }
 .topbar h1{flex:1;text-align:center;font-size:18px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top-spacer{width:44px;flex-shrink:0}
 /* Kopf: links Avatar + Sync-Herz, rechts gleich breit (z. B. Coins im Spielebereich) -> Titel bleibt mittig */
 .top-left,.top-right{flex:0 0 98px;display:flex;align-items:center;gap:8px;min-width:0}
 .top-right{justify-content:flex-end}

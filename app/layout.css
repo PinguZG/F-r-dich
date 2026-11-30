@@ -15,7 +15,7 @@ html.perf *,html.perf *::before,html.perf *::after{-webkit-backdrop-filter:none!
 html.perf body::before{filter:none!important}
 
 /* Start: auf dem Handy wirkt der Spalten-Container nicht */
-.home-cols{display:contents}
+
 
 @media (min-width:768px){
   body{--side-w:92px;--nav-h:0px}
@@ -33,7 +33,6 @@ html.perf body::before{filter:none!important}
   .page.sub[data-area="games"] > *{max-width:560px}
   .g-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .photos{grid-template-columns:repeat(3,1fr)}
-  .shop-grid{grid-template-columns:repeat(3,1fr)}
   /* Einkaufsliste: links die Liste, rechts Suche + Katalog */
   #s-grocery > *{max-width:1080px}
   .gr-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -52,10 +51,7 @@ html.perf body::before{filter:none!important}
   .g-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .photos{grid-template-columns:repeat(4,1fr)}
   /* Start: Karten in Spalten (Mauerwerk) */
-  #s-home > .home-cols{display:block;max-width:1280px;columns:3 360px;column-gap:20px}
-  .home-cols > *{break-inside:avoid;margin:0 0 16px!important;width:100%}
-  .home-cols > .opt{display:flex}
-  .home-cols > #homeMeet:empty{display:none}
+  
   .gr-cols{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
 
   /* Chat angedockt rechts (💬 schaltet um, Zustand bleibt gespeichert) */

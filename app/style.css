@@ -25,29 +25,15 @@
 /* ---------- Start: Zusammen-Timer ---------- */
 .together{padding:14px 12px 12px}
 .since{font-size:14px;font-weight:700;color:var(--ink-soft)}
-.glow-ring{position:relative;width:150px;height:150px;margin:10px auto 12px;border-radius:50%;
-  background:conic-gradient(from 210deg,var(--glow2),var(--glow),var(--accent),var(--glow2));padding:5px;
-  box-shadow:0 0 36px var(--glow),0 0 80px rgba(var(--shadow),.25);animation:glow 3.2s ease-in-out infinite}
 @keyframes glow{0%,100%{box-shadow:0 0 28px var(--glow),0 0 64px rgba(var(--shadow),.2)}50%{box-shadow:0 0 46px var(--glow),0 0 100px rgba(var(--shadow),.35)}}
-.glow-core{width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 35% 30%,var(--bg1),var(--bg2) 70%);box-shadow:inset 0 4px 18px rgba(var(--shadow),.18)}
-.glow-core small{font-size:13px;font-weight:700;color:var(--ink-soft);letter-spacing:.5px}
-.glow-core b{font-size:44px;line-height:1.05;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.ticker{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.ticker div{display:flex;flex-direction:column;align-items:center;padding:5px 0;border-radius:14px;background:var(--chip)}
-.ticker b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
-.ticker small{font-size:10.5px;font-weight:700;color:var(--ink-soft)}
 .couple{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
 .couple .person{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:76px}
 .couple .person span{font-size:14px;font-weight:700}
-.couple-heart{font-size:26px;animation:beat 1.6s ease-in-out infinite}
 .couple.small{margin:0;gap:6px}
-.couple.small .couple-heart{font-size:18px}
 .love-line{margin-top:6px;font-family:'Caveat',cursive;font-size:22px;font-weight:700;color:var(--ink)}
 
 /* ---------- Start: Liebe-Glas ---------- */
 .love-glass{margin-top:12px;padding:14px 14px 12px}
-.glass-hearts{display:flex;justify-content:center;gap:18px}
 .glass-heart{position:relative;width:124px;display:flex;flex-direction:column;align-items:center}
 .glass-heart svg{width:124px;height:114px;overflow:visible;filter:drop-shadow(0 10px 18px rgba(var(--shadow),.28))}
 .glass-heart.pulse svg{animation:pop .45s ease}
@@ -93,7 +79,6 @@
   background:rgba(255,255,255,.75);transform-origin:left;animation:cool .5s linear forwards}
 .love-send.cooling{filter:saturate(.75) brightness(.97)}
 @keyframes cool{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.mini-actions{display:flex;justify-content:center;gap:18px;margin-top:12px}
 .mini{display:flex;flex-direction:column;align-items:center;gap:5px;border:none;background:none;cursor:pointer;font-size:12px;font-weight:700;color:var(--ink-soft)}
 .mini span{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;
   background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:0 6px 16px rgba(var(--shadow),.16);transition:transform .15s}
@@ -197,11 +182,7 @@
 .heart-btn.on{filter:none;opacity:1;transform:scale(1.08)}
 
 /* ---------- Treffen ---------- */
-.meet-list{display:flex;flex-direction:column;gap:10px}
-.meet-list .date em{color:var(--ink)}
-.meet-list .acts{display:flex;gap:6px}
 
-.ow-intro{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--ink-soft)}
 .ow-list{display:flex;flex-direction:column;gap:10px}
 .ow-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle;animation:beat 1.6s ease-in-out infinite}
 .ow-letter-card .ico{font-size:30px}
@@ -275,7 +256,6 @@
 .fold summary::before{content:'▸ ';color:var(--ink-soft)}
 .fold[open] summary::before{content:'▾ '}
 .fold .prefs{margin:8px 0 10px}
-.fold .pref-row{margin-bottom:10px;cursor:pointer}
 .prefs .date{cursor:pointer}
 .move-list{display:flex;flex-direction:column;gap:8px}
 .move-list .opt.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
@@ -293,11 +273,7 @@
 .letter-row{justify-content:space-between}
 
 /* ---------- Spiele-App-Kachel (Start) ---------- */
-.spiele-link{margin-top:14px;text-decoration:none;color:inherit}
-.spiele-link > span:nth-child(2){flex:1;min-width:0}
-.spiele-link .chev{font-size:26px;color:var(--ink-faint);font-weight:700}
-.spiele-link.hot{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 8px 20px rgba(var(--shadow),.25)}
-.spiele-link.hot small{color:var(--ink)}
+
 
 /* ---------- Weniger Bewegung ---------- */
 @media (prefers-reduced-motion: reduce){.h-wave{animation:none!important}}
@@ -366,7 +342,7 @@
 /* ======================================================================
    Einkaufsliste (grocery.js): bunte Kacheln je Kategorie
    ====================================================================== */
-.gr-home{margin-top:14px}
+
 .gr-count{margin-left:auto;font-size:13px;font-weight:800;color:var(--ink-soft)}
 .gr-lists{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .gr-lists::-webkit-scrollbar{display:none}
@@ -395,15 +371,7 @@
 /* ======================================================================
    Stimmung + Support (care.js)
    ====================================================================== */
-.care-card{margin-top:12px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:10px}
-.care-head{font-size:15px;color:var(--ink-soft)}
-.care-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mood-chip{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border-radius:18px;border:1px solid var(--glass-border);background:var(--glass-strong);cursor:pointer;font:inherit;color:var(--ink);text-align:left}
-.mood-dot{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--mc);box-shadow:0 0 14px var(--mc)}
-.mood-txt{min-width:0;display:flex;flex-direction:column}
-.mood-txt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mood-txt small{font-size:11.5px;font-weight:600;color:var(--ink-soft)}
-.care-help{width:100%}
+
 #supportBox{display:flex;flex-direction:column;gap:8px}
 #supportBox:empty{display:none}
 .sup-card{position:relative;padding:12px 40px 12px 14px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--glass-border);display:flex;flex-direction:column;gap:6px}
@@ -424,7 +392,6 @@
 .dial-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
 .dial-center span{font-size:56px;line-height:1}
 .dial-center b{font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
-.dial-hint{text-align:center}
 .mood-chart{width:100%;height:90px;background:var(--glass);border-radius:14px}
 .mc-line{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .mc-mid{stroke:var(--ink-faint);stroke-dasharray:4 4;stroke-width:1}

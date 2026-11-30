@@ -2264,3 +2264,11 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Neu:** Kachel `#lnnTile`, Screen `#s-lernennew`, `app/lernen-new.js/.css` samt Einträgen in `index.html`/`sw.js` entfernt, dazu die nur dafür geladenen Schriften (Pixelify Sans, Press Start 2P, Silkscreen) aus dem Google-Fonts-Link. Bleibt: `pixel.js`, `katzen.js`, alter Lernbereich inkl. Ethik. Keine Verweise (data-go, JS, sw.js) mehr auf Lernen NEW.
 - **Datenbank:** keine Änderung; Collections `lnew_faecher`/`lnew_items` bleiben mit Daten. **Sicherung:** Tag `vor-aufraeumen`; DB-Backup auf dem VPS nicht möglich (kein SSH aus der Cloud-Session), da keine DB-Änderung nicht nötig.
 - **Rücksetz-Weg:** `git checkout vor-aufraeumen -- app/index.html app/sw.js app/lernen-new.js app/lernen-new.css shared/changelog.js`
+
+## Aufräumen Etappe 2: Aufräumen ohne Optikänderung (30.11.2026, wir-v149)
+- **Fertig-Fenster:** `snDoneSheet`/`solDoneSheet`/`sdDoneSheet` → ein `#doneSheet`, Aufruf `UI.done({ico,title,pts,text})` (`shared/ui.js`), gleiche Klassen (`sd-done …`), also gleiches Aussehen.
+- **Doppelte IDs:** per Skript über alle statischen IDs in `app/index.html` geprüft: keine doppelten (die Lernen-NEW-IDs sind mit Etappe 1 weg).
+- **Ungenutzte CSS-Regeln:** 129 Selektoren entfernt, deren Klassennamen nirgends im Repo vorkommen (Kasino-/Shop-/Gutschein-Altlasten, alte Karteikarten-Regeln, `home-cols`, `top-spacer` u. a.; `app/*.css` ohne Zuhause, `flow.css`/`fx.css` bewusst unberührt). Keine Optikänderung (Start, Spiele, Einkauf, Einstellungen, Lernen in der Vorschau verglichen).
+- **Nicht gemacht (bewusst):** `zuhause-verlauf.js` und `zuhause-claude-verlauf.js` nicht zusammengelegt (zweite Datei ist aus dem Cockpit-Mod generiert, „nicht von Hand bearbeiten“, andere Quelle/Zweck). Button-Klassen (`mem-btn`, `pack-btn` …) nicht zusammengeführt (Aussehen unterscheidet sich je Farbwelt/Ort). Seiten-IDs nicht umbenannt (zu viele Verweise, kein Nutzen). Hartcodierte Farben/Inline-Styles nicht ersetzt, weil das Ergebnis nicht in allen Farbwelten identisch wäre.
+- **Datenbank:** keine Änderung. **Sicherung:** Tag `vor-aufraeumen`.
+- **Rücksetz-Weg:** `git checkout vor-aufraeumen -- app shared` (danach `wir-vNN` hochzählen).

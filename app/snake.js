@@ -96,10 +96,8 @@
     showOverlay(`Game over – ${scoreOf(res.hearts)} Punkte`, 'Nochmal 🐍');
     try {
       const r = await post(`/api/games/snake/${res.id}/finish`, { hearts: res.hearts, seconds: res.seconds });
-      $('snDoneTitle').textContent = r.record ? 'Neuer Rekord! 🏆' : 'Game over';
-      $('snDonePts').textContent = `${r.game.score} Punkte`;
-      $('snDoneText').textContent = `${res.hearts} 💗 · Level ${r.game.level} · ${fmt(r.game.seconds)} min` + (r.coins ? ` · +${r.coins} Coins` : '');
-      UI.sheet('snDoneSheet');
+      UI.done({ ico: '🐍', title: r.record ? 'Neuer Rekord! 🏆' : 'Game over', pts: `${r.game.score} Punkte`,
+        text: `${res.hearts} 💗 · Level ${r.game.level} · ${fmt(r.game.seconds)} min` + (r.coins ? ` · +${r.coins} Coins` : '') });
       if (r.record) UI.burst(window.innerWidth / 2, window.innerHeight / 2, 30);
       loadRank().catch(() => {});
     } catch (err) { $('snMsg').textContent = 'Ergebnis speichern ging nicht: ' + UI.errText(err); }
