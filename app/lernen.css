@@ -391,3 +391,23 @@ body.kv-open{overflow:hidden}
 /* Ethik: Quellenangabe (PDF-Kürzel + Seite) unter Abschnitten und auf der Kartenrückseite */
 .et-q{display:block;margin-top:8px;font-size:11px;font-weight:600;color:var(--ink-soft);opacity:.85}
 .kk-ans+.et-q{margin-top:12px}
+
+/* ======================================================================
+   Soft-UI (Redesign Etappe 4, Lernen): Chips/Knöpfe erhaben, Eingaben und Segmente eingelassen, Karten mit Doppelschatten
+   ====================================================================== */
+.ln-nav button,.ln-go,.en-stands button,.en-chips button,.pq-chip,.po-go button,.en-set button,.kk-gear,.kv-b{
+  border:none;background:var(--surface);color:var(--ink-soft);box-shadow:var(--sh-out-sm);min-height:var(--tap)}
+.ln-nav button{min-height:40px}
+.ln-go{color:var(--accent)}
+.ln-nav button.on,.en-chips button.on,.pq-chip.on,.en-stands button.on,.en-set button.on,.po-go button.on{background:var(--accent-grad);color:var(--accent-ink);box-shadow:var(--sh-out-sm),var(--accent-glow)}
+.ln-btn{border-radius:var(--r-pill);box-shadow:var(--sh-out-sm),var(--accent-glow);min-height:var(--tap)}
+.ln-btn.soft,.ln-btn.no{background:var(--surface);color:var(--ink);border:none;box-shadow:var(--sh-out-sm)}
+.ln-btn.no{box-shadow:var(--sh-out-sm),inset 0 0 0 2px var(--warn)}
+.ln-input{border:none;background:var(--input-bg);box-shadow:var(--sh-in);border-radius:var(--r-sm)}
+.ln-seg{background:var(--input-bg);box-shadow:var(--sh-in);border-radius:var(--r-pill)}
+.ln-seg button.on{background:var(--surface);box-shadow:var(--sh-out-sm);color:var(--ink)}
+.ln-who,.en-hero,.po-day,.po-th{background:var(--surface);border:none;border-radius:var(--r-md);box-shadow:var(--sh-out)}
+.en-row,.pq-row{background:var(--surface);border:none;border-radius:var(--r-sm);box-shadow:var(--sh-out-sm)}
+.ln-av{box-shadow:var(--sh-out-sm),var(--accent-glow)}
+.ln-card{border-radius:var(--r-md)}
+html.perf .en-hero,html.perf .kk-empty{-webkit-backdrop-filter:none;backdrop-filter:none}
