@@ -19,10 +19,6 @@
 /* Herz: Linie und Glow wie im Mockup */
 .glass-heart.big svg{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--accent3,var(--accent)) 60%,transparent))}
 
-/* Kopfleiste wie im Mockup: Titel links, Coins/Chat und Avatar rechts */
-.topbar h1{order:1;flex:1 1 auto;min-width:0;text-align:left;font-size:22px;font-weight:600;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.top-right{order:2;flex:0 0 auto;min-width:0;margin-left:auto}
-.top-left{order:3;flex:0 0 auto;min-width:0}
 
 /* Spiele-Karten wie im Mockup (Handy): zwei Spalten, Icon oben links, Titel unten, Glow-Ecke */
 @media (max-width:767px){

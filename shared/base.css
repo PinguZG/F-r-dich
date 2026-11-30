@@ -99,7 +99,7 @@ body{
   background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);
   overflow:hidden;user-select:none;-webkit-user-select:none;
   --top-h:calc(58px + env(safe-area-inset-top));
-  --nav-h:calc(70px + env(safe-area-inset-bottom));
+  --nav-h:calc(var(--nav-bar-h) + env(safe-area-inset-bottom));
 }
 button{font-family:inherit;color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
@@ -146,27 +146,7 @@ button{font-family:inherit;color:inherit}
 @media (max-width:360px){.topbar{gap:8px;padding-left:12px;padding-right:12px}.topbar h1{font-size:16px}}
 body.in-app .topbar{opacity:1;pointer-events:auto}
 
-/* ---------- Unten: Navigation ---------- */
-.tabbar{
-  position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:30;
-  max-width:460px;margin:0 auto;height:66px;padding:0 6px;border-radius:33px;
-  display:flex;align-items:center;justify-content:space-around;
-  background:var(--glass-strong);
-  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
-  border:1px solid var(--glass-border);box-shadow:0 12px 34px rgba(var(--shadow),.22);
-  transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.9,.3,1.1);
-}
-body.in-app .tabbar{transform:none}
-.tab-btn{flex:1;min-width:0;height:62px;border:none;background:none;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink-soft)}
-.tab-ico{position:relative;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:20px;transition:transform .25s,background .25s,box-shadow .25s}
-.tab-lbl{font-size:10.5px;font-weight:700;letter-spacing:.1px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.tab-btn.on{color:var(--ink)}
-.tab-btn.on .tab-ico{background:linear-gradient(135deg,var(--accent2),var(--accent));transform:translateY(-3px) scale(1.06);
-  box-shadow:0 6px 16px rgba(var(--shadow),.35)}
-.tab-btn:active .tab-ico{transform:scale(.9)}
-.nav-dot{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff3b6b;border:2px solid var(--glass-strong)}
+/* ---------- Unten: Navigation (Baustein .tabbar, siehe Dateiende) ---------- */
 
 /* ---------- Avatare ---------- */
 .avatar{flex-shrink:0;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;
@@ -338,13 +318,11 @@ textarea.mem-input{resize:none;line-height:1.45}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .bg-hearts{display:none}
 }
-@media (max-width:360px){.tab-lbl{font-size:9.5px}}
 
 .sheet-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:none;background:var(--chip);color:inherit;font-size:16px;cursor:pointer;opacity:.85}
 .set-card .mem-status:empty{display:none}
 
 /* ---------- Feinschliff 26.10.2026: schmale Handys, Tastatur ---------- */
-@media (max-width:400px){.tab-lbl{font-size:9.8px;letter-spacing:-.2px}}
 /* Bottom-Sheets über der Bildschirmtastatur halten (--kb setzt ui.js aus visualViewport) */
 .sheet{bottom:var(--kb,0px);max-height:calc(88vh - var(--kb,0px))}
 
@@ -438,7 +416,7 @@ button.list-row:active,.opt:active{box-shadow:var(--sh-in);transform:none}
 .done-ico{font-size:52px;animation:beat 1.6s ease-in-out infinite}
 .done-pts{font-family:var(--font-head);font-size:34px;font-weight:700;color:var(--accent)}
 .done-sheet .mem-note{text-align:center}
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--nav-bar-h) + env(safe-area-inset-bottom) + 16px);z-index:29;
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--nav-h) + 40px);z-index:29;
   width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
   background:var(--accent-grad);color:var(--accent-ink);font-size:32px;line-height:1;font-weight:300;
   box-shadow:var(--sh-out),var(--accent-glow);transition:transform .15s}
@@ -451,3 +429,44 @@ button.list-row:active,.opt:active{box-shadow:var(--sh-in);transform:none}
 .hc-av{border-color:var(--surface)}
 .update-bar{background:var(--accent-grad);box-shadow:var(--sh-out),var(--accent-glow)}
 html.perf *,html.perf *::before,html.perf *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ---------- Untere Navigation (nav.js): Leiste als SVG-Pfad mit Mulde, Ball trägt das Icon ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0 auto;max-width:640px;height:var(--nav-h);
+  transform:translateY(140%);transition:transform .5s var(--ease-soft);pointer-events:none}
+body.in-app .tabbar{transform:none}
+.tab-shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 -4px 10px var(--sh-dark)) drop-shadow(0 -2px 3px var(--sh-light))}
+html.perf .tab-shape{filter:none}
+.tab-shape path{fill:var(--tab-bg)}
+.tab-row{position:relative;display:flex;height:var(--nav-bar-h);padding:0 8px;pointer-events:auto}
+.tab-btn{flex:1;min-width:var(--tap);height:100%;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;
+  padding:10px 0 0;gap:2px;color:var(--ink-soft);font-family:inherit}
+.tab-ico{position:relative;width:44px;height:30px;display:flex;align-items:center;justify-content:center}
+.tab-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .22s,transform .3s var(--ease-soft)}
+.tab-lbl{font-size:11px;font-weight:600;letter-spacing:.1px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.tab-btn.on{color:var(--accent)}
+.tab-btn.on .tab-lbl{font-weight:700}
+.tab-btn.on .tab-ico svg{opacity:0;transform:scale(.6)}
+.tab-btn:active .tab-ico svg{transform:scale(.88)}
+.tab-btn:focus-visible{outline:3px solid var(--accent2);outline-offset:-3px;border-radius:var(--r-md)}
+.nav-dot{position:absolute;top:0;right:6px;width:10px;height:10px;border-radius:50%;background:var(--rose);border:2px solid var(--tab-bg)}
+.tab-ball{position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;pointer-events:none;will-change:transform,opacity;
+  background:var(--accent-grad);color:var(--accent-ink);box-shadow:var(--accent-glow),inset 0 2px 3px rgba(255,255,255,.35);
+  transform:translate3d(-80px,-29px,0);opacity:0}
+.tb-ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.55) rotate(-25deg);
+  transition:opacity .16s,transform .32s var(--ease-soft)}
+.tb-ic.on{opacity:1;transform:none}
+.tb-ic svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar.simple .tab-ball{transition:transform .18s ease,opacity .15s}
+html.perf .tab-ball{box-shadow:0 2px 6px rgba(139,123,216,.4)}
+@media (prefers-reduced-motion:reduce){.tb-ic,.tab-ico svg{transition-duration:.001ms}}
+
+/* Kopf (Baustein .header = .topbar): Avatar links (Einstellungen), Titel mittig, rechts Chat-Symbol / Coins */
+.topbar h1{flex:1;text-align:center}
+.chat-top{position:relative;flex-shrink:0;width:var(--tap);height:var(--tap);border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;
+  background:var(--surface);color:var(--accent);box-shadow:var(--sh-out-sm);cursor:pointer}
+.chat-top:active{box-shadow:var(--sh-in)}
+.chat-top .ico-line{width:22px;height:22px}
+.chat-badge{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--accent-grad);color:var(--accent-ink);
+  font-style:normal;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg1)}
+.back-btn{font-size:22px;line-height:1}

@@ -434,11 +434,6 @@
    Chat (chat.js)
    ====================================================================== */
 .top-right{flex:0 0 auto;min-width:98px}
-.chat-top{position:relative;flex-shrink:0;width:42px;height:42px;border-radius:50%;border:none;background:var(--glass-strong);font-size:20px;cursor:pointer;
-  box-shadow:0 4px 14px rgba(var(--shadow),.2),0 0 0 3px var(--glass-border)}
-.chat-top:active{transform:scale(.92)}
-.chat-badge{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#ff3b6b;color:#fff;font-style:normal;font-size:11px;font-weight:800;
-  display:flex;align-items:center;justify-content:center;border:2px solid var(--bg1)}
 body.chat-open .tabbar{transform:translateY(140%)}
 .chat-page.page{overflow:hidden;display:flex;flex-direction:column;padding-bottom:calc(10px + env(safe-area-inset-bottom) + var(--kb,0px))}
 .chat-page .g-head{margin-bottom:6px}

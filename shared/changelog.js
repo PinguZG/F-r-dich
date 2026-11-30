@@ -5,6 +5,10 @@
 //   hotfix   = Fehlerbehebungen und Kleinkram
 (() => {
   const ENTRIES = [
+    { v: 140, date: '2026-11-30',
+      features: ['Neue untere Leiste mit springendem Ball (ersetzt das Seitenmenü)', 'Neue Startseite: Täglich-Kacheln und einklappbares „Mehr“'],
+      small: [],
+      hotfix: [] },
     { v: 139, date: '2026-11-30',
       features: ['Neues Aussehen: weicher Lavendel-Stil in Hell und Dunkel (Einstellungen → Darstellung, Standard: Automatisch)'],
       small: ['Neue Schriften, ein gemeinsames Fertig-Fenster für Snake, Solitär und Sudoku'],

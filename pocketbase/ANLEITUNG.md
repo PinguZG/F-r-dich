@@ -2213,3 +2213,10 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Spielfarben:** Brettfarben bleiben (`games.css`: Hell = bisher Rosé, Dunkel = bisher Mondnacht). Alte Farbwelt-Regeln entfernt. `.a1-fab` → `.fab`.
 - **Datenbank:** keine Änderung. **Sicherung:** Tag `vor-redesign-2`.
 - **Rücksetz-Weg:** `git checkout vor-redesign-2 -- app shared` (danach `app/fonts/` löschen, sw.js-Version höher als aktuell setzen).
+
+## Redesign Etappe 3: Navigation, Kopf, Start (30.11.2026, wir-v140)
+- **Neu:** Seitenmenü (`drawer.js/.css`, Pfeil `#navHandle`) entfernt. Untere Leiste (`nav.tabbar`) randbündig, obere Ecken rund, Fläche `--tab-bg`, Safe-Area unten. Ball mit Akzent-Verlauf trägt das Icon des aktiven Reiters; die Leistenform ist ein SVG-Pfad mit Mulde, der in `app/nav.js` per Feder-Berechnung (requestAnimationFrame) aktualisiert wird (Ball nur `transform`). Sprung im Bogen mit Strecken/Stauchen/Nachfedern, Mulde folgt verzögert; schnelles Antippen lenkt um. Bei `prefers-reduced-motion` und Leistungsmodus (`html.perf`): kein Sprung, nur schneller Wechsel. Stile: Dateiende `shared/base.css` (`.tabbar`, `.tab-ball`, `.tab-shape`).
+- **Kopf:** Avatar links (Einstellungen), Titel mittig, Chat-Symbol (+ Coins) rechts, alles im Soft-Stil. `+`-Knopf heißt jetzt `.fab` (schwebt rechts über der Leiste).
+- **Start:** Gruß „Mach den Tag schön.“, Stimmung, Liebe-Herz, Countdown (Tage zusammen / Wiedersehen), Abschnitt „Täglich“ (große Kacheln Lernen, Chat, Dates, Einkauf), darunter einklappbares „Mehr“ (`<details id="homeMore">`: Öffne wenn, Support, Shop, Anruf, Zeichnen, Einstellungen, Konsole). Alle Funktions-IDs/`data-*` unverändert. Was früher nur im Seitenmenü stand (die fünf Reiter) sitzt jetzt in der unteren Leiste.
+- **Datenbank:** keine Änderung. **Sicherung:** Tag `vor-redesign-2`.
+- **Rücksetz-Weg:** `git checkout vor-redesign-2 -- app/index.html app/sw.js app/a1.css app/layout.css app/flow.css app/tablet.css app/match.css app/style.css app/drawer.js app/drawer.css shared/base.css shared/changelog.js` und `app/nav.js` löschen (sw.js-Version danach höher als aktuell setzen).
