@@ -2294,3 +2294,7 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Startseite:** Antippen von Idas Stimmung öffnete schon das Fenster „Deine Stimmung“ (eigener Wert + Stimmungstier), aber dessen Styles waren bei „Lernen NEW entfernt“ mitgelöscht worden → in `app/a1.css` neu (Farben über Variablen).
 - **Datenbank:** neue Migration `1796200000_wir_online_watch.js` (additiv). **Sicherung:** Tag `vor-stimmung-online`; DB-Backup auf dem VPS nicht möglich (kein SSH aus der Cloud-Session). Die Migration legt nur eine neue Collection an.
 - **Rücksetz-Weg:** `git checkout vor-stimmung-online -- app shared push pocketbase/pb_hooks pocketbase/ANLEITUNG.md` (Collection `online_watch` kann bleiben); `wir-vNN` danach hochzählen.
+
+## „Was ist neu?“ komplett entfernt (02.12.2026, wir-v153)
+- **Weg:** `shared/changelog.js` (Fenster nach Updates + Knopf „Was ist neu?“ in den Einstellungen), Skript-Eintrag in `app/index.html` und `app/sw.js`. Der Update-Hinweis (`shared/update.js`, Versionsanzeige) bleibt. `/b on` gilt weiterhin nur für die Person, die es selbst eingibt.
+- **Datenbank:** keine Änderung. **Rücksetz-Weg:** `git checkout vor-stimmung-online -- shared/changelog.js app/index.html app/sw.js` (danach `wir-vNN` hochzählen).
