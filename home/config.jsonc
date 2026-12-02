@@ -49,6 +49,8 @@
     "remote": "remote.fernseher",
     "cast": "media_player.mitv_mssp3",
     "an_skript": "script.wir_tv_an",
+    // "status" = binary_sensor, der den echten Ein/Aus-Zustand meldet ("on" = an, "off" = aus); hat Vorrang vor media_player/ADB
+    "status": "binary_sensor.fernseher_status",
     "adb": "auto",
     "wol": "auto",
     "max_lautstaerke": 100,

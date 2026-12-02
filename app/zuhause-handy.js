@@ -199,7 +199,7 @@
     const v = Z.tvView();
     if (!v) { put($('s-tv'), ph('Fernseher', 'nicht eingerichtet') + '<div class="card empty">Kein Fernseher in der Konfiguration.</div>'); return; }
     const A = v.app, src = Z.srcList(), more = Z.moreApps(), adb = !!v.tv.titel, hv = Z.hell(), pct = v.vol / v.max * 100;
-    const offTxt = v.starting ? 'Fernseher wird gestartet … (bis zu 45 Sek.)' : v.bildAus ? 'Bild aus · Ton läuft – tippen für Bild an' : v.fail ? 'Hat nicht geklappt – nochmal tippen' : 'Fernseher ist aus – tippen zum Einschalten';
+    const offTxt = v.starting ? 'Fernseher wird gestartet … (bis zu 60 Sek.)' : v.bildAus ? 'Bild aus · Ton läuft – tippen für Bild an' : v.fail ? 'Hat nicht geklappt – nochmal tippen' : 'Fernseher ist aus – tippen zum Einschalten';
     put($('s-tv'), ph(esc(v.tv.name), esc(v.on ? 'An · ' + A.name : v.starting ? 'Startet …' : v.bildAus ? 'Bild aus · Ton an' : 'Aus'), false, `<button class="tgl vio${v.on ? ' on' : ''}" data-act="tvpow" aria-label="Fernseher"></button>`)
       + `<div class="card np${v.on ? '' : ' off'}"><div class="npart" style="--ac:${A.farbe}">${Z.appMark(A)}</div><div class="npb"><small>${esc(A.name)}</small><b>${esc(v.titel || (v.on ? A.name : 'Nichts läuft'))}</b><small class="npsub">${esc([v.zeile, v.prog.txt, v.on ? v.stat : ''].filter(Boolean).join(' · '))}</small><div class="pbar"${v.prog.dur ? '' : ' style="visibility:hidden"'}><i style="width:${(v.prog.f * 100).toFixed(1)}%"></i></div>
         <div class="npc"><button data-act="prev" aria-label="Zurück">${ico('prev')}</button><button class="pbig" data-act="play" aria-label="Wiedergabe">${ico(v.playing ? 'pause' : 'play')}</button><button data-act="next" aria-label="Weiter">${ico('next')}</button></div></div>

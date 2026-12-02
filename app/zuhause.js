@@ -170,7 +170,7 @@
     const ai = tv.apps.findIndex(x => x.name === appName);
     const app = tv.apps[ai] || { name: appName || tv.name, farbe: '#7b5cff', test: '' };
     const m = S.meta || {}, since = t => (t ? Date.now() - Date.parse(t) : Infinity);
-    const starting = !on && (since(m.tv_wake) < 35000 || (tv.an_skript && ent(tv.an_skript)?.state === 'on') || Date.now() - tvStart < 6000);
+    const starting = !on && (since(m.tv_wake) < 60000 || (tv.an_skript && ent(tv.an_skript)?.state === 'on') || Date.now() - tvStart < 60000);
     const fail = !on && !starting && (since(m.tv_fail) < 180000 || tvHint);
     if (on) { tvHint = false; tvStart = 0; }
     // Titel/Position per ADB: nur, wenn es zur laufenden App passt
@@ -201,7 +201,7 @@
   function tvStarting() {
     tvStart = Date.now(); tvHint = false;
     clearTimeout(tvHintT);
-    tvHintT = setTimeout(() => { if (active && !tvView()?.on && !tvView()?.starting) { tvHint = true; render(); } }, 40000);
+    tvHintT = setTimeout(() => { if (active && !tvView()?.on && !tvView()?.starting) { tvHint = true; render(); } }, 60500);
   }
   function tvPower(on) {
     const v = tvView(); if (!v) return;
@@ -210,8 +210,8 @@
     if (on) tvStarting(); else optimistic(v.tv.entity_id, { on: false });
     render();
     toast(on ? `${v.tv.name} wird gestartet …` : `${v.tv.name} aus`);
-    call({ entity_id: v.tv.entity_id, service: on ? 'media_player.turn_on' : 'media_player.turn_off' }, on).then(ok => { if (on && !ok) { tvStart = 0; tvHint = true; render(); } });
-    if (on) setTimeout(render, 6500);
+    call({ entity_id: v.tv.entity_id, service: on ? 'media_player.turn_on' : 'media_player.turn_off' }, on);
+    if (on) setTimeout(render, 60500);
   }
   let volSent = 0, volTimer = 0;
   function tvVol(n, final) {

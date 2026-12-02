@@ -161,6 +161,7 @@ function onState(s) {
     }
     return;
   }
+  if (s.entity_id === C.cfg.fernseher?.status) tvEcht();
   tvWatchState(s.entity_id, was);
   // Sonnenaufgang startet (Lichtwecker oder Test) -> ggf. Fernseher zur Weckzeit
   if (C.cfg.wecker?.test && s.entity_id === C.cfg.wecker.test && s.state === 'on' && was && was.state !== 'on') weckerTv().catch(err => log('Wecker-Fernseher:', err.message));
@@ -388,21 +389,24 @@ async function weckerSync() {
 // und ADB-Wakeup (KEYCODE_WAKEUP) holt ihn zurück; die Power-Taste schickt den Xiaomi in den Tiefschlaf (nur Fernbedienung).
 // ----------------------------------------------------------------------
 const TV_OFF = ['off', 'standby', 'unavailable', 'unknown'];
-const WAKE_MS = 45000, WAKE_STEP = 2000;
+const WAKE_MS = 60000, WAKE_STEP = 2000;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const intern = { adb: '', wol: '' };      // gefundene interne Entitäten (nie an die App)
 // Ist der Fernseher WIRKLICH an? media_player.fernseher (Android TV Remote) hat assumed_state: nach turn_on steht er sofort
 // auf "an", auch wenn der Fernseher gar nicht aufwacht. Gibt es die ADB-Entität, zählt deshalb nur sie (Bildschirm an =
 // nicht off/unavailable/unknown; "standby" ist dort der Bildschirmschoner, also an).
+const statusDa = () => { const id = C.cfg.fernseher?.status, s = id && states.get(id); return !!s && !s.missing && ['on', 'off'].includes(s.state); };
 const tvIsOn = () => {
   const tv = C.cfg.fernseher;
   if (!tv) return false;
+  // Status-Sensor (binary_sensor.fernseher_status): "on" = an, sonst aus – hat Vorrang
+  if (statusDa()) return states.get(tv.status).state === 'on';
   if (intern.adb && states.get(intern.adb)) return !['off', 'unavailable', 'unknown'].includes(states.get(intern.adb).state);
   return !!states.get(tv.entity_id) && !TV_OFF.includes(states.get(tv.entity_id).state);
 };
 // für die App: echter Zustand in _meta.tv_an (true/false), null = unbekannt (dann gilt media_player.fernseher)
 function tvEcht() {
-  const v = intern.adb && states.get(intern.adb) ? tvIsOn() : null;
+  const v = statusDa() || (intern.adb && states.get(intern.adb)) ? tvIsOn() : null;
   if (v !== meta.tv_an) setMeta({ tv_an: v });
 }
 const skriptDa = () => { const id = C.cfg.fernseher?.an_skript; return !!id && !!states.get(id) && !states.get(id).missing; };
@@ -491,7 +495,7 @@ function tvWatchState(id, was) {
     log(tvIsOn() ? `Fernseher an (HA-Skript, ${(ms / 1000).toFixed(1)} s)` : 'Fernseher: HA-Skript ohne Erfolg beendet');
     setMeta({ tv_wake: '', tv_fail: tvIsOn() ? '' : new Date().toISOString() });
   }
-  if ((id === tv.entity_id || id === intern.adb) && tvIsOn() && meta.tv_fail) setMeta({ tv_fail: '' });
+  if ((id === tv.entity_id || id === intern.adb || id === tv.status) && tvIsOn() && meta.tv_fail) setMeta({ tv_fail: '' });
 }
 
 // ----------------------------------------------------------------------

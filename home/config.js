@@ -93,6 +93,7 @@ function load(file) {
         apps: list(f.apps).slice(0, 16).map(a => ({ name: str(a.name, 30), farbe: color(a.farbe, '#7b5cff'), start: str(a.start, 200), paket: str(a.paket, 120), test: str(a.test, 60) })).filter(a => a.name),
         quellen: list(f.quellen).slice(0, 8).map(q => ({ name: str(q.name, 20), source: str(q.source || q.name, 40), icon: str(q.icon, 10) || 'tv' })).filter(q => q.name),
         an_skript: f.an_skript ? entity(f.an_skript, ['script'], 'fernseher.an_skript', name, 'tvan') : '',
+        status: f.status ? entity(f.status, ['binary_sensor'], 'fernseher.status', name, 'tvstatus') : '',
         // nur für wir-home (nie in der Freigabeliste / an die App): "auto" = in HA suchen, sonst entity_id
         intern: {
           adb: internId(f.adb, 'media_player', 'fernseher.adb'),

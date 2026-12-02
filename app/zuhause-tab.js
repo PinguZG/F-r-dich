@@ -303,7 +303,7 @@
     progress(v);
     txt($('npPlay'), v.playing ? '❚❚' : '▶');
     const off = $('npOff');
-    txt(off, v.starting ? 'Fernseher wird gestartet … (bis zu 45 Sek.)' : v.bildAus ? 'Bild aus · Ton läuft – tippen für Bild an' : v.fail ? 'Hat diesmal nicht geklappt – nochmal tippen' : 'Fernseher ist aus – Tippen zum Einschalten');
+    txt(off, v.starting ? 'Fernseher wird gestartet … (bis zu 60 Sek.)' : v.bildAus ? 'Bild aus · Ton läuft – tippen für Bild an' : v.fail ? 'Hat diesmal nicht geklappt – nochmal tippen' : 'Fernseher ist aus – Tippen zum Einschalten');
     put($('apps'), v.tv.apps.map(a => `<button class="app ${v.on && A.name === a.name ? 'on' : ''}" style="--ac:${a.farbe}" data-app="${esc(a.name)}"><i style="background:${a.farbe}">${Z.appMark(a)}</i>${esc(a.name)}</button>`).join(''));
     const more = Z.moreApps();
     $('moreBox').hidden = !more.length;
