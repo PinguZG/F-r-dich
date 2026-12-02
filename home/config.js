@@ -149,7 +149,7 @@ function load(file) {
       const f = s.fernseher, num = v => (v === undefined || v === null || v === '' ? null : Math.max(0, Math.min(100, Math.round(Number(v)) || 0)));
       const app = str(f.app, 30);
       if (app && !fernseher.apps.some(a => a.name === app)) errors.push(`szenen[${i}].fernseher.app: "${app}" steht nicht unter fernseher.apps`);
-      tvs = { an: f.an !== false, app: fernseher.apps.some(a => a.name === app) ? app : '', lautstaerke: num(f.lautstaerke), helligkeit: num(f.helligkeit) };
+      tvs = { an: f.an !== false, app: fernseher.apps.some(a => a.name === app) ? app : '', lautstaerke: num(f.lautstaerke), helligkeit: num(f.helligkeit), nur_wenn_aus: f.nur_wenn_aus === true };
     }
     return { key: 'sz' + i, name, icon: str(s.icon, 20) || 'stars', farbe: color(s.farbe, '#7b5cff'), entity_id: id, aktionen, fernseher: tvs };
   }).filter(s => s.entity_id || s.aktionen.length);

@@ -72,7 +72,7 @@
   "szenen": [
     { "name": "Gemütlich",  "icon": "flame", "farbe": "#ff8a3c", "entity_id": "script.wir_gemuetlich" },
     // "fernseher": wir-home schaltet dazu den Fernseher ein, öffnet die App, setzt Lautstärke und Bildhelligkeit (0–100, 50 = normal)
-    { "name": "Filmabend",  "icon": "film",  "farbe": "#7b5cff", "entity_id": "script.wir_filmabend", "fernseher": { "app": "Netflix", "lautstaerke": 35, "helligkeit": 50 } },
+    { "name": "Filmabend",  "icon": "film",  "farbe": "#7b5cff", "entity_id": "script.wir_filmabend", "fernseher": { "app": "Netflix", "lautstaerke": 35, "helligkeit": 50, "nur_wenn_aus": true } },
     // Gaming: alle Lampen, Bett-Streifen mit Farbverlauf Cyan–Blau–Lila–Magenta–Pink (HA-Skript script.gaming)
     { "name": "Gaming",     "icon": "bolt",  "farbe": "#b04dff", "entity_id": "script.gaming" },
     // Kaminfeuer/Kerze: eingebaute Hue-Effekte auf dem Bett-Streifen (HA-Skripte script.kaminfeuer / script.kerze)

@@ -875,6 +875,8 @@ async function tvHelligkeit(n) {
 // den Fernseher zuerst ausschaltet, darum kurz warten), dann App, Lautstärke, Bildhelligkeit
 async function tvSzene(sz) {
   const f = sz.fernseher;
+  // "nur_wenn_aus": ist der Fernseher schon an, bleibt er unberührt (nur das Licht der Szene)
+  if (f.nur_wenn_aus && tvIsOn()) return log(`Szene ${sz.name}: Fernseher schon an – bleibt unberührt`);
   await sleep(4000);
   const an = tvIsOn() || await tvWake();
   if (!an) return log(`Szene ${sz.name}: Fernseher ging nicht an`);

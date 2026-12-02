@@ -75,14 +75,17 @@ script:
       - action: light.turn_off
         target: { entity_id: light.kuche }
         data: { transition: 4 }
-      # Fernseher an (zuverlässig, wartet bis er an ist, max. 25 s) + Netflix (Fehler hier sollen das Licht nicht stören)
-      - action: script.wir_tv_an
-        continue_on_error: true
-      - delay: { seconds: 2 }
-      - action: remote.turn_on
-        target: { entity_id: remote.fernseher }
-        data: { activity: "netflix://" }
-        continue_on_error: true
+      # Fernseher nur, wenn er aus ist: an (zuverlässig, wartet bis er an ist) + Netflix. Läuft er schon, bleibt er unberührt.
+      # (Fehler hier sollen das Licht nicht stören)
+      - if: "{{ states('binary_sensor.fernseher_status') != 'on' }}"
+        then:
+          - action: script.wir_tv_an
+            continue_on_error: true
+          - delay: { seconds: 2 }
+          - action: remote.turn_on
+            target: { entity_id: remote.fernseher }
+            data: { activity: "netflix://" }
+            continue_on_error: true
 
   # Fernseher zuverlässig einschalten: im Standby schläft sein Netzwerk, media_player.turn_on allein klappt dann selten.
   # Alle 2 s: Magic Packet (alle Wake-on-LAN-Knöpfe) + turn_on (+ ADB-Wakeup), bis er WIRKLICH an ist – höchstens 25 s.

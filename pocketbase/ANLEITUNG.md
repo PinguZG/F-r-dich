@@ -2312,3 +2312,7 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 ## Fernseher-Status aus binary_sensor.fernseher_status (02.12.2026, wir-v156)
 - **Neu:** Ein/Aus des Fernsehers kommt aus `binary_sensor.fernseher_status` (`"on"` = an, `"off"` = aus; `home/config.jsonc` → `fernseher.status`), nicht mehr aus `media_player.fernseher`. Nach „Einschalten“ zeigt die App bis zu 60 s „Wird gestartet …“; „Hat nicht geklappt“ erst, wenn er nach 60 s nicht „an“ ist (`WAKE_MS` in `home/index.js`, Zeiten in `app/zuhause.js`). Fehlt der Sensor, gilt wie bisher ADB/`media_player`.
 - **Datenbank:** keine Änderung. **Rücksetz-Weg:** `git checkout vor-fernseher-status -- app/zuhause.js app/zuhause-handy.js app/zuhause-tab.js app/sw.js home/` (danach `wir-home` neu starten – passiert per Auto-Deploy).
+
+## Filmabend: Fernseher nur einschalten, wenn er aus ist (02.12.2026)
+- **Neu:** Läuft der Fernseher schon (`binary_sensor.fernseher_status` = `on`), ändert die Szene „Filmabend“ nur das Licht – kein Einschalten, keine App, keine Lautstärke/Helligkeit. Ist er aus, geht er wie bisher mit an. Umgesetzt per Szenen-Option `nur_wenn_aus` (`home/config.jsonc`, `tvSzene` in `home/index.js`) und Bedingung im HA-Skript `wir_filmabend` (`ha/packages/wir.yaml` – das HA-Paket muss in HA neu eingespielt/neu geladen werden). „Gute Nacht“ bleibt unverändert.
+- **Datenbank:** keine Änderung. **Rücksetz-Weg:** `git checkout vor-fernseher-status -- home/ ha/packages/wir.yaml pocketbase/ANLEITUNG.md` (kein reset/force).
