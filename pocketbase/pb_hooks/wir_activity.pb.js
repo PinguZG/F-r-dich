@@ -20,6 +20,14 @@ routerAdd('GET', '/api/console/online', (e) => {
   return e.json(200, act.online(e.app));
 }, $apis.requireAuth('users'));
 
+// /b on | /b off: Push, wenn die andere Person online geht (pro Person gespeichert)
+routerAdd('POST', '/api/console/watch', (e) => {
+  const act = require(`${__hooks}/activity_lib.js`);
+  const b = e.requestInfo().body || {};
+  if (b.on === undefined) return e.json(200, { on: act.watchGet(e.app, e.auth.id) });
+  return e.json(200, { on: act.watchSet(e.app, e.auth.id, b.on === true || b.on === 'true') });
+}, $apis.requireAuth('users'));
+
 routerAdd('GET', '/api/console/log', (e) => {
   const act = require(`${__hooks}/activity_lib.js`);
   const q = e.request.url.query();

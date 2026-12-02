@@ -235,29 +235,7 @@ async function doPings() {
   }
 }
 
-// a3) App-Update: steigt die Cache-Version in app/sw.js (wir-vNN), bekommen die Personen aus UPDATE_PUSH_TO (Namen, Komma; Standard "ida") einen Push.
-//     Erster Lauf meldet die aktuelle Version einmal. state.appVersion = zuletzt gemeldete Nummer.
-const SW_FILE = process.env.APP_SW || '/home/pingu/F-r-dich/app/sw.js';
-const UPDATE_TO = (process.env.UPDATE_PUSH_TO || 'ida').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
-async function doUpdate() {
-  let v = 0;
-  try { v = Number((require('fs').readFileSync(SW_FILE, 'utf8').match(/CACHE\s*=\s*'wir-v(\d+)'/) || [])[1]) || 0; } catch (_) { return; }
-  if (!v) return;
-  if (!state.appVersion) state.appVersion = v - 1;   // erster Lauf: die aktuelle Version gilt als das erste Update und wird einmal gemeldet
-  if (v <= state.appVersion) return;
-  state.appVersion = v; stateDirty = true;
-  await saveState(); // erst merken, dann senden -> nie doppelt
-  // Eigener Text für genau diese Version: app/update-push.json = { "v": 124, "title": "...", "body": "..." } (sonst der Standardtext)
-  let txt = { title: '✨ Neue Version von Wir', body: 'Tippe, um zu sehen, was neu ist.' };
-  try {
-    const j = JSON.parse(require('fs').readFileSync(require('path').join(require('path').dirname(SW_FILE), 'update-push.json'), 'utf8'));
-    if (Number(j.v) === v && j.title) txt = { title: String(j.title).slice(0, 80), body: String(j.body || '').slice(0, 160) };
-  } catch (_) {}
-  for (const u of Object.values(users)) {
-    if (!UPDATE_TO.includes(String(u.name || '').toLowerCase())) continue;
-    await send(u.id, 'update', { title: txt.title, body: txt.body, go: 's-home', tag: 'update-' + v });
-  }
-}
+// a3) App-Update-Push: seit 02.12.2026 entfernt (Ida bekommt keine Benachrichtigung mehr bei neuer App-Version).
 
 // a2) Liebe (Herz-Glas): Tipps sammeln, höchstens alle 5 Minuten EIN Push "💗 Daniel hat dir 7× Liebe geschickt".
 //     state.love[from] = { upTo: letzter schon gemeldeter Tipp (created), lastSent: ms }
@@ -444,7 +422,7 @@ async function doSelections() {
 //    die PocketBase-Hooks legen sie in push_queue ab,
 //    und bündeln dort (notify_prefs wird ignoriert). Spiele + Gutscheine gehören zur Spiele-App.
 const QUEUE_GO = { openwhen: 's-openwhen', meeting: 's-plans', owread: 's-openwhen', sync: 's-home', shake: 's-home', bomb: 's-home', grocery: 's-grocery',
-  mood: 's-home', supportreq: 's-home', supportans: 's-home', chat: 's-chat', draw: 's-draw', party: 's-party', system: 's-zuhause' };
+  mood: 's-home', online: 's-home', supportreq: 's-home', supportans: 's-home', chat: 's-chat', draw: 's-draw', party: 's-party', system: 's-zuhause' };
 const SPIELE_GO = { chess: 's-chess', ttt: 's-ttt', mono: 's-mono', sudoku: 's-sudoku', solitaire: 's-solitaire', snake: 's-snake', poker: 's-poker', trail: 's-trail', gift: 'shop:vouchers', shop: 'shop:mine' };
 
 let queueTimer = null;
@@ -486,7 +464,7 @@ async function tick() {
     users = Object.fromEntries((await list('users')).map(u => [u.id, u]));
     if (!state) await loadState();
     const steps = [
-      doPings, doUpdate, doLove, doQueue, doTabs, doEntries, doSelections, doDates,
+      doPings, doLove, doQueue, doTabs, doEntries, doSelections, doDates,
       () => doPhotos('photos', 'photos', 'photos', 's-memories', { icon: '📷', one: 'Foto', many: 'Fotos', where: 'Erinnerungen' }),
       () => doPhotos('clay', 'clay_photos', 'clay', 's-clay-done', { icon: '🧸', one: 'Clay-Foto', many: 'Clay-Fotos', where: 'unseren Figuren' }),
     ];

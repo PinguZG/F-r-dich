@@ -2286,3 +2286,11 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Datenbank:** keine Änderung. Fortschritt nur lokal im Browser (`lernen-de-v1-<uid>`).
 - **Sicherung:** Tag `vor-deutsch`; kein DB-Backup nötig (kein Schema).
 - **Rücksetz-Weg:** `git checkout vor-deutsch -- app` und `app/deutsch.js`, `app/deutsch.css`, `app/lernen/deutsch-data.js` löschen; `wir-vNN` danach hochzählen.
+
+## Stimmung bei jeder Änderung, Online-Meldung `/b on`, kein Update-Push mehr (02.12.2026, wir-v152)
+- **Update:** Der Push „Neue Version von Wir“ ist aus `push/index.js` entfernt (`doUpdate`, `update-push.json` weg). Ida bekommt nach einem Update auch das „Was ist neu?“-Fenster nicht mehr von selbst (`shared/changelog.js`); der Knopf in den Einstellungen bleibt.
+- **Stimmung:** `chat_lib.moodSaved` schickt bei **jeder** neuen Stimmung einen Push an die andere Person (unter 50 % mit dem Text „geht es nicht so gut“, sonst „hat die Stimmung geändert“). Die Einmal-Sperre (`mood_flags`) wird nicht mehr benutzt (Collection bleibt).
+- **Online-Meldung:** Konsole `/b on` / `/b off` / `/b status`. Gespeichert pro Person in neuer Collection `online_watch` (nur über `/api/console/watch`). Beginnt die andere Person eine neue Sitzung (`activity_lib.beat`), geht ein Push `online` („🟢 Name ist online“) an die Person mit `/b on`; je Sitzung nur einmal (Schlüssel `online:<user>:<Start>`). `/b 50` (Anzahl) geht wieder (Regex-Fehler behoben).
+- **Startseite:** Antippen von Idas Stimmung öffnete schon das Fenster „Deine Stimmung“ (eigener Wert + Stimmungstier), aber dessen Styles waren bei „Lernen NEW entfernt“ mitgelöscht worden → in `app/a1.css` neu (Farben über Variablen).
+- **Datenbank:** neue Migration `1796200000_wir_online_watch.js` (additiv). **Sicherung:** Tag `vor-stimmung-online`; DB-Backup auf dem VPS nicht möglich (kein SSH aus der Cloud-Session). Die Migration legt nur eine neue Collection an.
+- **Rücksetz-Weg:** `git checkout vor-stimmung-online -- app shared push pocketbase/pb_hooks pocketbase/ANLEITUNG.md` (Collection `online_watch` kann bleiben); `wir-vNN` danach hochzählen.

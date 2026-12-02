@@ -50,6 +50,7 @@ function beat(app, uid, body) {
   const t = now();
   const closing = body.state === 'close';
   const events = Array.isArray(body.events) ? body.events.slice(0, 60) : [];
+  let startedAt = 0;
   app.runInTransaction((tx) => {
     let s = lastSession(tx, uid);
     const ended = s ? ms(s.getString('ended')) : 0;
@@ -58,6 +59,7 @@ function beat(app, uid, body) {
       s.set('closed', false);
     } else {
       s = newRec(tx, { user: uid, kind: 'session', started: t });
+      if (!closing) startedAt = t;
     }
     s.set('ended', wir.toPb(t));
     s.set('secs', Math.round((t - ms(s.getString('started'))) / 1000));
@@ -79,7 +81,28 @@ function beat(app, uid, body) {
       tx.save(newRec(tx, { user: uid, kind, area, detail: ev.d, started: st, ended: e, secs }));
     }
   });
+  if (startedAt) { try { notifyOnline(app, uid, startedAt); } catch (err) { app.logger().error('online watch', 'error', String(err)); } }
   return presence(app);
+}
+
+// ---------- „/b on“: Push an die Person, die das eingeschaltet hat, sobald die andere online geht ----------
+function watchRec(app, uid) {
+  try { return app.findFirstRecordByFilter('online_watch', 'user = {:u}', { u: uid }); } catch (_) { return null; }
+}
+function watchGet(app, uid) { const r = watchRec(app, uid); return !!r && r.getBool('on'); }
+function watchSet(app, uid, on) {
+  let r = watchRec(app, uid);
+  if (!r) { r = new Record(app.findCollectionByNameOrId('online_watch')); r.set('user', uid); }
+  r.set('on', !!on);
+  app.save(r);
+  return !!on;
+}
+function notifyOnline(app, uid, startedAt) {
+  const partner = wir.partnerOf(app, uid);
+  if (!watchGet(app, partner.id)) return;
+  let n = 'Dein Schatz';
+  try { n = app.findRecordById('users', uid).getString('name') || n; } catch (_) {}
+  wir.enqueue(app, { user: partner.id, kind: 'online', title: `🟢 ${n} ist online`, body: '', url: '/', key: `online:${uid}:${startedAt}` });
 }
 
 function presence(app) {
@@ -179,4 +202,4 @@ function sudokuSolved(app, rec) {
   }
 }
 
-module.exports = { AREAS, beat, presence, online, activityLog, log, cleanup, sudokuStarted, sudokuSolved };
+module.exports = { AREAS, watchGet, watchSet, beat, presence, online, activityLog, log, cleanup, sudokuStarted, sudokuSolved };

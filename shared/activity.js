@@ -217,10 +217,17 @@
     }
   }
 
-  // /b [Name] [Anzahl]: zuletzt verschickte Benachrichtigungen (ab Einführung des Logs)
+  // /b [Name] [Anzahl]: zuletzt verschickte Benachrichtigungen (ab Einführung des Logs); /b on | /b off | /b status: Meldung, wenn die andere Person online geht
   async function cmdPush(args) {
+    const sw = (args[0] || '').toLowerCase();
+    if (sw === 'on' || sw === 'off') {
+      const r = await pb.send('/api/console/watch', { method: 'POST', body: { on: sw === 'on' } });
+      line(r.on ? 'Online-Meldung AN – du bekommst eine Benachrichtigung, sobald die andere Person online geht.' : 'Online-Meldung AUS.', 'em');
+      return;
+    }
+    if (sw === 'status') { const r = await pb.send('/api/console/watch', { method: 'POST', body: {} }); line('Online-Meldung ist ' + (r.on ? 'AN' : 'AUS') + '.', 'em'); return; }
     let limit = 30, user = '';
-    for (const a of args) { if (/^d+$/.test(a)) limit = Math.min(200, +a); else user = a; }
+    for (const a of args) { if (/^\d+$/.test(a)) limit = Math.min(200, +a); else user = a; }
     const rows = await pb.send('/api/console/push', { query: { limit, user } });
     if (!rows.length) { line('(noch keine Benachrichtigungen protokolliert)', 'dim'); return; }
     let day = '';

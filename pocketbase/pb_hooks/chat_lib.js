@@ -2,23 +2,19 @@
 const wir = require(`${__hooks}/wir_lib.js`);
 const nameOf = (app, id) => { try { return app.findRecordById('users', id).getString('name') || 'Dein Schatz'; } catch (_) { return 'Dein Schatz'; } };
 
-// ---------- Stimmung: unter 50 % einmal melden, erneut erst nach einem Wert ≥ 50 ----------
+// ---------- Stimmung: bei JEDER neuen Stimmung bekommt die andere Person eine Benachrichtigung ----------
 function moodSaved(app, rec) {
   const uid = rec.getString('user'), v = rec.getInt('value');
   // offene „Wie geht es dir?“-Aufforderungen an diese Person sind damit beantwortet
   try { for (const o of app.findRecordsByFilter('support_requests', "to = {:u} && kind = 'mood' && status = 'open'", '', 20, 0, { u: uid })) { o.set('status', 'closed'); app.save(o); } } catch (_) { /* keine */ }
-  let f;
-  try { f = app.findFirstRecordByFilter('mood_flags', 'user = {:u}', { u: uid }); }
-  catch (_) { f = new Record(app.findCollectionByNameOrId('mood_flags')); f.set('user', uid); f.set('low', false); }
-  if (v < 50 && !f.getBool('low')) {
-    f.set('low', true);
-    app.save(f);
-    wir.enqueue(app, { user: wir.partnerOf(app, uid).id, kind: 'mood', title: `💗 ${nameOf(app, uid)} geht es gerade nicht so gut`, body: `Stimmung ${v} % – vielleicht magst du dich melden`, url: '/' });
-    require(`${__hooks}/activity_lib.js`).log(app, uid, 'fx', 'mood', `Stimmung ${v} % (Partner benachrichtigt)`);
-  } else if (v >= 50 && f.getBool('low')) {
-    f.set('low', false);
-    app.save(f);
-  } else if (!f.id) app.save(f);
+  const n = nameOf(app, uid);
+  const low = v < 50;
+  wir.enqueue(app, {
+    user: wir.partnerOf(app, uid).id, kind: 'mood',
+    title: low ? `💗 ${n} geht es gerade nicht so gut` : `💗 ${n} hat die Stimmung geändert`,
+    body: low ? `Stimmung ${v} % – vielleicht magst du dich melden` : `Stimmung jetzt ${v} %`, url: '/',
+  });
+  require(`${__hooks}/activity_lib.js`).log(app, uid, 'fx', 'mood', `Stimmung ${v} % (Partner benachrichtigt)`);
 }
 
 // ---------- Support ----------

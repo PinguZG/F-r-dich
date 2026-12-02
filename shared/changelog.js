@@ -224,6 +224,8 @@
     const cur = num(version);
     if (!cur || done) return;
     done = true;
+    // Ida bekommt das „Was ist neu?“-Fenster nach Updates nicht mehr von selbst (02.12.2026); der Knopf in den Einstellungen bleibt.
+    try { const who = window.WIR_PB?.authStore?.record || window.WIR_PB?.authStore?.model; if (String(who?.name || '').toLowerCase() === 'ida') { write(cur); return; } } catch (_) {}
     const last = read();
     if (!last) { write(cur); return; }                       // erster Start: nichts anzeigen
     const fresh = ENTRIES.filter(e => e.v > last && e.v <= cur);
