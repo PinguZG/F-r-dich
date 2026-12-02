@@ -65,6 +65,9 @@ script:
     alias: "Wir: Filmabend"
     icon: mdi:movie-open
     mode: restart
+    variables:
+      # gleich am Anfang festhalten: war der Fernseher schon an? (dann bleibt er unberührt)
+      tv_war_an: "{{ is_state('binary_sensor.fernseher_status', 'on') }}"
     sequence:
       - action: light.turn_on
         target: { entity_id: light.bett }
@@ -75,9 +78,9 @@ script:
       - action: light.turn_off
         target: { entity_id: light.kuche }
         data: { transition: 4 }
-      # Fernseher nur, wenn er aus ist: an (zuverlässig, wartet bis er an ist) + Netflix. Läuft er schon, bleibt er unberührt.
+      # Fernseher nur, wenn er vorher aus war: an (zuverlässig, wartet bis er an ist) + Netflix. War er an, bleibt er unberührt.
       # (Fehler hier sollen das Licht nicht stören)
-      - if: "{{ states('binary_sensor.fernseher_status') != 'on' }}"
+      - if: "{{ not tv_war_an }}"
         then:
           - action: script.wir_tv_an
             continue_on_error: true
