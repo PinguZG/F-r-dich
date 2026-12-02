@@ -50,12 +50,13 @@ function beat(app, uid, body) {
   const t = now();
   const closing = body.state === 'close';
   const events = Array.isArray(body.events) ? body.events.slice(0, 60) : [];
-  let startedAt = 0;
+  let startedAt = 0, closedStart = 0, reopenedStart = 0;
   app.runInTransaction((tx) => {
     let s = lastSession(tx, uid);
     const ended = s ? ms(s.getString('ended')) : 0;
     const fresh = s && ((!s.getBool('closed') && t - ended <= RESUME_MS) || (s.getBool('closed') && t - ended <= REOPEN_MS));
     if (fresh) {
+      if (s.getBool('closed')) reopenedStart = ms(s.getString('started'));
       s.set('closed', false);
     } else if (closing) {
       s = null;   // „Schließen“ ohne offene Sitzung: keine neue 0-Sekunden-Sitzung anlegen (nur die Ereignisse speichern)
@@ -66,7 +67,7 @@ function beat(app, uid, body) {
     if (s) {
       s.set('ended', wir.toPb(t));
       s.set('secs', Math.round((t - ms(s.getString('started'))) / 1000));
-      if (closing) s.set('closed', true);
+      if (closing) { s.set('closed', true); closedStart = ms(s.getString('started')); }
       tx.save(s);
     }
 
@@ -85,6 +86,8 @@ function beat(app, uid, body) {
       tx.save(newRec(tx, { user: uid, kind, area, detail: ev.d, started: st, ended: e, secs }));
     }
   });
+  if (reopenedStart) { try { cancelOffline(app, uid, reopenedStart); } catch (err) { app.logger().error('online watch', 'error', String(err)); } }
+  if (closedStart) { try { notifyOffline(app, uid, closedStart); } catch (err) { app.logger().error('online watch', 'error', String(err)); } }
   if (startedAt) { try { notifyOnline(app, uid, startedAt); } catch (err) { app.logger().error('online watch', 'error', String(err)); } }
   return presence(app);
 }
@@ -107,6 +110,21 @@ function notifyOnline(app, uid, startedAt) {
   let n = 'Dein Schatz';
   try { n = app.findRecordById('users', uid).getString('name') || n; } catch (_) {}
   wir.enqueue(app, { user: partner.id, kind: 'online', title: `🟢 ${n} ist online`, body: '', url: '/', key: `online:${uid}:${startedAt}` });
+}
+
+// „offline“-Meldung erst nach der Wiederkehr-Frist (REOPEN_MS): kommt die Person vorher zurück, wird sie wieder gelöscht (cancelOffline)
+function notifyOffline(app, uid, sessionStart) {
+  const partner = wir.partnerOf(app, uid);
+  if (!watchGet(app, partner.id)) return;
+  let n = 'Dein Schatz';
+  try { n = app.findRecordById('users', uid).getString('name') || n; } catch (_) {}
+  wir.enqueue(app, { user: partner.id, kind: 'online', title: `⚪ ${n} ist offline`, body: '', url: '/', key: `offline:${uid}:${sessionStart}`, sendAfter: now() + REOPEN_MS + 5000 });
+}
+function cancelOffline(app, uid, sessionStart) {
+  try {
+    const q = app.findFirstRecordByFilter('push_queue', "key = {:k} && sent_at = ''", { k: `offline:${uid}:${sessionStart}` });
+    app.delete(q);
+  } catch (_) { /* keine offene Meldung */ }
 }
 
 function presence(app) {

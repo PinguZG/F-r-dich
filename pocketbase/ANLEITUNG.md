@@ -2303,3 +2303,8 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Ursache (aus dem Code, Log war aus der Cloud-Session nicht lesbar):** Startete die App im Hintergrund (z. B. durch einen Push geweckt), sendete `shared/activity.js` trotzdem einen Herzschlag → bis zu 150 s „online“ mit ~0 s Sitzung. Außerdem legte ein „Schließen“-Herzschlag ohne offene Sitzung eine neue 0-Sekunden-Sitzung an.
 - **Fix:** Client sendet im Hintergrund nur noch „Schließen“, nie „offen“. Server legt bei „Schließen“ ohne offene Sitzung keine Sitzung mehr an (`activity_lib.beat`).
 - **Datenbank:** keine Änderung (alte 0-s-Einträge bleiben im Log). **Rücksetz-Weg:** `git checkout vor-stimmung-online -- shared/activity.js pocketbase/pb_hooks/activity_lib.js app/sw.js` (danach `wir-vNN` hochzählen).
+
+## Online-Anzeige geprüft + „offline“-Meldung bei `/b on` (02.12.2026, wir-v155)
+- **Online-Regel (geprüft):** online = letzte Sitzung nicht geschlossen **und** letzter Herzschlag ≤ 150 s (Client sendet alle 60 s, nur bei sichtbarer App; im Hintergrund nur „Schließen“). Wird die App hart beendet (ohne „Schließen“), gilt die Person höchstens 150 s länger als online.
+- **Neu:** Wer `/b on` an hat, bekommt auch „⚪ Name ist offline“, wenn die andere Person die App schließt. Der Push geht erst nach 35 s raus; kommt die Person innerhalb von 30 s zurück (kurz App gewechselt), wird er wieder gelöscht (`activity_lib.notifyOffline/cancelOffline`, Schlüssel `offline:<user>:<Sitzungsstart>`). Hart beendete Apps (kein „Schließen“) lösen keine Offline-Meldung aus.
+- **Datenbank:** keine Änderung. **Rücksetz-Weg:** `git checkout vor-stimmung-online -- pocketbase/pb_hooks/activity_lib.js app/sw.js` (danach `wir-vNN` hochzählen).
