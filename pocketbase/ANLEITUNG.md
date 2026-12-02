@@ -2298,3 +2298,8 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 ## „Was ist neu?“ komplett entfernt (02.12.2026, wir-v153)
 - **Weg:** `shared/changelog.js` (Fenster nach Updates + Knopf „Was ist neu?“ in den Einstellungen), Skript-Eintrag in `app/index.html` und `app/sw.js`. Der Update-Hinweis (`shared/update.js`, Versionsanzeige) bleibt. `/b on` gilt weiterhin nur für die Person, die es selbst eingibt.
 - **Datenbank:** keine Änderung. **Rücksetz-Weg:** `git checkout vor-stimmung-online -- shared/changelog.js app/index.html app/sw.js` (danach `wir-vNN` hochzählen).
+
+## Falsch „online“ bei 0-Sekunden-Sitzungen (02.12.2026, wir-v154)
+- **Ursache (aus dem Code, Log war aus der Cloud-Session nicht lesbar):** Startete die App im Hintergrund (z. B. durch einen Push geweckt), sendete `shared/activity.js` trotzdem einen Herzschlag → bis zu 150 s „online“ mit ~0 s Sitzung. Außerdem legte ein „Schließen“-Herzschlag ohne offene Sitzung eine neue 0-Sekunden-Sitzung an.
+- **Fix:** Client sendet im Hintergrund nur noch „Schließen“, nie „offen“. Server legt bei „Schließen“ ohne offene Sitzung keine Sitzung mehr an (`activity_lib.beat`).
+- **Datenbank:** keine Änderung (alte 0-s-Einträge bleiben im Log). **Rücksetz-Weg:** `git checkout vor-stimmung-online -- shared/activity.js pocketbase/pb_hooks/activity_lib.js app/sw.js` (danach `wir-vNN` hochzählen).

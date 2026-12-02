@@ -57,14 +57,18 @@ function beat(app, uid, body) {
     const fresh = s && ((!s.getBool('closed') && t - ended <= RESUME_MS) || (s.getBool('closed') && t - ended <= REOPEN_MS));
     if (fresh) {
       s.set('closed', false);
+    } else if (closing) {
+      s = null;   // „Schließen“ ohne offene Sitzung: keine neue 0-Sekunden-Sitzung anlegen (nur die Ereignisse speichern)
     } else {
       s = newRec(tx, { user: uid, kind: 'session', started: t });
-      if (!closing) startedAt = t;
+      startedAt = t;
     }
-    s.set('ended', wir.toPb(t));
-    s.set('secs', Math.round((t - ms(s.getString('started'))) / 1000));
-    if (closing) s.set('closed', true);
-    tx.save(s);
+    if (s) {
+      s.set('ended', wir.toPb(t));
+      s.set('secs', Math.round((t - ms(s.getString('started'))) / 1000));
+      if (closing) s.set('closed', true);
+      tx.save(s);
+    }
 
     for (const ev of events) {
       if (!ev || typeof ev !== 'object') continue;

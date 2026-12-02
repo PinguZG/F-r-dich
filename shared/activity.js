@@ -36,6 +36,7 @@
 
   async function beat(state = 'open') {
     if (!pb.authStore.isValid) return;
+    if (state !== 'close' && document.hidden) return;   // App im Hintergrund (z. B. durch Push geweckt): nicht als online melden
     // laufende Ansicht bis jetzt mitschicken, danach weiterzählen
     const t = Date.now();
     if (cur) { const a = cur.a; closeView(t); if (state !== 'close') cur = { a, s: t }; }
