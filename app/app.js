@@ -840,7 +840,6 @@
   });
 
   // ---------- Liebe-Glas: EIN gemeinsames Herz, ab dem ersten Tipp voll, harter Schnitt zwischen beiden Herzfarben ----------
-  const LOVE_COOLDOWN = 500;
   const HEART = 'M50 88 C22 68 4 52 4 31 C4 15 15 4 29 4 C38 4 46 9 50 17 C54 9 62 4 71 4 C85 4 96 15 96 31 C96 52 78 68 50 88Z';
   const love = { mine: 0, theirs: 0 };
   const heartHex = { me: '#3b9eff', partner: '#ff5fa2' };
@@ -986,35 +985,34 @@
   const reloadLove = debounce(loadLove, 1200);
 
   let pendingLove = 0;
+  // Herzen fliegen von überall auf den Knopf zu und verschwinden darin (bei jedem Tipp neu, ohne Pause)
   function floatHearts(btn) {
     const r = btn.getBoundingClientRect();
-    const n = UI.reduced() ? 1 : 4;
+    const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+    const n = UI.reduced() ? 2 : 9;
+    const faces = ['❤️', '💗', '💖', '❤️', '💕'];
     for (let i = 0; i < n; i++) {
       const h = document.createElement('span');
-      h.className = 'float-heart';
-      h.textContent = ['💗', '💖', '💕', '❤️'][i % 4];
-      h.style.left = r.left + r.width / 2 + (Math.random() - 0.5) * r.width * 0.5 + 'px';
-      h.style.top = r.top + 'px';
-      h.style.setProperty('--dx', (Math.random() - 0.5) * 120 + 'px');
-      h.style.animationDelay = i * 70 + 'ms';
+      h.className = 'fly-heart';
+      h.textContent = faces[i % faces.length];
+      const ang = Math.random() * Math.PI * 2, dist = 130 + Math.random() * 190;
+      const sx = Math.max(24, Math.min(innerWidth - 24, tx + Math.cos(ang) * dist));
+      const sy = Math.max(24, Math.min(innerHeight - 24, ty + Math.sin(ang) * dist));
+      const size = 22 + Math.random() * 26;
+      h.style.cssText = 'left:' + sx + 'px;top:' + sy + 'px;font-size:' + size + 'px';
       document.body.append(h);
-      setTimeout(() => h.remove(), 1400);
+      const dx = tx - sx, dy = ty - sy, delay = i * 55, dur = 520 + Math.random() * 200;
+      const anim = h.animate([
+        { transform: 'translate(-50%,-50%) scale(.2) rotate(' + (Math.random() * 40 - 20) + 'deg)', opacity: 0 },
+        { transform: 'translate(-50%,-50%) scale(1.15)', opacity: 1, offset: .25 },
+        { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(.25)', opacity: .9 },
+      ], { duration: dur, delay, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'both' });
+      anim.onfinish = () => { h.remove(); btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 160 }); };
     }
-  }
-
-  // 0,5 s Pause pro Tipp: alle Liebe-Knöpfe kurz gesperrt, mit sichtbarem Ablauf
-  let loveCoolUntil = 0;
-  function coolDown() {
-    loveCoolUntil = Date.now() + LOVE_COOLDOWN;
-    const btns = [$('loveBtn'), ...document.querySelectorAll('[data-ping="love"]')];
-    btns.forEach(b => { b.disabled = true; b.classList.remove('cooling'); void b.offsetWidth; b.classList.add('cooling'); });
-    setTimeout(() => btns.forEach(b => { b.disabled = false; b.classList.remove('cooling'); }), LOVE_COOLDOWN);
   }
 
   async function sendLove(btn) {
     if (!partner) { pingStatus('Niemand zum Anschicken gefunden 🥺'); return; }
-    if (Date.now() < loveCoolUntil) return;
-    coolDown();
     love.mine++;
     pendingLove++;
     renderLove();

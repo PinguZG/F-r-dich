@@ -2326,3 +2326,7 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 **Sicherung:** vorher `vor-advent` (Git-Tag) und DB-Backup nach `/home/pingu/backups/vor-advent-2026-12-03/` (`sqlite3 … ".backup …"`).
 **Rücksetz-Weg:** `git checkout vor-advent -- app/index.html app/sw.js push/index.js` und `app/advent*`, `pocketbase/pb_hooks/wir_advent.pb.js`, `advent_lib.js`, Migration löschen/auskommentieren; Collection `advent_doors` bleibt harmlos (oder im Admin-Panel löschen). Kein reset/force.
 - **Türchen 4 (03.12.2026):** Text per Migration `1796310000_wir_advent_text4.js` gesetzt (nur wenn leer). Weitere Texte im Admin-Panel (`advent_doors` → `text`). Rücksetz-Weg: Text im Admin-Panel leeren.
+
+## Liebe-Herz: keine Pause mehr, Herzen fliegen in den Knopf (03.12.2026, wir-v158)
+- **Neu:** Die 0,5-s-Sperre nach einem Liebe-Tipp ist weg (jeder Tipp zählt und schickt sofort). Bei jedem Tipp fliegen ~9 Herzen von allen Seiten in den Knopf (`floatHearts` in `app/app.js`, `.fly-heart` in `app/style.css`); bei „weniger Bewegung“ nur 2.
+- **Datenbank:** keine Änderung. **Rücksetz-Weg:** `git checkout vor-advent -- app/app.js app/style.css app/sw.js` (danach `wir-vNN` hochzählen; Achtung: setzt auch den Stand vor dem Advent zurück – nur diese drei Dateien, Advent-Dateien bleiben).
