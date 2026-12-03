@@ -421,7 +421,7 @@ async function doSelections() {
 // g) Treffen, Öffne wenn (+ gelesen), Sync-Knopf (sync), Schütteln (shake), Spiele (chess/ttt/mono/sudoku), Gutscheine (gift):
 //    die PocketBase-Hooks legen sie in push_queue ab,
 //    und bündeln dort (notify_prefs wird ignoriert). Spiele + Gutscheine gehören zur Spiele-App.
-const QUEUE_GO = { openwhen: 's-openwhen', meeting: 's-plans', owread: 's-openwhen', sync: 's-home', shake: 's-home', bomb: 's-home', grocery: 's-grocery',
+const QUEUE_GO = { openwhen: 's-openwhen', meeting: 's-plans', owread: 's-openwhen', sync: 's-home', shake: 's-home', bomb: 's-home', grocery: 's-grocery', advent: 's-advent',
   mood: 's-home', online: 's-home', supportreq: 's-home', supportans: 's-home', chat: 's-chat', draw: 's-draw', party: 's-party', system: 's-zuhause' };
 const SPIELE_GO = { chess: 's-chess', ttt: 's-ttt', mono: 's-mono', sudoku: 's-sudoku', solitaire: 's-solitaire', snake: 's-snake', poker: 's-poker', trail: 's-trail', gift: 'shop:vouchers', shop: 'shop:mine' };
 
@@ -433,7 +433,7 @@ async function doQueue() {
     const it = await api('PATCH', '/api/collections/push_queue/records/' + item.id, { sent_at: pbTime(Date.now()) });
     const spiele = it.kind in SPIELE_GO;
     // Bomben: jede Nachricht einzeln (eigener tag, kein Topic – sonst ersetzt iOS sie)
-    const bomb = it.kind === 'bomb';
+    const bomb = it.kind === 'bomb' || it.kind === 'advent'; // jede Nachricht einzeln (Advent: pro Türchen genau eine)
     const errors = await deliver(it.user, 'queue:' + it.kind, {
       title: it.title, body: it.body || '', go: (spiele ? SPIELE_GO : QUEUE_GO)[it.kind] || 's-final', tag: bomb ? 'bomb-' + it.key : it.kind,
     }, 'high', !bomb, 'wir'); // Spiele sind seit 26.10.2026 wieder in Wir – alte Spiele-App-Abos werden nicht mehr bedient

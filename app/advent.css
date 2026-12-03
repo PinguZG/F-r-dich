@@ -1,0 +1,54 @@
+/* Adventskalender – Übernahme aus dem Prototyp (nur der Inhalt des Handy-Bildschirms), Klassen mit av- präfixiert. Hell-Variante. */
+#s-advent.page{padding:0;overflow:hidden;background:#FFF6F8;transform:none;max-width:none;display:block}
+#s-advent.page > *{max-width:none}
+#s-advent .av-scr{position:absolute;left:0;right:0;top:var(--top-h);bottom:var(--nav-h);overflow:hidden;background:#FFF6F8;color:#3a3a3a;font-family:'Quicksand',sans-serif;display:flex;flex-direction:column;box-sizing:border-box}
+#s-advent .av-scr *{box-sizing:border-box}
+#s-advent .av-sc{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;z-index:1}
+#s-advent .av-sc::-webkit-scrollbar{display:none}
+#s-advent .av-wrapw{max-width:480px;margin:0 auto}
+#s-advent .av-ct{position:relative;max-width:480px;margin:0 auto}
+#s-advent .av-hd{text-align:center;padding:14px 16px 0;position:relative;z-index:3}
+#s-advent .av-hd h1{font-size:23px;font-weight:700;margin:0;letter-spacing:.5px;color:#3a3a3a;font-family:'Quicksand',sans-serif}
+#s-advent .av-hd p{margin:4px 0 0;font-size:12.5px;color:#a0788a}
+#s-advent .av-row{position:relative;height:226px}
+#s-advent .av-row svg.av-w{position:absolute;left:0;top:0;width:100%;height:108px;overflow:visible}
+#s-advent .av-ls{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;z-index:2;animation:avfl 5s ease-in-out infinite}
+@keyframes avfl{
+0%,100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 3px rgba(255,190,60,.9)) drop-shadow(0 0 7px rgba(255,200,90,.55))}
+30%{opacity:.96;transform:scale(.995);filter:drop-shadow(0 0 3px rgba(255,190,60,.84)) drop-shadow(0 0 7px rgba(255,200,90,.5))}
+60%{opacity:1;transform:scale(1.005);filter:drop-shadow(0 0 3px rgba(255,190,60,.92)) drop-shadow(0 0 7px rgba(255,200,90,.58))}
+80%{opacity:.97;transform:scale(1);filter:drop-shadow(0 0 3px rgba(255,190,60,.86)) drop-shadow(0 0 7px rgba(255,200,90,.52))}}
+#s-advent .av-pl{all:unset;position:absolute;width:90px;height:116px;margin-left:-45px;transform-origin:50% 0;cursor:pointer;z-index:1;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+#s-advent .av-pl .av-ph{position:absolute;inset:0;background:#fff;border:1px solid #efdfe5;border-radius:2px;box-shadow:2px 3px 0 #efd9e1}
+#s-advent .av-pl .av-wd{position:absolute;left:6px;top:7px;right:6px;height:78px;background:#FBE4EC;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#s-advent .av-pl .av-nm{font-family:'Patrick Hand',cursive;font-size:44px;line-height:1;color:#C1668A}
+#s-advent .av-pl .av-hr{position:absolute;right:5px;bottom:5px;width:15px;height:15px}
+#s-advent .av-pl .av-pk{position:absolute;left:-6px;top:-46px;width:102px;height:auto;pointer-events:none}
+#s-advent .av-pl.av-lock .av-wd{background:#EFEFEF}#s-advent .av-pl.av-lock .av-nm{color:#b8b8b8}
+#s-advent .av-pl.av-lock .av-lk{position:absolute;bottom:4px;left:6px;font-size:13px;color:#b0b0b0}
+#s-advent .av-pl.av-rdy .av-wd{animation:avpu 2.4s ease-in-out infinite}
+@keyframes avpu{50%{box-shadow:inset 0 0 0 2px #F2A5BA}}
+#s-advent .av-pl.av-op .av-wd{background:#E7DEF6}
+#s-advent .av-pl.av-op .av-nm{font-size:19px;position:absolute;left:5px;top:3px;color:#8a6fb5}
+#s-advent .av-pl.av-op .av-wd svg{width:32px;height:32px;margin-top:10px}
+#s-advent .av-pl.av-sk{animation:avsk .4s}
+@keyframes avsk{25%{margin-left:-50px}75%{margin-left:-40px}}
+#s-advent .av-bw{position:absolute;width:40px;height:auto;z-index:3;pointer-events:none}
+#s-advent .av-cat{position:absolute;height:auto;z-index:3;pointer-events:none}
+#s-advent .av-gold{position:absolute;pointer-events:none;z-index:1}
+#s-advent .av-snow{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;pointer-events:none;z-index:0}
+#s-advent .av-fk{position:absolute;top:-24px;animation:avfall linear infinite}
+@keyframes avfall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(16px,340px) rotate(90deg)}100%{transform:translate(-8px,700px) rotate(180deg)}}
+#s-advent .av-bgb{position:absolute;z-index:0;pointer-events:none}
+#s-advent .av-sf0{position:absolute;z-index:0;pointer-events:none}
+#s-advent .av-vw{position:absolute;inset:0;background:rgba(255,246,248,.93);z-index:9;display:none;overflow-y:auto;padding:18px 0;scrollbar-width:none}
+#s-advent .av-vw.on{display:flex}
+#s-advent .av-cd{position:relative;width:268px;background:#fff;border:1px solid #efdfe5;padding:11px 11px 14px;border-radius:3px;transition:transform .5s cubic-bezier(.2,1,.3,1);box-shadow:3px 4px 0 #efd9e1}
+#s-advent .av-cd{margin:auto;flex:none}
+#s-advent .av-cd .av-im{height:240px;background:#E7DEF6;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7d6aa3;font-size:13px;gap:8px;overflow:hidden}
+#s-advent .av-cd .av-im img{width:100%;height:100%;object-fit:cover;display:block}
+#s-advent .av-cd .av-tx{font-family:'Patrick Hand',cursive;font-size:19px;line-height:1.3;padding:12px 4px 2px;text-align:center;white-space:pre-line}
+#s-advent .av-cd .av-dn{position:absolute;left:11px;top:9px;font-family:'Patrick Hand',cursive;font-size:24px;color:#C1668A;background:#fff;border-radius:12px;padding:0 9px;line-height:1.3;z-index:1}
+#s-advent .av-cd .av-xx{all:unset;position:absolute;right:-8px;top:-14px;width:30px;height:30px;border-radius:50%;background:#F7B9C9;color:#3a3a3a;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;line-height:1;z-index:2}
+#s-advent .av-cd .av-hr2{position:absolute;right:10px;bottom:8px;width:18px;height:18px}
+#s-advent .av-cd .av-nt{font-family:'Quicksand',sans-serif;font-size:12px;color:#8a6fb5;text-align:center;padding:8px 4px 0;line-height:1.35}
