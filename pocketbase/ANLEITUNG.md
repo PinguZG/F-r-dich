@@ -2329,4 +2329,4 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 
 ## Liebe-Herz: keine Pause mehr, Herzen fliegen in den Knopf (03.12.2026, wir-v158)
 - **Neu:** Die 0,5-s-Sperre nach einem Liebe-Tipp ist weg (jeder Tipp zählt und schickt sofort). Bei jedem Tipp fliegen ~9 Herzen von allen Seiten in den Knopf (`floatHearts` in `app/app.js`, `.fly-heart` in `app/style.css`); bei „weniger Bewegung“ nur 2.
-- **Datenbank:** keine Änderung. **Rücksetz-Weg:** `git checkout vor-advent -- app/app.js app/style.css app/sw.js` (danach `wir-vNN` hochzählen; Achtung: setzt auch den Stand vor dem Advent zurück – nur diese drei Dateien, Advent-Dateien bleiben).
+- **Datenbank:** keine Änderung. **Rücksetz-Weg:** `git checkout c4146e6 -- app/app.js app/style.css` (Stand vor dieser Änderung), danach `const CACHE` in `app/sw.js` hochzählen. Kein reset/force.
