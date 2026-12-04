@@ -9,7 +9,7 @@ window.GENSHIN = (() => {
     ['amber', 'Amber', 'pyro', 4, 'B'], ['kaeya', 'Kaeya', 'kryo', 4, 'S'], ['lisa', 'Lisa', 'elektro', 4, 'K'], ['barbara', 'Barbara', 'hydro', 4, 'K'],
     ['razor', 'Razor', 'elektro', 4, 'G'], ['xiangling', 'Xiangling', 'pyro', 4, 'L'], ['beidou', 'Beidou', 'elektro', 4, 'G'], ['xingqiu', 'Xingqiu', 'hydro', 4, 'S'],
     ['ningguang', 'Ningguang', 'geo', 4, 'K'], ['fischl', 'Fischl', 'elektro', 4, 'B'], ['bennett', 'Bennett', 'pyro', 4, 'S'], ['noelle', 'Noelle', 'geo', 4, 'G'],
-    ['chongyun', 'Chongyun', 'kryo', 4, 'G'], ['sucrose', 'Sucrose', 'anemo', 4, 'K'], ['jean', 'Jean', 'anemo', 5, 'S'], ['diluc', 'Diluc', 'pyro', 5, 'G'],
+    ['chongyun', 'Chongyun', 'kryo', 4, 'G'], ['sucrose', 'Saccharose', 'anemo', 4, 'K'], ['jean', 'Jean', 'anemo', 5, 'S'], ['diluc', 'Diluc', 'pyro', 5, 'G'],
     ['qiqi', 'Qiqi', 'hydro', 5, 'S'], ['mona', 'Mona', 'hydro', 5, 'K'], ['keqing', 'Keqing', 'elektro', 5, 'S'], ['venti', 'Venti', 'anemo', 5, 'B'],
     ['klee', 'Klee', 'pyro', 5, 'K'], ['diona', 'Diona', 'kryo', 4, 'B'], ['tartaglia', 'Tartaglia', 'hydro', 5, 'B'], ['xinyan', 'Xinyan', 'pyro', 4, 'G'],
     ['zhongli', 'Zhongli', 'geo', 5, 'L'], ['albedo', 'Albedo', 'geo', 5, 'S'], ['ganyu', 'Ganyu', 'kryo', 5, 'B'], ['xiao', 'Xiao', 'anemo', 5, 'L'],
@@ -32,6 +32,7 @@ window.GENSHIN = (() => {
     ['iansan', 'Iansan', 'elektro', 4, 'L'], ['varesa', 'Varesa', 'elektro', 5, 'K'], ['escoffier', 'Escoffier', 'kryo', 5, 'L'], ['ifa', 'Ifa', 'anemo', 4, 'K'],
     ['skirk', 'Skirk', 'kryo', 5, 'S'], ['dahlia', 'Dahlia', 'hydro', 4, 'S'], ['ineffa', 'Ineffa', 'elektro', 5, 'L'], ['lauma', 'Lauma', 'dendro', 5, 'K'],
     ['flins', 'Flins', 'elektro', 5, 'L'], ['aino', 'Aino', 'hydro', 4, 'K'], ['nefer', 'Nefer', 'dendro', 5, 'K'], ['vodyanitsa', 'Vodyanitsa', 'hydro', 5, 'K'],
+    ['alyosha', 'Alyosha', 'elektro', 4, ''], ['mannekina', 'Mannekina', 'pyro', 4, ''],
   ];
   const ELEMENTS = { pyro: 'Pyro', hydro: 'Hydro', anemo: 'Anemo', elektro: 'Elektro', dendro: 'Dendro', kryo: 'Kryo', geo: 'Geo' };
   const WEAPONS = { S: 'Schwert', G: 'Großschwert', L: 'Stangenwaffe', B: 'Bogen', K: 'Katalysator' };

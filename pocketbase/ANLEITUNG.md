@@ -2337,3 +2337,8 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Datenbank:** `pb_migrations/1796400000_wir_genshin.js` – nur neu: Collection `genshin_data` (user, chars, checks, routine als JSON). Lesen: alle Angemeldeten; Anlegen/Ändern nur für die eigene Person (Regel `user = @request.auth.id`), Löschen: niemand.
 - **Sicherung:** vorher Git-Tag `vor-genshin` und DB-Backup nach `/home/pingu/backups/vor-genshin-2026-12-04/` (`sqlite3 … ".backup …"`).
 - **Rücksetz-Weg:** `git checkout vor-genshin -- app/index.html app/sw.js` (Karte/Seite verschwinden), danach `const CACHE` hochzählen. Dateien `app/genshin*`, Migration können liegen bleiben; die Tabelle `genshin_data` bleibt unschädlich (kein reset/force).
+
+## Genshin: Idas Figuren eingetragen (04.12.2026, wir-v160)
+- **Neu:** 35 Figuren mit Stufe und Sternbild aus Idas Spielstand (Screenshots) per Migration `1796410000_wir_genshin_ida_figuren.js` in `genshin_data` (Ida über den Namen gesucht, genau ein Treffer nötig, sonst passiert nichts). Vorhandene Figuren/Haken bleiben unberührt, es kommen nur fehlende dazu. Talente stehen auf 1, Waffen/Artefakte leer (in der App nachtragen). „Reisende“ = Reisender (Pyro), „Alyosha“ und „Mannekina“ neu in der Figurenliste (Sterne/Waffe geschätzt), „Sucrose“ heißt jetzt „Saccharose“.
+- **Datenbank:** nur Daten in `genshin_data` (Idas Zeile), kein Schema. **Sicherung:** vorher Git-Tag `vor-genshin-ida` und DB-Backup nach `/home/pingu/backups/vor-genshin-ida-2026-12-04/`.
+- **Rücksetz-Weg:** Figuren in der App einzeln entfernen, oder im Admin-Panel `genshin_data` → Idas Zeile → `chars` zurücksetzen. Code: `git checkout vor-genshin-ida -- app/genshin-data.js app/sw.js` (Migration läuft nur einmal und ändert danach nichts mehr).
