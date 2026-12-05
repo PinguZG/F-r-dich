@@ -10,3 +10,9 @@ routerAdd('POST', '/api/advent/open', (e) => {
   const b = e.requestInfo().body || {};
   return e.json(200, require(`${__hooks}/advent_lib.js`).open(e.app, e.auth, b.day));
 }, $apis.requireAuth('users'));
+
+// POST /api/advent/text -> { day, text } nur Daniel (Text live in der App ändern)
+routerAdd('POST', '/api/advent/text', (e) => {
+  const b = e.requestInfo().body || {};
+  return e.json(200, require(`${__hooks}/advent_lib.js`).setText(e.app, e.auth, b.day, b.text));
+}, $apis.requireAuth('users'));

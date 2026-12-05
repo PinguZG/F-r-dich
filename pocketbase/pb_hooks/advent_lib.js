@@ -105,4 +105,17 @@ function open(app, auth, day) {
   return { day, unlocked: true, opened_at: door.getString('opened_at'), photo: photoOf(app, door), text: door.getString('text') };
 }
 
-module.exports = { view, open, unlockedUpTo };
+// Daniel schreibt/ändert den Text eines Türchens (live aus der App); alle anderen: gesperrt
+function setText(app, auth, day, text) {
+  day = parseInt(day, 10);
+  if (!(day >= 1 && day <= 24)) throw new BadRequestError('Ungültiges Türchen.');
+  if (!isDaniel(app, auth)) throw new ForbiddenError('Nur Daniel darf Texte ändern.');
+  text = String(text == null ? '' : text);
+  if (text.length > 5000) throw new BadRequestError('Text zu lang.');
+  const d = app.findFirstRecordByFilter('advent_doors', 'day = {:d}', { d: day });
+  d.set('text', text);
+  app.save(d);
+  return { day, text };
+}
+
+module.exports = { view, open, setText, unlockedUpTo };

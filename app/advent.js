@@ -20,6 +20,7 @@
   const gifAt = { 5: 'gif_love.webp', 14: 'gif_couple.webp', 22: 'gif_love2.webp' };
   const bowAt = { 1: 1, 9: 1, 15: 1, 20: 1 };
 
+  let viewIda = false; try { viewIda = localStorage.getItem('wir-advent-ida') === '1'; } catch (_) {}
   let st = { daniel: false, up: 0, doors: [] }, built = false, started = false, token = null, busy = false, cardOpen = false;
   const rowsEl = $('avRows'), vw = $('avVw'), app = $('avScr'), sc = $('avSc');
   const myName = () => ((pb.authStore.record || pb.authStore.model) || {}).name || '';
@@ -32,6 +33,7 @@
   async function load() {
     try { token = await pb.files.getToken(); } catch (_) {}
     st = await pb.send('/api/advent', {});
+    sw.hidden = !st.daniel;
     if (!cardOpen) build();
   }
 
@@ -70,8 +72,9 @@
   async function tap(i, b) {
     if (busy) return;
     const d = door(i);
+    const dan = st.daniel && !viewIda; // Daniel in „Meine Ansicht“ (sonst verhält er sich wie Ida, setzt aber nie etwas)
     if (i > st.up) {
-      if (!st.daniel) { b.classList.remove('av-sk'); void b.offsetWidth; b.classList.add('av-sk'); return; }
+      if (!dan) { b.classList.remove('av-sk'); void b.offsetWidth; b.classList.add('av-sk'); return; }
       return openCard(i, b, d); // Daniel: Vorschau
     }
     if (st.daniel) return openCard(i, b, d); // Daniel sieht nur an, setzt nichts
@@ -91,21 +94,38 @@
     const sx = ar.width / app.offsetWidth;
     const cx = (br.left + br.width / 2 - ar.left) / sx, cy = (br.top + br.height / 2 - ar.top) / sx;
     const img = d.photo ? '<img alt="" src="' + photoUrl(d.photo) + '">' : '';
-    const txt = d.text ? '<div class="av-tx"></div>' : '';
+    const dan = st.daniel && !viewIda;
+    const txt = dan ? '<textarea class="av-ed" rows="4" maxlength="5000" placeholder="Text für Ida …" aria-label="Text"></textarea>' : (d.text ? '<div class="av-tx"></div>' : '');
     let note = '';
-    if (st.daniel) {
+    if (dan) {
       if (d.preview) note += 'Vorschau, für Ida noch gesperrt';
       if (d.opened_at) note += (note ? '<br>' : '') + 'von Ida geöffnet am ' + fmtDate(d.opened_at);
     }
     vw.innerHTML = '<div class="av-cd" id="avCd"><span class="av-dn">' + i + '</span><button class="av-xx" aria-label="Schließen">&times;</button><div class="av-im">' + img + '</div>' + txt + (note ? '<div class="av-nt">' + note + '</div>' : '') + '<svg class="av-hr2" viewBox="0 0 20 20"><use href="#av-hv"/></svg></div>';
-    if (d.text) vw.querySelector('.av-tx').textContent = d.text;
+    if (dan) {
+      const ed = vw.querySelector('.av-ed'), nt = vw.querySelector('.av-nt') || (() => { const n = document.createElement('div'); n.className = 'av-nt'; vw.querySelector('.av-cd').insertBefore(n, vw.querySelector('.av-hr2')); return n; })();
+      const base = nt.innerHTML; let tm = 0, last = d.text || '';
+      ed.value = last;
+      const say = t => { nt.innerHTML = (base ? base + '<br>' : '') + t; };
+      const save = async () => {
+        clearTimeout(tm); if (ed.value === last) return;
+        const v = ed.value; say('speichert …');
+        try {
+          await pb.send('/api/advent/text', { method: 'POST', body: { day: i, text: v } });
+          last = v; const k = st.doors.findIndex(x => x.day === i); if (k >= 0) st.doors[k].text = v; d.text = v; say('gespeichert ✓');
+        } catch (err) { console.error(err); say('Speichern fehlgeschlagen ✗'); }
+      };
+      ed.addEventListener('input', () => { clearTimeout(tm); say('…'); tm = setTimeout(save, 700); });
+      ed.addEventListener('blur', save);
+      vw.__save = save;
+    } else if (d.text) vw.querySelector('.av-tx').textContent = d.text;
     vw.className = 'av-vw on';
     const cd = $('avCd');
     const ox = cd.offsetLeft + cd.offsetWidth / 2, oy = cd.offsetTop + cd.offsetHeight / 2;
     const dx = cx - ox, dy = cy - oy;
     cd.style.transition = 'none'; cd.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.36) rotate(' + b.dataset.rot + 'deg)';
     void cd.offsetWidth; cd.style.transition = ''; cd.style.transform = 'none';
-    const close = () => { vw.className = 'av-vw'; vw.innerHTML = ''; cardOpen = false; build(); };
+    const close = () => { const sv = vw.__save; vw.__save = null; if (sv) sv().finally(() => { if (!cardOpen) load().catch(() => {}); }); vw.className = 'av-vw'; vw.innerHTML = ''; cardOpen = false; build(); };
     vw.onclick = e => { if (e.target === vw) close(); };
     cd.querySelector('.av-xx').onclick = close;
   }
@@ -122,6 +142,13 @@
     const fl = [[210, 70, 34], [18, 150, 26], [280, 262, 30], [60, 430, 36], [200, 520, 28], [14, 700, 32], [250, 780, 30], [90, 960, 34], [240, 1100, 28], [60, 1290, 32], [210, 1520, 34], [20, 1650, 28], [250, 1760, 32]];
     fl.forEach((b, i) => { const e = document.createElementNS(NS, 'svg'); e.setAttribute('class', 'av-sf0'); e.setAttribute('viewBox', '0 0 40 40'); e.style.cssText = 'left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[2] + 'px;stroke:' + cols[i % 3] + ';opacity:.5;transform:rotate(' + (i * 23) + 'deg)'; e.innerHTML = '<use href="#av-sf"/>'; ct.appendChild(e); });
   })();
+
+  // Daniel: zwischen „Meine Ansicht“ (alles sehen, Texte bearbeiten) und „Ida-Ansicht“ (so wie Ida, nur ansehen) umschalten
+  const sw = document.createElement('button');
+  sw.className = 'av-sw'; sw.type = 'button'; sw.hidden = true; app.appendChild(sw);
+  function swLabel() { sw.textContent = viewIda ? '👀 Ida-Ansicht' : '✏️ Meine Ansicht'; sw.setAttribute('aria-label', 'Ansicht wechseln'); }
+  sw.onclick = () => { viewIda = !viewIda; try { localStorage.setItem('wir-advent-ida', viewIda ? '1' : '0'); } catch (_) {} swLabel(); build(); };
+  swLabel();
 
   let rz = 0;
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (built && !cardOpen && $('s-advent').classList.contains('active')) build(); }, 200); });
