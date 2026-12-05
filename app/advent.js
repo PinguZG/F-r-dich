@@ -75,7 +75,6 @@
       return openCard(i, b, d); // Daniel: Vorschau
     }
     if (st.daniel) return openCard(i, b, d); // Daniel sieht nur an, setzt nichts
-    busy = true;
     try {
       const res = await pb.send('/api/advent/open', { method: 'POST', body: { day: i } });
       const k = st.doors.findIndex(x => x.day === i);
