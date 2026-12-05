@@ -75,7 +75,6 @@
       return openCard(i, b, d); // Daniel: Vorschau
     }
     if (st.daniel) return openCard(i, b, d); // Daniel sieht nur an, setzt nichts
-    if (d.opened_at && d.photo) return openCard(i, b, d);
     busy = true;
     try {
       const res = await pb.send('/api/advent/open', { method: 'POST', body: { day: i } });
