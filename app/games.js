@@ -379,9 +379,9 @@
   // ======================================================================
   // Sudoku
   // ======================================================================
-  const LEVELS = { easy: 'Leicht', medium: 'Mittel', hard: 'Schwer' };
-  const SD_TARGET = { easy: 38, medium: 31, hard: 25 };   // Vorgaben
-  const SD_MAX = { easy: 50, medium: 37, hard: 31 };      // muss zu pb_hooks/spiele_lib.js passen
+  const LEVELS = { easy: 'Leicht', medium: 'Mittel', hard: 'Schwer', expert: 'Experte', master: 'Meister', extreme: 'Extrem' };
+  const SD_TARGET = { easy: 38, medium: 31, hard: 26, expert: 24, master: 23, extreme: 22 };   // Vorgaben
+  const SD_MAX = { easy: 50, medium: 37, hard: 31, expert: 27, master: 25, extreme: 24 };      // muss zu pb_hooks/spiele_lib.js passen
   const box = (r, c) => Math.floor(r / 3) * 3 + Math.floor(c / 3);
 
   function shuffle(a) {
@@ -428,7 +428,7 @@
   }
 
   function sdGenerate(level) {
-    for (let attempt = 0; attempt < 6; attempt++) {
+    for (let attempt = 0; attempt < 40; attempt++) {
       const sol = new Int8Array(81);
       sdSearch(sol, 1, true);
       const puz = Int8Array.from(sol);
@@ -447,7 +447,7 @@
 
   let sd = null;          // { id, difficulty, puzzle, solution, cells:int[], notes:int[], elapsed, mistakes, show_errors }
   let sdSel = -1, sdNoteMode = false, sdUndoStack = [], sdBusy = false;
-  let sdPick = 0;         // ausgewählte Zahl (Zahl zuerst wählen, dann Felder antippen); 0 = keine
+  let sdPick = 0;         // (alt, unbenutzt: früher Zahl zuerst wählen)
   let sdLastErr = -1;     // zuletzt falsch gesetztes Feld (für den Hinweis unter dem Brett)
   // Nachbarn je Feld (gleiche Zeile, Spalte, Block)
   const SD_PEERS = Array.from({ length: 81 }, (_, i) => {
@@ -716,19 +716,12 @@
     $('sdShowErr').checked = sd.show_errors;
     $('sdNotes').classList.toggle('on', sdNoteMode);
     $('sdNotes').setAttribute('aria-pressed', sdNoteMode);
+    $('sdNoteFlag').textContent = sdNoteMode ? 'ON' : 'OFF';
     renderSdGrid();
     renderSdPad();
   }
 
   // Hinweiszeile unter dem Brett: Fehlerursache oder kurze Bedienhilfe
-  // Dauer-Anzeige: Ist das Rätsel mit den eingetragenen Zahlen noch lösbar?
-  function renderSdState() {
-    const st = $('sdState');
-    if (!st) return;
-    const wrong = sd.cells.reduce((n, v, k) => n + (v && String(v) !== sd.solution[k] ? 1 : 0), 0);
-    st.className = 'sd-state ' + (wrong ? 'bad' : 'ok');
-    st.textContent = wrong ? `✗ So nicht mehr lösbar – ${wrong} ${wrong === 1 ? 'Zahl passt' : 'Zahlen passen'} nicht` : '✓ Noch lösbar – alles passt bisher';
-  }
 
   function renderSdMsg(clash) {
     const m = $('sdMsg');
@@ -743,88 +736,97 @@
     }
     const wrong = sd.show_errors ? sd.cells.filter((v, k) => v && String(v) !== sd.solution[k]).length : 0;
     if (wrong) { m.classList.add('bad'); m.textContent = `✗ ${wrong} ${wrong === 1 ? 'Feld ist' : 'Felder sind'} noch falsch` + (clash.size ? ' · doppelte Zahlen sind rot umrandet' : ''); return; }
-    const free = sdPick ? sdPossible(sdPick).size : 0;
-    m.textContent = sdPick
-      ? (!free ? `Die ${sdPick} ist nirgends mehr möglich ✓` : sdNoteMode ? `✏️ ${sdPick} gewählt – Feld antippen setzt/entfernt die Notiz` : `${sdPick} noch möglich in ${free} ${free === 1 ? 'Feld' : 'Feldern'} (hell) · nicht möglich: schraffiert`)
-      : 'Zahl unten wählen, dann Felder antippen';
+    m.textContent = sdNoteMode ? '✏️ Notizen an – Zahlen landen als kleine Notiz im Feld' : sdSel < 0 ? 'Feld antippen, dann unten die Zahl wählen' : '';
   }
 
-  // leere Felder, in denen d nach Zeile/Spalte/Block noch erlaubt ist
-  function sdPossible(d) {
-    const out = new Set();
-    for (let i = 0; i < 81; i++) if (!sd.cells[i] && !SD_PEERS[i].some(j => sd.cells[j] === d)) out.add(i);
-    return out;
+  // Brett und Zahlenleiste werden nur einmal gebaut und danach nur aktualisiert
+  // (kein Neuaufbau bei jedem Live-Update -> nichts springt, Fokus bleibt)
+  function sdCellsEls() {
+    const g = $('sdGrid');
+    if (g.children.length !== 81) {
+      const cells = [];
+      for (let i = 0; i < 81; i++) { const b = el('button', 'sd-cell'); b.type = 'button'; b.dataset.i = i; cells.push(b); }
+      g.replaceChildren(...cells);
+    }
+    return g.children;
   }
 
   function renderSdGrid() {
-    const poss = sdPick ? sdPossible(sdPick) : null;
-    const selVal = sdPick || (sdSel >= 0 ? sd.cells[sdSel] : 0);
+    const selVal = sdSel >= 0 ? sd.cells[sdSel] : 0;
     const sr = Math.floor(sdSel / 9), sc = sdSel % 9;
     // doppelte Zahlen in Zeile/Spalte/Block (nur wenn Fehler angezeigt werden)
     const clash = new Set();
     if (sd.show_errors) for (let i = 0; i < 81; i++) if (sd.cells[i]) for (const j of SD_PEERS[i]) if (sd.cells[j] === sd.cells[i]) { clash.add(i); clash.add(j); }
     const errClash = sdLastErr >= 0 && sd.show_errors ? (sdClashOf(sdLastErr)?.cells || []) : [];
     const mate = sd.coop ? (Object.entries(sd.sel || {}).find(([k]) => k !== myId())?.[1] ?? -1) : -1;
-    const cells = [];
+    const els = sdCellsEls();
     for (let i = 0; i < 81; i++) {
       const r = Math.floor(i / 9), c = i % 9;
-      const b = el('button', 'sd-cell');
-      b.type = 'button';
-      b.dataset.i = i;
-      if (c % 3 === 2 && c < 8) b.classList.add('br');
-      if (r % 3 === 2 && r < 8) b.classList.add('bb');
+      const b = els[i];
+      const cls = ['sd-cell'];
+      if (c % 3 === 2 && c < 8) cls.push('br');
+      if (r % 3 === 2 && r < 8) cls.push('bb');
       const v = sd.cells[i];
-      if (sd.puzzle[i] !== '0') b.classList.add('given');
+      if (sd.puzzle[i] !== '0') cls.push('given');
       if (sdSel >= 0) {
-        if (i === sdSel) b.classList.add('sel');
-        else if (r === sr || c === sc || box(r, c) === box(sr, sc)) b.classList.add('peer');
+        if (i === sdSel) cls.push('sel');
+        else if (r === sr || c === sc || box(r, c) === box(sr, sc)) cls.push('peer');
       }
-      if (v && v === selVal && i !== sdSel) b.classList.add('same');
-      if (clash.has(i)) b.classList.add('clash');
-      if (poss && !v) b.classList.add(poss.has(i) ? 'can' : 'no');
-      if (errClash.includes(i)) b.classList.add('cause');
-      if (i === mate) b.classList.add('mate');
-      if (sd.coop && i === sdCoFlash) b.classList.add('flash');
-      if (v) {
-        b.textContent = v;
-        if (sd.show_errors && String(v) !== sd.solution[i]) b.classList.add('err');
-      } else if (sd.notes[i]) {
+      if (v && v === selVal && i !== sdSel) cls.push('same');
+      if (clash.has(i)) cls.push('clash');
+      if (errClash.includes(i)) cls.push('cause');
+      if (i === mate) cls.push('mate');
+      if (sd.coop && i === sdCoFlash) cls.push('flash');
+      if (v && sd.show_errors && String(v) !== sd.solution[i]) cls.push('err');
+      const name = cls.join(' ');
+      if (b.className !== name) b.className = name;
+      // Inhalt nur ändern, wenn er sich wirklich unterscheidet
+      const key = v ? 'v' + v : sd.notes[i] ? 'n' + sd.notes[i] + ':' + (selVal || 0) : '';
+      if (b.dataset.k === key) continue;
+      b.dataset.k = key;
+      if (v) b.textContent = v;
+      else if (sd.notes[i]) {
         const n = el('span', 'sd-notes');
         for (let d = 1; d <= 9; d++) n.append(el('i', selVal === d && sd.notes[i] & (1 << d) ? 'hl' : '', sd.notes[i] & (1 << d) ? String(d) : ''));
-        b.append(n);
-      }
-      cells.push(b);
+        b.replaceChildren(n);
+      } else b.replaceChildren();
     }
-    $('sdGrid').replaceChildren(...cells);
     sdCoFlash = -1;
     renderSdMsg(clash);
-    renderSdState();
   }
 
   function renderSdPad() {
     const counts = Array(10).fill(0);
     sd.cells.forEach((v, i) => { if (v && String(v) === sd.solution[i]) counts[v]++; });
-    $('sdPad').replaceChildren(...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => {
-      const b = el('button', 'sd-num' + (counts[d] >= 9 ? ' done' : '') + (sdPick === d ? ' on' : ''));
-      b.type = 'button';
-      b.dataset.d = d;
-      b.setAttribute('aria-pressed', sdPick === d);
-      b.append(el('b', '', String(d)), el('small', '', counts[d] >= 9 ? '✓' : String(9 - counts[d])));
-      return b;
-    }));
+    const pad = $('sdPad');
+    if (pad.children.length !== 9) {
+      pad.replaceChildren(...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => {
+        const b = el('button', 'sd-num');
+        b.type = 'button';
+        b.dataset.d = d;
+        b.setAttribute('aria-label', 'Zahl ' + d);
+        b.append(el('b', '', String(d)), el('small', '', ''));
+        return b;
+      }));
+    }
+    [...pad.children].forEach((b, k) => {
+      const d = k + 1, done = counts[d] >= 9;
+      b.classList.toggle('done', done);
+      b.lastChild.textContent = done ? '✓' : String(9 - counts[d]);
+    });
   }
 
   const sdEditable = i => i >= 0 && sd.puzzle[i] === '0';
   // zu zweit nur das eine Feld merken (sonst würde Rückgängig auch Eingaben der anderen Person zurückdrehen)
   const sdSnap = i => sdUndoStack.push(sd.coop ? { i, v: sd.cells[i], n: sd.notes[i] } : { cells: sd.cells.slice(), notes: sd.notes.slice() }) > 200 && sdUndoStack.shift();
 
+  // Feld antippen = auswählen (auch ausgefüllte Felder: gleiche Zahlen leuchten auf)
   $('sdGrid').addEventListener('click', e => {
     const b = e.target.closest('.sd-cell');
     if (!b || !sd) return;
     const i = +b.dataset.i;
+    if (i === sdSel) return;
     sdSel = i;
-    // Zahl gewählt + Feld änderbar -> setzen (gleiche Zahl nochmal = wieder entfernen)
-    if (sdPick && sdEditable(i)) { sdInput(sdPick, true); return; }
     renderSdGrid();
     if (sd.coop) coopSend({ t: 'sel', i });
   });
@@ -870,13 +872,17 @@
     sdSaveSoon();
     if (sdSolved()) sdFinish();
   }
-  // Zahlenleiste: Zahl auswählen bzw. nochmal tippen zum Abwählen (setzt nichts von selbst)
+  // Zahlenleiste: trägt die Zahl ins ausgewählte Feld ein (bzw. setzt/entfernt die Notiz)
   $('sdPad').addEventListener('click', e => {
     const b = e.target.closest('.sd-num');
     if (!b || !sd) return;
-    const d = +b.dataset.d;
-    sdPick = sdPick === d ? 0 : d;
-    renderSudoku();
+    if (!sdEditable(sdSel)) {
+      const m = $('sdMsg');
+      m.className = 'sd-msg';
+      m.textContent = sdSel < 0 ? 'Erst ein leeres Feld antippen 🙂' : 'Vorgegebene Zahlen kann man nicht ändern';
+      return;
+    }
+    sdInput(+b.dataset.d, false);
   });
   $('sdErase').addEventListener('click', () => {
     if (!sd || !sdEditable(sdSel) || (!sd.cells[sdSel] && !sd.notes[sdSel])) return;
@@ -1236,7 +1242,7 @@
     $('gcChessStatus').textContent = cs;
     // Sudoku
     const so = soloSd();
-    $('gcSudokuStatus').textContent = sdCo ? `💞 Zu zweit · ${LEVELS[sdCo.difficulty]}` : so ? `${LEVELS[so.difficulty]} · ${fmtTime(so.elapsed)} min` : 'Leicht · Mittel · Schwer';
+    $('gcSudokuStatus').textContent = sdCo ? `💞 Zu zweit · ${LEVELS[sdCo.difficulty]}` : so ? `${LEVELS[so.difficulty]} · ${fmtTime(so.elapsed)} min` : 'Leicht bis Extrem';
     badge('gbSudoku', sdCo ? 'Zu zweit' : so ? 'Läuft' : '', sdCo || so ? 'run' : '');
     // Tic Tac Toe
     const g = pvpGame();

@@ -2350,3 +2350,18 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - Neue Collection `sudoku_coop` (Migration `1796500000_wir_sudoku_zuzweit.js`, nur additiv; dazu Feld `sudoku_scores.coop`). Lesen nur ihr beide, schreiben nur über `/api/games/sudoku/coop/new`, `/{id}/act`, `/{id}/end` (`wir_spiele.pb.js`, Logik in `spiele_lib.js`). Der Server prüft Vorgaben, zählt Fehler, erkennt das Lösen.
 - Gelöst: beide bekommen denselben Eintrag in der Rangliste (Zeile „zu zweit 💞“) und Coins wie beim Solo-Sudoku (Mindestzeit gilt). Kein Tipp-Kauf zu zweit. Start schickt einen Push an die andere Person. Es gibt immer nur ein gemeinsames Rätsel; „Gemeinsames Rätsel beenden“ steht im ⋯-Menü. Das Solo-Rätsel läuft unabhängig weiter.
 - **Rücksetz-Weg:** `git checkout vor-sudoku-zu-zweit -- app/games.js app/games.css app/index.html pocketbase/pb_hooks/spiele_lib.js pocketbase/pb_hooks/wir_spiele.pb.js pocketbase/pb_hooks/activity_lib.js`, `CACHE` in `app/sw.js` hochzählen, commit, push (kein reset/force), PocketBase neu starten. Collection `sudoku_coop` und Feld `coop` dürfen bleiben (stören nicht). Backup: `/home/pingu/backups/vor-sudoku-zuzweit-2026-12-07/`.
+
+## Sudoku: neue Bedienung + Stufen (07.12.2026, wir-v166)
+- **Bedienung:** erst Feld antippen, dann unten die Zahl. Ein ausgefülltes Feld antippen → alle gleichen Zahlen leuchten auf.
+- **Notizen:** Knopf schaltet den Notizen-Modus an/aus (kleines ON/OFF am Symbol).
+- „Noch lösbar“-Zeile entfernt. Brett fast bildschirmbreit.
+- **Stufen** Experte (80), Meister (120), Extrem (180 Punkte), mit weniger Vorgaben.
+  - Server: `SUDOKU` und `SUDOKU_MIN_SECONDS` in `spiele_lib.js`.
+  - Migration `1796600000_wir_sudoku_stufen.js` erweitert das Muster von `sudoku_progress.difficulty`.
+- **Zu zweit:** Brett und Zahlenleiste werden nicht mehr bei jedem Live-Update neu gebaut, die Kopfzeile bricht nicht mehr um. Dadurch springt bei der anderen Person nichts mehr.
+- **Rücksetzen:**
+  ```
+  git checkout vor-sudoku-bedienung -- app/games.js app/games.css app/index.html app/sw.js pocketbase/pb_hooks/spiele_lib.js pocketbase/pb_hooks/activity_lib.js pocketbase/pb_hooks/wir_spiele.pb.js
+  ```
+  CACHE hochzählen, committen. Die Migration darf bleiben: Sie lockert nur das Muster.
+- **Backup:** `/home/pingu/backups/vor-sudoku-bedienung-2026-12-07/`

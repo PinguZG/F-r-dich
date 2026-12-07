@@ -193,7 +193,7 @@ function cleanup(app) {
 }
 
 // ---------- Sudoku: angefangen / gelöst -> Log + Push an die andere Person ----------
-const SUDOKU_LEVEL = { easy: 'Leicht', medium: 'Mittel', hard: 'Schwer' };
+const SUDOKU_LEVEL = { easy: 'Leicht', medium: 'Mittel', hard: 'Schwer', expert: 'Experte', master: 'Meister', extreme: 'Extrem' };
 
 function sudokuStarted(app, rec) {
   try {

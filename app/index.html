@@ -467,6 +467,9 @@
     <button class="opt sd-level" data-level="easy" type="button"><span class="ico">🌸</span><span><b>Leicht</b><small>10 Punkte + Zeitbonus</small></span></button>
     <button class="opt sd-level" data-level="medium" type="button"><span class="ico">🌷</span><span><b>Mittel</b><small>25 Punkte + Zeitbonus</small></span></button>
     <button class="opt sd-level" data-level="hard" type="button"><span class="ico">🌹</span><span><b>Schwer</b><small>50 Punkte + Zeitbonus</small></span></button>
+    <button class="opt sd-level" data-level="expert" type="button"><span class="ico">🔥</span><span><b>Experte</b><small>80 Punkte + Zeitbonus</small></span></button>
+    <button class="opt sd-level" data-level="master" type="button"><span class="ico">👑</span><span><b>Meister</b><small>120 Punkte + Zeitbonus</small></span></button>
+    <button class="opt sd-level" data-level="extreme" type="button"><span class="ico">💀</span><span><b>Extrem</b><small>180 Punkte + Zeitbonus</small></span></button>
     <div class="mem-status" id="sdGenMsg"></div>
   </div>
   <div class="sd-game" id="sdGame" hidden>
@@ -476,13 +479,12 @@
       <span class="sd-chip" id="sdMist">Fehler 0</span>
       <span class="sd-chip sd-mate" id="sdMate" hidden></span>
     </div>
-    <div class="sd-state" id="sdState" aria-live="polite"></div>
     <div class="sd-frame" id="sdFrame"><div class="sd-grid glass" id="sdGrid"></div></div>
     <div class="sd-msg" id="sdMsg" aria-live="polite"></div>
     <div class="sd-tools">
       <button class="sd-tool" id="sdUndo" type="button"><span>↶</span>Rückgängig</button>
       <button class="sd-tool" id="sdErase" type="button"><span>⌫</span>Radierer</button>
-      <button class="sd-tool" id="sdNotes" type="button" aria-pressed="false"><span>✏️</span>Notizen</button>
+      <button class="sd-tool" id="sdNotes" type="button" aria-pressed="false"><span>✏️<em class="sd-flag" id="sdNoteFlag">OFF</em></span>Notizen</button>
       <button class="sd-tool" id="sdTip" type="button"><span>💡</span>Tipp</button>
     </div>
     <div class="sd-pad" id="sdPad"></div>

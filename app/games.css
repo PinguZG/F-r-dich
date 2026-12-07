@@ -605,3 +605,22 @@ html[data-theme="aurora"] .sd-cell{color:#5a3fd6}
 @keyframes solPulse{50%{opacity:.15}}
 .sol-state[hidden],.sol-back2[hidden]{display:none}
 .sol-back2{display:block;width:100%;margin:0 0 10px}
+
+/* Sudoku-Bedienung (wir-v166): Feld wählen -> Zahl tippen, großes Brett, Notizen-Schalter */
+#s-sudoku .sd-game{width:calc(100% + 20px);max-width:480px;margin-inline:-10px;align-self:center}
+.sd-game .sd-bar{flex-wrap:nowrap;gap:6px;margin-inline:10px;overflow:hidden}
+.sd-game .sd-chip{white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:6px 10px}
+.sd-game .sd-grid{padding:3px;border-radius:16px}
+.sd-game .sd-cell{font-size:clamp(20px,7vw,32px)}
+#s-sudoku[data-sdfont="gaegu"] .sd-game .sd-cell{font-size:clamp(21px,7vw,32px)}
+.sd-game .sd-frame{border-radius:20px}
+.sd-game .sd-msg{min-height:34px;margin-inline:16px;display:flex;align-items:center;justify-content:center}
+.sd-game .sd-tools,.sd-game .sd-pad{margin-inline:10px}
+.sd-tool span{position:relative}
+.sd-flag{position:absolute;top:-6px;right:-16px;padding:2px 5px;border-radius:9px;font:800 9px/1 Quicksand,sans-serif;font-style:normal;letter-spacing:.3px;
+  background:var(--ink-faint);color:#fff;box-shadow:0 0 0 2px var(--card)}
+.sd-tool.on .sd-flag{background:var(--accent)}
+.sd-cell.sel{background:color-mix(in srgb,var(--accent) 30%,var(--board-light))}
+.sd-cell.same{background:color-mix(in srgb,var(--accent) 22%,var(--board-light))}
+.sd-num b{font-size:26px}
+@media (max-width:360px){.sd-num b{font-size:21px}}

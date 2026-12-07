@@ -127,7 +127,7 @@ routerAdd('POST', '/api/games/sudoku/coop/new', (e) => {
   const lib = require(`${__hooks}/spiele_lib.js`);
   let r;
   e.app.runInTransaction((tx) => { r = lib.sudokuCoopNew(tx, e.auth.id, e.requestInfo().body || {}); });
-  const level = ({ easy: 'Leicht', medium: 'Mittel', hard: 'Schwer' })[r.rec.getString('difficulty')] || '';
+  const level = ({ easy: 'Leicht', medium: 'Mittel', hard: 'Schwer', expert: 'Experte', master: 'Meister', extreme: 'Extrem' })[r.rec.getString('difficulty')] || '';
   lib.push(e.app, r.partner, 'sudoku', `🧩💞 ${lib.nameOf(e.app, e.auth.id)} will mit dir Sudoku spielen`, `Gemeinsames Rätsel (${level}) – komm dazu!`);
   return e.json(200, r.rec);
 }, $apis.requireAuth('users'));

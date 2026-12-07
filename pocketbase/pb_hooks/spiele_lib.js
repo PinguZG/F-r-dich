@@ -249,6 +249,9 @@ const SUDOKU = {
   easy:   { base: 10, target: 10 * 60, penalty: 2, givens: [34, 50] },
   medium: { base: 25, target: 20 * 60, penalty: 4, givens: [27, 37] },
   hard:   { base: 50, target: 35 * 60, penalty: 6, givens: [17, 31] },
+  expert: { base: 80, target: 45 * 60, penalty: 8, givens: [17, 27] },
+  master: { base: 120, target: 60 * 60, penalty: 10, givens: [17, 25] },
+  extreme: { base: 180, target: 75 * 60, penalty: 12, givens: [17, 24] },
 };
 
 function sudokuPoints(diff, seconds, mistakes) {
@@ -270,7 +273,7 @@ function validSolved(cells) {
   return true;
 }
 
-const SUDOKU_MIN_SECONDS = { easy: 60, medium: 120, hard: 180 };
+const SUDOKU_MIN_SECONDS = { easy: 60, medium: 120, hard: 180, expert: 240, master: 300, extreme: 360 };
 function sudokuFinish(app, uid, body) {
   let prog;
   try { prog = app.findFirstRecordByFilter('sudoku_progress', 'user = {:u}', { u: uid }); }
