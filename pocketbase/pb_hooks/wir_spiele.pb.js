@@ -122,6 +122,30 @@ routerAdd('POST', '/api/games/sudoku/finish', (e) => {
   return e.json(200, rec);
 }, $apis.requireAuth('users'));
 
+// Sudoku zu zweit
+routerAdd('POST', '/api/games/sudoku/coop/new', (e) => {
+  const lib = require(`${__hooks}/spiele_lib.js`);
+  let r;
+  e.app.runInTransaction((tx) => { r = lib.sudokuCoopNew(tx, e.auth.id, e.requestInfo().body || {}); });
+  const level = ({ easy: 'Leicht', medium: 'Mittel', hard: 'Schwer' })[r.rec.getString('difficulty')] || '';
+  lib.push(e.app, r.partner, 'sudoku', `🧩💞 ${lib.nameOf(e.app, e.auth.id)} will mit dir Sudoku spielen`, `Gemeinsames Rätsel (${level}) – komm dazu!`);
+  return e.json(200, r.rec);
+}, $apis.requireAuth('users'));
+
+routerAdd('POST', '/api/games/sudoku/coop/{id}/act', (e) => {
+  const lib = require(`${__hooks}/spiele_lib.js`);
+  let r;
+  e.app.runInTransaction((tx) => { r = lib.sudokuCoopAct(tx, e.auth.id, e.request.pathValue('id'), e.requestInfo().body || {}); });
+  return e.json(200, r.rec);
+}, $apis.requireAuth('users'));
+
+routerAdd('POST', '/api/games/sudoku/coop/{id}/end', (e) => {
+  const lib = require(`${__hooks}/spiele_lib.js`);
+  let r;
+  e.app.runInTransaction((tx) => { r = lib.sudokuCoopEnd(tx, e.auth.id, e.request.pathValue('id')); });
+  return e.json(200, r.rec);
+}, $apis.requireAuth('users'));
+
 // Sudoku: Startzeit nur vom Server (neues Rätsel = neue Startzeit, sonst unveränderlich)
 onRecordCreateRequest((e) => {
   if (!e.hasSuperuserAuth()) e.record.set('started', Date.now());

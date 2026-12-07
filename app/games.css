@@ -146,6 +146,15 @@ html[data-theme="aurora"] .sd-cell{color:#5a3fd6}
 .sd-cell.same{background:color-mix(in srgb,var(--board-dark) 75%,var(--board-light))}
 .sd-cell.sel{background:var(--board-dark);outline:3px solid var(--accent);outline-offset:-3px;z-index:1}
 .sd-cell.err{color:#e5294f;background:#ffdbe3}
+/* Sudoku zu zweit: wo die andere Person gerade ist + ihre letzte Eingabe */
+.sd-modes{margin-bottom:12px}
+.sd-modes .chip-btn{position:relative}
+.sd-mode-dot{position:absolute;top:4px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--card)}
+.sd-coop-note{text-align:center;margin:0 6px 2px}
+.sd-bar{flex-wrap:wrap}
+.sd-cell.mate{outline:3px dashed var(--accent2);outline-offset:-3px;z-index:2}
+.sd-cell.mate::after{content:'💞';position:absolute;top:1px;right:1px;font-size:9px;line-height:1}
+.sd-cell.flash{animation:sdTip 1.6s ease}
 .sd-notes{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr)}
 .sd-notes i{font-style:normal;font-size:clamp(8px,2.3vw,11px);font-weight:700;color:var(--piece-dark);opacity:.7;display:flex;align-items:center;justify-content:center;line-height:1}
 .sd-notes i.hl{color:var(--accent);opacity:1}

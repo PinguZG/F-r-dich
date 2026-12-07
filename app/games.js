@@ -467,6 +467,132 @@
   let sdScores = [];
   const sdKey = () => 'wir-sudoku-' + myId();
 
+  // ---------- Sudoku zu zweit: gemeinsames Brett, live über sudoku_coop ----------
+  // sd = gerade gezeigtes Brett. Im Koop-Modus ist sd === sdCo und das Solo-Rätsel liegt in sdStash.
+  let sdMode = (() => { try { return localStorage.getItem('wir-sd-mode') === 'coop' ? 'coop' : 'solo'; } catch (_) { return 'solo'; } })();
+  let sdStash = null, sdCo = null, sdUndoOther = [];
+  let sdCoFlash = -1, sdCoDone = '', sdCoSeq = 0;
+  const sdCoPending = new Map();  // Feld -> { v, n, seq }: eigene Eingaben, die noch zum Server unterwegs sind
+  const soloSd = () => sdMode === 'coop' ? sdStash : sd;
+  function setSolo(v) { if (sdMode === 'coop') sdStash = v; else sd = v; }
+  const sdCoErr = () => { try { return localStorage.getItem('wir-sdco-err') !== '0'; } catch (_) { return true; } };
+
+  function sdCoFromRec(r) {
+    const s = {
+      coop: true, id: r.id, rev: r.rev | 0, difficulty: r.difficulty, puzzle: r.puzzle, solution: r.solution,
+      cells: r.cells.split('').map(Number),
+      notes: Array.isArray(r.notes) && r.notes.length === 81 ? r.notes.map(n => n | 0) : Array(81).fill(0),
+      mistakes: r.mistakes || 0, started: r.started || Date.now(), elapsed: 0,
+      show_errors: sdCoErr(), sel: r.sel || {}, last: r.last || {},
+    };
+    s.elapsed = Math.max(0, Math.floor((Date.now() - s.started) / 1000));
+    for (const [i, p] of sdCoPending) { s.cells[i] = p.v; s.notes[i] = p.n; } // eigene Eingaben unterwegs drüberlegen
+    return s;
+  }
+
+  // Server-Stand übernehmen (nur neuere Stände). true = etwas hat sich geändert
+  function setCo(rec) {
+    if (!rec) return false;
+    if (rec.status !== 'active') {
+      if (sdCo?.id !== rec.id) return false;       // altes Rätsel, uninteressant
+      if (rec.status === 'solved') sdCoSolved(rec);
+      sdCo = null; sdCoPending.clear();
+      if (sdMode === 'coop') { sd = null; sdUndoStack = []; } else sdUndoOther = [];
+      return true;
+    }
+    if (sdCo?.id === rec.id && (rec.rev | 0) <= sdCo.rev) return false;
+    const prev = sdCo;
+    if (prev?.id !== rec.id) { sdCoPending.clear(); if (sdMode === 'coop') sdUndoStack = []; else sdUndoOther = []; }
+    sdCo = sdCoFromRec(rec);
+    const li = rec.last?.i;
+    if (prev?.id === rec.id && rec.last?.by && rec.last.by !== myId() && li >= 0 &&
+        (prev.cells[li] !== sdCo.cells[li] || prev.notes[li] !== sdCo.notes[li])) sdCoFlash = li;
+    if (sdMode === 'coop') sd = sdCo;
+    return true;
+  }
+
+  function sdCoSolved(rec) {
+    if (sdCoDone === rec.id) return;
+    sdCoDone = rec.id;
+    if (!isActive('s-sudoku') || document.hidden) return;
+    UI.done({ ico: '💞', title: 'Zusammen gelöst!', pts: '+' + rec.points + ' Punkte',
+      text: `Für euch beide · ${LEVELS[rec.difficulty]} in ${fmtTime(rec.seconds)} min` + (rec.mistakes ? ` · ${rec.mistakes} Fehler` : ' · ohne Fehler ✨') });
+    UI.burst(window.innerWidth / 2, window.innerHeight / 2, 30);
+  }
+
+  async function loadCoop() {
+    const list = await pb.collection('sudoku_coop').getList(1, 1, { filter: "status = 'active'", sort: '-created' });
+    const rec = list.items[0];
+    if (rec) setCo(rec);
+    else if (sdCo) { sdCo = null; if (sdMode === 'coop') sd = null; }
+    renderSudoku();
+    renderHub();
+  }
+
+  function onCoopEvent(rec) {
+    const fresh = rec.status === 'active' && sdCo?.id !== rec.id;
+    if (!setCo(rec)) return;
+    // die andere Person hat ein gemeinsames Rätsel gestartet -> beim nächsten Öffnen gleich zu zweit
+    if (fresh && rec.a !== myId() && !isActive('s-sudoku')) sdSetMode('coop', true);
+    if (isActive('s-sudoku')) renderSudoku();
+    renderHub();
+  }
+
+  // Eingaben nacheinander an den Server (gleiche Reihenfolge wie getippt)
+  let sdCoQueue = Promise.resolve();
+  function coopSend(op) {
+    const co = sdCo;
+    if (!co) return;
+    const seq = ++sdCoSeq;
+    if (op.t !== 'sel') sdCoPending.set(op.i, { v: co.cells[op.i], n: co.notes[op.i], seq });
+    const done = () => { if (op.t !== 'sel' && sdCoPending.get(op.i)?.seq === seq) sdCoPending.delete(op.i); };
+    sdCoQueue = sdCoQueue.then(async () => {
+      try {
+        const rec = await post(`/api/games/sudoku/coop/${co.id}/act`, op);
+        done();
+        if (setCo(rec) && sdMode === 'coop' && isActive('s-sudoku')) renderSudoku();
+        renderHub();
+      } catch (err) {
+        done();
+        console.error(err);
+        if (op.t !== 'sel' && $('sdMsg')) { $('sdMsg').className = 'sd-msg bad'; $('sdMsg').textContent = 'Ging nicht: ' + errText(err); }
+        await loadCoop().catch(console.error);
+      }
+    });
+  }
+
+  async function coopStart(level) {
+    if (sdBusy) return;
+    sdBusy = true;
+    $('sdGenMsg').textContent = 'Rätsel für euch wird gemischt … 🎲';
+    await UI.wait(30);
+    try {
+      const g = sdGenerate(level);
+      const rec = await post('/api/games/sudoku/coop/new', { difficulty: level, puzzle: g.puzzle, solution: g.solution });
+      setCo(rec);
+      sdSel = -1; sdNoteMode = false; sdPick = 0; sdLastErr = -1;
+      $('sdGenMsg').textContent = '';
+      renderSudoku();
+      renderHub();
+    } catch (err) {
+      $('sdGenMsg').textContent = 'Ging nicht: ' + errText(err);
+    } finally {
+      sdBusy = false;
+    }
+  }
+
+  function sdSetMode(m, quiet) {
+    if (m === sdMode) return;
+    if (m === 'coop') { sdStash = sd; sd = sdCo; } else { sd = sdStash; sdStash = null; }
+    sdMode = m;
+    [sdUndoStack, sdUndoOther] = [sdUndoOther, sdUndoStack];
+    sdSel = -1; sdPick = 0; sdLastErr = -1; sdNoteMode = false;
+    $('sdGenMsg').textContent = '';
+    try { localStorage.setItem('wir-sd-mode', m); } catch (_) {}
+    if (!quiet) { renderSudoku(); renderRank(); }
+  }
+  document.querySelectorAll('#sdModes .chip-btn').forEach(b => b.addEventListener('click', () => sdSetMode(b.dataset.mode)));
+
   function sdFromRec(r) {
     return {
       id: r.id, difficulty: r.difficulty, puzzle: r.puzzle, solution: r.solution,
@@ -475,9 +601,9 @@
       elapsed: r.elapsed || 0, mistakes: r.mistakes || 0, show_errors: !!r.show_errors,
     };
   }
-  const sdData = () => ({
-    difficulty: sd.difficulty, puzzle: sd.puzzle, solution: sd.solution, cells: sd.cells.join(''),
-    notes: sd.notes, elapsed: sd.elapsed, mistakes: sd.mistakes, show_errors: sd.show_errors,
+  const sdData = s => ({
+    difficulty: s.difficulty, puzzle: s.puzzle, solution: s.solution, cells: s.cells.join(''),
+    notes: s.notes, elapsed: s.elapsed, mistakes: s.mistakes, show_errors: s.show_errors,
   });
 
   async function loadSudoku() {
@@ -487,15 +613,18 @@
     ]);
     sdScores = scores;
     const rec = prog[0];
-    if (!rec) { sd = null; try { localStorage.removeItem(sdKey()); } catch (_) {} }
-    else if (!sd || sd.id !== rec.id || rec.elapsed > sd.elapsed) {
-      sd = sdFromRec(rec);
+    const cur = soloSd();
+    if (!rec) { setSolo(null); try { localStorage.removeItem(sdKey()); } catch (_) {} }
+    else if (!cur || cur.id !== rec.id || rec.elapsed > cur.elapsed) {
+      let next = sdFromRec(rec), newer = false;
       // ungespeicherter Stand auf diesem Handy ist neuer? -> den nehmen
       try {
         const local = JSON.parse(localStorage.getItem(sdKey()) || 'null');
-        if (local && local.id === rec.id && local.puzzle === rec.puzzle && local.elapsed > rec.elapsed) { sd = local; sdDirty = true; sdSaveSoon(); }
+        if (local && local.id === rec.id && local.puzzle === rec.puzzle && local.elapsed > rec.elapsed) { next = local; newer = true; }
       } catch (_) {}
-      sdUndoStack = [];
+      setSolo(next);
+      if (newer) sdSaveSoon();
+      if (sdMode === 'solo') sdUndoStack = []; else sdUndoOther = [];
     }
     renderSudoku();
     renderRank();
@@ -503,7 +632,7 @@
   }
 
   let sdDirty = false, sdSaveT = null, sdSaving = null;
-  function sdLocal() { try { if (sd) localStorage.setItem(sdKey(), JSON.stringify(sd)); } catch (_) {} }
+  function sdLocal() { const s = soloSd(); try { if (s) localStorage.setItem(sdKey(), JSON.stringify(s)); } catch (_) {} }
   function sdSaveSoon(ms = 1500) {
     sdDirty = true;
     sdLocal();
@@ -512,10 +641,11 @@
   }
   async function sdSave() {
     clearTimeout(sdSaveT);
-    if (!sd || !sd.id || !sdDirty) return;
+    const s = soloSd();
+    if (!s || !s.id || !sdDirty) return;
     if (sdSaving) await sdSaving.catch(() => {});
     sdDirty = false;
-    sdSaving = pb.collection('sudoku_progress').update(sd.id, sdData());
+    sdSaving = pb.collection('sudoku_progress').update(s.id, sdData(s));
     try { await sdSaving; } catch (err) { sdDirty = true; throw err; } finally { sdSaving = null; }
   }
 
@@ -528,11 +658,11 @@
       const g = sdGenerate(level);
       const data = {
         user: myId(), difficulty: level, puzzle: g.puzzle, solution: g.solution, cells: g.puzzle,
-        notes: Array(81).fill(0), elapsed: 0, mistakes: 0, show_errors: sd?.show_errors ?? true,
+        notes: Array(81).fill(0), elapsed: 0, mistakes: 0, show_errors: soloSd()?.show_errors ?? true,
       };
       const old = await pb.collection('sudoku_progress').getFullList({ filter: pb.filter('user = {:u}', { u: myId() }) });
       const rec = old[0] ? await pb.collection('sudoku_progress').update(old[0].id, data) : await pb.collection('sudoku_progress').create(data);
-      sd = sdFromRec(rec);
+      setSolo(sdFromRec(rec));
       sdSel = -1; sdUndoStack = []; sdNoteMode = false; sdDirty = false; sdPick = 0; sdLastErr = -1;
       sdLocal();
       $('sdGenMsg').textContent = '';
@@ -544,23 +674,42 @@
       sdBusy = false;
     }
   }
-  document.querySelectorAll('.sd-level').forEach(b => b.addEventListener('click', () => sdStart(b.dataset.level)));
+  document.querySelectorAll('.sd-level').forEach(b => b.addEventListener('click', () => sdMode === 'coop' ? coopStart(b.dataset.level) : sdStart(b.dataset.level)));
   $('sdNewBtn').addEventListener('click', async () => {
+    if (sdMode === 'coop') {
+      if (!sdCo || !confirm('Das gemeinsame Rätsel für euch beide beenden?')) return;
+      try { setCo(await post(`/api/games/sudoku/coop/${sdCo.id}/end`, {})); } catch (err) { console.error(err); await loadCoop().catch(() => {}); }
+      renderSudoku(); renderHub();
+      return;
+    }
     if (!confirm('Dieses Rätsel abbrechen und ein neues anfangen?')) return;
     try {
       if (sd?.id) await pb.collection('sudoku_progress').delete(sd.id);
     } catch (err) { console.error(err); }
-    sd = null;
+    setSolo(null);
     try { localStorage.removeItem(sdKey()); } catch (_) {}
     renderSudoku();
     renderHub();
   });
 
   function renderSudoku() {
+    const coop = sdMode === 'coop';
+    document.querySelectorAll('#sdModes .chip-btn').forEach(b => {
+      const on = b.dataset.mode === sdMode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    $('sdCoopDot').hidden = coop || !sdCo;
+    $('sdCoopNote').hidden = !coop;
+    $('sdNewBtn').textContent = coop ? '🛑 Gemeinsames Rätsel beenden' : '🔄 Neues Rätsel';
+    $('sdNewBtn').style.display = coop && !sdCo ? 'none' : '';
     $('sdStart').hidden = !!sd;
     $('sdGame').hidden = !sd;
     window.WIR_SHOP?.applyLooks();
     if (!sd) return;
+    $('sdMate').hidden = !sd.coop;
+    if (sd.coop) $('sdMate').textContent = '💞 mit ' + pname();
+    $('sdTip').style.display = sd.coop ? 'none' : '';
     $('sdLevel').textContent = LEVELS[sd.difficulty];
     $('sdTime').textContent = '⏱ ' + fmtTime(sd.elapsed);
     $('sdMist').textContent = 'Fehler ' + sd.mistakes;
@@ -615,6 +764,7 @@
     const clash = new Set();
     if (sd.show_errors) for (let i = 0; i < 81; i++) if (sd.cells[i]) for (const j of SD_PEERS[i]) if (sd.cells[j] === sd.cells[i]) { clash.add(i); clash.add(j); }
     const errClash = sdLastErr >= 0 && sd.show_errors ? (sdClashOf(sdLastErr)?.cells || []) : [];
+    const mate = sd.coop ? (Object.entries(sd.sel || {}).find(([k]) => k !== myId())?.[1] ?? -1) : -1;
     const cells = [];
     for (let i = 0; i < 81; i++) {
       const r = Math.floor(i / 9), c = i % 9;
@@ -633,6 +783,8 @@
       if (clash.has(i)) b.classList.add('clash');
       if (poss && !v) b.classList.add(poss.has(i) ? 'can' : 'no');
       if (errClash.includes(i)) b.classList.add('cause');
+      if (i === mate) b.classList.add('mate');
+      if (sd.coop && i === sdCoFlash) b.classList.add('flash');
       if (v) {
         b.textContent = v;
         if (sd.show_errors && String(v) !== sd.solution[i]) b.classList.add('err');
@@ -644,6 +796,7 @@
       cells.push(b);
     }
     $('sdGrid').replaceChildren(...cells);
+    sdCoFlash = -1;
     renderSdMsg(clash);
     renderSdState();
   }
@@ -662,7 +815,8 @@
   }
 
   const sdEditable = i => i >= 0 && sd.puzzle[i] === '0';
-  const sdSnap = () => sdUndoStack.push({ cells: sd.cells.slice(), notes: sd.notes.slice() }) > 200 && sdUndoStack.shift();
+  // zu zweit nur das eine Feld merken (sonst würde Rückgängig auch Eingaben der anderen Person zurückdrehen)
+  const sdSnap = i => sdUndoStack.push(sd.coop ? { i, v: sd.cells[i], n: sd.notes[i] } : { cells: sd.cells.slice(), notes: sd.notes.slice() }) > 200 && sdUndoStack.shift();
 
   $('sdGrid').addEventListener('click', e => {
     const b = e.target.closest('.sd-cell');
@@ -672,24 +826,29 @@
     // Zahl gewählt + Feld änderbar -> setzen (gleiche Zahl nochmal = wieder entfernen)
     if (sdPick && sdEditable(i)) { sdInput(sdPick, true); return; }
     renderSdGrid();
+    if (sd.coop) coopSend({ t: 'sel', i });
   });
 
   const sdSolved = () => sd && sd.cells.every((v, k) => String(v) === sd.solution[k]);
   function sdInput(d, toggle) {
-    if (sdSolved()) { sdFinish(); return; } // Speichern war fehlgeschlagen -> nochmal
+    if (!sd?.coop && sdSolved()) { sdFinish(); return; } // Speichern war fehlgeschlagen -> nochmal
     if (!sd || !sdEditable(sdSel)) return;
     const i = sdSel;
+    let op;
     if (sdNoteMode) {
       if (sd.cells[i]) return;
-      sdSnap();
+      sdSnap(i);
       sd.notes[i] ^= 1 << d;
+      op = { t: 'note', i, d };
     } else if (sd.cells[i] === d) {
       if (!toggle) return;
-      sdSnap();
+      sdSnap(i);
       sd.cells[i] = 0;
       if (sdLastErr === i) sdLastErr = -1;
+      op = { t: 'erase', i };
     } else {
-      sdSnap();
+      sdSnap(i);
+      op = { t: 'set', i, v: d };
       sd.cells[i] = d;
       sd.notes[i] = 0;
       if (String(d) !== sd.solution[i]) {
@@ -707,6 +866,7 @@
     }
     renderSudoku();
     if (sd.show_errors && sdLastErr === i && sd.cells[i]) UI.shake($('sdGrid').children[i]);
+    if (sd.coop) { coopSend(op); return; } // gelöst meldet der Server (für beide)
     sdSaveSoon();
     if (sdSolved()) sdFinish();
   }
@@ -720,25 +880,39 @@
   });
   $('sdErase').addEventListener('click', () => {
     if (!sd || !sdEditable(sdSel) || (!sd.cells[sdSel] && !sd.notes[sdSel])) return;
-    sdSnap();
+    sdSnap(sdSel);
     sd.cells[sdSel] = 0; sd.notes[sdSel] = 0;
-    renderSudoku(); sdSaveSoon();
+    renderSudoku();
+    if (sd.coop) coopSend({ t: 'erase', i: sdSel }); else sdSaveSoon();
   });
   $('sdUndo').addEventListener('click', () => {
     const s = sdUndoStack.pop();
     if (!s || !sd) return;
+    if (sd.coop) {
+      if (s.i === undefined || !sdEditable(s.i)) return;
+      sd.cells[s.i] = s.v; sd.notes[s.i] = s.n; sdSel = s.i;
+      renderSudoku();
+      coopSend({ t: 'restore', i: s.i, v: s.v, n: s.n });
+      return;
+    }
     sd.cells = s.cells; sd.notes = s.notes;
     renderSudoku(); sdSaveSoon();
   });
   $('sdNotes').addEventListener('click', () => { sdNoteMode = !sdNoteMode; renderSudoku(); });
-  $('sdShowErr').addEventListener('change', () => { if (!sd) return; sd.show_errors = $('sdShowErr').checked; renderSudoku(); sdSaveSoon(); });
+  $('sdShowErr').addEventListener('change', () => {
+    if (!sd) return;
+    sd.show_errors = $('sdShowErr').checked;
+    renderSudoku();
+    // zu zweit: Einstellung nur für dieses Handy
+    if (sd.coop) { try { localStorage.setItem('wir-sdco-err', sd.show_errors ? '1' : '0'); } catch (_) {} } else sdSaveSoon();
+  });
 
   // 💡 Tipp (kostet Coins, Server deckt ein sinnvolles Feld auf; Ergebnis bekommt 💡 in der Rangliste)
   $('sdTip').addEventListener('click', async () => {
-    if (!sd || sdSolved()) return;
+    if (!sd || sd.coop || sdSolved()) return;
     await sdSave().catch(() => {});
     const r = await window.WIR_SHOP?.buyTip('sudoku', sd.id, { cells: sd.cells.join('') });
-    if (!r?.hint) return;
+    if (!r?.hint || sd?.coop) return;
     sdSnap();
     sd.cells[r.hint.i] = r.hint.v;
     sd.notes[r.hint.i] = 0;
@@ -754,7 +928,7 @@
     const done = sd;
     try {
       const score = await post('/api/games/sudoku/finish', { cells: done.cells.join(''), elapsed: done.elapsed, mistakes: done.mistakes });
-      sd = null;
+      setSolo(null);
       try { localStorage.removeItem(sdKey()); } catch (_) {}
       UI.done({ title: 'Gelöst!', pts: '+' + score.points + ' Punkte', text: `${LEVELS[score.difficulty]} in ${fmtTime(score.seconds)} min` +
         (score.mistakes ? ` · ${score.mistakes} ${score.mistakes === 1 ? 'Fehler' : 'Fehler'}` : ' · ohne Fehler ✨') });
@@ -768,7 +942,10 @@
 
   // läuft nur, wenn Sudoku offen und die App sichtbar ist
   setInterval(() => {
-    if (!sd || document.hidden || !isActive('s-sudoku') || sdSolved()) return;
+    if (!sd || document.hidden || !isActive('s-sudoku')) return;
+    // zu zweit: echte Zeit seit Start (vom Server)
+    if (sd.coop) { sd.elapsed = Math.max(0, Math.floor((Date.now() - sd.started) / 1000)); $('sdTime').textContent = '⏱ ' + fmtTime(sd.elapsed); return; }
+    if (sdSolved()) return;
     sd.elapsed++;
     $('sdTime').textContent = '⏱ ' + fmtTime(sd.elapsed);
     if (sd.elapsed % 15 === 0) sdSaveSoon(100); else sdLocal();
@@ -804,6 +981,7 @@
     row('Punkte', s => String(s.points), true);
     row('Gelöst', s => String(s.solved));
     row('davon mit 💡', s => String(sdScores.filter(x => x.user === s.u.id && x.hints > 0).length));
+    row('zu zweit 💞', s => String(sdScores.filter(x => x.user === s.u.id && x.coop).length));
     for (const [l, name] of Object.entries(LEVELS)) row(name, s => s.per[l].n ? `${s.per[l].n}× · ⏱ ${fmtTime(s.per[l].best)}` : '–');
     $('sdRank').replaceChildren(card);
   }
@@ -1057,8 +1235,9 @@
     } else cs = 'Gegeneinander';
     $('gcChessStatus').textContent = cs;
     // Sudoku
-    $('gcSudokuStatus').textContent = sd ? `${LEVELS[sd.difficulty]} · ${fmtTime(sd.elapsed)} min` : 'Leicht · Mittel · Schwer';
-    badge('gbSudoku', sd ? 'Läuft' : '', sd ? 'run' : '');
+    const so = soloSd();
+    $('gcSudokuStatus').textContent = sdCo ? `💞 Zu zweit · ${LEVELS[sdCo.difficulty]}` : so ? `${LEVELS[so.difficulty]} · ${fmtTime(so.elapsed)} min` : 'Leicht · Mittel · Schwer';
+    badge('gbSudoku', sdCo ? 'Zu zweit' : so ? 'Läuft' : '', sdCo || so ? 'run' : '');
     // Tic Tac Toe
     const g = pvpGame();
     $('gcTttStatus').textContent = g?.status === 'active' ? 'Gegeneinander' : 'KI oder gegeneinander';
@@ -1184,7 +1363,7 @@
 
   async function loadAll() {
     await loadUsers().catch(console.error);
-    await Promise.all([loadChess(), loadSudoku(), loadTtt()].map(p => p.catch(console.error)));
+    await Promise.all([loadChess(), loadSudoku(), loadCoop(), loadTtt()].map(p => p.catch(console.error)));
   }
 
   async function start() {
@@ -1199,12 +1378,15 @@
     }).catch(console.error);
     pb.collection('ttt_games').subscribe('*', () => { if (!tttBusy) rt(); }).catch(console.error);
     pb.collection('sudoku_scores').subscribe('*', rs).catch(console.error);
+    pb.collection('sudoku_coop').subscribe('*', e => onCoopEvent(e.record)).catch(console.error);
   }
 
   document.addEventListener('wir:show', e => {
     if (!started) return;
     const id = e.detail;
     if (id !== 's-sudoku' && sdDirty) sdSave().catch(console.error);
+    // zu zweit: eigene Markierung beim Verlassen wegnehmen
+    if (id !== 's-sudoku' && sdCo && (sdCo.sel?.[myId()] ?? -1) >= 0) { sdCo.sel[myId()] = -1; coopSend({ t: 'sel', i: -1 }); }
     if (id === 's-duo' || id === 's-brain' || id === 's-games') renderHub();
     if (id === 's-chess') { $('chMsg').textContent = ''; renderChess(); }
     if (id === 's-sudoku') { renderSudoku(); renderRank(); }

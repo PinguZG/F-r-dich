@@ -312,6 +312,157 @@ function sudokuFinish(app, uid, body) {
 }
 
 // ======================================================================
+// Sudoku zu zweit: ein gemeinsames Brett, jede Eingabe läuft über den Server (Transaktion),
+// beide sehen Änderungen sofort per Realtime. Gelöst -> Punkte + Coins für beide.
+// ======================================================================
+const SD_PEERS = (() => {
+  const box = (r, c) => Math.floor(r / 3) * 3 + Math.floor(c / 3);
+  const out = [];
+  for (let i = 0; i < 81; i++) {
+    const r = Math.floor(i / 9), c = i % 9, p = [];
+    for (let j = 0; j < 81; j++) { const rj = Math.floor(j / 9), cj = j % 9; if (j !== i && (rj === r || cj === c || box(rj, cj) === box(r, c))) p.push(j); }
+    out.push(p);
+  }
+  return out;
+})();
+
+function sudokuCoopFor(app, uid, id) {
+  let rec;
+  try { rec = app.findRecordById('sudoku_coop', id); } catch (_) { throw new NotFoundError('Gemeinsames Sudoku nicht gefunden'); }
+  const a = rec.getString('a'), b = rec.getString('b');
+  if (uid !== a && uid !== b) throw new ForbiddenError('Nicht euer Rätsel');
+  return { rec, other: uid === a ? b : a };
+}
+
+function sudokuCoopNew(app, uid, body) {
+  const diff = String(body.difficulty || '');
+  const conf = SUDOKU[diff];
+  if (!conf) throw new BadRequestError('Unbekannte Schwierigkeit');
+  const puzzle = String(body.puzzle || ''), solution = String(body.solution || '');
+  if (!/^[0-9]{81}$/.test(puzzle) || !/^[1-9]{81}$/.test(solution) || !validSolved(solution)) throw new BadRequestError('Rätsel ungültig');
+  let givens = 0;
+  for (let i = 0; i < 81; i++) if (puzzle[i] !== '0') { givens++; if (puzzle[i] !== solution[i]) throw new BadRequestError('Rätsel ungültig'); }
+  if (givens < conf.givens[0] || givens > conf.givens[1]) throw new BadRequestError('Rätsel passt nicht zur Schwierigkeit');
+  const partner = wir.partnerOf(app, uid).id;
+  // es gibt immer nur ein gemeinsames Rätsel: ein laufendes wird beendet
+  for (const old of app.findRecordsByFilter('sudoku_coop', "status = 'active'", '', 20, 0)) {
+    old.set('status', 'ended');
+    app.save(old);
+  }
+  const rec = new Record(app.findCollectionByNameOrId('sudoku_coop'));
+  rec.set('a', uid);
+  rec.set('b', partner);
+  rec.set('difficulty', diff);
+  rec.set('puzzle', puzzle);
+  rec.set('solution', solution);
+  rec.set('cells', puzzle);
+  rec.set('notes', Array(81).fill(0));
+  rec.set('mistakes', 0);
+  rec.set('started', Date.now());
+  rec.set('status', 'active');
+  rec.set('rev', 1);
+  rec.set('sel', {});
+  rec.set('last', {});
+  app.save(rec);
+  return { rec, partner };
+}
+
+// body.t: sel (nur Cursor) | set (Zahl v) | erase | note (Notiz d umschalten) | restore (Rückgängig: v + n)
+function sudokuCoopAct(app, uid, id, body) {
+  const { rec, other } = sudokuCoopFor(app, uid, id);
+  if (rec.getString('status') !== 'active') throw conflict('Dieses Rätsel ist schon vorbei.');
+  const t = String(body.t || '');
+  const i = Number(body.i);
+  const okI = Number.isInteger(i) && i >= 0 && i < 81;
+  const sel = readJson(rec, 'sel', {});
+  if (t === 'sel') {
+    sel[uid] = okI ? i : -1;
+    rec.set('sel', sel);
+    rec.set('rev', rec.getInt('rev') + 1);
+    app.save(rec);
+    return { rec, other, solved: false };
+  }
+  if (!okI) throw new BadRequestError('Feld fehlt');
+  const puzzle = rec.getString('puzzle'), sol = rec.getString('solution');
+  if (puzzle[i] !== '0') throw new BadRequestError('Vorgaben bleiben stehen');
+  const cells = rec.getString('cells').split('');
+  let notes = readJson(rec, 'notes', []);
+  if (!Array.isArray(notes) || notes.length !== 81) notes = Array(81).fill(0);
+  notes = notes.map(n => (n | 0) & 0x3FE);
+  let mistakes = rec.getInt('mistakes');
+  if (t === 'set') {
+    const v = Number(body.v);
+    if (!Number.isInteger(v) || v < 1 || v > 9) throw new BadRequestError('Zahl 1–9');
+    if (cells[i] !== String(v)) {
+      cells[i] = String(v);
+      notes[i] = 0;
+      if (String(v) !== sol[i]) mistakes++;
+      else for (const j of SD_PEERS[i]) notes[j] &= ~(1 << v);
+    }
+  } else if (t === 'erase') {
+    cells[i] = '0';
+    notes[i] = 0;
+  } else if (t === 'note') {
+    const d = Number(body.d);
+    if (!Number.isInteger(d) || d < 1 || d > 9) throw new BadRequestError('Zahl 1–9');
+    if (cells[i] === '0') notes[i] ^= 1 << d;
+  } else if (t === 'restore') {
+    const v = Number(body.v), n = Number(body.n);
+    if (!Number.isInteger(v) || v < 0 || v > 9 || !Number.isInteger(n)) throw new BadRequestError('Ungültig');
+    cells[i] = String(v);
+    notes[i] = v ? 0 : n & 0x3FE;
+  } else throw new BadRequestError('Unbekannte Aktion');
+
+  sel[uid] = i;
+  const joined = cells.join('');
+  rec.set('cells', joined);
+  rec.set('notes', notes);
+  rec.set('mistakes', mistakes);
+  rec.set('sel', sel);
+  rec.set('last', { by: uid, i });
+  rec.set('rev', rec.getInt('rev') + 1);
+
+  const solved = joined === sol;
+  if (solved) {
+    const diff = rec.getString('difficulty');
+    const started = rec.getInt('started');
+    const wall = started ? Math.floor((Date.now() - started) / 1000) : SUDOKU_MIN_SECONDS[diff];
+    const seconds = Math.min(86400 * 7, Math.max(wall, SUDOKU_MIN_SECONDS[diff]));
+    const fair = wall >= SUDOKU_MIN_SECONDS[diff];
+    const points = fair ? sudokuPoints(diff, seconds, mistakes) : 0;
+    rec.set('status', 'solved');
+    rec.set('seconds', seconds);
+    rec.set('points', points);
+    app.save(rec);
+    const shop = require(`${__hooks}/shop_lib.js`);
+    const label = '🧩💞 Sudoku zu zweit gelöst (' + ({ easy: 'Leicht', medium: 'Mittel', hard: 'Schwer' })[diff] + ')';
+    for (const u of [rec.getString('a'), rec.getString('b')]) {
+      const s = new Record(app.findCollectionByNameOrId('sudoku_scores'));
+      s.set('user', u);
+      s.set('difficulty', diff);
+      s.set('seconds', seconds);
+      s.set('mistakes', mistakes);
+      s.set('points', points);
+      s.set('hints', 0);
+      s.set('coop', true);
+      app.save(s);
+      if (fair) shop.earnGame(app, u, 'sudoku', shop.GAME_EARN.sudoku[diff], s.id, label);
+    }
+  } else app.save(rec);
+  return { rec, other, solved };
+}
+
+function sudokuCoopEnd(app, uid, id) {
+  const { rec, other } = sudokuCoopFor(app, uid, id);
+  if (rec.getString('status') === 'active') {
+    rec.set('status', 'ended');
+    rec.set('rev', rec.getInt('rev') + 1);
+    app.save(rec);
+  }
+  return { rec, other };
+}
+
+// ======================================================================
 // Herzstadt (Immobilienspiel) – Logik in mono.js, hier nur Laden/Speichern/Rechte
 // ======================================================================
 function monoNew(app, uid) {
@@ -431,4 +582,5 @@ module.exports = {
   chessNew, chessMove, chessResign, chessDraw,
   tttNew, tttMove, tttResign, tttAi,
   sudokuFinish, sudokuPoints,
+  sudokuCoopNew, sudokuCoopAct, sudokuCoopEnd,
 };

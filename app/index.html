@@ -458,7 +458,12 @@
 <!-- Sudoku -->
 <section class="screen page sub" id="s-sudoku" data-tab="s-games" data-title="Sudoku" data-area="games">
   <div class="sub-head g-head"><button class="back-btn" data-go="s-games" aria-label="Zurück">←</button><h2>Sudoku</h2><button class="g-menu-btn" data-menu="menu-sudoku" type="button" aria-label="Menü">⋯</button></div>
+  <div class="level-chips sd-modes" id="sdModes" role="group" aria-label="Spielart">
+    <button class="chip-btn on" data-mode="solo" type="button" aria-pressed="true">🙋 Allein</button>
+    <button class="chip-btn" data-mode="coop" type="button" aria-pressed="false">💞 Zu zweit<i class="sd-mode-dot" id="sdCoopDot" hidden></i></button>
+  </div>
   <div class="sd-start" id="sdStart">
+    <p class="mem-note sd-coop-note" id="sdCoopNote" hidden>Ihr spielt am selben Brett: Jede Zahl erscheint sofort bei euch beiden. Gelöst zählt für euch beide.</p>
     <button class="opt sd-level" data-level="easy" type="button"><span class="ico">🌸</span><span><b>Leicht</b><small>10 Punkte + Zeitbonus</small></span></button>
     <button class="opt sd-level" data-level="medium" type="button"><span class="ico">🌷</span><span><b>Mittel</b><small>25 Punkte + Zeitbonus</small></span></button>
     <button class="opt sd-level" data-level="hard" type="button"><span class="ico">🌹</span><span><b>Schwer</b><small>50 Punkte + Zeitbonus</small></span></button>
@@ -469,6 +474,7 @@
       <span class="sd-chip" id="sdLevel">Mittel</span>
       <span class="sd-chip" id="sdTime">⏱ 0:00</span>
       <span class="sd-chip" id="sdMist">Fehler 0</span>
+      <span class="sd-chip sd-mate" id="sdMate" hidden></span>
     </div>
     <div class="sd-state" id="sdState" aria-live="polite"></div>
     <div class="sd-frame" id="sdFrame"><div class="sd-grid glass" id="sdGrid"></div></div>

@@ -217,6 +217,8 @@ function sudokuSolved(app, rec) {
     const secs = rec.getInt('seconds');
     const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
     const text = `${SUDOKU_LEVEL[rec.getString('difficulty')] || ''}, ${time} min, ${rec.getInt('points')} Punkte`;
+    // zu zweit: beide waren dabei -> nur ins Log, kein Push
+    if (rec.getBool('coop')) { log(app, uid, 'game', 'sudoku', `Sudoku zu zweit gelöst (${text})`); return; }
     log(app, uid, 'game', 'sudoku', `Sudoku gelöst (${text})`);
     games.push(app, wir.partnerOf(app, uid).id, 'sudoku', `🧩 ${games.nameOf(app, uid)} hat ein Sudoku gelöst`, text);
   } catch (err) {
