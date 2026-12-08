@@ -2396,3 +2396,7 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Bilder:** weiter über den Server-Zwischenspeicher (`/api/wir/gi/img/…`, Enka). Bei Fehlschlag bis zu 2 Wiederholungen; zu große Figurenbilder (>3 MB, z. B. Columbina) fallen auf das Symbol zurück.
 - **Bekannte Lücken:** Reisende ohne Texte/Talente, Mannekina ohne Daten, Sandrone ohne Bild, einige Sets ohne Bild (Symbol), Figuren ohne Tier unter „ohne Wertung“. Besitz per Schaukasten fehlt für Figuren, deren Enka-ID noch nicht in `icons.json` steht.
 - **Sicherung:** `/home/pingu/backups/vor-genshin-datenbank-2026-12-08/`. **Rücksetz-Weg:** `git checkout vor-genshin-datenbank -- app/genshin-hub.js app/index.html app/sw.js app/genshin/icons.json` und die neuen Dateien `app/genshin-db.js`, `app/genshin-db.css`, `app/genshin/items.json` löschen (kein reset/force).
+
+## Genshin: neue meta.json eingespielt, game8-Tiers behalten (08.12.2026, wir-v172)
+- `app/genshin/meta.json` ersetzt durch die Datei aus „Claude outputs“ (neu: Figur Tsaritsa nur mit Rollen-Tiers T0–T5 aus genshin-build, Felder `tierSource`, `teamsPro`, je Figur `tiers`). Diese neuen Felder zeigt die App noch nicht an; `tier` je Figur bleibt die game8-Wertung von wir-v170 (A+ usw.), Tsaritsa ohne Tier (nicht bei game8).
+- Keine Datenbank-Änderung, kein neues Backup nötig (Vor-Stand: `vor-genshin-datenbank` / Backup vom selben Tag). **Rücksetz-Weg:** `git checkout vor-genshin-datenbank -- app/genshin/meta.json app/sw.js`.
