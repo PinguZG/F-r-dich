@@ -2405,3 +2405,11 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Tier List:** oben Umschalter „game8“ / „genshin-build (T0–T5)“. genshin-build zeigt je Rolle (On-Field, Sub-DPS, Support; Feld `chars[].tiers` in `meta.json`) Spalten T0 bis T5 (inkl. T0.5/T1.5); ohne Rollenfilter zählt je Figur die beste Rolle, darunter Rolle und Konstellation (z. B. „Sub · C0“). Die Figurenseite zeigt beide Wertungen.
 - **Best Teams:** Umschalter „Kuratiert“ / „Pro-Teams“ (Feld `teamsPro`, 643 Teams): Suche, Filter Element (der Hauptfigur) und Reaktion, „Mind. 3 von 4 da“, Karten mit Rollen und Alternativen, „Als Wunsch-Team übernehmen“ (nicht bei Teams mit unbekannter Figur, z. B. „Danica“).
 - Nur Frontend, keine Datenbank-Änderung. **Rücksetz-Weg:** `git checkout vor-genshin-tiers-pro -- app/genshin-db.js app/genshin-db.css app/sw.js`.
+
+## Telefon-Status in den Einstellungen (08.12.2026, wir-v174)
+- **Neu:** In Einstellungen die Karte **„📞 Telefonieren“** mit Schalter „Ich kann telefonieren“. Aus = „kann nicht telefonieren“ (Standard, solange nichts eingestellt ist). Der Status bleibt, bis man ihn umstellt. Bei jeder **Änderung** bekommt die andere Person einen Push („📞 Daniel kann telefonieren“ / „📵 … kann gerade nicht telefonieren“); gleicher Status nochmal = kein Push. Unter dem Schalter steht der Status der anderen Person (live).
+- **Technik:** `app/call-status.js`, Route `POST /api/wir/call` in `pb_hooks/wir_call.pb.js` (Person kommt aus dem Login, nur `true`/`false` erlaubt, mindestens 3 Sek. Abstand), Push über `push_queue` (Art `online`, öffnet die Startseite – keine Änderung am Dienst `wir-push` nötig).
+- **Datenbank:** `pb_migrations/1796800000_wir_call_status.js` – nur neu: Collection `call_status` (user, can, since). Lesen: Angemeldete; Schreiben nur über die Route.
+- **Sicherung:** vorher Git-Tag `vor-telefonstatus` + DB-Backup nach `/home/pingu/backups/vor-telefonstatus-2026-12-08/` (wie im Workflow).
+- **Rücksetz-Weg:** `git checkout vor-telefonstatus -- app/index.html app/sw.js` (Karte verschwindet), danach `const CACHE` hochzählen; Route/Tabelle bleiben unschädlich (kein reset/force).
+
