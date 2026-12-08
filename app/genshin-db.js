@@ -34,8 +34,8 @@
     cf: { q: '', el: '', wt: '', rar: '', region: '', sort: 'new', n: 60 },
     wf: { q: '', rar: '', t: '', sub: '', sort: 'az', n: 60 },
     af: { q: '', rar: '' },
-    tf: { role: '', mine: false },
-    bf: { q: '', arch: '', el: '', rating: '', mine: false, n: 24 },
+    tf: { role: '', mine: false, src: 'game8' },
+    bf: { q: '', arch: '', el: '', rating: '', mine: false, n: 24, mode: 'curated', rx: '', pn: 24 },
     tools: { cid: '', ca: [0, 6], ct: [1, 10], cn: 3, wid: '', wa: [0, 6] },
   };
 
@@ -213,6 +213,8 @@
     }
     side.append(el('p', 'gh-mine' + (o ? '' : ' wish'), o ? 'Im Besitz: Lv ' + o.lv + ' · C' + o.c + (o.t && o.t.length ? ' · Talente ' + o.t.join('/') : '') : 'Hast du noch nicht.'));
     if (it && it.desc) side.append(pre(it.desc, 'gd-desc'));
+    const gbt = gbOf(e);
+    if (gbt.length) { const t = el('p', 'gd-tierline'); t.append(el('span', '', 'genshin-build: ')); gbt.sort((x, y) => GB_ORDER.indexOf(x[0]) - GB_ORDER.indexOf(y[0])).forEach(([r, v]) => { t.append(el('small', '', (GB_ROLE[r] || r) + ' '), badge(v.tier + (v.c ? ' · ' + v.c : ''), tierCls(v.tier))); }); side.append(t); }
     const facts = it ? [['Zugehörigkeit', it.affil], ['Geburtstag', it.bday], ['Version', it.version]].filter(x => x[1]) : [];
     if (facts.length) { const f = el('p', 'gd-facts'); f.textContent = facts.map(x => x[0] + ': ' + txt(x[1])).join(' · '); side.append(f); }
     wrap.append(side);
@@ -377,26 +379,56 @@
     root.append(c);
   }
 
-  // ---------- Tierliste ----------
+  // ---------- Tierliste (zwei Quellen: game8 und genshin-build.com mit T0–T5 je Rolle) ----------
+  const GB_ROLE = { onfield: 'On-Field', damage_support: 'Sub-DPS', support: 'Support' };
+  const GB_ABBR = { onfield: 'On', damage_support: 'Sub', support: 'Sup' };
+  const GB_ORDER = ['onfield', 'damage_support', 'support'];
+  const gbOf = e => (e.m && e.m.tiers && typeof e.m.tiers === 'object') ? Object.entries(e.m.tiers).filter(([, v]) => v && v.tier) : [];
   function tierList(root) {
     const meta = X.meta; if (!meta) { root.append(el('p', 'gs-hint', 'Die Tierliste konnte nicht geladen werden.')); return; }
     const f = S.tf, o = om(), all = entities();
-    root.append(el('p', 'gs-hint', 'Stand: Patch ' + meta.patch + ', ' + String(meta.date || '').split('-').reverse().join('.') + (meta.source ? ' · ' + meta.source : '') + '. Tierlisten sind Meinungen – nimm sie als Anhaltspunkt.'));
-    const roles = [...new Set(all.map(e => e.role).filter(Boolean))].sort((a, b) => (ROLE_ORDER.indexOf(a) < 0 ? 9 : ROLE_ORDER.indexOf(a)) - (ROLE_ORDER.indexOf(b) < 0 ? 9 : ROLE_ORDER.indexOf(b)));
+    const hasGb = all.some(e => gbOf(e).length), gb = f.src === 'gb' && hasGb;
+    if (hasGb) {
+      const sb = el('div', 'gs-chips gd-src');
+      [['game8', 'game8'], ['gb', 'genshin-build (T0–T5)']].forEach(([k, l]) => sb.append(chip(l, f.src === k, () => { f.src = k; f.role = ''; X.render(); })));
+      root.append(sb);
+    }
+    const ts = meta.tierSource || {};
+    root.append(el('p', 'gs-hint', gb
+      ? 'Quelle: ' + (ts.src || 'genshin-build.com') + ', Patch ' + (ts.patch || meta.patch) + '. T0 = stärkste, T5 = schwächste Stufe, je Rolle. Die C-Angabe unter dem Namen ist die Konstellation, für die die Stufe gilt.'
+      : 'Stand: Patch ' + meta.patch + ', ' + String(meta.date || '').split('-').reverse().join('.') + (meta.source ? ' · ' + meta.source : '') + '. Tierlisten sind Meinungen – nimm sie als Anhaltspunkt.'));
+    const roles = gb ? GB_ORDER.filter(r => all.some(e => gbOf(e).some(([k]) => k === r)))
+      : [...new Set(all.map(e => e.role).filter(Boolean))].sort((x, y) => (ROLE_ORDER.indexOf(x) < 0 ? 9 : ROLE_ORDER.indexOf(x)) - (ROLE_ORDER.indexOf(y) < 0 ? 9 : ROLE_ORDER.indexOf(y)));
     const bar = el('div', 'gs-chips');
     bar.append(chip('Alle', !f.role, () => { f.role = ''; X.render(); }));
-    roles.forEach(r => bar.append(chip(X.ROLE[r] || r, f.role === r, () => { f.role = f.role === r ? '' : r; X.render(); })));
+    roles.forEach(r => bar.append(chip(gb ? GB_ROLE[r] : (X.ROLE[r] || r), f.role === r, () => { f.role = f.role === r ? '' : r; X.render(); })));
     bar.append(chip('Nur meine', f.mine, () => { f.mine = !f.mine; X.render(); }));
     root.append(bar);
-    const pool = all.filter(e => (!f.role || e.role === f.role) && (!f.mine || o[e.id]));
-    const order = (Array.isArray(meta.tiers) && meta.tiers.length ? meta.tiers : [...new Set(all.map(e => e.tier).filter(Boolean))].sort((a, b) => tierRank(a) - tierRank(b) || cmp(a, b)));
+    // Einträge: game8 = eine Wertung je Figur; genshin-build = je Rolle (ohne Rollenfilter nur die beste Rolle der Figur)
+    let rows = [];
+    if (gb) all.forEach(e => {
+      let g = gbOf(e).map(([role, v]) => ({ e, tier: v.tier, role, c: v.c, tags: v.tags || [] }));
+      if (f.role) g = g.filter(x => x.role === f.role); else g.sort((x, y) => tierRank(x.tier) - tierRank(y.tier)), g = g.slice(0, 1);
+      rows.push(...g);
+    });
+    else all.filter(e => !f.role || e.role === f.role).forEach(e => rows.push({ e, tier: e.tier || '' }));
+    rows = rows.filter(x => !f.mine || o[x.e.id]);
+    const order = gb ? TIER_ORDER.filter(t => /^T/.test(t))
+      : (Array.isArray(meta.tiers) && meta.tiers.length ? meta.tiers : [...new Set(all.map(e => e.tier).filter(Boolean))].sort((x, y) => tierRank(x) - tierRank(y) || cmp(x, y)));
+    const known = new Set(order); const extra = gb ? [...new Set(rows.map(x => x.tier))].filter(t => t && !known.has(t)).sort(cmp) : [];
     const cols = el('div', 'gd-tcols');
-    [...order, ''].forEach(t => {
-      const list = pool.filter(e => (e.tier || '') === t).sort((a, b) => b.rar - a.rar || cmp(a.name, b.name));
+    [...order, ...extra, ...(gb ? [] : [''])].forEach(t => {
+      const list = rows.filter(x => (x.tier || '') === t).sort((x, y) => y.e.rar - x.e.rar || cmp(x.e.name, y.e.name));
       if (!list.length) return;
       const col = el('div', 'gd-tcol glass'), head = el('div', 'gd-tcol-h ' + (t ? tierCls(t) : 'gh-t-x'), t || 'ohne Wertung');
       const g = el('div', 'gd-tcol-g');
-      list.forEach(e => { const b = btn('gh-tc gh-el-' + (e.el || 'x'), () => openChar(e.id, 'build'), e.name); const p = cpic(e.id, 'gh-md'); if (!o[e.id]) p.classList.add('wish'); b.append(p, el('small', '', e.name)); g.append(b); });
+      list.forEach(x => {
+        const e = x.e, b = btn('gh-tc gh-el-' + (e.el || 'x'), () => openChar(e.id, 'build'), e.name);
+        const p = cpic(e.id, 'gh-md'); if (!o[e.id]) p.classList.add('wish');
+        b.append(p, el('small', '', e.name));
+        if (gb) { const cap = [f.role ? '' : GB_ABBR[x.role], x.c].filter(Boolean).join(' · '); if (cap) b.append(el('small', 'gd-cap', cap)); b.title = GB_ROLE[x.role] + (x.tags.length ? ' · ' + x.tags.join(', ') : ''); }
+        g.append(b);
+      });
       col.append(head, g); cols.append(col);
     });
     root.append(cols);
@@ -405,7 +437,7 @@
   }
 
   // ---------- Best Teams ----------
-  function bestTeams(root) {
+  function curatedTeams(root) {
     const meta = X.meta; if (!meta) { root.append(el('p', 'gs-hint', 'Die Teams konnten nicht geladen werden.')); return; }
     const f = S.bf, o = om(), teams = meta.teams;
     const archs = [...new Set(teams.map(t => t.archetype).filter(Boolean))].sort(cmp);
@@ -431,6 +463,61 @@
       if (list.length > f.n) moreBox.append(more(f.n, list.length, () => { f.n += 24; fill(); }));
     }
     fill();
+  }
+
+  // ---------- Pro-Teams (genshin-build.com, Feld teamsPro in meta.json) ----------
+  const rxName = r => String(r || '').replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+  function proTeams(root) {
+    const f = S.bf, o = om(), all = X.meta.teamsPro || [];
+    const nm = id => (X.byId[id] && X.byId[id].name) || id;
+    const rxs = [...new Set(all.flatMap(t => (t.reactions || []).map(rxName)).filter(Boolean))].sort(cmp);
+    const els = Object.keys(EL_LABEL).filter(k => all.some(t => X.byId[t.main] && X.byId[t.main].el === k)).map(k => [k, EL_LABEL[k]]);
+    root.append(searchBox(f.q, 'Team oder Figur suchen', val => { f.q = val; f.pn = 24; fill(); }));
+    const bar = el('div', 'gd-filters'); bar.append(chips(els, f.el, v => { f.el = v; f.pn = 24; }, 'Alle Elemente'));
+    const row = el('div', 'gd-selrow'); row.append(select('Reaktion', [['', 'Alle Reaktionen'], ...rxs.map(r => [r, r])], f.rx, v => { f.rx = v; f.pn = 24; }));
+    row.append(chip('Mind. 3 von 4 da', f.mine, () => { f.mine = !f.mine; f.pn = 24; X.render(); }));
+    bar.append(row); root.append(bar);
+    const box = el('div', 'gd-teams'), cnt = el('p', 'gs-hint'), moreBox = el('div'); root.append(box, cnt, moreBox);
+    function card(t) {
+      const mem = t.slots.map(s => s.char), n = mem.filter(m => o[m]).length, c = el('div', 'gh-card glass gd-team'), top = el('div', 'gh-team-top');
+      top.append(el('b', '', t.name), el('small', '', n + '/' + mem.length + ' da')); c.append(top);
+      const tg = el('div', 'gd-teammeta'); (t.reactions || []).map(rxName).filter(Boolean).forEach(r => tg.append(badge(r))); if (t.resonance) tg.append(el('span', 'gh-arch', t.resonance)); c.append(tg);
+      const rowS = el('div', 'gd-slots');
+      t.slots.forEach(s => {
+        const w = btn('gh-slot gh-slotbtn', () => openChar(s.char), nm(s.char)); const p = cpic(s.char, 'gh-md'); if (!o[s.char]) p.classList.add('wish');
+        w.append(p, el('small', '', nm(s.char))); if (s.role) w.append(el('small', 'gd-cap', s.role)); rowS.append(w);
+      });
+      c.append(rowS);
+      const alts = t.slots.filter(s => (s.alts || []).length).map(s => nm(s.char) + ' → ' + s.alts.map(nm).join(', '));
+      if (alts.length) c.append(el('p', 'gh-note', 'Alternativen: ' + alts.join(' · ')));
+      if (mem.every(m => X.byId[m])) {
+        const b = el('button', 'gs-primary', 'Als Wunsch-Team übernehmen'); b.type = 'button'; b.style.marginTop = '8px';
+        b.addEventListener('click', () => X.adopt({ id: t.id, name: t.name, members: mem, archetype: (t.reactions || []).map(rxName).filter(Boolean).join(', ') }, b)); c.append(b);
+      }
+      return c;
+    }
+    function fill() {
+      const q = f.q.trim().toLowerCase();
+      const list = all.filter(t => {
+        const mem = t.slots.map(s => s.char), n = mem.filter(m => o[m]).length;
+        return (!f.el || (X.byId[t.main] && X.byId[t.main].el === f.el)) && (!f.rx || (t.reactions || []).map(rxName).includes(f.rx)) && (!f.mine || n >= Math.min(3, mem.length)) &&
+          (!q || (t.name || '').toLowerCase().includes(q) || mem.some(m => nm(m).toLowerCase().includes(q)));
+      });
+      box.textContent = ''; moreBox.textContent = '';
+      list.slice(0, f.pn).forEach(t => box.append(card(t)));
+      cnt.textContent = list.length ? list.length + ' Teams' : 'Kein Team gefunden.';
+      if (list.length > f.pn) moreBox.append(more(f.pn, list.length, () => { f.pn += 24; fill(); }));
+    }
+    fill();
+  }
+  function bestTeams(root) {
+    const meta = X.meta, hasPro = meta && Array.isArray(meta.teamsPro) && meta.teamsPro.length;
+    if (hasPro) {
+      const sb = el('div', 'gs-chips gd-src');
+      [['curated', 'Kuratiert'], ['pro', 'Pro-Teams (genshin-build)']].forEach(([k, l]) => sb.append(chip(l, S.bf.mode === k, () => { S.bf.mode = k; X.render(); })));
+      root.append(sb);
+    }
+    if (hasPro && S.bf.mode === 'pro') proTeams(root); else curatedTeams(root);
   }
 
   // ---------- Tools: Aufstiegs-Rechner (aus den Materialdaten) ----------

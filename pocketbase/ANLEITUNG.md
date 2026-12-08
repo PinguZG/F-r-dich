@@ -2400,3 +2400,8 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 ## Genshin: neue meta.json eingespielt, game8-Tiers behalten (08.12.2026, wir-v172)
 - `app/genshin/meta.json` ersetzt durch die Datei aus „Claude outputs“ (neu: Figur Tsaritsa nur mit Rollen-Tiers T0–T5 aus genshin-build, Felder `tierSource`, `teamsPro`, je Figur `tiers`). Diese neuen Felder zeigt die App noch nicht an; `tier` je Figur bleibt die game8-Wertung von wir-v170 (A+ usw.), Tsaritsa ohne Tier (nicht bei game8).
 - Keine Datenbank-Änderung, kein neues Backup nötig (Vor-Stand: `vor-genshin-datenbank` / Backup vom selben Tag). **Rücksetz-Weg:** `git checkout vor-genshin-datenbank -- app/genshin/meta.json app/sw.js`.
+
+## Genshin Hub: T0–T5-Tierliste und Pro-Teams (08.12.2026, wir-v173)
+- **Tier List:** oben Umschalter „game8“ / „genshin-build (T0–T5)“. genshin-build zeigt je Rolle (On-Field, Sub-DPS, Support; Feld `chars[].tiers` in `meta.json`) Spalten T0 bis T5 (inkl. T0.5/T1.5); ohne Rollenfilter zählt je Figur die beste Rolle, darunter Rolle und Konstellation (z. B. „Sub · C0“). Die Figurenseite zeigt beide Wertungen.
+- **Best Teams:** Umschalter „Kuratiert“ / „Pro-Teams“ (Feld `teamsPro`, 643 Teams): Suche, Filter Element (der Hauptfigur) und Reaktion, „Mind. 3 von 4 da“, Karten mit Rollen und Alternativen, „Als Wunsch-Team übernehmen“ (nicht bei Teams mit unbekannter Figur, z. B. „Danica“).
+- Nur Frontend, keine Datenbank-Änderung. **Rücksetz-Weg:** `git checkout vor-genshin-tiers-pro -- app/genshin-db.js app/genshin-db.css app/sw.js`.
