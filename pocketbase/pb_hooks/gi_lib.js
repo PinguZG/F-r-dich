@@ -64,7 +64,9 @@ function sync(app, userId, body) {
   const col = app.findCollectionByNameOrId('gi_profile');
   let rec = null;
   try { rec = app.findFirstRecordByFilter('gi_profile', 'user = {:u}', { u: userId }); } catch (_) {}
-  const now = Date.now();
+  const now = Date.now(), st = app.store(), last = st.get('gi_try_' + userId);
+  if (last && now - last < 15000) throw err('Bitte ein paar Sekunden warten und nochmal versuchen.', 429);
+  st.set('gi_try_' + userId, now);
   if (rec && rec.getString('uid') === uid) {
     const wait = Math.max(MIN_GAP_MS, rec.getInt('ttl') * 1000);
     if (now - rec.getInt('synced') < wait) return { cached: true, wait: Math.ceil((wait - (now - rec.getInt('synced'))) / 1000), profile: profileOut(rec) };
@@ -78,14 +80,21 @@ function sync(app, userId, body) {
 }
 
 // ---------- Bilder (einmal von Enka holen, dann auf dem Server zwischenspeichern) ----------
-function image(app, name) {
+function image(app, name, userId) {
   if (!IMG_RE.test(name)) throw err('Ungültiger Bildname.');
   const dir = app.dataDir() + '/gi_img', file = dir + '/' + name + '.png';
   try { return $os.readFile(file); } catch (_) {}
+  // Noch nicht zwischengespeichert: Abruf zu Enka begrenzen (je Person 120 und insgesamt 240 neue Bilder pro Minute), Fehlschläge 10 Min. merken
+  const st = app.store(), now = Date.now(), min = Math.floor(now / 60000);
+  const miss = st.get('gi_miss_' + name); if (miss && now - miss < 600000) return null;
+  const ku = 'gi_rate_u_' + userId + '_' + min, kg = 'gi_rate_g_' + min;
+  if ((st.get(ku) || 0) >= 120 || (st.get(kg) || 0) >= 240) return null;
+  st.set(ku, (st.get(ku) || 0) + 1); st.set(kg, (st.get(kg) || 0) + 1);
   const base = $os.getenv('WIR_GI_ENKA') || 'https://enka.network';
   let res;
-  try { res = $http.send({ url: base + '/ui/' + name + '.png', method: 'GET', timeout: 15, headers: { 'User-Agent': 'wir-app-private/1.0' } }); } catch (_) { return null; }
-  if (res.statusCode !== 200 || !res.body || res.body.length < 100 || res.body.length > 3000000) return null;
+  try { res = $http.send({ url: base + '/ui/' + name + '.png', method: 'GET', timeout: 15, headers: { 'User-Agent': 'wir-app-private/1.0' } }); } catch (_) { st.set('gi_miss_' + name, now); return null; }
+  const b = res.body, png = b && b.length > 100 && b.length < 3000000 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47;
+  if (res.statusCode !== 200 || !png) { st.set('gi_miss_' + name, now); return null; }
   try { $os.mkdirAll(dir, 0o755); $os.writeFile(file, res.body, 0o644); } catch (_) {}
   return res.body;
 }
@@ -173,7 +182,7 @@ function addCustomTask(app, userId, b) {
   const t = addTask(app, team.id, ch, text, tasks.reduce((m, x) => Math.max(m, x.getInt('sort')), 0) + 1, false);
   return { task: taskOut(t) };
 }
-function setTask(app, userId, b) { const t = ownTask(app, userId, b.id); t.set('done', !!b.done); app.save(t); return { task: taskOut(t) }; }
+function setTask(app, userId, b) { const t = ownTask(app, userId, b.id); t.set('done', b.done === true); app.save(t); return { task: taskOut(t) }; }
 function deleteTask(app, userId, b) { app.delete(ownTask(app, userId, b.id)); return { ok: true }; }
 
 module.exports = { shrink, sync, image, saveTeam, deleteTeam, addCustomTask, setTask, deleteTask, UID_RE, SLUG_RE, IMG_RE };

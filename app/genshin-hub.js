@@ -33,7 +33,7 @@
   const imgCache = new Map(); let imgActive = 0; const imgQueue = [];
   function loadImg(name) {
     if (imgCache.has(name)) return imgCache.get(name);
-    const p = new Promise(res => { imgQueue.push({ name, res }); pump(); });
+    const p = new Promise(res => { imgQueue.push({ name, res: u => { if (!u) imgCache.delete(name); res(u); } }); pump(); });
     imgCache.set(name, p); return p;
   }
   function pump() {

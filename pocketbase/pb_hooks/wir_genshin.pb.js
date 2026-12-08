@@ -7,8 +7,9 @@ routerAdd('POST', '/api/wir/gi/sync', (e) => {
 }, $apis.requireAuth('users'));
 
 routerAdd('GET', '/api/wir/gi/img/{name}', (e) => {
-  const bytes = require(`${__hooks}/gi_lib.js`).image(e.app, e.request.pathValue('name'));
+  const bytes = require(`${__hooks}/gi_lib.js`).image(e.app, e.request.pathValue('name'), e.auth.id);
   if (!bytes) return e.json(404, { message: 'Bild nicht verfügbar.' });
+  e.response.header().set('X-Content-Type-Options', 'nosniff');
   e.response.header().set('Cache-Control', 'private, max-age=2592000, immutable');
   return e.blob(200, 'image/png', bytes);
 }, $apis.requireAuth('users'));
