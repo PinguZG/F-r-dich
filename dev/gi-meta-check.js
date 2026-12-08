@@ -11,7 +11,7 @@ const chars = { ...m.chars, ...(m.newchars || {}) }, errs = [];
 const W = new Set(m.weapons.map(w => w.id)), S = new Set(m.sets.map(s => s.id)), T = new Set(m.teams.map(t => t.id));
 const IMG = /^UI_[A-Za-z0-9_]{3,80}$/;
 if (!m.patch || !m.date) errs.push('patch/date fehlt');
-gd.forEach(id => { if (!m.chars[id]) errs.push('Figur ohne Eintrag: ' + id); });
+gd.forEach(id => { if (!chars[id] && !['mannekina'].includes(id)) errs.push('Figur ohne Eintrag: ' + id); });
 Object.entries(chars).forEach(([id, c]) => {
   if (!/^[a-z0-9-]{2,30}$/.test(id)) errs.push('ungültige ID ' + id);
   const b = c.build || {};

@@ -60,7 +60,7 @@
 /* Etappe C: Tierliste, Meta-Teams, Figuren-Detail */
 .gh-tier{display:flex;gap:10px;padding:10px;border-radius:22px;margin-bottom:8px}
 .gh-tier-l{flex:none;width:38px;align-self:stretch;display:flex;align-items:center;justify-content:center;border-radius:14px;font:700 17px Quicksand,sans-serif;color:#fff;background:var(--accent)}
-.gh-t-SS{background:#d63b5d}.gh-t-S{background:#e8873a}.gh-t-A{background:#d9a31c}.gh-t-B{background:#6aa820}.gh-t-C{background:#2f8fe8}.gh-t-D{background:#8a7fa0}
+.gh-t-SS{background:#d63b5d}.gh-t-S{background:#e8873a}.gh-t-Ap{background:#e0b11f}.gh-t-A{background:#d9a31c}.gh-t-B{background:#6aa820}.gh-t-C{background:#2f8fe8}.gh-t-D{background:#8a7fa0}
 .gh-tier-g{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px 4px}
 .gh-tc{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;padding:2px;cursor:pointer;color:var(--ink);font-family:Quicksand,sans-serif}
 .gh-tc small{font-size:10px;font-weight:700;text-align:center;line-height:1.1;max-width:62px;overflow:hidden;text-overflow:ellipsis}

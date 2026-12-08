@@ -281,7 +281,7 @@
 
   // ---------- Etappe C: Tierliste, Meta-Teams, Figuren-Detail (Daten: genshin/meta.json) ----------
   const ROLE = { dps: 'Haupt-DPS', sub: 'Sub-DPS', support: 'Support', heal: 'Heiler' };
-  const TIERS = ['SS', 'S', 'A', 'B', 'C', 'D'];
+  const TIERS = ['SS', 'S', 'A+', 'A', 'B', 'C', 'D'];
   const ELG = { Pyro: 'Pyro', Hydro: 'Hydro', Anemo: 'Anemo', Electro: 'Elektro', Dendro: 'Dendro', Cryo: 'Kryo', Geo: 'Geo' };
   const EL_KEY = { Pyro: 'pyro', Hydro: 'hydro', Anemo: 'anemo', Electro: 'elektro', Dendro: 'dendro', Cryo: 'kryo', Geo: 'geo' };
   const WT = { sword: 'S', claymore: 'G', polearm: 'L', bow: 'B', catalyst: 'K' };
@@ -321,7 +321,7 @@
     TIERS.forEach(t => {
       const ids = Object.keys(byId).filter(id => tierOf(id) === t && (!tierRole || mc(id).role === tierRole) && (!tierMine || om[id])).sort((a, b) => (byId[b].r || 0) - (byId[a].r || 0) || byId[a].name.localeCompare(byId[b].name));
       if (!ids.length) return; any = true;
-      const row = el('div', 'gh-tier glass'), lab = el('div', 'gh-tier-l gh-t-' + t, t); row.append(lab);
+      const row = el('div', 'gh-tier glass'), lab = el('div', 'gh-tier-l gh-t-' + t.replace('+', 'p'), t); row.append(lab);
       const g = el('div', 'gh-tier-g');
       ids.forEach(id => { const b = el('button', 'gh-tc gh-el-' + byId[id].el); b.type = 'button'; const p = charPic(id, 'gh-md'); if (!om[id]) p.classList.add('wish'); b.append(p, el('small', '', byId[id].name)); b.addEventListener('click', () => openDetail(id)); g.append(b); });
       row.append(g); root.append(row);
