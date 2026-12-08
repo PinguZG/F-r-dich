@@ -381,10 +381,19 @@
 <section class="screen page sub gs-page gh-page" id="s-genshinhub" data-tab="s-games" data-title="Genshin Hub" data-area="games">
   <div class="sub-head g-head"><button class="back-btn" data-go="s-games" aria-label="Zurück">←</button><h2>Genshin Hub</h2></div>
   <div class="gs-top"><div class="gs-who" id="ghWho"><button class="gs-seg on" data-who="ida" type="button">Ida</button><button class="gs-seg" data-who="daniel" type="button">Daniel</button></div></div>
-  <div class="gs-views" id="ghTabs"><button class="gs-chip on" data-tab="ov" type="button">Übersicht</button><button class="gs-chip" data-tab="teams" type="button">Teams</button></div>
+  <div class="gs-views" id="ghTabs"><button class="gs-chip on" data-tab="ov" type="button">Übersicht</button><button class="gs-chip" data-tab="teams" type="button">Teams</button><button class="gs-chip" data-tab="tier" type="button">Tierliste</button><button class="gs-chip" data-tab="meta" type="button">Meta</button></div>
   <p class="gh-status" id="ghStatus" aria-live="polite"></p>
   <div id="ghBody"></div>
 </section>
+<div class="sheet-wrap" id="ghChar" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-grip"></div>
+    <button class="sheet-x" data-close type="button" aria-label="Schließen">✕</button>
+    <h2 class="sheet-title" id="ghCharTitle"></h2>
+    <div id="ghCharBody" class="gh-dbody"></div>
+  </div>
+</div>
 <div class="sheet-wrap" id="ghPick" hidden>
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet">
