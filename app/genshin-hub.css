@@ -1,0 +1,58 @@
+/* Genshin Hub (genshin-hub.js). Farben der Elemente = feste Spielfarben, alles andere über die Farbwelt-Variablen. Chips/Segmente/Eingaben kommen aus genshin.css (.gs-*). */
+.gh-page.page{padding-bottom:calc(var(--nav-h,0px) + 16px)}
+.gh-el-pyro{--el:#ef6a3a}.gh-el-hydro{--el:#2f8fe8}.gh-el-anemo{--el:#2fbf9f}.gh-el-elektro{--el:#a259e6}.gh-el-dendro{--el:#6aa820}.gh-el-kryo{--el:#4fb6d8}.gh-el-geo{--el:#d9a31c}.gh-el-x{--el:var(--accent)}
+.gh-status{min-height:0;margin:0 2px;font-size:13px;font-weight:700;color:var(--ink-soft)}.gh-status.bad{color:var(--warn,#c0392b);margin-bottom:8px}
+.gh-card{padding:14px;border-radius:22px;margin-bottom:10px}
+.gh-h{margin:12px 2px 8px;font:700 16px Quicksand,sans-serif;color:var(--ink)}.gh-card .gh-h{margin-top:0}
+.gh-acc{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gh-acc-name{display:flex;flex-direction:column;min-width:0}.gh-acc-name b{font-size:20px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gh-acc-name small{color:var(--ink-soft);font-weight:600}
+.gh-acc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px}
+.gh-sig{margin:6px 0 0;font:600 14px Quicksand,sans-serif;color:var(--ink-soft);font-style:italic}
+.gh-card .gs-add{margin-top:6px}.gh-card .gs-inp{margin-bottom:0}
+
+/* Figurenbild: Platzhalter (Anfangsbuchstabe) bis das echte Bild da ist */
+.gh-pic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:color-mix(in srgb,var(--el,var(--accent)) 28%,var(--card));border:2px solid var(--el,var(--accent));color:var(--ink);font:700 18px Quicksand,sans-serif;background-size:cover;background-position:center top;overflow:hidden;box-sizing:border-box}
+.gh-pic.has{font-size:0}
+.gh-pic.gh-big{width:64px;height:64px}.gh-pic.gh-md{width:56px;height:56px}.gh-pic.gh-sm{width:34px;height:34px;font-size:13px}
+.gh-pic.wish{opacity:.45;filter:grayscale(.6)}
+.gh-pic.gh-empty{background:transparent;border-style:dashed;color:var(--ink-soft);font-size:22px}
+
+.gh-sc{display:grid;grid-template-columns:1fr;gap:8px}
+.gh-sc-card{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:22px;border:1px solid var(--card-line);border-left:4px solid var(--el);color:var(--ink);text-align:left;cursor:pointer;font-family:Quicksand,sans-serif}
+.gh-sc-t{display:flex;flex-direction:column;min-width:0}.gh-sc-t b{font-size:16px}.gh-sc-t small{color:var(--ink-soft);font-weight:700}
+.gh-det{padding:12px;border-radius:20px;margin:-2px 0 4px}
+.gh-statrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.gh-stat{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:4px 8px;border-radius:12px;background:var(--glass-strong);border:1px solid var(--card-line)}.gh-stat small{font-size:10px;color:var(--ink-soft)}.gh-stat b{font-size:14px;color:var(--ink)}
+.gh-row{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--ink);margin-bottom:6px}
+.gh-arts{display:flex;gap:8px;flex-wrap:wrap}.gh-art{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--ink-soft)}
+
+.gh-own{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.gh-own-i{display:flex;flex-direction:column;align-items:center;gap:2px}.gh-own-i small{font-size:11px;font-weight:700;color:var(--ink-soft)}
+
+.gh-team{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:22px;border:1px solid var(--card-line);color:var(--ink);margin-bottom:10px;cursor:pointer;font-family:Quicksand,sans-serif}
+.gh-team-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.gh-team-top b{font-size:17px}.gh-team-top small{color:var(--ink-soft);font-weight:700}
+.gh-team-chars{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.gh-slot{display:flex;flex-direction:column;align-items:center;gap:2px;width:64px;font-family:Quicksand,sans-serif;color:var(--ink)}.gh-slot small{font-size:11px;font-weight:700;text-align:center;line-height:1.1;max-width:64px;overflow:hidden;text-overflow:ellipsis}.gh-slot .gh-sub{color:var(--ink-soft);font-weight:600}
+.gh-slotbtn{background:none;border:none;padding:0;cursor:pointer}
+.gh-bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.gh-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.gh-note{margin:6px 0 0;font-size:14px;color:var(--ink)}
+.gh-btns{display:flex;gap:8px;margin-top:10px}.gh-btns .gs-add{flex:1}
+.gh-del{flex:none;min-height:44px;padding:0 16px;border-radius:16px;border:1px solid var(--card-line);background:var(--card);color:var(--warn,#c0392b);font:700 15px Quicksand,sans-serif;cursor:pointer}
+
+.gh-g-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}.gh-g-h b{font-size:16px;color:var(--ink)}
+.gh-card[class*="gh-el-"]{border-left:4px solid var(--el)}
+.gh-task{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 2px;cursor:pointer;color:var(--ink);font:600 15px Quicksand,sans-serif}
+.gh-task input{position:absolute;opacity:0;width:1px;height:1px}
+.gh-box{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--card-line);background:var(--glass-strong);display:inline-flex;align-items:center;justify-content:center}
+.gh-task.on .gh-box{background:var(--accent);border-color:var(--accent)}.gh-task.on .gh-box::after{content:"✓";color:var(--accent-ink);font-weight:700;font-size:15px}
+.gh-task.on .gh-tt{color:var(--ink-soft);text-decoration:line-through}.gh-tt{flex:1;min-width:0}
+.gh-task input:focus-visible+.gh-box{outline:2px solid var(--accent);outline-offset:2px}
+.gh-auto{font-size:11px;color:var(--ink-soft);font-weight:700}
+.gh-x{flex:none;width:36px;height:36px;border:none;border-radius:50%;background:none;color:var(--ink-soft);cursor:pointer;font-size:14px}
+.gh-add{margin-top:6px}
+
+.gh-pick{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:60vh;overflow:auto}
+.gh-pick-i{display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:16px;border:1px solid var(--card-line);border-left:4px solid var(--el);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font-family:Quicksand,sans-serif}
+.gh-pick-i b{flex:1;min-width:0;font-size:15px}.gh-pick-i small{color:var(--ink-soft);font-weight:700}.gh-pick-i.used{outline:2px solid var(--accent)}
+
+@media (min-width:700px){.gh-sc{grid-template-columns:1fr 1fr}.gh-page.page{max-width:760px;margin-inline:auto}}
