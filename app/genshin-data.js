@@ -1,4 +1,4 @@
-// Genshin-Tracker: feste Daten (Figurenliste + Skirk-Team-Vorlage aus der PDF). Figuren-Stand der Liste: Anfang Dez. 2026.
+// Genshin-Tracker: feste Daten (Figurenliste + Skirk-Team-Vorlage aus der PDF). Figuren-Stand der Liste: 8. Dez. 2026 (Patch 7.2).
 // Fehlt eine neue Figur? Hier eine Zeile ergänzen: [id, Name, Element, Sterne, Waffe]. In der App geht auch „Eigene Figur“.
 // Element: pyro hydro anemo elektro dendro kryo geo · Waffe: S Schwert, G Großschwert, L Stangenwaffe, B Bogen, K Katalysator
 window.GENSHIN = (() => {
@@ -32,7 +32,8 @@ window.GENSHIN = (() => {
     ['iansan', 'Iansan', 'elektro', 4, 'L'], ['varesa', 'Varesa', 'elektro', 5, 'K'], ['escoffier', 'Escoffier', 'kryo', 5, 'L'], ['ifa', 'Ifa', 'anemo', 4, 'K'],
     ['skirk', 'Skirk', 'kryo', 5, 'S'], ['dahlia', 'Dahlia', 'hydro', 4, 'S'], ['ineffa', 'Ineffa', 'elektro', 5, 'L'], ['lauma', 'Lauma', 'dendro', 5, 'K'],
     ['flins', 'Flins', 'elektro', 5, 'L'], ['aino', 'Aino', 'hydro', 4, 'K'], ['nefer', 'Nefer', 'dendro', 5, 'K'], ['vodyanitsa', 'Vodyanitsa', 'hydro', 5, 'K'],
-    ['alyosha', 'Alyosha', 'elektro', 4, ''], ['mannekina', 'Mannekina', 'pyro', 4, ''],
+    ['alyosha', 'Alyosha', 'elektro', 4, 'S'], ['mannekina', 'Mannekina', 'pyro', 4, ''],
+    ['columbina', 'Columbina', 'hydro', 5, 'K'], ['zibai', 'Zibai', 'geo', 5, 'S'], ['linnea', 'Linnea', 'geo', 5, 'B'], ['nicole', 'Nicole', 'pyro', 5, 'K'], ['varka', 'Varka', 'anemo', 5, 'G'], ['durin', 'Durin', 'pyro', 5, 'S'], ['lohen', 'Lohen', 'kryo', 4, 'L'], ['jahoda', 'Jahoda', 'anemo', 4, 'B'], ['prune', 'Prune', 'anemo', 4, 'K'], ['illuga', 'Illuga', 'geo', 4, 'L'], ['valeriy', 'Valeriy', 'elektro', 4, 'S'], ['mitya', 'Mitya', 'elektro', 5, 'K'], ['odette', 'Odette', 'kryo', 5, 'S'], ['vesna', 'Vesna', 'anemo', 5, 'S'], ['sandrone', 'Sandrone', 'kryo', 5, 'G'], ['sethos', 'Sethos', 'elektro', 4, 'B'], ['sara', 'Kujou Sara', 'elektro', 4, 'B'], ['reisender-cryo', 'Reisender (Kryo)', 'kryo', 5, 'S'],
   ];
   const ELEMENTS = { pyro: 'Pyro', hydro: 'Hydro', anemo: 'Anemo', elektro: 'Elektro', dendro: 'Dendro', kryo: 'Kryo', geo: 'Geo' };
   const WEAPONS = { S: 'Schwert', G: 'Großschwert', L: 'Stangenwaffe', B: 'Bogen', K: 'Katalysator' };

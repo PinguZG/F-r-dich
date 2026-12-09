@@ -1,0 +1,72 @@
+/* Genshin Hub, Teil 2 (genshin-db.js): Builds, Tierliste, Best Teams, Datenbank, Tools. Farben nur über Variablen der Farbwelt (+ feste Spielfarben der Elemente/Tiers aus genshin-hub.css). */
+.gh-t-x{background:#8a7fa0}.gh-t-T0,.gh-t-T0_5{background:#d63b5d}.gh-t-T1,.gh-t-T1_5{background:#e8873a}.gh-t-T2{background:#d9a31c}.gh-t-T3{background:#6aa820}.gh-t-T4{background:#2f8fe8}.gh-t-T5{background:#8a7fa0}
+.gd-back{margin:2px 0 10px}
+.gd-sel{min-height:40px;padding:0 10px;width:auto;flex:1;min-width:130px}
+.gd-selrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:2px}.gd-selrow .gh-sub{margin:0}
+.gd-filters{margin:6px 0 4px}.gd-filters .gs-chips{padding-bottom:4px}
+.gd-more{width:100%;margin:4px 0 10px}
+.gd-pre{white-space:pre-line;margin:6px 0;font:600 14px/1.45 Quicksand,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.gd-dim{color:var(--ink-soft);font-weight:600}.gd-desc{color:var(--ink-soft);font-style:italic}
+.gd-badge{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--card-line);color:var(--ink);font:700 11px Quicksand,sans-serif;white-space:nowrap}
+.gd-badge[class*="gh-t-"]{color:#fff;border-color:transparent}.gd-badge.own{background:var(--accent);color:var(--accent-ink);border-color:transparent}.gd-badge.top{background:#e0b11f;color:#3a2a00;border-color:transparent}
+.gd-badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:20px}
+
+/* Raster */
+.gd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.gd-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border-radius:20px;border:1px solid var(--card-line);border-top:3px solid var(--el,var(--card-line));background:var(--card);backdrop-filter:blur(10px);color:var(--ink);text-align:center;cursor:pointer;font-family:Quicksand,sans-serif;min-width:0}
+.gd-card b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gd-card small{font-size:11px;font-weight:700;color:var(--ink-soft);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-wcard{border-top-color:var(--card-line)}
+.gh-pic.gd-sq{border-radius:14px;border:1px solid var(--card-line);background-color:var(--glass-strong)}
+.gh-pic.gd-xl{width:84px;height:84px;font-size:26px}
+.gh-pic.gd-xl.has,.gh-pic.gd-sq.has{font-size:0}
+.gh-pic.gd-sq.gh-md{width:60px;height:60px}
+
+/* Waffen-/Set-Zeilen */
+.gd-wrow{padding:8px 0;border-bottom:1px solid var(--card-line)}.gd-wrow:last-child{border-bottom:none}
+.gd-wrow-h{display:flex;align-items:center;gap:10px;width:100%;padding:0;border:none;background:none;color:var(--ink);text-align:left;cursor:pointer;font-family:Quicksand,sans-serif}
+.gd-wrow-t{display:flex;flex-direction:column;gap:2px;min-width:0;align-items:flex-start}.gd-wrow-t b{font-size:15px}.gd-wrow-t small{font-size:12px;font-weight:700;color:var(--ink-soft)}
+.gd-rank{flex:none;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--glass-strong);border:1px solid var(--card-line);color:var(--ink);font:700 13px Quicksand,sans-serif}.gd-rank.top{background:#e0b11f;border-color:transparent;color:#3a2a00}
+.gd-det{margin:4px 0 0 36px}.gd-det summary{cursor:pointer;font:700 13px Quicksand,sans-serif;color:var(--ink-soft);min-height:28px}
+
+/* Figurenseite */
+.gd-char{display:flex;flex-direction:column;gap:10px}
+.gd-side{padding:12px;border-radius:22px;border-top:3px solid var(--el,var(--accent))}
+.gh-pic.gd-splash{display:flex;width:100%;height:240px;border-radius:18px;background-position:center top;background-size:cover;font-size:60px;border:1px solid var(--card-line)}.gh-pic.gd-splash.has{font-size:0}
+.gd-name{margin:8px 0 6px}.gd-name h3{margin:0;font:700 22px Quicksand,sans-serif;color:var(--ink)}.gd-name small{color:var(--ink-soft);font-weight:700}
+.gd-star{color:#e0b11f}.gd-el{border-color:var(--el)}
+.gd-tierline{margin:8px 0;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px}.gd-tierline small{color:var(--ink-soft)}
+.gd-facts{margin:6px 0 0;font-size:12px;font-weight:600;color:var(--ink-soft)}
+.gd-tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:2;padding-top:4px;background:none}
+.gd-tabbody .gh-card{margin-top:0}
+.gd-teams{display:grid;grid-template-columns:1fr;gap:0}
+.gd-slots{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.gd-slots .gh-slot{background:none;border:none;padding:0}
+.gd-teammeta{display:flex;align-items:center;gap:8px;margin:-2px 0 8px}.gd-teammeta .gh-arch{margin:0}
+.gd-used{display:flex;flex-wrap:wrap;gap:10px}.gd-used .gh-slot{background:none;border:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.gd-detail .gd-dhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}.gd-dtitle h3{margin:0;font:700 20px Quicksand,sans-serif;color:var(--ink)}.gd-dtitle small{color:var(--ink-soft);font-weight:700}
+.gd-piece{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--card-line)}.gd-piece:last-child{border-bottom:none}.gd-piece-t{display:flex;flex-direction:column;min-width:0}.gd-piece-t small{color:var(--ink-soft);font-weight:700}
+
+/* Tierliste: auf dem Handy je Tier eine Zeile, am PC echte Spalten */
+.gd-tcols{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.gd-tcol{display:flex;gap:10px;padding:10px;border-radius:22px}
+.gd-tcol-h{flex:none;width:38px;align-self:stretch;display:flex;align-items:center;justify-content:center;border-radius:14px;font:700 15px Quicksand,sans-serif;color:#fff;text-align:center;writing-mode:horizontal-tb;line-height:1.1;overflow-wrap:anywhere}
+.gd-tcol-g{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px 4px}
+.gh-tc small{font-size:10px;font-weight:700;text-align:center;line-height:1.1;max-width:62px;overflow:hidden;text-overflow:ellipsis}
+
+@media (min-width:700px){
+  .gd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gd-teams{grid-template-columns:1fr 1fr;gap:0 10px}
+}
+@media (min-width:900px){
+  .gh-page.page{max-width:1040px}
+  .gd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gd-char{flex-direction:row;align-items:flex-start}.gd-side{flex:none;width:300px;position:sticky;top:8px}.gd-main{flex:1;min-width:0}
+  .gd-tcols{flex-direction:row;align-items:flex-start}
+  .gd-tcol{flex:1;min-width:0;flex-direction:column;padding:8px}
+  .gd-tcol-h{width:auto;align-self:stretch;min-height:36px}
+  .gd-tcol-g{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
+}
+
+.gd-src{margin-bottom:2px}
+.gd-cap{font-size:10px;font-weight:600;color:var(--ink-soft);text-align:center;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-slots .gh-slot{max-width:76px}
+.gd-tierline{flex-wrap:wrap}

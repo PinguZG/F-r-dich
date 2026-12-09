@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="/puzzle.css">
 <link rel="stylesheet" href="/genshin.css">
 <link rel="stylesheet" href="/genshin-hub.css">
+<link rel="stylesheet" href="/genshin-db.css">
 <link rel="stylesheet" href="/swipe.css">
 <link rel="stylesheet" href="/match.css">
 <link rel="stylesheet" href="/tablet.css">
@@ -381,19 +382,10 @@
 <section class="screen page sub gs-page gh-page" id="s-genshinhub" data-tab="s-games" data-title="Genshin Hub" data-area="games">
   <div class="sub-head g-head"><button class="back-btn" data-go="s-games" aria-label="Zurück">←</button><h2>Genshin Hub</h2></div>
   <div class="gs-top"><div class="gs-who" id="ghWho"><button class="gs-seg on" data-who="ida" type="button">Ida</button><button class="gs-seg" data-who="daniel" type="button">Daniel</button></div></div>
-  <div class="gs-views" id="ghTabs"><button class="gs-chip on" data-tab="ov" type="button">Übersicht</button><button class="gs-chip" data-tab="teams" type="button">Teams</button><button class="gs-chip" data-tab="tier" type="button">Tierliste</button><button class="gs-chip" data-tab="meta" type="button">Meta</button></div>
+  <div class="gs-views" id="ghTabs"><button class="gs-chip on" data-tab="ov" type="button">Übersicht</button><button class="gs-chip" data-tab="builds" type="button">Builds</button><button class="gs-chip" data-tab="tier" type="button">Tier List</button><button class="gs-chip" data-tab="best" type="button">Best Teams</button><button class="gs-chip" data-tab="db" type="button">Datenbank</button><button class="gs-chip" data-tab="tools" type="button">Tools</button><button class="gs-chip" data-tab="teams" type="button">Wunsch-Teams</button></div>
   <p class="gh-status" id="ghStatus" aria-live="polite"></p>
   <div id="ghBody"></div>
 </section>
-<div class="sheet-wrap" id="ghChar" hidden>
-  <div class="sheet-backdrop" data-close></div>
-  <div class="sheet">
-    <div class="sheet-grip"></div>
-    <button class="sheet-x" data-close type="button" aria-label="Schließen">✕</button>
-    <h2 class="sheet-title" id="ghCharTitle"></h2>
-    <div id="ghCharBody" class="gh-dbody"></div>
-  </div>
-</div>
 <div class="sheet-wrap" id="ghPick" hidden>
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet">
@@ -1515,6 +1507,7 @@
 <script src="/genshin-data.js"></script>
 <script src="/genshin.js"></script>
 <script src="/genshin-hub.js"></script>
+<script src="/genshin-db.js"></script>
 <script src="/swipe.js"></script>
 <script src="/zuhause-data.js"></script>
 <script src="/zuhause.js"></script>
