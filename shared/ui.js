@@ -34,6 +34,7 @@
     document.querySelectorAll('.sheet-wrap.open').forEach(w => sheet(w.id, false));
     const inApp = target.classList.contains('page');
     document.body.classList.toggle('in-app', inApp);
+    document.body.classList.toggle('in-sub', inApp && target.classList.contains('sub'));
     if (inApp) {
       const tab = target.dataset.tab ?? id;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.dataset.go === tab));

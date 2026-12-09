@@ -455,6 +455,9 @@ textarea.mem-input{resize:none;line-height:1.45}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0 auto;max-width:640px;height:var(--nav-h);
   transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.9,.3,1.1);pointer-events:none}
 body.in-app .tabbar{transform:none}
+/* Unterseiten: keine Leiste, nur Zurück-Pfeil oben links */
+body.in-sub .tabbar{transform:translateY(140%)}
+body.in-sub{--nav-h:env(safe-area-inset-bottom,0px)}
 .tab-shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 -5px 12px rgba(var(--shadow),.2))}
 html.perf .tab-shape{filter:none}
 .tab-shape path{fill:var(--bg2);stroke:var(--glass-border);stroke-width:1}
