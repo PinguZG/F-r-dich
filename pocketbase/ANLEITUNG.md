@@ -2429,3 +2429,6 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 **Datenbank:** keine Änderung (Verlauf liest bestehende Sammlungen mit den vorhandenen Leseregeln).
 **Sicherung:** nur Code, kein Backup nötig.
 **Rücksetz-Weg:** `git checkout vor-spiele-balken -- app shared` (oder die Dateien aus dem Commit davor), danach `wir-vNN` hochzählen. Kein reset/force.
+
+## Tab-Leiste: Ball gleitet statt zu springen (wir-v181)
+**Neu:** `app/nav.js`: Ball und Mulde rollen mit einer überschwingungsfreien Feder zum gewählten Reiter (kein Hüpfen, Stauchen, Strecken). Gilt auch im Leistungsmodus; nur „Bewegung reduzieren“ (System) wechselt sofort. **Datenbank:** keine. **Sicherung:** nicht nötig. **Rücksetz-Weg:** `git checkout aa6b525 -- app/nav.js`, danach `wir-vNN` hochzählen. Kein reset/force.

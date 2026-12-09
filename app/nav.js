@@ -14,7 +14,7 @@
 
   const D = 54, DEPTH = 30, CORNER = 26, PAD = 8, STEP = 3;     // Ballgröße, Muldentiefe, Eckenradius, Rand, Abtastschritt
   const prefPerf = () => { try { return localStorage.getItem('wir-perf') === '1'; } catch (_) { return false; } };   // nur der ausdrückliche Schalter
-  const simple = () => prefPerf() || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const simple = () => matchMedia('(prefers-reduced-motion: reduce)').matches;   // Leistungsmodus gleitet ebenfalls
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   let W = 0, H = 0, idx = -2;
   // Zustand der Federn
@@ -26,9 +26,7 @@
 
   function draw() {
     const cx = clamp(S.dx, 0, W), amp = Math.max(0, S.amp);
-    const w = 50 * (1 + Math.min(.22, Math.abs(S.dvx) / 4200));          // Mulde streckt sich bei Tempo
-    const lean = clamp(S.dvx / 2600, -.3, .3);                           // und neigt sich in Fahrtrichtung
-    const dep = DEPTH * amp * (1 - Math.min(.3, Math.abs(S.dvx) / 3500)); // flacher beim Rasen
+    const w = 50, lean = 0, dep = DEPTH * amp;
     let d = 'M0 ' + H + ' L0 ' + CORNER;
     for (let x = 0; x <= W + .01; x += STEP) {
       let y = 0;
@@ -51,20 +49,11 @@
   const spring = (p, v, t, k, z, dt) => { const c = 2 * Math.sqrt(k) * z; const a = -k * (p - t) - c * v; v += a * dt; return [p + v * dt, v]; };
 
   function stepSim(dt) {
-    const dist = Math.abs(tx - S.x), wasFlying = flying;
-    flying = dist > 4;
-    const lift = flying ? clamp(10 + dist * .17, 0, 46) : 0;
-    [S.x, S.vx] = spring(S.x, S.vx, tx, 430, .66, dt);
-    const prevY = S.y;
-    [S.y, S.vy] = spring(S.y, S.vy, -lift, 560, .5, dt);
-    // Landen: Ball kommt von oben auf 0 zurück -> Stauchen und kurzes Nachfedern
-    if (wasFlying && !flying && S.vy > 120) { S.sq = -clamp(S.vy / 1500, .08, .26); S.vsq = 0; }
-    if (prevY < 0 && S.y >= 0 && S.vy > 200 && !flying) { S.sq = Math.min(S.sq, -clamp(S.vy / 1600, .06, .22)); }
-    // Strecken in Flugrichtung, sonst ruhige Feder um 0
-    const stretch = flying ? clamp(Math.abs(S.vy) / 2600, 0, .17) : 0;
-    [S.sq, S.vsq] = spring(S.sq, S.vsq, stretch, 340, flying ? .8 : .32, dt);
-    [S.dx, S.dvx] = spring(S.dx, S.dvx, tx, 190, .78, dt);                // Mulde folgt mit Verzögerung
-    [S.amp, S.vamp] = spring(S.amp, S.vamp, tAmp, 220, .8, dt);
+    // Ball und Mulde gleiten gemeinsam mit derselben, überschwingungsfreien Feder (kein Hüpfen, kein Stauchen)
+    [S.x, S.vx] = spring(S.x, S.vx, tx, 230, 1, dt);
+    S.dx = S.x; S.dvx = S.vx;
+    S.y = 0; S.vy = 0; S.sq = 0; S.vsq = 0;
+    [S.amp, S.vamp] = spring(S.amp, S.vamp, tAmp, 220, 1, dt);
     S.a += (tA - S.a) * Math.min(1, dt * 14);
   }
   const settled = () => Math.abs(tx - S.x) < .15 && Math.abs(S.vx) < 4 && Math.abs(S.y) < .1 && Math.abs(S.vy) < 4 && Math.abs(S.sq) < .002 && Math.abs(S.vsq) < .05
