@@ -41,6 +41,31 @@
     }
     document.body.prepend(box);
   }
+
+  // Schnee auf Karten und Blöcken in der ganzen App (auch Unterbereiche): Klasse wd-sn, Haube per ::before
+  const SNOW = '.card,.glass,.opt,.ping-btn,.st-tile,.st-wide,.ttt-board,.game-status,.coin-ledger,.pk-row,.sd-frame,.en-hero,.kk,.kl-row,.po-day,.pq-row,.ln-html .box,.ln-html .ex,.ln-html .warn,.gs-char,.gs-con,.gd-card,.mem-btn,.pack-btn';
+  const SKIP = '.topbar,.tabbar,.sheet-backdrop,.sheet-wrap,.g-card,.pp-btn,.glass-heart,.back-btn,.swatch,.wd-sn,[hidden]';
+  let pend = new Set(), tmr = 0;
+  function mark(el) {
+    if (!el.matches || !el.matches(SNOW) || el.matches(SKIP) || el.closest('.topbar,.tabbar')) return;
+    const w = el.offsetWidth, h = el.offsetHeight;
+    if (w < 130 || h < 46) return;
+    if (getComputedStyle(el, '::before').content !== 'none') return;
+    const cs = getComputedStyle(el);
+    if (cs.position === 'static') el.classList.add('wd-rel');
+    el.style.setProperty('--sx', (8 + Math.random() * 42).toFixed(0) + '%');
+    el.style.setProperty('--sf', Math.random() < .5 ? 1 : -1);
+    el.classList.add('wd-sn');
+  }
+  function scan(root) {
+    if (!document.body.classList.contains('winter')) return;
+    const list = root === document ? document.querySelectorAll(SNOW) : [root, ...root.querySelectorAll(SNOW)];
+    list.forEach(mark);
+  }
+  function later(n) { pend.add(n); if (tmr) return; tmr = setTimeout(() => { tmr = 0; const p = pend; pend = new Set(); p.forEach(n => n.isConnected && scan(n)); }, 250); }
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && later(n)))).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('wir:show', () => later(document));
+  document.addEventListener('click', () => later(document), true);   // z. B. Spielbrett erscheint erst nach dem Start
   const init = () => {
     fx();
     for (const id in DECO) {
@@ -50,9 +75,9 @@
       d.style.setProperty('--img', `url(/winter/${DECO[id][0]}.webp)`); d.style.setProperty('--rot', DECO[id][1]);
       s.prepend(d);
     }
-    apply();
+    apply(); later(document);
     const sw = document.getElementById('winterSwitch');
-    if (sw) { sw.checked = on(); sw.addEventListener('change', () => { try { localStorage.setItem('wir-winter', sw.checked ? '1' : '0'); } catch (_) {} apply(); }); }
+    if (sw) { sw.checked = on(); sw.addEventListener('change', () => { try { localStorage.setItem('wir-winter', sw.checked ? '1' : '0'); } catch (_) {} apply(); later(document); }); }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

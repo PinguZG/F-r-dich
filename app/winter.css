@@ -32,3 +32,8 @@ body.winter .glass-heart.big::before,body.winter .glass-heart.big::after,body.wi
 body.winter .glass-heart.big::before{left:7%;top:7%;width:45%;height:15%;transform:rotate(-17deg)}
 body.winter .glass-heart.big::after{right:6%;top:7%;width:45%;height:15%;transform:rotate(17deg) scaleX(-1)}
 body.winter .pp-btn::before{left:12%;top:-5px;width:76%;height:20px}
+
+/* Schnee überall (Klasse wd-sn setzt winter.js auf Karten/Blöcke) */
+body.winter .wd-rel{position:relative}
+body.winter .wd-sn::before{content:"";position:absolute;left:var(--sx,14%);top:-4px;width:min(46%,210px);height:16px;pointer-events:none;z-index:3;
+  background:url(/winter/schnee2.webp) center/100% 100% no-repeat;transform:scaleX(var(--sf,1))}
