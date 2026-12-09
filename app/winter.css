@@ -19,21 +19,15 @@ body.winter #wdFx{display:block;position:fixed;inset:0;z-index:0;pointer-events:
 @keyframes wdFall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(22px,52vh,0) rotate(120deg)}100%{transform:translate3d(-12px,108vh,0) rotate(240deg)}}
 @media (prefers-reduced-motion:reduce){#wdFx .wd-f,#wdChain .wd-st{animation:none}}
 /* Schnee auf den Spiele-Balken und den großen Karten */
-body.winter #s-games .g-card::before,body.winter #s-home>.card.glass::before,body.winter #s-wir>.card.glass::before{
-  content:"";display:block!important;position:absolute;left:14%;top:-3px;width:46%;height:15px;filter:none;border-radius:0;opacity:1;pointer-events:none;z-index:2;
-  background:url(/winter/schnee2.webp) center top/100% 100% no-repeat}
-body.winter #s-home>.card.glass,body.winter #s-wir>.card.glass{position:relative}
 /* kleine Akzente */
 body.winter #s-games .g-group:first-child::after{content:"";display:inline-block;width:22px;height:22px;margin-left:8px;vertical-align:-6px;background:url(/winter/zuckerstange.webp) center/contain no-repeat}
 
-/* Schnee auf Herz und den zwei runden Knöpfen (Start) */
-body.winter .glass-heart.big::before,body.winter .glass-heart.big::after,body.winter .pp-btn::before{content:"";position:absolute;pointer-events:none;z-index:3;
-  background:url(/winter/schnee2.webp) center/100% 100% no-repeat}
-body.winter .glass-heart.big::before{left:7%;top:7%;width:45%;height:15%;transform:rotate(-17deg)}
-body.winter .glass-heart.big::after{right:6%;top:7%;width:45%;height:15%;transform:rotate(17deg) scaleX(-1)}
-body.winter .pp-btn::before{left:12%;top:-5px;width:76%;height:20px}
+/* Schnee auf dem Herz (zwei Hälften, erzeugt von winter.js) */
+body.winter .glass-heart.big.wd-heart::before,body.winter .glass-heart.big.wd-heart::after{content:"";position:absolute;pointer-events:none;z-index:3;width:var(--snowW,60px);background-repeat:no-repeat;background-size:100% 100%}
+body.winter .glass-heart.big.wd-heart::before{left:6%;top:8%;height:var(--snowLh,30px);background-image:var(--snowL);transform:rotate(-17deg)}
+body.winter .glass-heart.big.wd-heart::after{right:6%;top:8%;height:var(--snowRh,30px);background-image:var(--snowR);transform:rotate(17deg)}
 
-/* Schnee überall (Klasse wd-sn setzt winter.js auf Karten/Blöcke) */
+/* Schnee überall: winter.js erzeugt pro Objekt eine passende Haube (--snow) */
 body.winter .wd-rel{position:relative}
-body.winter .wd-sn::before{content:"";position:absolute;left:var(--sx,14%);top:-4px;width:min(46%,210px);height:16px;pointer-events:none;z-index:3;
-  background:url(/winter/schnee2.webp) center/100% 100% no-repeat;transform:scaleX(var(--sf,1))}
+body.winter .wd-sn::before{content:"";display:block!important;position:absolute;left:0;top:-4px;width:100%;height:var(--snowh,30px);pointer-events:none;z-index:3;
+  background:var(--snow) no-repeat 0 0/100% 100%;border-radius:0;filter:none;opacity:1;transform:none}

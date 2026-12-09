@@ -43,24 +43,55 @@
   }
 
   // Schnee auf Karten und Blöcken in der ganzen App (auch Unterbereiche): Klasse wd-sn, Haube per ::before
-  const SNOW = '.card,.glass,.opt,.ping-btn,.st-tile,.st-wide,.ttt-board,.game-status,.coin-ledger,.pk-row,.sd-frame,.en-hero,.kk,.kl-row,.po-day,.pq-row,.ln-html .box,.ln-html .ex,.ln-html .warn,.gs-char,.gs-con,.gd-card,.mem-btn,.pack-btn';
-  const SKIP = '.topbar,.tabbar,.sheet-backdrop,.sheet-wrap,.g-card,.pp-btn,.glass-heart,.back-btn,.swatch,.wd-sn,[hidden]';
+  const SNOW = '.card,.glass,.g-card,.pp-btn,.opt,.ping-btn,.st-tile,.st-wide,.ttt-board,.game-status,.coin-ledger,.pk-row,.sd-frame,.en-hero,.kk,.kl-row,.po-day,.pq-row,.ln-html .box,.ln-html .ex,.ln-html .warn,.gs-char,.gs-con,.gd-card,.mem-btn,.pack-btn';
+  const SKIP = '.topbar,.tabbar,.sheet-backdrop,.sheet-wrap,.glass-heart,.back-btn,.swatch,.wd-sn,[hidden]';
   let pend = new Set(), tmr = 0;
+  // Eigener Schnee: Haube folgt Breite und Rundung des Objekts, unten unregelmäßig mit Wülsten und Tropfen, mit Schatten auf dem Objekt
+  function snowSvg(w, r) {
+    const rnd = (a, b) => a + Math.random() * (b - a), O = 4;                // O = Abstand der Objektoberkante im Bild
+    const arc = x => x >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - x) * (r - x)));
+    const x0 = Math.max(2, r * .3), x1 = w - x0, ph = [rnd(0, 6), rnd(0, 6), rnd(0, 6)], fr = [rnd(.05, .09), rnd(.12, .2), rnd(.28, .4)];
+    const drips = Array.from({ length: Math.max(1, Math.round(w / 90)) }, () => ({ x: rnd(x0 + 14, x1 - 14), l: rnd(6, 12), wd: rnd(4, 6.5) }));
+    const thick = x => {
+      let t = 8.5 + 2.4 * Math.sin(x * fr[0] + ph[0]) + 3.2 * Math.abs(Math.sin(x * fr[1] * .8 + ph[1])) + 1 * Math.sin(x * fr[2] + ph[2]);
+      const e = Math.min(x - x0, x1 - x) / 14; if (e < 1) t *= Math.max(.35, e);   // zu den Enden hin dünner
+      for (const d of drips) { const k = Math.abs(x - d.x) / d.wd; if (k < 1) t += d.l * Math.sqrt(1 - k * k) * (1 - k * .25); }
+      return t;
+    };
+    const top = [], bot = [];
+    for (let x = x0; x <= x1; x += 2) { const y = arc(Math.min(x, w - x < r ? w - x : x)); const yy = (x < r ? arc(x) : (w - x < r ? arc(w - x) : 0)) + O; top.push([x, yy - 3.2]); bot.push([x, yy + thick(x)]); }
+    const P = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+    const body = P(top) + P(bot.slice().reverse()).replace(/^M/, 'L') + 'Z';
+    const sh = P(top.map(p => [p[0], p[1] + 3])) + P(bot.map(p => [p[0], p[1] + 3.2]).reverse()).replace(/^M/, 'L') + 'Z';
+    const H = Math.ceil(Math.max(...bot.map(p => p[1])) + 6);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${H}" viewBox="0 0 ${w} ${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f4f8ff"/><stop offset="1" stop-color="#dbe7f6"/></linearGradient></defs>`
+      + `<path d="${sh}" fill="rgba(40,60,100,.2)"/><path d="${body}" fill="url(#g)" stroke="#d4e1f2" stroke-width=".6" stroke-linejoin="round"/>`
+      + `<path d="${P(top)}" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".9"/></svg>`;
+    return { url: 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")', h: H };
+  }
   function mark(el) {
     if (!el.matches || !el.matches(SNOW) || el.matches(SKIP) || el.closest('.topbar,.tabbar')) return;
-    const w = el.offsetWidth, h = el.offsetHeight;
-    if (w < 130 || h < 46) return;
-    if (getComputedStyle(el, '::before').content !== 'none') return;
+    const w = el.offsetWidth, h = el.offsetHeight, small = el.matches('.pp-btn');
+    if (w < (small ? 56 : 130) || h < (small ? 56 : 46)) return;
+    if (!el.matches('.g-card') && getComputedStyle(el, '::before').content !== 'none') return;
     const cs = getComputedStyle(el);
     if (cs.position === 'static') el.classList.add('wd-rel');
-    el.style.setProperty('--sx', (8 + Math.random() * 42).toFixed(0) + '%');
-    el.style.setProperty('--sf', Math.random() < .5 ? 1 : -1);
+    const r = Math.max(8, Math.min(parseFloat(cs.borderTopLeftRadius) || 14, 34, w / 2.2, h / 2.2));
+    const s = snowSvg(w, r);
+    el.style.setProperty('--snow', s.url); el.style.setProperty('--snowh', s.h + 'px');
     el.classList.add('wd-sn');
+  }
+  function markHeart(el) {
+    if (el.classList.contains('wd-heart') || !el.offsetWidth) return;
+    const w = Math.round(el.offsetWidth * .5), a = snowSvg(w, 10), b = snowSvg(w, 10);
+    el.style.setProperty('--snowL', a.url); el.style.setProperty('--snowLh', a.h + 'px'); el.style.setProperty('--snowR', b.url); el.style.setProperty('--snowRh', b.h + 'px');
+    el.style.setProperty('--snowW', w + 'px'); el.classList.add('wd-heart');
   }
   function scan(root) {
     if (!document.body.classList.contains('winter')) return;
     const list = root === document ? document.querySelectorAll(SNOW) : [root, ...root.querySelectorAll(SNOW)];
     list.forEach(mark);
+    document.querySelectorAll('.glass-heart.big').forEach(markHeart);
   }
   function later(n) { pend.add(n); if (tmr) return; tmr = setTimeout(() => { tmr = 0; const p = pend; pend = new Set(); p.forEach(n => n.isConnected && scan(n)); }, 250); }
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && later(n)))).observe(document.body, { childList: true, subtree: true });
