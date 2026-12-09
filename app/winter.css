@@ -1,17 +1,23 @@
 /* Winter-Update (winter.js): dezente Weihnachts-Deko. Alles nur mit body.winter – Schalter in den Einstellungen.
    Bilder in /winter (aus Daniels Bildersammlung freigestellt). */
 .wd{display:none}
-body.winter .wd{display:block;position:absolute;left:112px;top:6px;width:46px;height:46px;z-index:0;pointer-events:none;
+body.winter .wd{display:block;position:absolute;left:112px;top:6px;width:54px;height:54px;z-index:0;pointer-events:none;
   background:var(--img) center/contain no-repeat;transform:rotate(var(--rot,6deg));filter:drop-shadow(0 4px 6px rgba(var(--shadow),.22))}
-/* Schneeflocken im Hintergrund (statisch, kein Animations-Aufwand) */
-body.winter::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.2;
-  background:
-    url(/winter/flocke1.webp) 7% 24%/26px no-repeat,
-    url(/winter/flocke2.webp) 90% 14%/34px no-repeat,
-    url(/winter/flocke1.webp) 78% 52%/20px no-repeat,
-    url(/winter/flocke2.webp) 12% 62%/30px no-repeat,
-    url(/winter/flocke1.webp) 46% 86%/22px no-repeat,
-    url(/winter/flocke2.webp) 92% 80%/26px no-repeat}
+/* Hintergrund: Lichterkette oben + fallender Schnee (nur transform/opacity, keine Filter) */
+#wdFx{display:none}
+body.winter #wdFx{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#wdChain{display:none}
+body.winter #wdChain{display:block;position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:40px;z-index:45;pointer-events:none}
+#wdChain .wd-chain{display:block;width:100%;height:40px;overflow:visible}
+#wdChain .wd-chain path{fill:none;stroke:var(--ink-soft,#7a5a68);stroke-opacity:.55;stroke-width:1.6}
+#wdChain .wd-b{animation:wdTw 3.2s ease-in-out infinite}
+#wdChain .wd-g{animation:wdTw 3.2s ease-in-out infinite;opacity:.35}
+@keyframes wdTw{0%,100%{opacity:1}50%{opacity:.45}}
+#wdFx .wd-f{position:absolute;top:-24px;will-change:transform;animation:wdFall linear infinite}
+#wdFx .wd-f.img{background:url(/winter/flocke1.webp) center/contain no-repeat}
+#wdFx .wd-f.dot{border-radius:50%;background:#fff;box-shadow:0 0 4px 1px rgba(150,185,235,.85)}
+@keyframes wdFall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(22px,52vh,0) rotate(120deg)}100%{transform:translate3d(-12px,108vh,0) rotate(240deg)}}
+@media (prefers-reduced-motion:reduce){#wdFx .wd-f,#wdChain .wd-b,#wdChain .wd-g{animation:none}}
 /* Schnee auf den Spiele-Balken und den großen Karten */
 body.winter #s-games .g-card::before,body.winter #s-home>.card.glass::before,body.winter #s-wir>.card.glass::before{
   content:"";display:block!important;position:absolute;left:14%;top:-3px;width:46%;height:15px;filter:none;border-radius:0;opacity:1;pointer-events:none;z-index:2;

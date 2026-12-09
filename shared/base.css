@@ -484,3 +484,7 @@ html.perf .tab-shape{filter:none}
 /* Farbwelt: Punkt(e) für die Wahl des Partners */
 .sw-dots{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);display:flex;gap:3px;font-style:normal;pointer-events:none}
 .sw-dots u{width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+
+/* Schwebender Zurück-Pfeil für Unterseiten ohne eigenen Kopf (ui.js) */
+.back-float{position:fixed;left:max(12px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;box-shadow:0 4px 14px rgba(var(--shadow),.25)}
+.back-float[hidden]{display:none!important}

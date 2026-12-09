@@ -35,6 +35,16 @@
     const inApp = target.classList.contains('page');
     document.body.classList.toggle('in-app', inApp);
     document.body.classList.toggle('in-sub', inApp && target.classList.contains('sub'));
+    // Sicherheitsnetz: Unterseite ohne eigenen Zurück-Pfeil bekommt einen schwebenden (Leiste ist dort ausgeblendet)
+    let fb = $('backFloat');
+    if (!fb) {
+      fb = document.createElement('button');
+      fb.id = 'backFloat'; fb.className = 'back-btn back-float'; fb.type = 'button'; fb.setAttribute('aria-label', 'Zurück'); fb.textContent = '←'; fb.hidden = true;
+      document.body.append(fb);
+    }
+    const needFloat = inApp && target.classList.contains('sub') && !target.querySelector('.back-btn,[data-own-back]');
+    fb.hidden = !needFloat;
+    if (needFloat) fb.dataset.go = target.dataset.tab || 's-home';
     if (inApp) {
       const tab = target.dataset.tab ?? id;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.dataset.go === tab));
