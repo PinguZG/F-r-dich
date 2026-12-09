@@ -2456,3 +2456,6 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 
 ## Winter: eigener Schnee, passt sich dem Objekt an (wir-v189)
 **Neu:** Statt Bild-Hauben zeichnet `app/winter.js` (`snowSvg`) für jedes Objekt (Karten, Spiele-Balken, runde Knöpfe, Brett, Herz-Hälften) eine eigene Schneehaube als SVG: passt zu Breite und Rundung des Objekts, unten mit Wülsten und Tropfen (zufällig je Objekt), mit Schatten auf dem Objekt. `winter.css` zeigt sie als `::before`. Die Bilder `schnee2.webp` werden nicht mehr benutzt (Ordner `app/winter` bleibt für Figuren/Flocken). **Datenbank:** keine. **Sicherung:** nicht nötig. **Rücksetz-Weg:** `git checkout 132e045 -- app/winter.js app/winter.css app/sw.js`, danach `wir-vNN` hochzählen. Kein reset/force.
+
+## Winter: dezenterer Schnee, wechselnde Muster (wir-v190)
+**Neu:** `app/winter.js`: nicht mehr jedes Objekt hat Schnee. Zufällig je Objekt: ca. 30 % ohne, sonst volle Haube, nur links, nur rechts, mittig oder nur eine Ecke; Haube etwas flacher. Entscheidung bleibt pro Objekt gleich (`wd-no` / `wd-sn`). **Datenbank:** keine. **Sicherung:** nicht nötig. **Rücksetz-Weg:** `git checkout a5ec95b -- app/winter.js app/sw.js`, danach `wir-vNN` hochzählen. Kein reset/force.

@@ -44,16 +44,17 @@
 
   // Schnee auf Karten und Blöcken in der ganzen App (auch Unterbereiche): Klasse wd-sn, Haube per ::before
   const SNOW = '.card,.glass,.g-card,.pp-btn,.opt,.ping-btn,.st-tile,.st-wide,.ttt-board,.game-status,.coin-ledger,.pk-row,.sd-frame,.en-hero,.kk,.kl-row,.po-day,.pq-row,.ln-html .box,.ln-html .ex,.ln-html .warn,.gs-char,.gs-con,.gd-card,.mem-btn,.pack-btn';
-  const SKIP = '.topbar,.tabbar,.sheet-backdrop,.sheet-wrap,.glass-heart,.back-btn,.swatch,.wd-sn,[hidden]';
+  const SKIP = '.topbar,.tabbar,.sheet-backdrop,.sheet-wrap,.glass-heart,.back-btn,.swatch,.wd-sn,.wd-no,[hidden]';
   let pend = new Set(), tmr = 0;
   // Eigener Schnee: Haube folgt Breite und Rundung des Objekts, unten unregelmäßig mit Wülsten und Tropfen, mit Schatten auf dem Objekt
-  function snowSvg(w, r) {
+  function snowSvg(w, r, span, k) {
+    span = span || [0, 1]; k = k || 1;
     const rnd = (a, b) => a + Math.random() * (b - a), O = 4;                // O = Abstand der Objektoberkante im Bild
     const arc = x => x >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - x) * (r - x)));
-    const x0 = Math.max(2, r * .3), x1 = w - x0, ph = [rnd(0, 6), rnd(0, 6), rnd(0, 6)], fr = [rnd(.05, .09), rnd(.12, .2), rnd(.28, .4)];
+    const x0 = Math.max(2, span[0] ? w * span[0] : r * .3), x1 = span[1] < 1 ? w * span[1] : w - Math.max(2, r * .3), ph = [rnd(0, 6), rnd(0, 6), rnd(0, 6)], fr = [rnd(.05, .09), rnd(.12, .2), rnd(.28, .4)];
     const drips = Array.from({ length: Math.max(1, Math.round(w / 90)) }, () => ({ x: rnd(x0 + 14, x1 - 14), l: rnd(6, 12), wd: rnd(4, 6.5) }));
     const thick = x => {
-      let t = 8.5 + 2.4 * Math.sin(x * fr[0] + ph[0]) + 3.2 * Math.abs(Math.sin(x * fr[1] * .8 + ph[1])) + 1 * Math.sin(x * fr[2] + ph[2]);
+      let t = k * (8.5) + 2.4 * Math.sin(x * fr[0] + ph[0]) + k * 3.2 * Math.abs(Math.sin(x * fr[1] * .8 + ph[1])) + 1 * Math.sin(x * fr[2] + ph[2]);
       const e = Math.min(x - x0, x1 - x) / 14; if (e < 1) t *= Math.max(.35, e);   // zu den Enden hin dünner
       for (const d of drips) { const k = Math.abs(x - d.x) / d.wd; if (k < 1) t += d.l * Math.sqrt(1 - k * k) * (1 - k * .25); }
       return t;
@@ -69,6 +70,9 @@
       + `<path d="${P(top)}" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".9"/></svg>`;
     return { url: 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")', h: H };
   }
+  // Muster wechseln sich ab; ein Teil der Objekte bleibt ohne Schnee
+  const PATS = [[null, 30], [[0, 1], 14], [[0, .58], 16], [[.42, 1], 16], [[.22, .7], 12], [[0, .3], 6], [[.7, 1], 6]];
+  const pick = () => { let t = Math.random() * 100; for (const [p, wgt] of PATS) { if ((t -= wgt) < 0) return p; } return null; };
   function mark(el) {
     if (!el.matches || !el.matches(SNOW) || el.matches(SKIP) || el.closest('.topbar,.tabbar')) return;
     const w = el.offsetWidth, h = el.offsetHeight, small = el.matches('.pp-btn');
@@ -76,8 +80,10 @@
     if (!el.matches('.g-card') && getComputedStyle(el, '::before').content !== 'none') return;
     const cs = getComputedStyle(el);
     if (cs.position === 'static') el.classList.add('wd-rel');
+    const pat = pick();
+    if (!pat) { el.classList.add('wd-no'); return; }
     const r = Math.max(8, Math.min(parseFloat(cs.borderTopLeftRadius) || 14, 34, w / 2.2, h / 2.2));
-    const s = snowSvg(w, r);
+    const s = snowSvg(w, r, pat, .8);
     el.style.setProperty('--snow', s.url); el.style.setProperty('--snowh', s.h + 'px');
     el.classList.add('wd-sn');
   }
