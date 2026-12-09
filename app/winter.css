@@ -1,0 +1,21 @@
+/* Winter-Update (winter.js): dezente Weihnachts-Deko. Alles nur mit body.winter – Schalter in den Einstellungen.
+   Bilder in /winter (aus Daniels Bildersammlung freigestellt). */
+.wd{display:none}
+body.winter .wd{display:block;position:absolute;left:112px;top:6px;width:46px;height:46px;z-index:0;pointer-events:none;
+  background:var(--img) center/contain no-repeat;transform:rotate(var(--rot,6deg));filter:drop-shadow(0 4px 6px rgba(var(--shadow),.22))}
+/* Schneeflocken im Hintergrund (statisch, kein Animations-Aufwand) */
+body.winter::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.2;
+  background:
+    url(/winter/flocke1.webp) 7% 24%/26px no-repeat,
+    url(/winter/flocke2.webp) 90% 14%/34px no-repeat,
+    url(/winter/flocke1.webp) 78% 52%/20px no-repeat,
+    url(/winter/flocke2.webp) 12% 62%/30px no-repeat,
+    url(/winter/flocke1.webp) 46% 86%/22px no-repeat,
+    url(/winter/flocke2.webp) 92% 80%/26px no-repeat}
+/* Schnee auf den Spiele-Balken und den großen Karten */
+body.winter #s-games .g-card::before,body.winter #s-home>.card.glass::before,body.winter #s-wir>.card.glass::before{
+  content:"";display:block!important;position:absolute;left:14%;top:-3px;width:46%;height:15px;filter:none;border-radius:0;opacity:1;pointer-events:none;z-index:2;
+  background:url(/winter/schnee2.webp) center top/100% 100% no-repeat}
+body.winter #s-home>.card.glass,body.winter #s-wir>.card.glass{position:relative}
+/* kleine Akzente */
+body.winter #s-games .g-group:first-child::after{content:"";display:inline-block;width:22px;height:22px;margin-left:8px;vertical-align:-6px;background:url(/winter/zuckerstange.webp) center/contain no-repeat}
