@@ -2413,3 +2413,9 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Sicherung:** vorher Git-Tag `vor-telefonstatus` + DB-Backup nach `/home/pingu/backups/vor-telefonstatus-2026-12-08/` (wie im Workflow).
 - **Rücksetz-Weg:** `git checkout vor-telefonstatus -- app/index.html app/sw.js` (Karte verschwindet), danach `const CACHE` hochzählen; Route/Tabelle bleiben unschädlich (kein reset/force).
 
+## Home-Knöpfe „Schreiben“ 💬 und „Telefonieren“ 📞 (09.12.2026, wir-v175)
+- **Neu:** Auf Start neben der Uhr zwei runde 3D-Knöpfe (ersetzen den Schalter in den Einstellungen). **Kurz tippen:** Rand blitzt grün, Knopf bleibt oben, die andere Person bekommt „kann kurz schreiben/telefonieren“. **Halten (½ Sek.):** Knopf bleibt unten mit grünem Rand, Push „kann ab jetzt schreiben/telefonieren“ (nur bei Änderung). **Unten + einmal tippen:** Knopf geht wieder hoch (kein Push). Zustand bleibt auch nach dem Neuladen.
+- **Technik:** `app/call-status.js`, `app/call-btns.css`, Route `POST /api/wir/call` (`kind` call|chat, `mode` ping|on|off; alt `{can}` bleibt gültig), `pb_hooks/wir_call.pb.js`. Push über `push_queue` (Art `online`, kein Eingriff in `wir-push`). Tipp-Push höchstens alle 8 Sek.
+- **Datenbank:** `pb_migrations/1796900000_wir_call_chat.js` – nur neu: Feld `chat` in `call_status` (`can` = Telefon).
+- **Rücksetz-Weg:** `git checkout <vorheriger Stand> -- app/index.html app/sw.js` (Knöpfe verschwinden), danach `const CACHE` hochzählen; Route/Feld bleiben unschädlich (kein reset/force).
+
