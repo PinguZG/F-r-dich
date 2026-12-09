@@ -817,6 +817,9 @@
   }
 
   const sdEditable = i => i >= 0 && sd.puzzle[i] === '0';
+  // Richtig eingetragene Zahlen sind gesperrt (nur über Rückgängig änderbar) – nur wenn Fehler angezeigt werden, sonst würde die Sperre Fehler verraten
+  const sdLocked = i => !!sd?.show_errors && sdEditable(i) && !!sd.cells[i] && String(sd.cells[i]) === sd.solution[i];
+  const sdLockMsg = () => { const m = $('sdMsg'); m.className = 'sd-msg'; m.textContent = '✓ Richtig – nur über Rückgängig änderbar'; };
   // zu zweit nur das eine Feld merken (sonst würde Rückgängig auch Eingaben der anderen Person zurückdrehen)
   const sdSnap = i => sdUndoStack.push(sd.coop ? { i, v: sd.cells[i], n: sd.notes[i] } : { cells: sd.cells.slice(), notes: sd.notes.slice() }) > 200 && sdUndoStack.shift();
 
@@ -835,6 +838,7 @@
   function sdInput(d, toggle) {
     if (!sd?.coop && sdSolved()) { sdFinish(); return; } // Speichern war fehlgeschlagen -> nochmal
     if (!sd || !sdEditable(sdSel)) return;
+    if (sdLocked(sdSel)) { sdLockMsg(); return; }
     const i = sdSel;
     let op;
     if (sdNoteMode) {
@@ -886,6 +890,7 @@
   });
   $('sdErase').addEventListener('click', () => {
     if (!sd || !sdEditable(sdSel) || (!sd.cells[sdSel] && !sd.notes[sdSel])) return;
+    if (sdLocked(sdSel)) { sdLockMsg(); return; }
     sdSnap(sdSel);
     sd.cells[sdSel] = 0; sd.notes[sdSel] = 0;
     renderSudoku();

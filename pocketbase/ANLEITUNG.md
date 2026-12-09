@@ -2432,3 +2432,6 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 
 ## Tab-Leiste: Ball gleitet statt zu springen (wir-v181)
 **Neu:** `app/nav.js`: Ball und Mulde rollen mit einer überschwingungsfreien Feder zum gewählten Reiter (kein Hüpfen, Stauchen, Strecken). Gilt auch im Leistungsmodus; nur „Bewegung reduzieren“ (System) wechselt sofort. **Datenbank:** keine. **Sicherung:** nicht nötig. **Rücksetz-Weg:** `git checkout aa6b525 -- app/nav.js`, danach `wir-vNN` hochzählen. Kein reset/force.
+
+## Sudoku: richtige Zahlen gesperrt (wir-v182)
+**Neu:** `app/games.js` (`sdLocked`): richtig eingetragene Zahlen lassen sich nicht mehr überschreiben oder löschen, nur über Rückgängig. Gilt nur, wenn „Fehler anzeigen“ an ist (sonst würde die Sperre Fehler verraten). **Datenbank:** keine. **Sicherung:** nicht nötig. **Rücksetz-Weg:** `git checkout aa6b525 -- app/games.js`, danach `wir-vNN` hochzählen. Kein reset/force.
