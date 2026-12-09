@@ -2435,3 +2435,6 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 
 ## Sudoku: richtige Zahlen gesperrt (wir-v182)
 **Neu:** `app/games.js` (`sdLocked`): richtig eingetragene Zahlen lassen sich nicht mehr überschreiben oder löschen, nur über Rückgängig. Gilt nur, wenn „Fehler anzeigen“ an ist (sonst würde die Sperre Fehler verraten). **Datenbank:** keine. **Sicherung:** nicht nötig. **Rücksetz-Weg:** `git checkout aa6b525 -- app/games.js`, danach `wir-vNN` hochzählen. Kein reset/force.
+
+## Leistungsmodus entfernt, App insgesamt flüssiger (wir-v183)
+**Neu:** Der Schalter „Leistungsmodus“ in den Einstellungen ist weg. Stattdessen gilt dauerhaft `app/schlank.css`: kein Weichzeichner hinter Karten (`backdrop-filter`), kein Blur auf dem Hintergrund, kein Schatten-Filter an der Tab-Leiste, kürzere Seitenwechsel (0,2 s), sofortiges Antippen (`touch-action:manipulation`). Die Zuhause-Ansicht behält ihre eigene automatische Sparlogik. **Datenbank:** keine. **Sicherung:** nicht nötig. **Rücksetz-Weg:** `git checkout f800deb -- app/index.html app/sw.js` und `schlank.css` aus dem Link in index.html/sw.js entfernen, danach `wir-vNN` hochzählen. Kein reset/force.

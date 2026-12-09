@@ -1,0 +1,9 @@
+/* Flüssigkeit: kein Weichzeichner hinter Karten (teuerster Effekt beim Scrollen/Wechseln, v. a. iPhone), kürzere Seitenwechsel,
+   sofortiges Antippen. Gilt immer – es gibt keinen Leistungsmodus-Schalter mehr. */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body::before{filter:none!important}
+.tab-shape{filter:none!important}
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.screen{transition:opacity .2s ease!important}
+.screen:not(.active){transform:none!important}
+.glass{background:color-mix(in srgb,var(--glass),var(--bg2) 22%)}
