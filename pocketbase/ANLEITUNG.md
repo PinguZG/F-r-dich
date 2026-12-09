@@ -2459,3 +2459,6 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 
 ## Winter: dezenterer Schnee, wechselnde Muster (wir-v190)
 **Neu:** `app/winter.js`: nicht mehr jedes Objekt hat Schnee. Zufällig je Objekt: ca. 30 % ohne, sonst volle Haube, nur links, nur rechts, mittig oder nur eine Ecke; Haube etwas flacher. Entscheidung bleibt pro Objekt gleich (`wd-no` / `wd-sn`). **Datenbank:** keine. **Sicherung:** nicht nötig. **Rücksetz-Weg:** `git checkout a5ec95b -- app/winter.js app/sw.js`, danach `wir-vNN` hochzählen. Kein reset/force.
+
+## Winter: natürlicherer Schnee, Herz mit echter Kontur (wir-v191)
+**Neu:** `app/winter.js`: Schneehauben aus weichen Halbkreis-Wülsten mit wenigen Tropfen, Farbverlauf (weiß → bläulich), heller Oberkante und Schatten auf dem Objekt, ohne harten Rand. Auf dem Herz liegt der Schnee direkt in dessen SVG (`.wd-hs`) und folgt der echten Herzkontur samt Mulde in der Mitte. **Datenbank:** keine. **Sicherung:** nicht nötig. **Rücksetz-Weg:** `git checkout c302e42 -- app/winter.js app/winter.css app/sw.js`, danach `wir-vNN` hochzählen. Kein reset/force.

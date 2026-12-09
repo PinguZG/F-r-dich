@@ -22,10 +22,7 @@ body.winter #wdFx{display:block;position:fixed;inset:0;z-index:0;pointer-events:
 /* kleine Akzente */
 body.winter #s-games .g-group:first-child::after{content:"";display:inline-block;width:22px;height:22px;margin-left:8px;vertical-align:-6px;background:url(/winter/zuckerstange.webp) center/contain no-repeat}
 
-/* Schnee auf dem Herz (zwei Hälften, erzeugt von winter.js) */
-body.winter .glass-heart.big.wd-heart::before,body.winter .glass-heart.big.wd-heart::after{content:"";position:absolute;pointer-events:none;z-index:3;width:var(--snowW,60px);background-repeat:no-repeat;background-size:100% 100%}
-body.winter .glass-heart.big.wd-heart::before{left:6%;top:8%;height:var(--snowLh,30px);background-image:var(--snowL);transform:rotate(-17deg)}
-body.winter .glass-heart.big.wd-heart::after{right:6%;top:8%;height:var(--snowRh,30px);background-image:var(--snowR);transform:rotate(17deg)}
+body:not(.winter) .wd-hs{display:none}
 
 /* Schnee überall: winter.js erzeugt pro Objekt eine passende Haube (--snow) */
 body.winter .wd-rel{position:relative}
