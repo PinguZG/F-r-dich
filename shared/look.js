@@ -35,7 +35,7 @@
   document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', async () => {
     applyTheme(b.dataset.theme);
     if (!myId()) return;
-    try { meUser = await pb.collection('users').update(myId(), { theme: b.dataset.theme }); }
+    try { meUser = await pb.collection('users').update(myId(), { theme: b.dataset.theme }); paintDots(); }
     catch (err) { console.error('Farbwelt speichern', err); }
   }));
 
@@ -143,8 +143,22 @@
   // ======================================================================
   // Nutzer laden + weitermelden
   // ======================================================================
+  // Kleine Punkte an den Farbwelt-Kugeln: Wahl des Partners in dessen Herzfarbe; gleiche Farbwelt wie ich = zwei Punkte (Partner + ich)
+  function paintDots() {
+    const c = heartColors();
+    document.querySelectorAll('.swatch').forEach(b => {
+      b.querySelector('.sw-dots')?.remove();
+      const t = b.dataset.theme, dots = [];
+      if (partner?.theme === t) { dots.push(c.partner.hex); if (meUser?.theme === t) dots.push(c.me.hex); }
+      if (!dots.length) return;
+      const w = document.createElement('em'); w.className = 'sw-dots'; w.setAttribute('aria-hidden', 'true');
+      dots.forEach(h => { const d = document.createElement('u'); d.style.background = h; w.append(d); });
+      b.querySelector('i')?.append(w);
+    });
+  }
   function publish() {
     renderHearts();
+    paintDots();
     document.dispatchEvent(new CustomEvent('wir:users', { detail: { me: meUser, partner } }));
   }
 

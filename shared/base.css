@@ -397,7 +397,7 @@ textarea.mem-input{resize:none;line-height:1.45}
 .profile-card .mem-status{flex-basis:100%;text-align:left}
 .theme-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .swatch{display:flex;flex-direction:column;align-items:center;gap:6px;border:none;background:none;cursor:pointer;font-size:12px;font-weight:700;color:var(--ink-soft)}
-.swatch i{width:56px;height:56px;border-radius:50%;box-shadow:0 6px 14px rgba(var(--shadow),.2),inset 0 0 0 2px rgba(255,255,255,.5);transition:transform .2s}
+.swatch i{position:relative;width:56px;height:56px;border-radius:50%;box-shadow:0 6px 14px rgba(var(--shadow),.2),inset 0 0 0 2px rgba(255,255,255,.5);transition:transform .2s}
 .swatch[data-theme="rose"] i{background:linear-gradient(135deg,#fde3ee,#f88fb5,#e0457b)}
 .swatch[data-theme="gluehwein"] i{background:linear-gradient(135deg,#3e0d1e,#9d0d2f,#b4204a,#e87d87,#eca59d)}
 .swatch[data-theme="mondnacht"] i{background:linear-gradient(135deg,#210635,#420D4B,#7B337E,#6667AB,#F5D5E0)}
@@ -480,3 +480,7 @@ html.perf .tab-shape{filter:none}
 .tb-ic svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabbar.simple .tab-ball{transition:transform .18s ease,opacity .15s}
 @media (prefers-reduced-motion:reduce){.tb-ic,.tab-ico .ico-line{transition-duration:.001ms}}
+
+/* Farbwelt: Punkt(e) für die Wahl des Partners */
+.sw-dots{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);display:flex;gap:3px;font-style:normal;pointer-events:none}
+.sw-dots u{width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
