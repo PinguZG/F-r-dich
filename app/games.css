@@ -624,3 +624,32 @@ html[data-theme="aurora"] .sd-cell{color:#5a3fd6}
 .sd-cell.same{background:color-mix(in srgb,var(--accent) 22%,var(--board-light))}
 .sd-num b{font-size:26px}
 @media (max-width:360px){.sd-num b{font-size:21px}}
+
+/* ---------- Kartenspiel Fragen ---------- */
+.fq-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 10px}
+.fq-chip{border:1.5px solid var(--c);color:var(--ink,inherit);background:transparent;border-radius:99px;padding:6px 11px;font:600 12px Quicksand,sans-serif;cursor:pointer;opacity:.5;transition:.2s}
+.fq-chip.on{background:var(--c);opacity:1;color:#1b0e24}
+.fq-stage{display:flex;flex-direction:column;align-items:center}
+.fq-deck{perspective:1200px;width:min(80vw,320px);aspect-ratio:2/3;max-height:52vh;position:relative}
+.fq-deck::before,.fq-deck::after{content:"";position:absolute;inset:0;border-radius:24px;background:var(--card);border:1px solid var(--card-line)}
+.fq-deck::before{transform:translate(7px,8px) rotate(2.5deg)}
+.fq-deck::after{transform:translate(-6px,5px) rotate(-2deg)}
+.fq-card{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.8,.3,1);cursor:pointer}
+.fq-card.flip{transform:rotateY(180deg)}
+.fq-card.out{transition:transform .28s ease,opacity .28s;transform:translateX(-120%) rotate(-14deg);opacity:0}
+.fq-card .face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;text-align:center;box-shadow:0 14px 34px #0005}
+.fq-card .back{background:repeating-linear-gradient(45deg,#6b2a7e 0 10px,#7d3391 10px 20px);border:6px solid #f6d2e6;color:#fff}
+.fq-heart{font-size:60px}
+.fq-tx{font-family:Caveat,cursive;font-size:28px;margin-top:6px;background:#2a1233cc;padding:2px 16px;border-radius:99px}
+.fq-card .front{transform:rotateY(180deg);background:linear-gradient(160deg,#fff7fb,#ffe3f0);color:#3a1b4a;border:6px solid var(--cc,#f06292)}
+.fq-cat{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--cc,#f06292);padding:5px 14px;border-radius:99px}
+.fq-who{font-family:Caveat,cursive;font-size:26px;margin:10px 0 4px;color:#7a2a56}
+.fq-q{font-size:clamp(17px,5vw,22px);font-weight:700;line-height:1.35}
+.fq-hint{font-size:12px;color:#7a5a86;margin-top:12px}
+.fq-num{position:absolute;bottom:12px;font-size:12px;color:#7a5a86}
+.fq-bar{width:min(80vw,320px);height:5px;background:var(--card-line);border-radius:9px;margin:16px 0 4px;overflow:hidden}
+.fq-bar i{display:block;height:100%;background:linear-gradient(90deg,#f06292,#ffb74d);width:0;transition:width .3s}
+.fq-cnt{font-size:12px;opacity:.7}
+.fq-btns{display:flex;gap:8px;margin-top:10px;width:min(80vw,320px)}
+.fq-btns .mem-btn{flex:1;margin:0}
+.fq-btns .fq-sec{flex:0 0 auto}

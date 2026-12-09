@@ -375,6 +375,7 @@
     <button class="g-card glass" data-go="s-sudoku" data-game="sudoku" type="button"><span class="gc-ico" data-icon="sudoku"></span><b>Sudoku</b><small id="gcSudokuStatus"></small><i class="g-badge" id="gbSudoku"></i></button>
     <button class="g-card glass" data-go="s-solitaire" data-game="solitaire" type="button"><span class="gc-ico" data-icon="cards"></span><b>Solitär</b><small id="gcSolitaireStatus"></small><i class="g-badge" id="gbSolitaire"></i></button>
     <button class="g-card glass" data-go="s-chessai" data-game="chessai" type="button"><span class="gc-ico" data-icon="chessai"></span><b>Schach gegen KI</b><small id="gcChessaiStatus"></small><i class="g-badge" id="gbChessai"></i></button>
+    <button class="g-card glass" data-go="s-fragen" data-game="fragen" type="button"><span class="gc-ico gc-emoji">💞</span><b>Kartenspiel</b><small>150 Fragen</small></button>
     <button class="g-card glass" data-go="s-snake" data-game="snake" type="button"><span class="gc-ico gc-emoji">🐍</span><b>Snake</b><small id="gcSnakeStatus"></small><i class="g-badge" id="gbSnake"></i></button>
   </div>
   <h3 class="g-group">Casino</h3>
@@ -610,6 +611,22 @@
   <div class="mem-status" id="solMsg"></div>
   <h3 class="list-head">Rangliste</h3>
   <div class="coin-ledger" id="solRank"></div>
+</section>
+
+<!-- Kartenspiel Fragen (fragen.js) -->
+<section class="screen page sub" id="s-fragen" data-tab="s-games" data-title="Kartenspiel" data-area="games">
+  <div class="sub-head g-head"><button class="back-btn" data-go="s-games" aria-label="Zurück">←</button><h2>Kartenspiel 💞</h2></div>
+  <div class="fq-chips" id="fqChips"></div>
+  <div class="fq-stage">
+    <div class="fq-deck"><div class="fq-card" id="fqCard"></div></div>
+    <div class="fq-bar"><i id="fqProg"></i></div>
+    <div class="fq-cnt" id="fqCnt"></div>
+    <div class="fq-btns">
+      <button class="mem-btn fq-sec" id="fqPrev" type="button">‹ Zurück</button>
+      <button class="mem-btn" id="fqNext" type="button">Weiter ›</button>
+      <button class="mem-btn fq-sec" id="fqShuf" type="button" aria-label="Neu mischen">🔀</button>
+    </div>
+  </div>
 </section>
 
 <!-- Snake (snake.js) -->
@@ -1517,6 +1534,7 @@
 <script src="/chessai.js"></script>
 <script src="/solitaire.js"></script>
 <script src="/snake.js"></script>
+<script src="/fragen.js"></script>
 <script src="/poker.js"></script>
 <script src="/herzspur.js"></script>
 <script src="/shared/activity.js"></script>

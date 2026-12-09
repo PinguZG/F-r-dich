@@ -2366,7 +2366,7 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
   CACHE hochzählen, committen. Die Migration darf bleiben: Sie lockert nur das Muster.
 - **Backup:** `/home/pingu/backups/vor-sudoku-bedienung-2026-12-07/`
 
-## Genshin Hub – Etappe A+B (08.12.2026, wir-v167)
+## Genshin Hub – Etappe A+B (08.12.2026, wir-v192)
 - **Neu:** zweite Kachel „Genshin Hub“ in Spiele → Gruppe Genshin (Screen `s-genshinhub`, `app/genshin-hub.js`, `app/genshin-hub.css`, Bildliste `app/genshin/icons.json`). Der alte „Genshin-Tracker“ ist **unverändert**. Hub-Teile: **Übersicht** (Account per UID über Enka.Network: Name, AR, WL, Schaukasten mit Werten/Waffe/Artefakten, Figurenbestand aus Tracker + Schaukasten) und **Teams** (Wunsch-Teams mit 1–4 Figuren, auch nicht besessene als „Wunsch“, Checkliste je Figur mit Fortschrittsbalken; „Figur besitzen“, „Level 90“, „Talente 10/10/10“ hakt die App selbst ab, wenn der Tracker/Schaukasten es zeigt; eigene Aufgaben frei). Ida/Daniel sehen gegenseitig alles, ändern darf nur jede Person das Eigene (Server prüft).
 - **Server:** `pb_hooks/wir_genshin.pb.js` + `gi_lib.js`: `POST /api/wir/gi/sync` (UID → Enka, höchstens 1× pro Minute bzw. nach dem ttl von Enka), `GET /api/wir/gi/img/{name}` (Bild von enka.network/ui, einmal geholt, dann in `/home/pingu/pb/pb_data/gi_img/` gespeichert – nicht im Git), `POST /api/wir/gi/team`, `…/team/delete`, `…/task`, `…/task/set`, `…/task/delete`. Grenzen: 20 Teams je Person, 60 Aufgaben je Team. Optional `WIR_GI_ENKA` (Testadresse statt enka.network).
 - **Datenbank:** `pb_migrations/1796700000_wir_genshin_hub.js` – nur neu: `gi_profile`, `gi_team`, `gi_task` (Lesen: Angemeldete, Schreiben nur über die Routen). Besitz kommt aus der bestehenden Tabelle `genshin_data` (nur gelesen).
@@ -2462,3 +2462,7 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 
 ## Winter: natürlicherer Schnee, Herz mit echter Kontur (wir-v191)
 **Neu:** `app/winter.js`: Schneehauben aus weichen Halbkreis-Wülsten mit wenigen Tropfen, Farbverlauf (weiß → bläulich), heller Oberkante und Schatten auf dem Objekt, ohne harten Rand. Auf dem Herz liegt der Schnee direkt in dessen SVG (`.wd-hs`) und folgt der echten Herzkontur samt Mulde in der Mitte. **Datenbank:** keine. **Sicherung:** nicht nötig. **Rücksetz-Weg:** `git checkout c302e42 -- app/winter.js app/winter.css app/sw.js`, danach `wir-vNN` hochzählen. Kein reset/force.
+
+## Kartenspiel »Fragen« (wir-v192)
+150 durchgemischte Karten (Wer würde eher, Ich hab noch nie, Rate mal, Anstarren, Herzfragen) für Ida & Daniel unter Spiele → „Kartenspiel“. Rein im Gerät (`app/fragen.js`, Styles am Ende von `app/games.css`), kein Server, keine Migration.
+Rücksetzen: `git checkout vor-kartenfragen -- app/index.html app/sw.js app/games.css && git rm -f app/fragen.js`, dann `sw.js`-Cache hochzählen, commit, push.
