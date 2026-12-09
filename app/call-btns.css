@@ -1,24 +1,23 @@
-/* Home-Knöpfe 📞 💬 (call-status.js): runde 3D-Knöpfe zum Eindrücken. Bewusst neutral (weiß/grau, ohne Farbwelt-Tönung); nur das Status-Grün ist farbig. */
-.st-clockrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pp-btns{display:flex;gap:12px;flex:none;padding-right:2px}
-.pp-btn{--on:#2ecc71;--ic:#4a4a55;--hi:#fff;--mid:#eeeef2;--lo:#d3d3dc;--edge:#a9a9b6;--sh:rgba(40,40,60,.28);position:relative;flex:none;width:62px;height:62px;padding:0;border:0;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
-  /* Fassung: vertiefte Mulde, in der der Knopf sitzt */
-  background:linear-gradient(145deg,rgba(60,60,80,.16),rgba(255,255,255,.7));
-  box-shadow:inset 0 3px 6px var(--sh),inset 0 -2px 3px rgba(255,255,255,.8),0 1px 0 rgba(255,255,255,.8);
-  transition:box-shadow .2s}
-.pp-cap{position:absolute;inset:5px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ic);
-  background:radial-gradient(circle at 34% 26%,var(--hi) 0,var(--mid) 45%,var(--lo) 100%);
-  box-shadow:0 5px 0 var(--edge),0 9px 12px var(--sh),inset 0 2px 2px rgba(255,255,255,.95),inset 0 -3px 5px rgba(120,120,140,.25);
-  transform:translateY(-2px);transition:transform .12s ease,box-shadow .12s ease}
-.pp-cap svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
-/* Antippen/Festhalten: Knopf wird eingedrückt */
-.pp-btn.held .pp-cap,.pp-btn.on .pp-cap{transform:translateY(3px);box-shadow:0 1px 0 var(--edge),0 2px 4px var(--sh),inset 0 3px 6px rgba(80,80,100,.35),inset 0 -1px 2px rgba(255,255,255,.6)}
-.pp-btn.on .pp-cap{background:radial-gradient(circle at 50% 70%,var(--hi) 0,var(--mid) 50%,var(--lo) 100%)}
-/* Grüner Rand: kurz beim Tippen, dauerhaft solange der Knopf unten ist */
-.pp-btn.on,.pp-btn.flash{box-shadow:inset 0 3px 6px var(--sh),0 0 0 3px var(--on),0 0 16px 3px color-mix(in srgb,var(--on) 70%,transparent)}
-.pp-btn.flash:not(.on){animation:ppFlash 1.4s ease-out both}
-@keyframes ppFlash{0%{box-shadow:inset 0 3px 6px var(--sh),0 0 0 3px var(--on),0 0 20px 6px color-mix(in srgb,var(--on) 80%,transparent)}100%{box-shadow:inset 0 3px 6px var(--sh),inset 0 -2px 3px rgba(255,255,255,.8),0 0 0 0 transparent}}
-.pp-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media (max-width:380px){.pp-btn{width:54px;height:54px}.pp-cap svg{width:23px;height:23px}.pp-btns{gap:9px}}
-@media (min-width:900px){.st-clockrow{justify-content:flex-start;gap:28px}}
-@media (prefers-reduced-motion:reduce){.pp-cap,.pp-btn{transition:none}.pp-btn.flash:not(.on){animation:none}}
+/* Home-Knöpfe 💬 📞 (call-status.js): runde, weiche „Neumorphism“-Knöpfe. Erhaben = aus, eingedrückt = an.
+   Status = kleiner Punkt auf dem Knopf: grün (an / kurz beim Antippen) oder grau (aus). Bewusst neutral, ohne Farbwelt-Tönung. */
+.pp-btns{display:flex;justify-content:center;gap:34px;padding:10px 0 6px}
+.pp-btn{--nm-bg:#ecebf3;--nm-hi:rgba(255,255,255,.95);--nm-lo:rgba(70,70,100,.26);--ic:#4a4a55;--dot-off:#b9b9c6;--dot-on:#2ecc71;
+  position:relative;flex:none;width:88px;height:88px;padding:0;border:0;border-radius:50%;cursor:pointer;color:var(--ic);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--nm-bg) 88%,#fff),color-mix(in srgb,var(--nm-bg) 94%,#000));
+  box-shadow:9px 9px 18px var(--nm-lo),-8px -8px 16px var(--nm-hi);
+  transition:box-shadow .16s ease,transform .16s ease}
+html[data-theme="gluehwein"] .pp-btn,html[data-theme="mondnacht"] .pp-btn,html[data-theme="glut"] .pp-btn,html[data-theme="rosenacht"] .pp-btn,html[data-theme="aurora"] .pp-btn{--nm-bg:#2b2634;--nm-hi:rgba(255,255,255,.07);--nm-lo:rgba(0,0,0,.55);--ic:#e9e4f0;--dot-off:#5d5868}
+.pp-cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.pp-cap svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* eingedrückt: beim Festhalten und solange „an“ */
+.pp-btn.held,.pp-btn.on{background:linear-gradient(145deg,color-mix(in srgb,var(--nm-bg) 94%,#000),color-mix(in srgb,var(--nm-bg) 90%,#fff));
+  box-shadow:inset 7px 7px 14px var(--nm-lo),inset -6px -6px 12px var(--nm-hi),0 0 0 transparent}
+.pp-btn.held .pp-cap,.pp-btn.on .pp-cap{transform:scale(.96)}
+/* Statuspunkt */
+.pp-dot{position:absolute;top:13px;right:13px;width:13px;height:13px;border-radius:50%;background:var(--dot-off);box-shadow:inset 1px 1px 2px rgba(0,0,0,.25);transition:background .2s,box-shadow .2s}
+.pp-btn.on .pp-dot,.pp-btn.flash .pp-dot{background:var(--dot-on);box-shadow:0 0 0 2px color-mix(in srgb,var(--dot-on) 30%,transparent)}
+.pp-btn:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media (max-width:360px){.pp-btn{width:78px;height:78px}.pp-btns{gap:26px}}
+@media (min-width:900px){.pp-btns{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.pp-btn{transition:none}.pp-dot{transition:none}}
