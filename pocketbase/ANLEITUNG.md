@@ -2419,3 +2419,7 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Datenbank:** `pb_migrations/1796900000_wir_call_chat.js` – nur neu: Feld `chat` in `call_status` (`can` = Telefon).
 - **Rücksetz-Weg:** `git checkout <vorheriger Stand> -- app/index.html app/sw.js` (Knöpfe verschwinden), danach `const CACHE` hochzählen; Route/Feld bleiben unschädlich (kein reset/force).
 
+## Weiche Aktions-Knöpfe (09.12.2026)
+- **Neu:** `app/neu-knoepfe.css` – Neumorphism-Look (erhaben, beim Antippen eingedrückt) nur für echte Aktions-Knöpfe (`.st-ask`, `.love-send`, `.mem-btn`, `.pack-btn`, `.ping-btn`, `.back-btn`, `.seg`, `.wz-need`, `.logout`); Karten, Listen, Kacheln und untere Leiste bleiben im Glas-Stil. Hell bzw. dunkle Variante je Farbwelt über `--nm-*`.
+- **Neuer Knopf in den Look aufnehmen:** Klasse in der Selektor-Liste (zweimal: Normal und `:active`) ergänzen, `wir-vNN` hochzählen. **Rücksetz-Weg:** `git checkout <Stand davor> -- app/index.html app/sw.js` (Datei bleibt ungenutzt), `const CACHE` hochzählen. Keine Datenbank.
+

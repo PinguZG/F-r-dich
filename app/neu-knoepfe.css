@@ -1,0 +1,13 @@
+/* Weiche „Neumorphism“-Aktions-Knöpfe (09.12.2026): nur echte Knöpfe, nicht Karten/Listen/Kacheln. Erhaben = Normalzustand, eingedrückt = Antippen/aktiv.
+   Neutral hell (helle Farbwelten) bzw. dunkel (gluehwein, mondnacht, glut, rosenacht, aurora). Die runden Home-Knöpfe 💬 📞 stehen in call-btns.css. */
+:root{--nm-bg:#efedf4;--nm-hi:rgba(255,255,255,.95);--nm-lo:rgba(70,70,100,.22);--nm-ic:#4a4a55}
+html[data-theme="gluehwein"],html[data-theme="mondnacht"],html[data-theme="glut"],html[data-theme="rosenacht"],html[data-theme="aurora"]{--nm-bg:#2b2634;--nm-hi:rgba(255,255,255,.07);--nm-lo:rgba(0,0,0,.55);--nm-ic:#e9e4f0}
+.st-ask,.love-send,.mem-btn,.pack-btn,.ping-btn,.back-btn,.seg,.wz-need,.logout{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--nm-bg) 86%,#fff),color-mix(in srgb,var(--nm-bg) 94%,#000))!important;
+  border:0!important;color:var(--nm-ic)!important;
+  box-shadow:6px 6px 13px var(--nm-lo),-5px -5px 11px var(--nm-hi)!important;transition:box-shadow .15s}
+.st-ask:active,.love-send:active,.mem-btn:active,.pack-btn:active,.ping-btn:active,.back-btn:active,.seg:active,.wz-need:active,.logout:active,.seg.on{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--nm-bg) 94%,#000),color-mix(in srgb,var(--nm-bg) 90%,#fff))!important;
+  box-shadow:inset 4px 4px 9px var(--nm-lo),inset -4px -4px 9px var(--nm-hi)!important}
+.back-btn{border-radius:50%!important}
+@media (prefers-reduced-motion:reduce){.st-ask,.love-send,.mem-btn,.pack-btn,.ping-btn,.back-btn,.seg,.wz-need,.logout{transition:none}}
