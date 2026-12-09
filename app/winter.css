@@ -6,18 +6,18 @@ body.winter .wd{display:block;position:absolute;left:112px;top:6px;width:54px;he
 /* Hintergrund: Lichterkette oben + fallender Schnee (nur transform/opacity, keine Filter) */
 #wdFx{display:none}
 body.winter #wdFx{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#wdChain{display:none}
-body.winter #wdChain{display:block;position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:40px;z-index:45;pointer-events:none}
-#wdChain .wd-chain{display:block;width:100%;height:40px;overflow:visible}
-#wdChain .wd-chain path{fill:none;stroke:var(--ink-soft,#7a5a68);stroke-opacity:.55;stroke-width:1.6}
-#wdChain .wd-b{animation:wdTw 3.2s ease-in-out infinite}
-#wdChain .wd-g{animation:wdTw 3.2s ease-in-out infinite;opacity:.35}
-@keyframes wdTw{0%,100%{opacity:1}50%{opacity:.45}}
+#wdChain{position:absolute;inset:0}
+#wdChain .wd-row{position:absolute;left:0;right:0}
+#wdChain .wd-row>svg.wd-wire{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+#wdChain .wd-row path{fill:none;stroke:#D9B8C4;stroke-width:1.5}
+#wdChain .wd-st{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;animation:wdTw 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 3px rgba(255,190,60,.9)) drop-shadow(0 0 7px rgba(255,200,90,.55))}
+@keyframes wdTw{0%,100%{opacity:1}50%{opacity:.55}}
 #wdFx .wd-f{position:absolute;top:-24px;will-change:transform;animation:wdFall linear infinite}
 #wdFx .wd-f.img{background:url(/winter/flocke1.webp) center/contain no-repeat}
 #wdFx .wd-f.dot{border-radius:50%;background:#fff;box-shadow:0 0 4px 1px rgba(150,185,235,.85)}
 @keyframes wdFall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(22px,52vh,0) rotate(120deg)}100%{transform:translate3d(-12px,108vh,0) rotate(240deg)}}
-@media (prefers-reduced-motion:reduce){#wdFx .wd-f,#wdChain .wd-b,#wdChain .wd-g{animation:none}}
+@media (prefers-reduced-motion:reduce){#wdFx .wd-f,#wdChain .wd-st{animation:none}}
 /* Schnee auf den Spiele-Balken und den großen Karten */
 body.winter #s-games .g-card::before,body.winter #s-home>.card.glass::before,body.winter #s-wir>.card.glass::before{
   content:"";display:block!important;position:absolute;left:14%;top:-3px;width:46%;height:15px;filter:none;border-radius:0;opacity:1;pointer-events:none;z-index:2;
@@ -25,3 +25,10 @@ body.winter #s-games .g-card::before,body.winter #s-home>.card.glass::before,bod
 body.winter #s-home>.card.glass,body.winter #s-wir>.card.glass{position:relative}
 /* kleine Akzente */
 body.winter #s-games .g-group:first-child::after{content:"";display:inline-block;width:22px;height:22px;margin-left:8px;vertical-align:-6px;background:url(/winter/zuckerstange.webp) center/contain no-repeat}
+
+/* Schnee auf Herz und den zwei runden Knöpfen (Start) */
+body.winter .glass-heart.big::before,body.winter .glass-heart.big::after,body.winter .pp-btn::before{content:"";position:absolute;pointer-events:none;z-index:3;
+  background:url(/winter/schnee2.webp) center/100% 100% no-repeat}
+body.winter .glass-heart.big::before{left:7%;top:7%;width:45%;height:15%;transform:rotate(-17deg)}
+body.winter .glass-heart.big::after{right:6%;top:7%;width:45%;height:15%;transform:rotate(17deg) scaleX(-1)}
+body.winter .pp-btn::before{left:12%;top:-5px;width:76%;height:20px}

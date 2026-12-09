@@ -9,20 +9,30 @@
   function fx() {
     if (document.getElementById('wdFx')) return;
     const box = document.createElement('div'); box.id = 'wdFx'; box.setAttribute('aria-hidden', 'true');
-    const W = Math.max(320, Math.min(window.innerWidth, 700)), N = 6, seg = W / N;
-    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'wd-chain'); svg.setAttribute('viewBox', `0 0 ${W} 40`); svg.setAttribute('preserveAspectRatio', 'none');
-    let d = 'M0 4'; for (let i = 0; i < N; i++) d += ` Q${(i + .5) * seg} ${i % 2 ? 30 : 36} ${(i + 1) * seg} 4`;
-    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); svg.append(p);
-    const cols = ['#ffd24d', '#ff6f91', '#7ec8ff', '#9be37b', '#ffb36b'];
-    for (let i = 0; i < N * 3; i++) {
-      const t = (i + .5) / (N * 3), seg_i = Math.floor(t * N), u = t * N - seg_i, dip = seg_i % 2 ? 26 : 32;
-      const x = t * W, y = 4 + 2 * u * (1 - u) * (dip - 4) + 7, col = cols[i % cols.length];
-      const g = document.createElementNS(NS, 'circle'); g.setAttribute('cx', x); g.setAttribute('cy', y); g.setAttribute('r', 11); g.setAttribute('fill', col); g.setAttribute('class', 'wd-g');
-      const b = document.createElementNS(NS, 'circle'); b.setAttribute('cx', x); b.setAttribute('cy', y); b.setAttribute('r', 4.2); b.setAttribute('fill', col); b.setAttribute('class', 'wd-b');
-      g.style.animationDelay = b.style.animationDelay = (-(i * 0.7) % 3.2).toFixed(2) + 's';
-      svg.append(g, b);
+    // Lichterkette wie im Adventskalender (gleiche Kurven und Sterne), mehrere Stränge quer über den Hintergrund
+    const ch = document.createElement('div'); ch.id = 'wdChain'; ch.setAttribute('aria-hidden', 'true'); box.append(ch);
+    const PATHS = ['M-10 110 C50 150 90 40 150 55 S250 120 300 60 S370 30 390 45', 'M-10 50 C60 20 110 120 170 100 S270 30 330 70 S380 110 390 90', 'M-10 90 C40 40 100 40 140 90 S230 140 270 80 S350 20 390 70', 'M-10 70 C50 120 110 120 160 70 S260 20 310 80 S370 130 390 100'];
+    const F = [.06, .15, .25, .35, .45, .56, .66, .76, .87, .96];
+    function chains() {
+      ch.replaceChildren();
+      const W = window.innerWidth, H = Math.round(window.innerHeight * .15);
+      [0.0, .27, .54, .8].forEach((top, r) => {
+        const row = document.createElement('div'); row.className = 'wd-row'; row.style.cssText = `top:${(top * 100).toFixed(0)}%;height:${H}px`;
+        const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'wd-wire'); svg.setAttribute('viewBox', '0 0 380 150'); svg.setAttribute('preserveAspectRatio', 'none');
+        const p = document.createElementNS(NS, 'path'); p.setAttribute('d', PATHS[r]); p.setAttribute('vector-effect', 'non-scaling-stroke'); svg.append(p); row.append(svg);
+        const L = p.getTotalLength();
+        F.forEach((f, i) => {
+          const q = p.getPointAtLength(L * f), s = document.createElementNS(NS, 'svg');
+          s.setAttribute('class', 'wd-st'); s.setAttribute('viewBox', '0 0 40 40');
+          s.style.left = Math.min(W - 10, Math.max(10, q.x * W / 380)) + 'px'; s.style.top = (q.y * H / 150 + 9) + 'px';
+          s.style.animationDuration = (3.5 + Math.random() * 3).toFixed(1) + 's'; s.style.animationDelay = '-' + (Math.random() * 6).toFixed(1) + 's';
+          s.innerHTML = '<use href="#av-st"/>'; row.append(s);
+        });
+        ch.append(row);
+      });
     }
-    const ch = document.createElement('div'); ch.id = 'wdChain'; ch.setAttribute('aria-hidden', 'true'); ch.append(svg); document.body.prepend(ch);
+    chains();
+    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(chains, 250); });
     for (let i = 0; i < 24; i++) {
       const f = document.createElement('i'), img = i % 3 === 0, sz = img ? 12 + Math.random() * 10 : 3 + Math.random() * 3.5;
       f.className = 'wd-f ' + (img ? 'img' : 'dot');
