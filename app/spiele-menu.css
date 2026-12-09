@@ -1,0 +1,42 @@
+/* Spiele: eine breite Leiste pro Spiel + Spiel-Untermenü (spiele-menu.js). Bilder: Twemoji (CC-BY 4.0), Ordner /spiele */
+#s-games .g-grid{display:flex;flex-direction:column;gap:12px}
+#s-games .g-card{--c:var(--accent);position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;row-gap:4px;text-align:left;
+  width:100%;height:96px;min-height:96px;padding:0 16px 0 18px;gap:0;overflow:hidden;border-radius:28px;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--c) 30%,transparent) 0%,transparent 72%),var(--card);
+  border:1px solid var(--card-line);box-shadow:0 8px 22px rgba(var(--shadow),.14);-webkit-tap-highlight-color:transparent}
+#s-games .g-card::before{display:none}
+#s-games .g-card::after{content:"";position:absolute;right:14px;top:50%;width:76px;height:76px;transform:translateY(-50%) rotate(-8deg);
+  background:var(--art) center/contain no-repeat;opacity:.95;filter:drop-shadow(0 6px 8px rgba(var(--shadow),.25));transition:transform .25s}
+#s-games .g-card:active{transform:scale(.985)}
+#s-games .g-card:active::after{transform:translateY(-50%) rotate(0) scale(1.08)}
+#s-games .g-card .gc-ico{display:none}
+#s-games .g-card b{position:relative;display:block;grid-column:auto;font-size:19px;font-weight:700;line-height:1.15;white-space:normal;max-width:calc(100% - 100px)}
+#s-games .g-card small{position:relative;display:block;grid-column:auto;font-size:12.5px;min-height:0;max-width:calc(100% - 100px)}
+#s-games .g-card .g-badge{position:absolute;top:10px;right:100px;z-index:2}
+#s-games .g-card.hot{box-shadow:0 0 0 2px var(--accent),0 10px 26px rgba(var(--shadow),.22)}
+#s-games .g-group{font-size:13px;letter-spacing:.8px;text-transform:uppercase;margin:6px 4px 10px}
+#s-games .g-group:not(:first-child){margin-top:26px}
+@media (min-width:700px){#s-games .g-card{height:110px}#s-games .g-card::after{width:90px;height:90px}}
+
+/* Untermenü */
+#s-gamemenu .gm-hero{position:relative;margin:6px 0 18px;padding:26px 20px 22px;border-radius:32px;overflow:hidden;border:1px solid var(--card-line);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--accent)) 38%,transparent),transparent 80%),var(--card);box-shadow:0 10px 28px rgba(var(--shadow),.16)}
+#s-gamemenu .gm-art{position:absolute;right:22px;top:50%;width:92px;height:92px;transform:translateY(-50%) rotate(-8deg);background:var(--art) center/contain no-repeat;filter:drop-shadow(0 8px 10px rgba(var(--shadow),.3))}
+#s-gamemenu .gm-hero h2{position:relative;margin:0 0 4px;font-size:27px;max-width:62%}
+#s-gamemenu .gm-hero p{position:relative;margin:0;font-size:14px;color:var(--ink-soft);max-width:60%}
+#s-gamemenu .gm-actions{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+#s-gamemenu .gm-btn{display:flex;align-items:center;gap:12px;width:100%;padding:16px 18px;border-radius:22px;border:1px solid var(--card-line);background:var(--card);
+  color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer;box-shadow:0 6px 16px rgba(var(--shadow),.12)}
+#s-gamemenu .gm-btn:active{transform:scale(.98)}
+#s-gamemenu .gm-btn.main{background:var(--accent);color:#fff;border-color:transparent}
+#s-gamemenu .gm-btn small{display:block;font-weight:600;font-size:12.5px;opacity:.8}
+#s-gamemenu .gm-btn .gm-i{font-size:22px}
+#s-gamemenu h4{margin:0 4px 10px;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-soft)}
+#s-gamemenu .gm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+#s-gamemenu .gm-stat{padding:14px 8px;border-radius:20px;border:1px solid var(--card-line);background:var(--card);text-align:center}
+#s-gamemenu .gm-stat b{display:block;font-size:22px}
+#s-gamemenu .gm-stat span{font-size:11.5px;color:var(--ink-soft)}
+#s-gamemenu .gm-list{display:flex;flex-direction:column;gap:8px}
+#s-gamemenu .gm-row{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:18px;border:1px solid var(--card-line);background:var(--card);font-size:14px}
+#s-gamemenu .gm-row em{font-style:normal;color:var(--ink-soft)}
+#s-gamemenu .gm-empty{padding:14px;text-align:center;color:var(--ink-soft);font-size:14px}

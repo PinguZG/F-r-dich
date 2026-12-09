@@ -2423,3 +2423,9 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 - **Neu:** `app/neu-knoepfe.css` – Neumorphism-Look (erhaben, beim Antippen eingedrückt) nur für echte Aktions-Knöpfe (`.st-ask`, `.love-send`, `.mem-btn`, `.pack-btn`, `.ping-btn`, `.back-btn`, `.seg`, `.wz-need`, `.logout`); Karten, Listen, Kacheln und untere Leiste bleiben im Glas-Stil. Hell bzw. dunkle Variante je Farbwelt über `--nm-*`.
 - **Neuer Knopf in den Look aufnehmen:** Klasse in der Selektor-Liste (zweimal: Normal und `:active`) ergänzen, `wir-vNN` hochzählen. **Rücksetz-Weg:** `git checkout <Stand davor> -- app/index.html app/sw.js` (Datei bleibt ungenutzt), `const CACHE` hochzählen. Keine Datenbank.
 
+
+## Tab-Leiste nur auf Hauptseiten + Spiele-Balken mit Untermenü (wir-v180)
+**Neu:** Die untere Leiste erscheint nur auf den 5 Hauptseiten; auf Unterseiten (`.sub`) ist sie weg, dort gilt der Zurück-Pfeil oben links (geht immer eine Seite zurück, `shared/ui.js` setzt `body.in-sub`). Spiele: pro Spiel ein breiter Balken mit Bild (`app/spiele/*.svg` = Twemoji, Lizenz CC-BY 4.0, © Twemoji-Autoren); Tipp auf einen Balken öffnet das Untermenü `s-gamemenu` (Spielen, Partner einladen, Statistik, Verlauf; `spiele-menu.js/.css`). „Spielen“/„Partner einladen“ lösen den alten Karten-Klick aus, die Spiele selbst blieben unverändert. Genshin-Balken gehen direkt in ihre Seite.
+**Datenbank:** keine Änderung (Verlauf liest bestehende Sammlungen mit den vorhandenen Leseregeln).
+**Sicherung:** nur Code, kein Backup nötig.
+**Rücksetz-Weg:** `git checkout vor-spiele-balken -- app shared` (oder die Dateien aus dem Commit davor), danach `wir-vNN` hochzählen. Kein reset/force.

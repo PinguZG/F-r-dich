@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="/tablet.css">
 <link rel="stylesheet" href="/blume.css">
 <link rel="stylesheet" href="/advent.css">
+<link rel="stylesheet" href="/spiele-menu.css">
 </head>
 <body>
 
@@ -383,6 +384,20 @@
   <div class="g-grid">
     <button class="g-card glass" data-go="s-genshin" type="button"><span class="gc-ico gc-emoji">⚔️</span><b>Genshin-Tracker</b><small>Figuren, Täglich, Skirk-Team</small></button>
     <button class="g-card glass" data-go="s-genshinhub" type="button"><span class="gc-ico gc-emoji">🌌</span><b>Genshin Hub</b><small>UID, Teams, Checkliste</small></button>
+  </div>
+</section>
+
+<!-- Spiel-Untermenü (spiele-menu.js, spiele-menu.css; Bilder /spiele/*.svg = Twemoji) -->
+<section class="screen page sub" id="s-gamemenu" data-tab="s-games" data-title="Spiel" data-area="games">
+  <div class="sub-head g-head"><button class="back-btn" data-go="s-games" aria-label="Zurück">←</button><h2 id="gmHead">Spiel</h2></div>
+  <div class="gm-hero"><div class="gm-art"></div><h2 id="gmTitle"></h2><p id="gmTip"></p></div>
+  <div class="gm-actions">
+    <button class="gm-btn main" id="gmPlay" type="button"><span class="gm-i">▶️</span><span>Spielen<small>Neu starten oder weiterspielen</small></span></button>
+    <button class="gm-btn" id="gmInvite" type="button" hidden><span class="gm-i">💌</span><span>Partner einladen<small>Zu zweit spielen</small></span></button>
+  </div>
+  <div id="gmHistWrap">
+    <h4 id="gmStatH" hidden>Statistik</h4><div class="gm-stats" id="gmStats" hidden></div>
+    <h4>Verlauf</h4><div class="gm-list" id="gmList"></div>
   </div>
 </section>
 
@@ -1490,6 +1505,7 @@
 <script src="/chat.js"></script>
 <script src="/lib/chess.js"></script>
 <script src="/games.js"></script>
+<script src="/spiele-menu.js"></script>
 <script src="/lib/mono.js"></script>
 <script src="/mono-ui.js"></script>
 <script src="/coins.js"></script>
