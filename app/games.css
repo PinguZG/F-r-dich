@@ -653,3 +653,12 @@ html[data-theme="aurora"] .sd-cell{color:#5a3fd6}
 .fq-btns{display:flex;gap:8px;margin-top:10px;width:min(80vw,320px)}
 .fq-btns .mem-btn{flex:1;margin:0}
 .fq-btns .fq-sec{flex:0 0 auto}
+
+/* Sudoku (wir-v192): Zahlenleiste platzsparender, Ziffern so groß wie im Brett */
+.sd-game .sd-tools{margin:6px 0 6px}
+.sd-game .sd-tool{gap:2px;font-size:11px}
+.sd-game .sd-tool span{width:40px;height:40px;font-size:18px}
+.sd-game .sd-pad{gap:4px;margin-inline:10px}
+.sd-game .sd-num{position:relative;padding:11px 0;border-radius:12px}
+.sd-game .sd-num b{font-size:clamp(20px,7vw,32px)}
+.sd-game .sd-num small{position:absolute;top:2px;right:4px;font-size:9px;line-height:1}
