@@ -2472,3 +2472,7 @@ Kamera-Livebild mit durchscheinender Vorlage (Deckkraft, Umriss, Grau, Spiegeln,
 Zurücksetzen: `git checkout vor-nachzeichnen -- app/index.html app/spiele-menu.js app/sw.js` und die drei neuen Dateien löschen; sw-Version danach erhöhen.
 
 Nachzeichnen v196: Vollbild, Menü als hochwischbares Panel. Zurücksetzen wie oben (Tag vor-nachzeichnen).
+
+## Pillen-Erinnerung für Ida (Kachel „Pille“, wir-v197)
+- Ab 20 Uhr (Berlin) jede Stunde Push „💊 Pille?“ an Ida, bis sie „Ja“ bestätigt; Popup (deckend, Ja/Nein) beim App-Öffnen, „Nein“ = 1 h Pause. Kalender mit Häkchen sehen beide. Collection `pille_log`, API `/api/pille`, Cron `wir_pille`.
+- Rücksetzen: `git checkout vor-pille -- app pocketbase/pb_hooks push` (kein reset/force); `pille_log` bleibt als ungenutzte Tabelle.

@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="/tablet.css">
 <link rel="stylesheet" href="/blume.css">
 <link rel="stylesheet" href="/advent.css">
+<link rel="stylesheet" href="/pille.css">
 <link rel="stylesheet" href="/spiele-menu.css">
 <link rel="stylesheet" href="/trace.css">
 <link rel="stylesheet" href="/schlank.css">
@@ -139,6 +140,7 @@
       <button class="st-tile st-wide" id="lnTile" data-go="s-lernen" type="button" hidden style="--c:var(--accent3)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8v4.2c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.2M21.5 9.5v5"/></svg></span><b>Lernen</b></button>
       <button class="st-tile st-wide" data-go="s-plans" type="button" style="--c:var(--accent2)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b>Dates</b></button>
       <button class="st-tile" data-go="s-wir" data-scroll="owSection" type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><b>Öffne wenn</b></button>
+      <button class="st-tile" data-go="s-pille" type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="m9 8.5 6 7"/></svg></span><b>Pille</b></button>
       <button class="st-tile" data-go="s-advent" type="button" style="--c:var(--accent2)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C10 3 6 4 7.5 6.5 8.5 8 12 8 12 8zM12 8c2-5 6-4 4.5-1.5C15.5 8 12 8 12 8z"/></svg></span><b>Advent</b></button>
       <button class="st-tile" data-go="s-grocery" type="button" style="--c:var(--accent3)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h9.6L19.5 7H7"/><circle cx="9.5" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></svg></span><b>Einkauf</b><small id="homeGroceryInfo"></small></button>
       <button class="st-tile" data-go="s-chat" type="button" style="--c:var(--accent2)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></span><b>Chat</b></button>
@@ -924,6 +926,10 @@
   </div>
 </section>
 
+<section class="screen page sub" id="s-pille" data-tab="s-home" data-title="Pille">
+  <div class="pl-wrap"><div class="pl-card"><div id="plCal"></div><p id="plCount"></p></div></div>
+</section>
+
 <section class="screen page sub" id="s-grocery" data-tab="s-home" data-title="Einkaufsliste">
   <div class="sub-head g-head"><button class="back-btn" data-go="s-home" aria-label="Zurück">←</button><h2>Einkaufsliste</h2><span class="gr-count" id="grOpenCount"></span></div>
   <div class="gr-cols"><div class="gr-col">
@@ -1553,6 +1559,7 @@
 <script src="/lib/grocery-catalog.js"></script>
 <script src="/grocery.js"></script>
 <script src="/advent.js"></script>
+<script src="/pille.js"></script>
 <script src="/care.js"></script>
 <script src="/chat.js"></script>
 <script src="/lib/chess.js"></script>

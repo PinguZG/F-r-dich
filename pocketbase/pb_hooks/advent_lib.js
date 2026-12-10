@@ -118,4 +118,4 @@ function setText(app, auth, day, text) {
   return { day, text };
 }
 
-module.exports = { view, open, setText, unlockedUpTo };
+module.exports = { view, open, setText, unlockedUpTo, danielRecord };
