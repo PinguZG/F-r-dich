@@ -1,38 +1,80 @@
-// Kartenspiel »Fragen«: 150 durchgemischte Karten (Wer würde eher, Ich hab noch nie, Rate mal, Anstarren, Herzfragen) für Ida & Daniel.
+// Kartenspiel »Fragen«: durchgemischte Karten für Ida & Daniel, um ins Gespräch zu kommen und Neues voneinander zu erfahren.
 // Rein im Gerät, kein Server. {A} = wer dran ist, {B} = der andere. Karte antippen = umdrehen, Wischen/Weiter = nächste Karte.
 (() => {
   const $ = id => document.getElementById(id);
   const CATS = {
-    W: { n: 'Wer würde eher…', c: '#ffb74d', p: 'Zeigt auf drei gleichzeitig auf den, der es eher täte.' },
-    N: { n: 'Ich hab noch nie…', c: '#4dd0e1', p: 'Wer es doch getan hat, erzählt die Geschichte dazu.' },
-    R: { n: 'Rate mal', c: '#f06292', p: null },
-    A: { n: 'Anstarren', c: '#ba68c8', p: null },
-    T: { n: 'Herzfragen', c: '#ef5350', p: 'Beide antworten, einer nach dem anderen.' }
+    W: { n: 'Wer würde eher…', c: '#ffb74d', who: 'Beide', p: 'Auf drei gleichzeitig zeigen – und dann erklären, warum.' },
+    N: { n: 'Ich hab noch nie…', c: '#4dd0e1', who: 'Beide', p: 'Wer es doch getan hat, erzählt kurz die Geschichte dazu.' },
+    R: { n: 'Rate mal', c: '#f06292', who: '{A} rät', p: 'Erst raten, dann sagt {B}, was stimmt. Was war überraschend?' },
+    E: { n: 'Erzähl mal', c: '#ba68c8', who: '{A} erzählt', p: '{B} hört zu und darf nachfragen.' },
+    T: { n: 'Tiefgang', c: '#7986cb', who: 'Beide', p: 'Beide antworten. Nachfragen ausdrücklich erwünscht.' },
+    Z: { n: 'Wir zwei', c: '#ef5350', who: 'Beide', p: 'Beide antworten, ehrlich und ohne Eile.' },
+    D: { n: '🍻 Trinkkarten', c: '#26a69a', who: '{A} ist dran', p: 'Wer verliert, trinkt einen Schluck – alkoholfrei geht genauso.' }
   };
   const Q = [
-  ["W","beim Kino einschlafen?"],["W","sich auf einer Wanderung verlaufen?"],["W","den Jahrestag vergessen?"],["W","für ein Date alles stehen und liegen lassen?"],["W","beim Film weinen?"],["W","heimlich Snacks essen, die für beide gedacht waren?"],["W","zu spät zum Date kommen?"],["W","einen Streit zuerst beenden?"],["W","mitten in der Nacht wecken, nur um zu kuscheln?"],["W","ein Geschenk schon Wochen vorher verraten?"],
-  ["W","bei einem Horrorfilm zuerst wegschauen?"],["W","sich im Urlaub spontan einen Roller mieten?"],["W","sich ein Tattoo für den anderen stechen lassen?"],["W","beim Karaoke zum Mikro greifen?"],["W","beim Kochen etwas anbrennen lassen?"],["W","den Wecker fünfmal snoozen?"],["W","im Zug mit Fremden ins Gespräch kommen?"],["W","beim Brettspiel schummeln?"],["W","einen Heiratsantrag planen?"],["W","mitten im Satz einschlafen?"],
-  ["W","das Handy beim Date nicht weglegen?"],["W","im Lotto gewinnen und es sofort rumerzählen?"],["W","das letzte Stück Pizza nehmen, ohne zu fragen?"],["W","beim Streit schmollen statt reden?"],["W","einen Liebesbrief schreiben?"],["W","sich bei einem Fehler zuerst entschuldigen?"],["W","heimlich ein Haustier mitbringen?"],["W","spontan auswandern?"],["W","alte peinliche Fotos von sich verstecken?"],["W","auf einer Party stundenlang quatschen und die Zeit vergessen?"],
-  ["W","mehr Geld für Klamotten ausgeben?"],["W","sich vor einer Spinne retten lassen?"],["W","beim Minigolf unbedingt gewinnen wollen?"],["W","nachts als Erstes Hunger bekommen?"],["W","einen ganzen Tag ohne Handy aushalten?"],["W","ein Überraschungsdate vorbereiten?"],["W","sich einen peinlichen Kosenamen ausdenken?"],["W","ein Jahr lang im Camper leben?"],["W","beim ersten Treffen schon gewusst haben, dass es etwas Ernstes wird?"],["W","den Abwasch ewig aufschieben?"],
-  ["N","…im Kino geknutscht."],["N","…heimlich das Handy von jemandem durchgeschaut."],["N","…jemanden online gestalkt."],["N","…einen Liebesbrief geschrieben."],["N","…in der Öffentlichkeit getanzt."],["N","…einen Crush auf einen Promi gehabt."],["N","…nackt gebadet."],["N","…bei einem Date gelogen, um cooler zu wirken."],["N","…mich bei einem Date richtig blamiert."],["N","…vor Verliebtheit nicht schlafen können."],
-  ["N","…heimlich Fotos von jemandem gemacht."],["N","…bei einer Hochzeit geweint."],["N","…einen Song für jemanden ausgesucht."],["N","…absichtlich einen Streit angefangen."],["N","…einen Knutschfleck gehabt."],["N","…mir ein Lied nur wegen einer Person immer wieder angehört."],["N","…Gedichte geschrieben."],["N","…die Schule oder Arbeit geschwänzt."],["N","…richtigen Liebeskummer gehabt."],["N","…jemanden versetzt."],
-  ["N","…in einem fremden Bett aufgewacht und erst mal überlegen müssen, wo ich bin."],["N","…mir Gedanken über eine Hochzeit gemacht."],["N","…ein Geschenk so gut versteckt, dass ich es nicht wiederfand."],["N","…nach einem Treffen mehr als zehnmal aufs Handy geschaut."],["N","…mir einen Namen für ein späteres Kind überlegt."],
-  ["R","Was ist {B}s Lieblingsessen?"],["R","Was war {B}s erster Gedanke, als ihr euch kennengelernt habt?"],["R","Welcher Film bringt {B} garantiert zum Weinen?"],["R","Was ist {B}s größte Angst?"],["R","Welchen Ort würde {B} sofort bereisen?"],["R","Was ist {B}s peinlichster Moment aus der Schulzeit?"],["R","Welche Eigenschaft an dir mag {B} am meisten?"],["R","Wie viele Kinder wünscht sich {B} irgendwann?"],["R","Welches Lied würde {B} auf eine einsame Insel mitnehmen?"],["R","Was nervt {B} an dir manchmal?"],
-  ["R","Was ist {B}s Lieblingsfarbe?"],["R","Was würde {B} mit einer Million zuerst machen?"],["R","Welche Superkraft würde {B} wählen?"],["R","Was ist {B}s liebster Wochentag und warum?"],["R","Was war {B}s Kindheitstraumberuf?"],["R","Was bestellt {B} im Restaurant am wahrscheinlichsten?"],["R","Worauf freut sich {B} gerade am meisten?"],["R","Was ist {B}s größte Macke?"],["R","Wie sieht für {B} der perfekte Sonntag aus?"],["R","Welches Tier wäre {B}?"],
-  ["R","Was war {B}s schönster Moment mit dir?"],["R","Welche Serie könnte {B} ewig schauen?"],["R","Was war das beste Geschenk, das {B} je bekommen hat?"],["R","Wovon träumt {B} heimlich?"],["R","Wann geht {B} an einem freien Tag ins Bett?"],["R","Welchen Spitznamen mochte {B} als Kind (oder hasste ihn)?"],["R","Was ist {B}s Lieblingsort in eurer Stadt?"],["R","Welche Jahreszeit mag {B} am liebsten?"],["R","Was ist das Erste, was {B} morgens macht?"],["R","Was würde {B} an sich selbst gern ändern?"],
-  ["R","Was ist {B}s Lieblingsgetränk?"],["R","Welches Hobby würde {B} gern anfangen?"],["R","Worüber kann sich {B} stundenlang aufregen?"],["R","Was hat {B} an dir als Erstes gefallen?"],["R","Welche Reise soll es als Nächstes sein, wenn es nach {B} geht?"],["R","Wie würde {B} sein Traumhaus beschreiben?"],["R","Mit welchem einen Wort beschreibt {B} sich selbst am besten?"],["R","Wie lange braucht {B} im Bad?"],["R","Welchen Urlaub vergisst {B} nie?"],["R","Was ist {B}s Lieblingsmoment des Tages?"],
-  ["A","Schaut euch 60 Sekunden in die Augen, ohne zu lachen. Wer zuerst lacht, verliert."],["A","Starrt euch an und sagt abwechselnd, was ihr am anderen mögt – ohne wegzuschauen."],["A","{A} schaut {B} 30 Sekunden an. {B} darf keine Miene verziehen."],["A","Eine Minute Blickkontakt, kein Wort. Danach: Was habt ihr gedacht?"],["A","{A} zeigt nur mit dem Blick, was gerade gefühlt wird. {B} rät."],["A","Wer zuerst blinzelt, erfüllt dem anderen einen kleinen Wunsch."],["A","Schaut euch an und erzählt, wie ihr euch beim ersten Mal gesehen habt."],["A","{A} macht die peinlichste Grimasse der Welt, {B} muss ernst bleiben."],["A","Haltet Händchen und schaut euch 45 Sekunden an. Was fällt euch auf?"],["A","Flüstert euch abwechselnd Komplimente zu, Stirn an Stirn."],
-  ["A","{A} schließt die Augen und beschreibt {B}s Gesicht aus dem Gedächtnis. Dann wird kontrolliert."],["A","{A} sagt ohne Worte „Ich vermisse dich“. {B} rät, was gemeint war."],["A","Starrt euch an und zählt gemeinsam rückwärts von 20, ohne zu lachen."],["A","{A} sucht ein Detail an {B}s Gesicht, das {A} liebt, und sagt es."],["A","Zwei Minuten Blickkontakt, dann sagt gleichzeitig ein Wort, das ihr gerade fühlt."],["A","Wer zuerst wegschaut, gibt dem anderen einen Kuss."],["A","{A} macht ein Pokerface, {B} versucht {A} zum Lachen zu bringen – ohne Berührung."],["A","Sagt abwechselnd „Ich liebe an dir …“ ohne Pause, bis einer stockt."],["A","{B} spiegelt 30 Sekunden jede Bewegung von {A}."],["A","Schaut euch an und stellt euch vor, wie ihr in 10 Jahren ausseht. Erzählt es."],
-  ["T","Wann hast du zum ersten Mal gespürt, dass du den anderen liebst?"],["T","Was ist dein größter Traum für uns?"],["T","Wovor hast du in unserer Beziehung manchmal Angst?"],["T","Welchen Moment mit uns würdest du gern noch einmal erleben?"],["T","Was brauchst du, wenn du einen schlechten Tag hast?"],["T","Was hat sich durch den anderen in deinem Leben verändert?"],["T","Welche kleine Geste des anderen bedeutet dir am meisten?"],["T","Wo möchtest du mit dem anderen alt werden?"],["T","Was hast du dem anderen noch nie gesagt, würdest es aber gern?"],["T","Wofür bist du dem anderen am dankbarsten?"],
-  ["T","Was war dein erster Eindruck vom anderen – ehrlich?"],["T","Welche Tradition wollt ihr ab jetzt jedes Jahr haben?"],["T","Was wünschst du dir mehr von uns?"],["T","Was bringt dich beim anderen am meisten zum Lachen?"],["T","Wann hast du dich beim anderen am sichersten gefühlt?"],["T","Welches Abenteuer sollt ihr unbedingt zusammen erleben?"],["T","Was würdest du deinem früheren Ich über uns sagen?"],["T","Was ist dein liebster ruhiger Moment mit dem anderen?"],["T","Welche Eigenschaft würdest du gern vom anderen lernen?"],["T","Was bedeutet für dich Zuhause?"],
-  ["T","Welche Frage hast du dich bisher nie getraut zu stellen?"],["T","Wie sieht euer perfekter Alltag in 5 Jahren aus?"],["T","Was ist das Mutigste, das du für den anderen tun würdest?"],["T","Woran erkennst du, dass es dem anderen nicht gut geht?"],["T","Beschreibe in einem Satz, was ihr zwei seid."]
+    ['W', 'eine Reise ohne Plan antreten?'], ['W', 'noch einmal ganz von vorn anfangen?'], ['W', 'einen sicheren Job gegen einen Traum eintauschen?'], ['W', 'zugeben, wenn er oder sie falsch lag?'], ['W', 'einem Fremden in Not helfen, auch wenn es unbequem ist?'],
+    ['W', 'einen Streit ansprechen, statt ihn auszusitzen?'], ['W', 'ein Geheimnis länger für sich behalten?'], ['W', 'ein Leben auf dem Land führen wollen?'], ['W', 'in einer Krise ruhig bleiben?'], ['W', 'sich auf ein Abenteuer einlassen, vor dem er oder sie Angst hat?'],
+    ['W', 'aus Neugier einen völlig fremden Beruf ausprobieren?'], ['W', 'ein Buch schreiben?'], ['W', 'sich ehrenamtlich engagieren?'], ['W', 'Geld lieber für Erlebnisse als für Dinge ausgeben?'], ['W', 'jahrelang im Ausland leben wollen?'],
+    ['W', 'Pläne spontan über den Haufen werfen?'], ['W', 'nach einem schlechten Tag lieber allein sein wollen?'], ['W', 'alte Freundschaften aktiv pflegen?'], ['W', 'sich Hilfe holen, wenn es ihm oder ihr nicht gut geht?'], ['W', 'mit 80 noch etwas ganz Neues lernen?'],
+    ['W', 'einen Marathon laufen?'], ['W', 'über Gefühle zuerst sprechen?'], ['W', 'Dinge aufheben, die er oder sie eigentlich nicht mehr braucht?'], ['W', 'eine Entscheidung lange durchdenken, bevor er oder sie handelt?'], ['W', 'sich von einer anderen Meinung überzeugen lassen?'],
+    ['N', '…ein Instrument gelernt.'], ['N', '…allein verreist.'], ['N', '…einen Menschen komplett aus meinem Leben gestrichen.'], ['N', '…gekündigt, ohne einen Plan B zu haben.'], ['N', '…mich bei jemandem nach Jahren entschuldigt.'],
+    ['N', '…ein Tagebuch geführt.'], ['N', '…einen Berg bestiegen.'], ['N', '…in einem anderen Land gelebt.'], ['N', '…bei einer Prüfung geschummelt.'], ['N', '…einen Brief an mein früheres Ich geschrieben.'],
+    ['N', '…um Hilfe gebeten, obwohl es mir schwerfiel.'], ['N', '…bewusst einen Sonnenaufgang angeschaut.'], ['N', '…mich für etwas geschämt, das ich später stolz erzählt habe.'], ['N', '…einen Traum aufgegeben, den ich heute vermisse.'], ['N', '…eine Nacht durchgemacht, nur um zu reden.'],
+    ['R', 'Was würde {B} tun, wenn Geld keine Rolle spielte?'], ['R', 'Worauf ist {B} im Leben am meisten stolz?'], ['R', 'Was hat {B} als Kind am meisten geprägt?'], ['R', 'Welche Entscheidung bereut {B} am meisten?'], ['R', 'Wovor hat {B} wirklich Angst?'],
+    ['R', 'Was gibt {B} an einem schlechten Tag Kraft?'], ['R', 'Welches Buch, welcher Film oder welche Serie hat {B} verändert?'], ['R', 'Welchen Menschen bewundert {B} am meisten?'], ['R', 'Was war {B}s schwierigste Zeit?'], ['R', 'Was wünscht sich {B} von sich selbst in fünf Jahren?'],
+    ['R', 'Was ist {B}s liebster Ort auf der Welt und warum?'], ['R', 'Welche Eigenschaft an sich mag {B} am wenigsten?'], ['R', 'Was ist das größte Missverständnis über {B}?'], ['R', 'Welcher gemeinsame Moment mit dir war für {B} besonders?'], ['R', 'Wofür ist {B} dir am dankbarsten?'],
+    ['R', 'Welches Lied beschreibt {B}s Leben gerade?'], ['R', 'Welches Thema würde {B} gern besser verstehen?'], ['R', 'Was macht {B} glücklich, was andere kaum bemerken?'], ['R', 'Welchen Rat würde {B} der 16-jährigen Version von sich geben?'], ['R', 'Wie sieht {B}s perfekter freier Tag aus?'],
+    ['R', 'Was würde {B} nie wieder tun?'], ['R', 'Welcher Traum ist für {B} noch offen?'], ['R', 'Worin ist {B} besser, als {B} selbst glaubt?'], ['R', 'Was beschäftigt {B} gerade am meisten?'], ['R', 'Welche Werte sind {B} am wichtigsten?'],
+    ['R', 'An welchen peinlichen Moment erinnert sich {B} heute noch?'], ['R', 'Was würde {B} gern öfter tun?'], ['R', 'Welche Erinnerung würde {B} nie hergeben?'], ['R', 'Was wäre {B}s Traumjob?'], ['R', 'Was findet {B} an dir noch rätselhaft?'],
+    ['E', 'Erzähl von dem Moment, in dem du zuletzt richtig stolz auf dich warst.'], ['E', 'Erzähl von einem Menschen, der dein Leben geprägt hat.'], ['E', 'Erzähl von deiner frühesten Kindheitserinnerung.'], ['E', 'Erzähl von einem Ort, an dem du dich als Kind sicher gefühlt hast.'], ['E', 'Erzähl von einem Fehler, aus dem du viel gelernt hast.'],
+    ['E', 'Erzähl von einem Tag, den du nie vergessen wirst.'], ['E', 'Erzähl, was du als Kind unbedingt werden wolltest – und was daraus wurde.'], ['E', 'Erzähl von einer Zeit, in der du dich fehl am Platz gefühlt hast.'], ['E', 'Erzähl von einer Entscheidung, die dein Leben verändert hat.'], ['E', 'Erzähl von deiner Familie: Was hat sie dir mitgegeben, was gut war und was weniger?'],
+    ['E', 'Erzähl von einer Freundschaft, die dir viel bedeutet.'], ['E', 'Erzähl von etwas, das du gerade lernst oder lernen möchtest.'], ['E', 'Erzähl von einem Moment, in dem du Mut gebraucht hast.'], ['E', 'Erzähl von einer Kleinigkeit, die dich im Alltag glücklich macht.'], ['E', 'Erzähl von einer Reise, die dich beeindruckt hat.'],
+    ['E', 'Erzähl von einem Menschen, den du vermisst.'], ['E', 'Erzähl von etwas, das du früher geglaubt hast und heute anders siehst.'], ['E', 'Erzähl von einem Interesse, über das du nie genug redest.'], ['E', 'Erzähl von einem Streit, der sich am Ende gelohnt hat.'], ['E', 'Erzähl von deiner Schulzeit: Wer warst du damals?'],
+    ['E', 'Erzähl von einem Geruch, Lied oder Ort, der dich sofort zurückversetzt.'], ['E', 'Erzähl von etwas Peinlichem, über das du heute lachen kannst.'], ['E', 'Erzähl von einem Wunsch, den du nie ausgesprochen hast.'], ['E', 'Erzähl von deinem ersten Eindruck von {B} und wie er sich verändert hat.'], ['E', 'Erzähl von etwas, das du gern noch mit {B} erleben würdest.'],
+    ['E', 'Erzähl von einem Moment, in dem du dich von {B} richtig gesehen gefühlt hast.'], ['E', 'Erzähl von etwas, das dich an dir selbst überrascht hat.'], ['E', 'Erzähl von einem Vorbild und was du dir von ihm abgeschaut hast.'], ['E', 'Erzähl von etwas, das du dir lange nicht verzeihen konntest – und wie es heute ist.'], ['E', 'Erzähl von einem Traum, der dich nicht loslässt.'],
+    ['T', 'Was bedeutet für dich ein gutes Leben?'], ['T', 'Wovor hast du am meisten Angst, wenn du an die Zukunft denkst?'], ['T', 'Was würdest du tun, wenn du wüsstest, dass du nicht scheitern kannst?'], ['T', 'Wann hast du dich zuletzt wirklich verstanden gefühlt?'], ['T', 'Gibt es etwas, das du schon lange erzählen wolltest und bisher nie getan hast?'],
+    ['T', 'Was brauchst du, um dich sicher zu fühlen?'], ['T', 'Wie gehst du mit Enttäuschung um?'], ['T', 'Was bedeutet Erfolg für dich – und hat sich das verändert?'], ['T', 'Welche Rolle spielen Glaube, Sinn oder Spiritualität in deinem Leben?'], ['T', 'Was ist die wichtigste Lektion, die du bisher gelernt hast?'],
+    ['T', 'Welche Eigenschaft hat dir am meisten geholfen und welche im Weg gestanden?'], ['T', 'Wie möchtest du in Erinnerung bleiben?'], ['T', 'Was würdest du an deiner Kindheit ändern, wenn du könntest?'], ['T', 'Wann fühlst du dich am meisten wie du selbst?'], ['T', 'Was macht dir Mut, wenn alles unsicher ist?'],
+    ['T', 'Wie gehst du mit Einsamkeit um?'], ['T', 'Was würdest du gern loslassen?'], ['T', 'Welche Meinung hast du, die viele nicht teilen?'], ['T', 'Wodurch hast du dich zuletzt verändert?'], ['T', 'Was bedeutet Freiheit für dich?'],
+    ['T', 'Wofür würdest du viel aufgeben?'], ['T', 'Was ist dir wichtiger: Sicherheit oder Abenteuer? Und warum?'], ['T', 'Welche Frage würdest du gern einem Menschen aus deiner Vergangenheit stellen?'], ['T', 'Was hast du in den letzten Jahren über dich selbst herausgefunden?'], ['T', 'Wie wichtig ist dir die Anerkennung anderer?'],
+    ['T', 'Wann hast du zuletzt aus echter Überzeugung Nein gesagt?'], ['T', 'Was würdest du im Umgang mit Konflikten gern besser können?'], ['T', 'Wie stellst du dir dein Leben mit 70 vor?'], ['T', 'Was beschäftigt dich gerade, worüber du kaum sprichst?'], ['T', 'Wenn du eine Sache auf der Welt ändern könntest, welche?'],
+    ['Z', 'Was hat sich durch uns in deinem Leben verändert?'], ['Z', 'Was schätzt du an unserer Art, uns nach einem Streit zu versöhnen?'], ['Z', 'Wann hast du dich uns zuletzt besonders verbunden gefühlt?'], ['Z', 'Was wünschst du dir mehr von uns beiden?'], ['Z', 'Was sollten wir unbedingt zusammen erleben?'],
+    ['Z', 'Wie viel Zeit allein brauchst du, und wie sage ich dir am besten, wenn ich sie dir geben soll?'], ['Z', 'Wie zeigst du Liebe, und wie fühlst du sie am stärksten?'], ['Z', 'Wann hast du gemerkt, dass es mit uns ernst wird?'], ['Z', 'Gibt es etwas, das ich besser verstehen sollte?'], ['Z', 'Welche Tradition wollen wir uns aufbauen?'],
+    ['Z', 'Wie wollen wir in fünf Jahren leben – wo und wie?'], ['Z', 'Was ist dir in unserer Beziehung unverhandelbar?'], ['Z', 'Wobei wünschst du dir mehr Unterstützung von mir?'], ['Z', 'Worüber sollten wir öfter reden?'], ['Z', 'Welche Angewohnheit von mir bringt dich zum Schmunzeln?'],
+    ['Z', 'Was hat dich an mir anfangs überrascht?'], ['Z', 'Wie wollen wir mit Geld und gemeinsamen Zielen umgehen?'], ['Z', 'Was an uns sollte genau so bleiben?'], ['Z', 'Was hilft dir, wenn du schlecht drauf bist – und was nicht?'], ['Z', 'Wofür bist du mir dankbar?'],
+    ['D', 'Klatschen: {A} startet mit 1 Klatscher, abwechselnd kommt immer einer dazu (2, 3, 4 …). Wer sich verzählt oder aus dem Takt kommt, trinkt.'],
+    ['D', 'Klatsch-Duell: {A} klatscht einen kurzen Rhythmus vor, {B} macht ihn nach. Dann wird der Rhythmus abwechselnd länger. Wer patzt, trinkt.'],
+    ['D', 'Kategorien: {A} nennt eine Kategorie (zum Beispiel Automarken). Abwechselnd etwas dazu nennen. Wer nichts mehr weiß, trinkt.'],
+    ['D', 'Schere, Stein, Papier: Best of 3. Wer verliert, trinkt.'],
+    ['D', 'Wahrheit oder Trinken: {B} stellt {A} eine Frage. {A} antwortet ehrlich oder trinkt.'],
+    ['D', 'Reimspiel: {A} nennt ein Wort, abwechselnd darauf reimen. Wer nichts mehr findet, trinkt.'],
+    ['D', 'Tier-ABC: Abwechselnd ein Tier mit A, B, C … Wer hängt, trinkt.'],
+    ['D', 'Sieben: Abwechselnd hochzählen. Bei jeder 7 und jedem Vielfachen davon wird geklatscht statt gezählt. Wer sich irrt, trinkt.'],
+    ['D', 'Münzwurf: {B} tippt dreimal hintereinander Kopf oder Zahl. Für jeden falschen Tipp ein Schluck.'],
+    ['D', 'Nie Ja, nie Nein: Bis zur nächsten Karte darf keiner „ja“ oder „nein“ sagen. Wer es doch sagt, trinkt.'],
+    ['D', 'Namenlos: Bis zur nächsten Karte darf keiner den Namen des anderen sagen. Verstoß: trinken.'],
+    ['D', 'Linke Hand: Bis zur nächsten Karte wird nur mit links getrunken. Verstoß: noch ein Schluck.'],
+    ['D', 'Pantomime: {A} spielt einen Filmtitel vor, {B} hat 30 Sekunden zum Raten. Nicht erraten: {B} trinkt.'],
+    ['D', 'Wer kennt mich besser: {A} stellt {B} eine Frage über sich selbst. Falsche Antwort: {B} trinkt.'],
+    ['D', 'Wasserfall: Beide trinken gleichzeitig. {A} darf jederzeit aufhören, {B} hört erst danach auf.'],
+    ['D', 'Zwei Wahrheiten, eine Lüge: {A} erzählt drei Dinge über sich. {B} rät die Lüge. Falsch geraten: {B} trinkt, richtig: {A}.'],
+    ['D', 'Ich packe meinen Koffer: Abwechselnd etwas dazupacken und alles bisher Genannte wiederholen. Wer sich verhaspelt, trinkt.'],
+    ['D', 'Zungenbrecher: {A} sagt dreimal schnell „Fischers Fritz fischt frische Fische“. Verhaspelt: trinken. Danach ist {B} dran.'],
+    ['D', '21: Abwechselnd 1 bis 3 Zahlen weiterzählen. Wer „21“ sagen muss, trinkt.'],
+    ['D', 'Handy weg: Wer bis zur nächsten Karte aufs Handy schaut, trinkt.'],
+    ['D', 'Gefühlte Minute: Beide schließen die Augen. {A} sagt „Los“. Wer glaubt, dass 30 Sekunden um sind, hebt die Hand. Wer weiter danebenliegt, trinkt.'],
+    ['D', 'Stimmt das?: {A} sagt etwas, das {B} angeblich nie macht. Stimmt es nicht, trinkt {A}.'],
+    ['D', 'Daumen: Irgendwann in den nächsten Minuten legt {A} unauffällig den Daumen auf den Tisch. {B} muss es merken und nachmachen. Zu spät: trinken.'],
+    ['D', 'Wörterkette: {A} nennt ein Wort, der Nächste braucht ein Wort mit dem letzten Buchstaben. Wer keins findet, trinkt.']
   ];
   const NAMES = ['Ida', 'Daniel'];
-  const on = new Set(Object.keys(CATS));
+  const on = new Set(Object.keys(CATS).filter(k => k !== 'D')); // Trinkkarten zunächst aus
   let deck = [], i = 0, flipped = false, busy = false, built = false;
 
   const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
   const isActive = () => $('s-fragen').classList.contains('active');
+  const SKELETON = '<div class="face back"><div class="fq-heart">💞</div><div class="fq-tx">Ida &amp; Daniel</div></div>'
+    + '<div class="face front"><div class="fq-cat"></div><div class="fq-who"></div><div class="fq-q"></div><div class="fq-hint"></div><div class="fq-num"></div></div>';
 
   function build() {
     deck = shuffle(Q.map((q, k) => ({ k: k + 1, c: q[0], t: q[1] })).filter(x => on.has(x.c)));
@@ -40,8 +82,6 @@
     deck.forEach((d, n) => { d.who = (n + f) % 2; });
     i = 0; built = true; render();
   }
-  const SKELETON = '<div class="face back"><div class="fq-heart">💞</div><div class="fq-tx">Ida &amp; Daniel</div></div>'
-    + '<div class="face front"><div class="fq-cat"></div><div class="fq-who"></div><div class="fq-q"></div><div class="fq-hint"></div><div class="fq-num"></div></div>';
   function render() {
     const card = $('fqCard');
     card.className = 'fq-card'; flipped = false;
@@ -49,19 +89,14 @@
       card.innerHTML = '<div class="face back"><div class="fq-heart">' + (deck.length ? '🎉' : '💜') + '</div><div class="fq-tx">' + (deck.length ? 'Stapel durch!' : 'Wähl eine Kategorie') + '</div></div>';
     } else {
       const d = deck[i], cat = CATS[d.c], A = NAMES[d.who], B = NAMES[1 - d.who];
+      const sub = s => s.replaceAll('{A}', A).replaceAll('{B}', B);
       card.innerHTML = SKELETON;
       const fr = card.querySelector('.front');
       fr.style.setProperty('--cc', cat.c);
-      let txt = d.t.replaceAll('{A}', A).replaceAll('{B}', B), who = 'Beide';
-      if (d.c === 'W') txt = 'Wer würde eher ' + txt;
-      else if (d.c === 'N') txt = 'Ich hab noch nie ' + txt;
-      else if (d.c === 'R') who = A + ' rät';
-      else if (d.c === 'A') who = 'Los geht’s';
       fr.querySelector('.fq-cat').textContent = cat.n;
-      fr.querySelector('.fq-who').textContent = who;
-      fr.querySelector('.fq-q').textContent = txt;
-      fr.querySelector('.fq-hint').textContent = cat.p || (d.c === 'R' ? B + ' sagt danach, ob es stimmt.' : 'Zeit lassen – kein Handy.');
-      fr.querySelector('.fq-num').textContent = 'Karte ' + d.k + ' von ' + Q.length;
+      fr.querySelector('.fq-who').textContent = sub(cat.who);
+      fr.querySelector('.fq-q').textContent = (d.c === 'W' ? 'Wer würde eher ' : d.c === 'N' ? 'Ich hab noch nie ' : '') + sub(d.t);
+      fr.querySelector('.fq-hint').textContent = sub(cat.p);
     }
     const n = deck.length;
     $('fqCnt').textContent = n ? Math.min(i + 1, n) + ' / ' + n : '';
@@ -87,7 +122,7 @@
     const chips = $('fqChips');
     Object.entries(CATS).forEach(([k, v]) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'fq-chip on'; b.style.setProperty('--c', v.c); b.textContent = v.n;
+      b.type = 'button'; b.className = 'fq-chip' + (on.has(k) ? ' on' : ''); b.style.setProperty('--c', v.c); b.textContent = v.n;
       b.onclick = () => {
         if (on.has(k)) { if (on.size === 1) return; on.delete(k); } else on.add(k);
         b.classList.toggle('on', on.has(k)); build();

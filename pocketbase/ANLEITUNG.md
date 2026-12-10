@@ -2463,9 +2463,9 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 ## Winter: natürlicherer Schnee, Herz mit echter Kontur (wir-v191)
 **Neu:** `app/winter.js`: Schneehauben aus weichen Halbkreis-Wülsten mit wenigen Tropfen, Farbverlauf (weiß → bläulich), heller Oberkante und Schatten auf dem Objekt, ohne harten Rand. Auf dem Herz liegt der Schnee direkt in dessen SVG (`.wd-hs`) und folgt der echten Herzkontur samt Mulde in der Mitte. **Datenbank:** keine. **Sicherung:** nicht nötig. **Rücksetz-Weg:** `git checkout c302e42 -- app/winter.js app/winter.css app/sw.js`, danach `wir-vNN` hochzählen. Kein reset/force.
 
-## Kartenspiel »Fragen« (wir-v192)
-150 durchgemischte Karten (Wer würde eher, Ich hab noch nie, Rate mal, Anstarren, Herzfragen) für Ida & Daniel unter Spiele → „Kartenspiel“. Rein im Gerät (`app/fragen.js`, Styles am Ende von `app/games.css`), kein Server, keine Migration.
-Rücksetzen: `git checkout vor-kartenfragen -- app/index.html app/sw.js app/games.css && git rm -f app/fragen.js`, dann `sw.js`-Cache hochzählen, commit, push.
+## Kartenspiel »Fragen« (wir-v196)
+Durchgemischte Karten für Ida & Daniel unter Spiele → „Kartenspiel“: 150 Gesprächskarten (Wer würde eher, Ich hab noch nie, Rate mal, Erzähl mal, Tiefgang, Wir zwei) plus 24 Trinkkarten (Chip 🍻, standardmäßig aus). Rein im Gerät (`app/fragen.js`, Styles am Ende von `app/games.css`), kein Server, keine Migration.
+Rücksetzen: `Fragen zurück auf den alten Stand: `git checkout vor-kartenfragen2 -- app/fragen.js`; Spiel ganz entfernen: `git checkout vor-kartenfragen -- app/index.html app/sw.js app/games.css && git rm -f app/fragen.js``, dann `sw.js`-Cache hochzählen, commit, push.
 
 ## Nachzeichnen (Spiele → Nachzeichnen, wir-v195)
 Kamera-Livebild mit durchscheinender Vorlage (Deckkraft, Umriss, Grau, Spiegeln, Sperren). Rein im Browser, kein Schema, kein Server-Teil. Dateien: `app/trace.js`, `app/trace.css`, `app/spiele/trace.svg`, Karte in `index.html`/`spiele-menu.js`.
