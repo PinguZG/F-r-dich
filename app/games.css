@@ -662,3 +662,12 @@ html[data-theme="aurora"] .sd-cell{color:#5a3fd6}
 .sd-game .sd-num{position:relative;padding:11px 0;border-radius:12px}
 .sd-game .sd-num b{font-size:clamp(20px,7vw,32px)}
 .sd-game .sd-num small{position:absolute;top:2px;right:4px;font-size:9px;line-height:1}
+
+/* Sudoku (wir-v194): Zahlenleiste direkt unters Brett (ca. 5 mm Abstand), Meldung + Werkzeuge darunter */
+.sd-game:not([hidden]){display:flex;flex-direction:column}
+.sd-game .sd-bar{order:0}
+.sd-game .sd-frame{order:1}
+.sd-game .sd-pad{order:2;margin-top:19px;gap:4px}
+.sd-game .sd-num{padding:14px 0}
+.sd-game .sd-msg{order:3;min-height:26px}
+.sd-game .sd-tools{order:4}
