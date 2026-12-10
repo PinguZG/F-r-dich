@@ -433,7 +433,7 @@ async function doQueue() {
     const it = await api('PATCH', '/api/collections/push_queue/records/' + item.id, { sent_at: pbTime(Date.now()) });
     const spiele = it.kind in SPIELE_GO;
     // Bomben: jede Nachricht einzeln (eigener tag, kein Topic – sonst ersetzt iOS sie)
-    const bomb = it.kind === 'bomb' || it.kind === 'advent'; // jede Nachricht einzeln (Advent: pro Türchen genau eine)
+    const bomb = it.kind === 'bomb' || it.kind === 'advent' || it.kind === 'pille'; // jede Nachricht einzeln (Advent: pro Türchen genau eine)
     const errors = await deliver(it.user, 'queue:' + it.kind, {
       title: it.title, body: it.body || '', go: (spiele ? SPIELE_GO : QUEUE_GO)[it.kind] || 's-final', tag: bomb ? 'bomb-' + it.key : it.kind,
     }, 'high', !bomb, 'wir'); // Spiele sind seit 26.10.2026 wieder in Wir – alte Spiele-App-Abos werden nicht mehr bedient
