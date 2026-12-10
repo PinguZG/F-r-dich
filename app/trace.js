@@ -123,6 +123,17 @@
     try { await t.applyConstraints({ advanced: [{ torch: on }] }); e.currentTarget.classList.toggle('on', on); } catch (_) {}
   });
 
-  document.addEventListener('wir:show', e => { if (e.detail === 's-trace') startCam(); else if (stream) stop(); });
+  // Menü: hoch-/runterwischen oder tippen
+  const sh = $('tcSheet'), hd = $('tcHandle'); let y0 = null, moved = false;
+  hd.addEventListener('pointerdown', e => { y0 = e.clientY; moved = false; hd.setPointerCapture(e.pointerId); });
+  hd.addEventListener('pointermove', e => {
+    if (y0 == null) return; const dy = e.clientY - y0;
+    if (dy < -25) { sh.classList.add('open'); moved = true; y0 = e.clientY; }
+    else if (dy > 25) { sh.classList.remove('open'); moved = true; y0 = e.clientY; }
+  });
+  hd.addEventListener('pointerup', () => { if (y0 != null && !moved) sh.classList.toggle('open'); y0 = null; });
+  hd.addEventListener('pointercancel', () => { y0 = null; });
+
+  document.addEventListener('wir:show', e => { if (e.detail === 's-trace') { sh.classList.remove('open'); startCam(); } else if (stream) stop(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if ($('s-trace')?.classList.contains('active')) startCam(); });
 })();

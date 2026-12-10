@@ -2470,3 +2470,5 @@ Rücksetzen: `Fragen zurück auf den alten Stand: `git checkout vor-kartenfragen
 ## Nachzeichnen (Spiele → Nachzeichnen, wir-v195)
 Kamera-Livebild mit durchscheinender Vorlage (Deckkraft, Umriss, Grau, Spiegeln, Sperren). Rein im Browser, kein Schema, kein Server-Teil. Dateien: `app/trace.js`, `app/trace.css`, `app/spiele/trace.svg`, Karte in `index.html`/`spiele-menu.js`.
 Zurücksetzen: `git checkout vor-nachzeichnen -- app/index.html app/spiele-menu.js app/sw.js` und die drei neuen Dateien löschen; sw-Version danach erhöhen.
+
+Nachzeichnen v196: Vollbild, Menü als hochwischbares Panel. Zurücksetzen wie oben (Tag vor-nachzeichnen).

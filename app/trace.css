@@ -1,5 +1,6 @@
 /* Nachzeichnen (trace.js): Kamera + durchscheinendes Bild */
-#s-trace .tc-stage{position:relative;height:calc(100dvh - 330px);min-height:300px;border-radius:24px;overflow:hidden;background:#000;border:1px solid var(--card-line);touch-action:none;user-select:none;-webkit-user-select:none}
+#s-trace.page{z-index:56;padding:0;overflow:hidden;background:#000}
+#s-trace .tc-stage{position:absolute;inset:0;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
 #s-trace .tc-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #s-trace .tc-img{position:absolute;left:50%;top:50%;transform-origin:0 0;max-width:none;pointer-events:none;will-change:transform}
 #s-trace .tc-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;font-weight:600;text-shadow:0 1px 6px #000;pointer-events:none}
@@ -13,3 +14,10 @@
 #s-trace .tc-op input{flex:1;accent-color:var(--accent)}
 #s-trace .tc-note{font-size:12.5px;opacity:.75;margin:6px 4px 0;color:var(--ink)}
 #s-trace .tc-hint[hidden],#s-trace .tc-lock[hidden]{display:none}
+#s-trace .tc-back{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top,0px) + 12px);width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:3}
+#s-trace .tc-lock{top:calc(env(safe-area-inset-top,0px) + 18px);right:14px}
+#s-trace .tc-sheet{position:absolute;left:0;right:0;bottom:0;z-index:4;max-width:640px;margin:0 auto;max-height:80dvh;overflow-y:auto;border-radius:26px 26px 0 0;background:var(--glass-strong);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--glass-border);border-bottom:0;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateY(calc(100% - 38px));transition:transform .3s ease}
+#s-trace .tc-sheet.open{transform:none}
+#s-trace .tc-handle{position:sticky;top:0;height:38px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:pointer}
+#s-trace .tc-handle i{width:44px;height:5px;border-radius:3px;background:var(--ink);opacity:.4}
+#s-trace .tc-ctl{margin-top:0}
