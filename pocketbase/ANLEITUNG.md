@@ -2466,3 +2466,7 @@ Rücksetz-Weg: `git checkout vor-update-push -- push/index.js`, committen, pushe
 ## Kartenspiel »Fragen« (wir-v192)
 150 durchgemischte Karten (Wer würde eher, Ich hab noch nie, Rate mal, Anstarren, Herzfragen) für Ida & Daniel unter Spiele → „Kartenspiel“. Rein im Gerät (`app/fragen.js`, Styles am Ende von `app/games.css`), kein Server, keine Migration.
 Rücksetzen: `git checkout vor-kartenfragen -- app/index.html app/sw.js app/games.css && git rm -f app/fragen.js`, dann `sw.js`-Cache hochzählen, commit, push.
+
+## Nachzeichnen (Spiele → Nachzeichnen, wir-v195)
+Kamera-Livebild mit durchscheinender Vorlage (Deckkraft, Umriss, Grau, Spiegeln, Sperren). Rein im Browser, kein Schema, kein Server-Teil. Dateien: `app/trace.js`, `app/trace.css`, `app/spiele/trace.svg`, Karte in `index.html`/`spiele-menu.js`.
+Zurücksetzen: `git checkout vor-nachzeichnen -- app/index.html app/spiele-menu.js app/sw.js` und die drei neuen Dateien löschen; sw-Version danach erhöhen.

@@ -30,6 +30,7 @@
     bj:         { name: 'Blackjack', c: '#2fbf8f', art: 'bj', tip: 'Gegen die Bank', col: 'casino_rounds', who: 'user="@"', row: r => [r.status === 'done' || r.payout != null ? `Einsatz ${r.bet}` : 'Läuft', `${(r.payout || 0) - (r.bet || 0) >= 0 ? '+' : ''}${(r.payout || 0) - (r.bet || 0)}`],
                   stats: rs => [['Runden', rs.length], ['Gewonnen', rs.filter(r => (r.payout || 0) > (r.bet || 0)).length], ['Saldo', rs.reduce((a, r) => a + (r.payout || 0) - (r.bet || 0), 0)]] },
     pokerai:    { name: 'Poker gegen KI', c: '#ffb36b', art: 'pokerai', tip: 'Texas Hold’em mit Spielgeld' },
+    trace:      { name: 'Nachzeichnen', c: '#ff9f6b', art: 'trace', direct: 1 },
     's-genshin':    { art: 'genshin', c: '#ffcf66', direct: 1 },
     's-genshinhub': { art: 'hub', c: '#8f7bff', direct: 1 }
   };
