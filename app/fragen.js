@@ -9,7 +9,7 @@
     E: { n: 'Erzähl mal', c: '#ba68c8', who: '{A} erzählt', p: '{B} hört zu und darf nachfragen.' },
     T: { n: 'Tiefgang', c: '#7986cb', who: 'Beide', p: 'Beide antworten. Nachfragen ausdrücklich erwünscht.' },
     Z: { n: 'Wir zwei', c: '#ef5350', who: 'Beide', p: 'Beide antworten, ehrlich und ohne Eile.' },
-    V: { n: '🌙 Deeptalk', c: '#9575cd', who: '{A} fragt {B}', p: '{B} antwortet ehrlich, {A} hört zu und fragt nach. Feste Reihenfolge, immer abwechselnd.' },
+    V: { n: '🌙 Deeptalk', c: '#9575cd', who: '{A} antwortet', p: '{A} antwortet ehrlich, {B} hört zu und fragt nach. Feste Reihenfolge, immer abwechselnd.' },
     D: { n: '🍻 Trinkkarten', c: '#26a69a', who: '{A} ist dran', p: 'Wer verliert, trinkt einen Schluck – alkoholfrei geht genauso.' }
   };
   const Q = [
@@ -68,7 +68,7 @@
     ['D', 'Daumen: Irgendwann in den nächsten Minuten legt {A} unauffällig den Daumen auf den Tisch. {B} muss es merken und nachmachen. Zu spät: trinken.'],
     ['D', 'Wörterkette: {A} nennt ein Wort, der Nächste braucht ein Wort mit dem letzten Buchstaben. Wer keins findet, trinkt.']
   ];
-    // Deeptalk: feste Reihenfolge (nicht gemischt). Karte 1 = {A}=Ida fragt, 2 = Daniel fragt …; ungerade Karten gehen an Daniel.
+    // Deeptalk: feste Reihenfolge (nicht gemischt). Karte 1 = Ida antwortet, 2 = Daniel antwortet …; ungerade Karten (auch Daniels Wunschfragen 3, 5, 7, 9) beantwortet Ida.
   const DT = [
     'Wann hast du dich in letzter Zeit von mir am meisten gesehen gefühlt?',
     'Was ist ein Moment mit mir, an den du dich am liebsten erinnerst?',

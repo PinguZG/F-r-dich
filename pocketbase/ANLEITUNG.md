@@ -2483,5 +2483,5 @@ Nachzeichnen v196: Vollbild, Menü als hochwischbares Panel. Zurücksetzen wie o
 **Sicherung:** Tag `vor-ibu`, DB-Backup `/home/pingu/backups/vor-ibu-2026-12-11/`. **Rücksetz-Weg:** `git checkout vor-ibu -- app/index.html app/sw.js push/index.js pocketbase/ANLEITUNG.md`, dann `app/ibu.js`, `app/ibu.css`, `app/assets/ibu/`, `pocketbase/pb_hooks/wir_ibu.pb.js` löschen, committen. Die Collection `ibus` bleibt unschädlich bestehen (Migration nicht löschen, sonst läuft sie nicht rückwärts).
 
 ## Deeptalk-Karten im Fragen-Spiel (11.12.2026, wir-v199)
-Neue Kategorie „🌙 Deeptalk“ in `app/fragen.js`: 24 Karten in fester Reihenfolge (nicht gemischt), Ida fragt zuerst, dann abwechselnd; ungerade Karten gehen an Daniel, gerade an Ida. Karten 3, 5, 7, 9 sind Daniels vier Wunschfragen. Chip schaltet die anderen Kategorien aus (und umgekehrt). Nur Frontend, keine Datenbank, kein Server.
+Neue Kategorie „🌙 Deeptalk“ in `app/fragen.js`: 24 Karten in fester Reihenfolge (nicht gemischt), Ida antwortet zuerst, dann abwechselnd; ungerade Karten beantwortet Ida, gerade Daniel. Karten 3, 5, 7, 9 sind Daniels vier Wunschfragen. Chip schaltet die anderen Kategorien aus (und umgekehrt). Nur Frontend, keine Datenbank, kein Server.
 **Rücksetz-Weg:** `git checkout vor-deeptalk -- app/fragen.js app/sw.js pocketbase/ANLEITUNG.md`
