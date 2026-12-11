@@ -9,6 +9,7 @@
     E: { n: 'Erzähl mal', c: '#ba68c8', who: '{A} erzählt', p: '{B} hört zu und darf nachfragen.' },
     T: { n: 'Tiefgang', c: '#7986cb', who: 'Beide', p: 'Beide antworten. Nachfragen ausdrücklich erwünscht.' },
     Z: { n: 'Wir zwei', c: '#ef5350', who: 'Beide', p: 'Beide antworten, ehrlich und ohne Eile.' },
+    V: { n: '🌙 Deeptalk', c: '#9575cd', who: '{A} fragt {B}', p: '{B} antwortet ehrlich, {A} hört zu und fragt nach. Feste Reihenfolge, immer abwechselnd.' },
     D: { n: '🍻 Trinkkarten', c: '#26a69a', who: '{A} ist dran', p: 'Wer verliert, trinkt einen Schluck – alkoholfrei geht genauso.' }
   };
   const Q = [
@@ -67,8 +68,35 @@
     ['D', 'Daumen: Irgendwann in den nächsten Minuten legt {A} unauffällig den Daumen auf den Tisch. {B} muss es merken und nachmachen. Zu spät: trinken.'],
     ['D', 'Wörterkette: {A} nennt ein Wort, der Nächste braucht ein Wort mit dem letzten Buchstaben. Wer keins findet, trinkt.']
   ];
+    // Deeptalk: feste Reihenfolge (nicht gemischt). Karte 1 = {A}=Ida fragt, 2 = Daniel fragt …; ungerade Karten gehen an Daniel.
+  const DT = [
+    'Wann hast du dich in letzter Zeit von mir am meisten gesehen gefühlt?',
+    'Was ist ein Moment mit mir, an den du dich am liebsten erinnerst?',
+    'Was stört dich am meisten an deinem Partner? Mindestens ein Punkt.',
+    'Was wünschst du dir, dass ich öfter von mir aus tue, ohne dass du fragen musst?',
+    'Was liebst du am meisten an deinem Partner?',
+    'Welche Angst in unserer Beziehung sprichst du selten aus?',
+    'Wann fühlst du dich am meisten allein?',
+    'Wie fühlst du dich, wenn wir uns streiten – und was brauchst du danach?',
+    'Welche Dinge in der Beziehung würdest du ändern, wenn du könntest?',
+    'Was hat dich an mir geprägt oder verändert, seit wir zusammen sind?',
+    'Wobei fühlst du dich von mir wirklich unterstützt – und wobei zu wenig?',
+    'Gibt es etwas, das du mir schon lange sagen wolltest?',
+    'Wie sieht für dich ein perfekter gemeinsamer Tag in zehn Jahren aus?',
+    'Was musst du von mir hören, damit du dich geliebt fühlst?',
+    'Worauf bist du an uns als Paar am meisten stolz?',
+    'Welche Eigenschaft von dir macht es mir manchmal schwer – und wie kann ich damit besser umgehen?',
+    'Was bedeutet Vertrauen für dich, und wann hast du es bei mir am stärksten gespürt?',
+    'Was würdest du gern öfter gemeinsam erleben, wofür wir uns zu selten Zeit nehmen?',
+    'Wovor hast du im Moment am meisten Sorge, wenn du an die Zukunft denkst?',
+    'Wann hast du dich zuletzt von mir missverstanden gefühlt?',
+    'Wie wichtig sind dir Nähe und Zeit für dich allein – und wo müssen wir uns besser abstimmen?',
+    'Was ist etwas, das du an dir selbst in unserer Beziehung gern verändern würdest?',
+    'Was ist dein größter Wunsch für uns beide?',
+    'Wenn wir in einem Jahr zurückblicken: Was soll bis dahin anders oder besser sein?'
+  ];
   const NAMES = ['Ida', 'Daniel'];
-  const on = new Set(Object.keys(CATS).filter(k => k !== 'D')); // Trinkkarten zunächst aus
+  const on = new Set(Object.keys(CATS).filter(k => k !== 'D' && k !== 'V')); // Trinkkarten zunächst aus
   let deck = [], i = 0, flipped = false, busy = false, built = false;
 
   const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
@@ -77,9 +105,13 @@
     + '<div class="face front"><div class="fq-cat"></div><div class="fq-who"></div><div class="fq-q"></div><div class="fq-hint"></div><div class="fq-num"></div></div>';
 
   function build() {
-    deck = shuffle(Q.map((q, k) => ({ k: k + 1, c: q[0], t: q[1] })).filter(x => on.has(x.c)));
-    const f = Math.random() < .5 ? 0 : 1;
-    deck.forEach((d, n) => { d.who = (n + f) % 2; });
+    if (on.has('V')) {
+      deck = DT.map((t, n) => ({ k: n + 1, c: 'V', t, who: n % 2 })); // fest: Ida fängt an, dann abwechselnd
+    } else {
+      deck = shuffle(Q.map((q, k) => ({ k: k + 1, c: q[0], t: q[1] })).filter(x => on.has(x.c)));
+      const f = Math.random() < .5 ? 0 : 1;
+      deck.forEach((d, n) => { d.who = (n + f) % 2; });
+    }
     i = 0; built = true; render();
   }
   function render() {
@@ -122,10 +154,13 @@
     const chips = $('fqChips');
     Object.entries(CATS).forEach(([k, v]) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'fq-chip' + (on.has(k) ? ' on' : ''); b.style.setProperty('--c', v.c); b.textContent = v.n;
+      b.dataset.k = k; b.type = 'button'; b.className = 'fq-chip' + (on.has(k) ? ' on' : ''); b.style.setProperty('--c', v.c); b.textContent = v.n;
       b.onclick = () => {
-        if (on.has(k)) { if (on.size === 1) return; on.delete(k); } else on.add(k);
-        b.classList.toggle('on', on.has(k)); build();
+        if (k === 'V') { on.clear(); on.add('V'); }
+        else if (on.has(k)) { if (on.size === 1) return; on.delete(k); }
+        else { on.delete('V'); on.add(k); }
+        chips.querySelectorAll('.fq-chip').forEach(c => c.classList.toggle('on', on.has(c.dataset.k)));
+        build();
       };
       chips.appendChild(b);
     });
