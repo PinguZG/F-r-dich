@@ -2473,6 +2473,8 @@ Zurücksetzen: `git checkout vor-nachzeichnen -- app/index.html app/spiele-menu.
 
 Nachzeichnen v196: Vollbild, Menü als hochwischbares Panel. Zurücksetzen wie oben (Tag vor-nachzeichnen).
 
+Nachzeichnen v199: Zoom-Knöpfe im Menü (0,5× / 1× / 2× / 3× / 5×). Echter Kamera-Zoom, wenn das Gerät ihn kann (0,5× nur bei Weitwinkel), sonst digital ab 1×. Kein Schema/Server. Zurücksetzen: `git checkout vor-trace-zoom -- app/index.html app/trace.js app/sw.js`; sw-Version danach erhöhen.
+
 ## Pillen-Erinnerung für Ida (Kachel „Pille“, wir-v197)
 - Ab 20 Uhr (Berlin) jede Stunde Push „💊 Pille?“ an Ida, bis sie „Ja“ bestätigt; Popup (deckend, Ja/Nein) beim App-Öffnen, „Nein“ = 1 h Pause. Kalender mit Häkchen sehen beide. Collection `pille_log`, API `/api/pille`, Cron `wir_pille`.
 - Rücksetzen: `git checkout vor-pille -- app pocketbase/pb_hooks push` (kein reset/force); `pille_log` bleibt als ungenutzte Tabelle.
