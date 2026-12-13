@@ -9,8 +9,8 @@
   const myId = () => (pb.authStore.record || pb.authStore.model)?.id;
   let started = false;
   // Versteckte Spiele (nur ausgeblendet – Code, Hooks, Daten, Coins bleiben). Zurückholen: Liste leeren → [].
-  // Schlüssel = data-game der Karten in s-games (chess, ttt, mono, trail, pokerduo, pokerai).
-  const HIDDEN_GAMES = ['chess', 'ttt', 'mono', 'trail', 'pokerduo', 'pokerai'];
+  // Schlüssel = data-game der Karten in s-games (ttt, mono, trail, pokerduo, pokerai).
+  const HIDDEN_GAMES = ['ttt', 'mono', 'trail', 'pokerduo', 'pokerai'];
   const isHidden = k => HIDDEN_GAMES.includes(k === 'poker' ? 'pokerduo' : k);
   document.querySelectorAll('#s-games [data-game]').forEach(c => { c.hidden = HIDDEN_GAMES.includes(c.dataset.game); });
   document.querySelectorAll('#s-games .g-grid').forEach(g => {
