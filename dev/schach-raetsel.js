@@ -27,12 +27,12 @@ function matesIn2(c) {
   }
   return out;
 }
-function isDefended(c, sq, byColor) { // wird sq von byColor gedeckt? (Trick: Figur dorthin "schlagen" lassen)
+function isDefended(c, sq, byColor) { // deckt byColor das Feld sq? (Figur auf sq durch Gegner-Bauern ersetzen und "schlagen" lassen)
   const t = new Chess(c.fen());
-  const p = t.get(sq); if (!p) return false;
-  const fen = t.fen().split(' ');
-  fen[1] = byColor; fen[3] = '-';
-  try { const u = new Chess(fen.join(' ')); return u.moves({ verbose: true }).some(m => m.to === sq && m.captured); } catch (_) { return true; }
+  const enemy = byColor === 'w' ? 'b' : 'w';
+  t.remove(sq); t.put({ type: 'q', color: enemy }, sq);
+  const fen = t.fen().split(' '); fen[1] = byColor; fen[3] = '-';
+  try { const u = new Chess(fen.join(' ')); return u.moves({ verbose: true }).some(m => m.to === sq); } catch (_) { return true; }
 }
 
 // Zufallspartie mit Vorliebe für Schläge, damit Stellungen offen und taktisch werden
@@ -50,8 +50,12 @@ function* positions() {
   }
 }
 const seen = new Set();
+const FILE = __dirname + '/../app/lib/schach-raetsel.json';
+const only = process.argv[2]; // z.B. "gratis": nur diese Art neu, Rest aus Datei
 const out = { mate1: [], mate2: [], gratis: [] };
+if (only && fs.existsSync(FILE)) Object.assign(out, JSON.parse(fs.readFileSync(FILE, 'utf8')), { [only]: [] });
 const want = { mate1: 120, mate2: 80, gratis: 120 };
+if (only) for (const k of Object.keys(want)) if (k !== only) want[k] = 0;
 const MAXN = 4e6; let n = 0;
 for (const c of positions()) {
   if (++n > MAXN) break;
@@ -62,11 +66,11 @@ for (const c of positions()) {
   const board = c.board().flat().filter(Boolean);
   if (board.length < 8 || board.length > 28) continue; // nicht zu leer / zu voll
   const fen = c.fen();
-  if (out.mate1.length < want.mate1) {
+  if (want.mate1 && out.mate1.length < want.mate1) {
     const m = matesIn1(c);
     if (m.length === 1) { out.mate1.push({ id: 'm1-' + out.mate1.length, fen, sol: [uci(m[0])], type: 'mate1' }); continue; }
   }
-  if (out.mate2.length < want.mate2 && !hasMate1(c)) {
+  if (want.mate2 && out.mate2.length < want.mate2 && !hasMate1(c)) {
     const m = matesIn2(c);
     if (m.length === 1) { out.mate2.push({ id: 'm2-' + out.mate2.length, fen, sol: [uci(m[0])], type: 'mate2' }); continue; }
   }
@@ -76,10 +80,10 @@ for (const c of positions()) {
     // nur eindeutig: genau ein gratis schlagbares Ziel ≥ 3 und die eigene Figur steht danach nicht im Schach-Matt
     if (free.length === 1) {
       const m = free[0];
-      c.move(m); const bad = c.in_checkmate() === false && hasMate1(c); c.undo();
+      c.move(m); const bad = (c.in_checkmate() === false && hasMate1(c)) || c.moves({ verbose: true }).some(r => r.to === m.to); c.undo();
       if (!bad) out.gratis.push({ id: 'g-' + out.gratis.length, fen, sol: [uci(m)], type: 'gratis', ziel: NAME[m.captured] });
     }
   }
 }
-fs.writeFileSync(__dirname + '/../app/lib/schach-raetsel.json', JSON.stringify(out));
+fs.writeFileSync(FILE, JSON.stringify(out));
 console.log(n, 'Stellungen;', Object.entries(out).map(([k, v]) => k + ' ' + v.length).join(', '));
