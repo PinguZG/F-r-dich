@@ -6,7 +6,7 @@
 <title>Für dich 💌</title>
 <script>
   // Farbwelt sofort setzen (vor dem ersten Zeichnen), Wert kommt später auch aus der DB
-  try { const t = localStorage.getItem('wir-theme'); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+  try { let t = localStorage.getItem('wir-theme'); const dk = ['gluehwein','mondnacht','glut','rosenacht','aurora','dunkel']; if (t !== 'hell' && t !== 'dunkel') t = (t ? dk.includes(t) : matchMedia('(prefers-color-scheme: dark)').matches) ? 'dunkel' : 'hell'; document.documentElement.dataset.theme = t; } catch (_) { document.documentElement.dataset.theme = 'hell'; }
   try { if (localStorage.getItem('wir-perf') === '1') document.documentElement.classList.add('perf'); } catch (_) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,6 +57,7 @@
 <link rel="stylesheet" href="/schlank.css">
 <link rel="stylesheet" href="/winter.css">
 <link rel="stylesheet" href="/fthemen.css">
+<link rel="stylesheet" href="/ds.css">
 </head>
 <body>
 
@@ -1046,16 +1047,8 @@
   <div class="card glass set-card">
     <h3>Farbwelt</h3>
     <div class="theme-picker" id="themePicker">
-      <button class="swatch" data-theme="pastell" type="button"><i></i><span>Pastell</span></button>
-      <button class="swatch" data-theme="rose" type="button"><i></i><span>Rosé</span></button>
-      <button class="swatch" data-theme="gluehwein" type="button"><i></i><span>Glühwein</span></button>
-      <button class="swatch" data-theme="mondnacht" type="button"><i></i><span>Mondnacht</span></button>
-      <button class="swatch" data-theme="zuckerwatte" type="button"><i></i><span>Zuckerwatte</span></button>
-      <button class="swatch" data-theme="pfirsich" type="button"><i></i><span>Pfirsich</span></button>
-      <button class="swatch" data-theme="lavendel" type="button"><i></i><span>Lavendel</span></button>
-      <button class="swatch" data-theme="glut" type="button"><i></i><span>Glut</span></button>
-      <button class="swatch" data-theme="rosenacht" type="button"><i></i><span>Rosé-Nacht</span></button>
-      <button class="swatch" data-theme="aurora" type="button"><i></i><span>Aurora</span></button>
+      <button class="swatch" data-theme="hell" type="button"><i></i><span>Hell</span></button>
+      <button class="swatch" data-theme="dunkel" type="button"><i></i><span>Dunkel</span></button>
     </div>
   </div>
 

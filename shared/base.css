@@ -488,3 +488,40 @@ html.perf .tab-shape{filter:none}
 /* Schwebender Zurück-Pfeil für Unterseiten ohne eigenen Kopf (ui.js) */
 .back-float{position:fixed;left:max(12px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;box-shadow:0 4px 14px rgba(var(--shadow),.25)}
 .back-float[hidden]{display:none!important}
+
+/* ======================================================================
+   Design-System (Dez 2026): nur noch zwei Farbwelten – Hell und Dunkel.
+   Gleiche Struktur, gleiche Akzentfarbe, nur die Flächen wechseln.
+   ====================================================================== */
+html[data-theme="hell"]{
+  color-scheme: light;
+  --bg1:#f5f3f6; --bg2:#f5f3f6; --bg3:#f5f3f6;
+  --ink:#1d1521; --ink-soft:#6c6275; --ink-faint:#bdb4c5;
+  --accent:#e8407a; --accent2:#f2679b; --accent-ink:#fff;
+  --card:#ffffff; --card-2:#f0edf2; --line:rgba(29,21,33,.08);
+  --glass:#ffffff; --glass-strong:#ffffff; --glass-border:rgba(29,21,33,.08);
+  --shadow:29,21,33;
+  --input-bg:#f0edf2; --input-ink:#1d1521; --placeholder:#9d93a6;
+  --liquid1:#ff9cc2; --liquid2:#e8407a;
+  --glow:#ff7aa8; --glow2:#ffc2d9;
+  --paper:#fffaf5; --paper-line:#f0dde5; --paper-ink:#4a2a3a; --paper-margin:#f2a0bf;
+  --chip:#ece8ef; --tint-mix:11%; --nav-glass:rgba(255,255,255,.78);
+  --swatch:linear-gradient(135deg,#ffffff,#f5f3f6,#e8407a);
+}
+html[data-theme="dunkel"]{
+  color-scheme: dark;
+  --bg1:#000000; --bg2:#000000; --bg3:#000000;
+  --ink:#f6f1f8; --ink-soft:#a99fb2; --ink-faint:#5d5466;
+  --accent:#ff5c93; --accent2:#ff80ad; --accent-ink:#fff;
+  --card:#141016; --card-2:#1d1820; --line:rgba(255,255,255,.08);
+  --glass:#141016; --glass-strong:#1d1820; --glass-border:rgba(255,255,255,.08);
+  --shadow:0,0,0;
+  --input-bg:#1d1820; --input-ink:#f6f1f8; --placeholder:#8a8094;
+  --liquid1:#ff9cc2; --liquid2:#ff5c93;
+  --glow:#ff7aa8; --glow2:#a3204f;
+  --paper:#f6eee9; --paper-line:#e8d3cc; --paper-ink:#3a1c28; --paper-margin:#ff80ad;
+  --chip:rgba(255,255,255,.09); --tint-mix:20%; --nav-glass:rgba(30,24,34,.72);
+  --swatch:linear-gradient(135deg,#000000,#1d1820,#ff5c93);
+}
+.swatch[data-theme="hell"] i{background:linear-gradient(135deg,#ffffff,#f0edf2 55%,#e8407a)}
+.swatch[data-theme="dunkel"] i{background:linear-gradient(135deg,#000000,#1d1820 55%,#ff5c93)}

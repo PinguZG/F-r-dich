@@ -2527,3 +2527,8 @@ Nachzeichnen v199: Zoom-Knöpfe im Menü (0,5× / 1× / 2× / 3× / 5×). Echter
 - Datenbank: neue Collection `daily_answers` (`pb_migrations/1797400000_wir_fragen.js`, additiv). Nur eigene Antworten anlegbar/änderbar. Fehlt sie noch, zeigt die Karte „BALD DA“.
 - Fragenliste: Position = Frage-ID, nur hinten anhängen, nie umsortieren.
 - **Rücksetz-Weg:** `git checkout vor-fragen -- app/index.html app/sw.js`, `git rm app/fthemen.js app/fthemen.css`, committen. Die Collection kann bleiben (stört nicht).
+
+## Design-System Hell/Dunkel (14.12.2026, wir-v205)
+**Neu:** nur noch zwei Farbwelten (Hell, Dunkel), flache getönte Karten, Pill-Navigation, Inter, Spiele als Reihen. Alte Farbwelten werden umgemappt (gluehwein/mondnacht/glut/rosenacht/aurora → Dunkel, übrige → Hell). Winter-Deko bleibt als Schalter in den Einstellungen, ist jetzt standardmäßig **aus**.
+- Dateien: `app/ds.css` (zuletzt geladen), `shared/base.css` (Hell/Dunkel-Variablen), `shared/look.js`, `app/index.html`, `app/games.css` (Brettfarben), `app/winter.js`, `sw.js` wir-v205. Datenbank: keine Änderung (`users.theme` ist Text).
+- **Rücksetz-Weg:** `git checkout vor-design -- app shared` und committen (alte Farbwelten kommen zurück, `users.theme` bleibt gültig).

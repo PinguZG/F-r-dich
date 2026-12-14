@@ -11,26 +11,16 @@
   // ======================================================================
   // Farbwelt
   // ======================================================================
-  const THEMES = {
-    pastell:     '#fff1f6',
-    rose:        '#fdeef5',
-    gluehwein:   '#3e0d1e',
-    mondnacht:   '#210635',
-    zuckerwatte: '#F4E7F8',
-    pfirsich:    '#fffaf6',
-    lavendel:    '#f8f2ff',
-    glut:        '#090d1c',
-    rosenacht:   '#140a16',
-    aurora:      '#06070b',
-  };
+  const THEMES = { hell: '#f5f3f6', dunkel: '#000000' };
+  const LEGACY_DARK = ['gluehwein', 'mondnacht', 'glut', 'rosenacht', 'aurora'];
   function applyTheme(t) {
-    if (!THEMES[t]) t = 'rose';
+    if (!THEMES[t]) t = LEGACY_DARK.includes(t) ? 'dunkel' : 'hell';
     document.documentElement.dataset.theme = t;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES[t]);
     document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
     try { localStorage.setItem('wir-theme', t); } catch (_) {}
   }
-  applyTheme(document.documentElement.dataset.theme || 'rose');
+  applyTheme(document.documentElement.dataset.theme || 'hell');
 
   document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', async () => {
     applyTheme(b.dataset.theme);
