@@ -91,10 +91,13 @@ html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-mood .mbar{back
 
 /* ======================================================================
    Katzentag (hell): gleiche Form, helle Palette. Bilder: /img/katze/hell-*.png,
-   solange die nicht da sind, bleiben die dunklen Katzen (Variablen unten).
+   über die Variablen --kn-img-* im Katzentag-Block.
    ====================================================================== */
 html[data-theme="katzentag"]{
   --kn-glow:0 0 24px rgba(255,79,154,.25);
+  --kn-img-schlaf:url(/img/katze/katze-schlaf-hell.png);
+  --kn-img-herz:url(/img/katze/katze-herz-hell.png);
+  --kn-img-pfote:url(/img/katze/pfote-hell.png);
   --kn-btn:linear-gradient(110deg,#ff8fc2,#ff4f9a);
 }
 html[data-theme="katzentag"] body{
@@ -118,4 +121,4 @@ html[data-theme="katzentag"] .glass-heart .h-count{color:var(--ink)}
 html[data-theme="katzentag"] .glass-heart:not(.partner) .h-rim{stroke:var(--accent);filter:drop-shadow(0 0 6px rgba(255,79,154,.5))}
 html[data-theme="katzentag"] .love-who{background:#fff;border-color:var(--line)}
 html[data-theme="katzentag"] .tabbar{background:rgba(255,255,255,.88);box-shadow:0 10px 30px rgba(255,79,154,.16)}
-html[data-theme="katzentag"] .love-glass::before,html[data-theme="katzentag"] .love-glass::after{opacity:.35;filter:hue-rotate(0deg) saturate(1.2) brightness(1.6)}
+html[data-theme="katzentag"] .love-glass::before,html[data-theme="katzentag"] .love-glass::after{opacity:.55}

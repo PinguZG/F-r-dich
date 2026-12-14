@@ -2587,5 +2587,5 @@ Noch nirgends eingebaut, nur bereitgestellt. **Datenbank:** keine Änderung.
 | `app/img/katze/*.png` | Freigestellte Ausschnitte aus dem Blatt (Katzen, Pfoten, Wolken, Mond …) |
 | `shared/look.js`, `app/index.html`, `app/ds.css`, `app/games.css` | neue Namen in der Farbwelt-Liste; Dunkel-/Hell-Regeln gelten auch für die neuen Welten |
 
-Noch offen: eigene helle Katzenbilder (`hell-*.png`) für Katzentag, bisher nutzt er die dunklen Katzen.
+Katzentag nutzt eigene helle Katzen (`katze-schlaf-hell.png`, `katze-herz-hell.png`, `pfote-hell.png`, Variablen `--kn-img-*`; `wir-v214`).
 **Datenbank:** keine Änderung (`users.theme` ist Text). **Zurück:** `git checkout vor-katzennacht -- shared/base.css shared/look.js app/index.html app/ds.css app/games.css app/sw.js`, `git rm -q app/katzennacht.css`, committen, pushen (Bilder dürfen liegen bleiben). Wer die neue Farbwelt gewählt hat, fällt automatisch auf Hell zurück.
