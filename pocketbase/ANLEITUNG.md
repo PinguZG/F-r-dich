@@ -2496,3 +2496,15 @@ Nachzeichnen v199: Zoom-Knöpfe im Menü (0,5× / 1× / 2× / 3× / 5×). Echter
 
 **Rücksetz-Weg:** `git checkout vor-schach-lernen -- app/index.html app/games.js app/sw.js` und die neuen Dateien (`app/schach-lernen.*`, `app/lib/schach-*.json`) löschen; danach `CACHE` in `app/sw.js` hochzählen.
 
+
+# Einkaufsliste: Bilder, Menge, Preise 14.12.2026 (Wir `wir-v201`)
+| Was | Wie |
+|---|---|
+| **Bilder** | Jeder Artikel (Katalog, Suche, Liste) zeigt ein passendes Bild von der deutschen Wikipedia (Suche nach dem Namen), solange keins da ist oder keins gefunden wird das Emoji. Im Gerät gemerkt (`wir-gr-img1`). |
+| **Zeile antippen** | Öffnet „Bearbeiten“: Name, Menge, Packung (z. B. 1000 g), Preis je Stück, Bild wechseln (🔄). Der Kreis links = gekauft. |
+| **Summe** | Unter der Liste: „Geschätzt 9,60 €“ (Menge × Preis aller offenen Artikel), dazu „n ohne Preis“. |
+| **Schnell tippen** | In der Suche z. B. `4x Skyr 1000g 2,40€` → neuer/vorhandener Artikel mit Menge 4, Packung 1000 g, Preis 2,40 €. Bereits auf der Liste + nochmal antippen = Menge +1. |
+
+**Datenbank (nur additiv):** `pb_migrations/1797200000_wir_einkauf_preise.js` – `grocery_entries.qty`, `.price`, `.img` (nur `https://upload.wikimedia.org/…`), `grocery_custom.img`. `spec` bleibt die Packungsgröße.
+**Sicherung:** vor dem Deploy Backup nach `/home/pingu/backups/vor-einkauf-preise-<Datum>/` (Workflow oben).
+**Zurück:** `git checkout vor-einkauf-preise -- app/grocery.js app/index.html app/style.css app/sw.js` (die neuen Felder bleiben ungenutzt in der DB, schaden nicht).
