@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/shared/fx.css">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/games.css">
+<link rel="stylesheet" href="/schach-lernen.css">
 <link rel="stylesheet" href="/coins.css">
 <link rel="stylesheet" href="/casino.css">
 <link rel="stylesheet" href="/frames.css">
@@ -380,6 +381,7 @@
     <button class="g-card glass" data-go="s-sudoku" data-game="sudoku" type="button"><span class="gc-ico" data-icon="sudoku"></span><b>Sudoku</b><small id="gcSudokuStatus"></small><i class="g-badge" id="gbSudoku"></i></button>
     <button class="g-card glass" data-go="s-solitaire" data-game="solitaire" type="button"><span class="gc-ico" data-icon="cards"></span><b>Solitär</b><small id="gcSolitaireStatus"></small><i class="g-badge" id="gbSolitaire"></i></button>
     <button class="g-card glass" data-go="s-chessai" data-game="chessai" type="button"><span class="gc-ico" data-icon="chessai"></span><b>Schach gegen KI</b><small id="gcChessaiStatus"></small><i class="g-badge" id="gbChessai"></i></button>
+    <button class="g-card glass" data-go="s-chesslearn" data-game="chesslearn" type="button"><span class="gc-ico gc-emoji">🎓</span><b>Schach lernen</b><small id="gcChesslearnStatus">Lektionen & Rätsel</small></button>
     <button class="g-card glass" data-go="s-fragen" data-game="fragen" type="button"><span class="gc-ico gc-emoji">💞</span><b>Kartenspiel</b><small>Fragen & Trinkkarten</small></button>
     <button class="g-card glass" data-go="s-snake" data-game="snake" type="button"><span class="gc-ico gc-emoji">🐍</span><b>Snake</b><small id="gcSnakeStatus"></small><i class="g-badge" id="gbSnake"></i></button>
     <button class="g-card glass" data-go="s-trace" data-game="trace" type="button"><span class="gc-ico gc-emoji">✏️</span><b>Nachzeichnen</b><small>Kamera + Vorlage zum Abpausen</small></button>
@@ -545,6 +547,26 @@
   <div class="sd-rank" id="sdRank"></div>
 </section>
 
+
+<!-- Schach lernen (schach-lernen.js): Lernpfad, Tagesrätsel, Extra-Rätsel -->
+<section class="screen page sub" id="s-chesslearn" data-tab="s-games" data-title="Schach lernen" data-area="games">
+  <div class="sub-head g-head"><button class="back-btn" data-go="s-games" aria-label="Zurück">←</button><h2>Schach lernen</h2></div>
+  <div id="clHome"></div>
+  <div id="clRun" hidden>
+    <div class="cl-bar"><button class="link-btn" id="clBack" type="button">‹ Übersicht</button><b id="clTitle"></b><small id="clCount"></small></div>
+    <div id="clText" class="cl-text glass" hidden></div>
+    <div id="clQuiz" class="cl-text glass" hidden></div>
+    <p id="clTask" class="cl-task" hidden></p>
+    <div id="clBoardWrap" class="board-wrap glass" hidden><div class="chess-board" id="clBoard"></div></div>
+    <div class="cl-side" id="clSide"></div>
+    <div class="cl-msg" id="clMsg" role="status" aria-live="polite"></div>
+    <div class="cl-actions">
+      <button class="pack-btn" id="clTip" type="button" hidden>💡 Tipp</button>
+      <button class="pack-btn" id="clSolve" type="button" hidden>Lösung zeigen</button>
+      <button class="mem-btn" id="clNext" type="button" hidden>Weiter ›</button>
+    </div>
+  </div>
+</section>
 
 <!-- Schach gegen KI (chessai.js, Stockfish) -->
 <section class="screen page sub" id="s-chessai" data-tab="s-games" data-title="Schach gegen KI" data-area="games">
@@ -1576,6 +1598,7 @@
 <script src="/casino.js"></script>
 <script src="/shop.js"></script>
 <script src="/chessai.js"></script>
+<script src="/schach-lernen.js"></script>
 <script src="/solitaire.js"></script>
 <script src="/snake.js"></script>
 <script src="/trace.js"></script>

@@ -2483,3 +2483,16 @@ Nachzeichnen v199: Zoom-Knöpfe im Menü (0,5× / 1× / 2× / 3× / 5×). Echter
 **Neu:** In „Wir zwei“ (neben „Ich brauche dich“) der Knopf „Ibu senden 💊“ (`app/ibu.js`, `app/ibu.css`, kein neuer Reiter). Die andere Person bekommt einen Push („💊 <Name> hat dir eine Ibu geschickt“, Art `ibu` in `push_queue`, Dienst `wir-push`). Beim Öffnen/Sichtbarwerden der App und per Realtime läuft eine kleine Katze durch die App (Overlay mit `pointer-events:none`, nur die Tablette nimmt Berührungen an): Finger auf die Tablette = Kuss + Herzen, dann läuft sie raus. Ohne Berührung läuft sie nach 45 s von allein raus und kommt beim nächsten Öffnen wieder (solange die Ibu nicht älter als 24 h ist und kein Kuss erfolgte). `prefers-reduced-motion`: nur Ein-/Ausblenden. Bilder: `app/assets/ibu/{kopf,koerper,schwanz}.webp` (im Service-Worker-Precache).
 **Datenbank:** Migration `1797100000_wir_ibu.js` (nur additiv): Collection `ibus` (from, to, shown_at, kissed_at, created). Lesen nur Absender/Empfänger, Anlegen nur als man selbst, Ändern nur der Empfänger, Löschen durch Nutzer nicht möglich. Hook `pb_hooks/wir_ibu.pb.js`: from/to serverseitig erzwungen, höchstens 1 Ibu pro 10 Minuten und Absender (429), `shown_at`/`kissed_at` nur einmal und mit Serverzeit. `push/index.js`: Art `ibu` öffnet „Start“.
 **Sicherung:** Tag `vor-ibu`, DB-Backup `/home/pingu/backups/vor-ibu-2026-12-11/`. **Rücksetz-Weg:** `git checkout vor-ibu -- app/index.html app/sw.js push/index.js pocketbase/ANLEITUNG.md`, dann `app/ibu.js`, `app/ibu.css`, `app/assets/ibu/`, `pocketbase/pb_hooks/wir_ibu.pb.js` löschen, committen. Die Collection `ibus` bleibt unschädlich bestehen (Migration nicht löschen, sonst läuft sie nicht rückwärts).
+
+## Schach lernen (13.12.2026, wir-v200)
+
+**Neu:** Spiele → „Schach lernen“ (🎓). Lernpfad je Person (Ida: „Schach von Null“, 8 Lektionen; Daniel: „Taktik-Training“, 5 Lektionen; Pfad wechselbar), **Tagesrätsel** mit Streak, **Extra-Rätsel** mit 4 Stufen (steigt/sinkt automatisch nach den letzten Ergebnissen), Links zu „Gegeneinander“ und „Gegen KI“. Außerdem ist die Kachel **Schach (Duell)** wieder sichtbar (`'chess'` aus `HIDDEN_GAMES` in `app/games.js` entfernt).
+
+**Inhalte:** `app/lib/schach-lektionen.json` und `app/lib/schach-raetsel.json` (320+ Rätsel: Matt in 1, Matt in 2, Gratis-Figur, Gabel). Erzeugt und geprüft per `node dev/schach-lektionen.js` und `node dev/schach-raetsel.js [art]` (jede Lösung mit chess.js nachgerechnet). Code: `app/schach-lernen.js`, `app/schach-lernen.css`, Screen `#s-chesslearn` in `app/index.html`.
+
+**Datenbank:** keine Änderung. Fortschritt (erledigte Lektionen, Streak, Stufe) liegt nur im Browser (`localStorage`, Schlüssel `wir-schach-lernen-<nutzer>`), also pro Gerät.
+
+**Sicherung:** nicht nötig (kein Schema, keine Daten). Git-Tag `vor-schach-lernen` (lokal gesetzt, Push vom Cloud-Sitzungs-Proxy scheiterte).
+
+**Rücksetz-Weg:** `git checkout vor-schach-lernen -- app/index.html app/games.js app/sw.js` und die neuen Dateien (`app/schach-lernen.*`, `app/lib/schach-*.json`) löschen; danach `CACHE` in `app/sw.js` hochzählen.
+
