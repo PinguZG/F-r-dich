@@ -12,7 +12,11 @@
   const set = v => { try { localStorage.setItem(KEY(), String(v)); } catch (_) {} };
   window.WIR_KATZE = { get };
   let st = { me: null, meKatze: -1, partner: null, partnerKatze: -1, partnerName: 'Schatz' };
-  const idxOf = (v, k) => k != null && k >= 0 ? k : P.catForMood(v);
+  // Automatisch: Anime-Katze passend zur Prozentzahl (29 Bilder: 0,5…85, dann 90–100 in 1er-Schritten), app/assets/stimmung/p<Stufe>.webp
+  const STUFEN = [...Array(18).keys()].map(i => i * 5).concat([90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]);
+  const stufe = v => { v = Math.max(0, Math.min(100, Math.round(v == null ? 50 : v))); return STUFEN.reduce((b, x) => Math.abs(x - v) < Math.abs(b - v) ? x : b); };
+  const catSrc = (v, k) => k != null && k >= 0 ? P.cat(k) : '/assets/stimmung/p' + stufe(v) + '.webp';
+  const catName = (v, k) => k != null && k >= 0 ? P.CAT_NAMES[k] : 'Stimmungskatze ' + stufe(v) + ' %';
 
   function mount() {
     const card = document.querySelector('.st-mood'); if (!card) return;
@@ -23,24 +27,23 @@
       card.addEventListener('click', e => { if (e.target.closest('#askMood')) return; openSheet(); });
       card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('#askMood')) { e.preventDefault(); openSheet(); } });
     }
-    const i = idxOf(st.partner, st.partnerKatze), img = c.querySelector('img');
-    img.src = P.cat(i); c.title = st.partnerName + ': ' + P.CAT_NAMES[i];
+    const img = c.querySelector('img');
+    img.src = catSrc(st.partner, st.partnerKatze); c.title = st.partnerName + ': ' + catName(st.partner, st.partnerKatze);
   }
 
   function openSheet() {
     document.querySelector('.cat-ov')?.remove();
     let val = st.me == null ? 50 : st.me, choice = get();
     const ov = document.createElement('div'); ov.className = 'cat-ov';
-    const pi = idxOf(st.partner, st.partnerKatze);
     ov.innerHTML = `<div class="cat-sh"><h3>Deine Stimmung</h3>
       <div class="km-me"><img id="kmPrev" alt=""><div><b id="kmVal"></b><input type="range" id="kmRange" min="0" max="100" value="${val}"></div></div>
       <h3>Deine Katze</h3><div class="cat-grid">${P.CAT_NAMES.map((n, i) => `<button type="button" data-i="${i}"><img alt="" src="${P.cat(i)}">${n}</button>`).join('')}</div>
       <button type="button" class="cat-auto" data-i="-1">Automatisch nach Stimmung</button>
       <button type="button" class="cat-save" id="kmSave">Speichern</button>
-      <div class="km-other"><img alt="" src="${P.cat(pi)}"><span><b>${(st.partnerName || 'Schatz').replace(/[<>&]/g, '')}</b>${st.partner == null ? '' : ': ' + st.partner + ' %'}<small>Nur ansehen – das kann nur sie/er selbst ändern.</small></span></div></div>`;
+      <div class="km-other"><img alt="" src="${catSrc(st.partner, st.partnerKatze)}"><span><b>${(st.partnerName || 'Schatz').replace(/[<>&]/g, '')}</b>${st.partner == null ? '' : ': ' + st.partner + ' %'}<small>Nur ansehen – das kann nur sie/er selbst ändern.</small></span></div></div>`;
     const paint = () => {
       ov.querySelector('#kmVal').textContent = val + ' %';
-      ov.querySelector('#kmPrev').src = P.cat(idxOf(val, choice));
+      ov.querySelector('#kmPrev').src = catSrc(val, choice);
       ov.querySelectorAll('.cat-grid button').forEach(b => b.classList.toggle('on', +b.dataset.i === choice));
       ov.querySelector('.cat-auto').classList.toggle('on', choice < 0);
     };

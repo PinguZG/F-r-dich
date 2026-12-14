@@ -2566,3 +2566,13 @@ Noch nirgends eingebaut, nur bereitgestellt. **Datenbank:** keine Änderung.
 | `app/assets/3d/*.glb` | Modelle von poly.pizza, alle CC0 (`CREDITS.txt`) |
 
 **Datenbank:** keine Änderung. **Zurück:** `git checkout vor-3d-deko -- app/index.html app/assets.css app/sw.js`, `git rm -q app/deko3d.js`, committen, pushen (Dateien in `app/assets/3d` und `app/lib` dürfen liegen bleiben).
+
+# Anime-Stimmungskatzen 14.12.2026 (Wir `wir-v212`)
+
+| Wo | Was |
+|---|---|
+| **Start → Stimmungs-Kasten** und **Deine Stimmung** | Steht die Katze auf „Automatisch“, erscheint jetzt eine Anime-Katze passend zur Prozentzahl (nächste von 29 Stufen: 0, 5 … 85, dann 90–100 einzeln). Die 12 Pixel-Katzen bleiben als feste Wahl |
+| `app/assets/stimmung/p<Stufe>.webp` | 29 Bilder (aus der Vorlage zugeschnitten, Hintergrund transparent) |
+| `app/katzen.js`, `app/a1.css` | `catSrc()`/`stufe()`, weiches Skalieren und breitere Darstellung für die webp-Katzen |
+
+**Datenbank:** keine Änderung. **Zurück:** `git checkout vor-katzen-stimmung -- app/katzen.js app/a1.css app/sw.js`, committen, pushen (Bilder dürfen liegen bleiben).
