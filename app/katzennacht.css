@@ -34,9 +34,9 @@ html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-clock{font-size
 html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-date{color:var(--ink-soft);font-weight:500;font-size:16px}
 
 /* schlafende Katze auf der Wolke, sitzt oben auf den beiden Karten */
-html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #s-home .st-facts{position:relative;margin-top:62px}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #s-home .st-facts{position:relative;margin-top:84px}
 html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #s-home .st-facts::before{
-  content:'';position:absolute;right:2px;bottom:calc(100% - 14px);width:164px;height:124px;z-index:1;pointer-events:none;
+  content:'';position:absolute;right:-4px;bottom:calc(100% - 16px);width:196px;height:150px;z-index:1;pointer-events:none;
   background:var(--kn-img-schlaf) right bottom/contain no-repeat;
   filter:drop-shadow(0 0 14px rgba(255,79,154,.28));
 }
@@ -59,10 +59,6 @@ html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-ask{background:
 /* Herz-Karte: Katze schaut über den Herz-Rand */
 html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass{position:relative;margin-top:34px;overflow:visible;padding-top:26px;
   background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::before,
-html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::after{content:'';position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:contain}
-html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::before{left:6px;top:46px;width:44px;height:40px;background-image:var(--kn-img-pfote);opacity:.5;transform:rotate(-14deg)}
-html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::after{right:8px;top:150px;width:46px;height:42px;background-image:var(--kn-img-pfote);opacity:.5;transform:rotate(16deg)}
 html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart{position:relative;margin-top:10px}
 html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart::before{
   content:'';position:absolute;left:50%;top:-52px;width:178px;height:88px;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);transform:translateX(-50%);z-index:2;pointer-events:none;
@@ -121,4 +117,46 @@ html[data-theme="katzentag"] .glass-heart .h-count{color:var(--ink)}
 html[data-theme="katzentag"] .glass-heart:not(.partner) .h-rim{stroke:var(--accent);filter:drop-shadow(0 0 6px rgba(255,79,154,.5))}
 html[data-theme="katzentag"] .love-who{background:#fff;border-color:var(--line)}
 html[data-theme="katzentag"] .tabbar{background:rgba(255,255,255,.88);box-shadow:0 10px 30px rgba(255,79,154,.16)}
-html[data-theme="katzentag"] .love-glass::before,html[data-theme="katzentag"] .love-glass::after{opacity:.55}
+
+/* ======================================================================
+   Feinschliff nach dem ChatGPT-Entwurf (Start): Datum mit Icon, Karten-Deko, Anruf-Pille unter dem Herz,
+   Pfoten/Funkeln/Wolken im Hintergrund, Navigation mit Beschriftung.
+   ====================================================================== */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-date::before{content:'';display:inline-block;width:22px;height:22px;margin-right:10px;vertical-align:-5px;background:currentColor;opacity:.85;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-clockrow{align-items:flex-start}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-fact::before{content:'';position:absolute;right:14px;top:14px;width:30px;height:28px;background:url(/img/katze/herz-rosa.png) center/contain no-repeat;opacity:.5;pointer-events:none}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-ask::after{content:'';display:inline-block;width:8px;height:8px;margin-left:8px;border-top:2.5px solid currentColor;border-right:2.5px solid currentColor;transform:rotate(45deg);vertical-align:1px}
+
+/* Hintergrund-Deko in der Herz-Karte */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::before,html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background-repeat:no-repeat}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::before{opacity:.55;
+  background-image:var(--kn-img-pfote),url(/img/katze/funkeln.png),var(--kn-img-pfote),url(/img/katze/funkeln.png),url(/img/katze/funkeln.png);
+  background-size:40px auto,22px auto,44px auto,26px auto,16px auto;
+  background-position:6px 70px,34px 150px,calc(100% - 8px) 190px,calc(100% - 26px) 100px,calc(100% - 40px) 40px}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::after{z-index:-1;opacity:.5;
+  background-image:url(/img/katze/wolke-dunkel.png),url(/img/katze/wolke-dunkel.png);
+  background-size:130px auto,110px auto;background-position:-26px 100%,calc(100% + 24px) calc(100% - 10px)}
+html[data-theme="katzentag"] .love-glass::after{opacity:0}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass > *{position:relative;z-index:1}
+
+/* Anruf-/Schreib-Knöpfe als Pille unter dem Herz (wie „Schlaf | Aktivität“ im Entwurf) */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass .pp-btns{display:flex;justify-content:center;align-items:center;gap:14px;width:max-content;max-width:100%;margin:12px auto 0;padding:7px 18px;
+  background:color-mix(in srgb,var(--card-2) 88%,transparent);border:1px solid var(--line);border-radius:999px}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass .pp-btn{width:46px;height:46px}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass .pp-cap svg{width:21px;height:21px}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass .pp-btns::before{content:'Ich kann …';font-size:12px;font-weight:600;color:var(--ink-soft);margin-right:2px}
+
+/* Navigation: Beschriftung unter dem Symbol */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]){--nav-h:calc(96px + env(safe-area-inset-bottom))}
+@media (max-width:767px){
+  html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tabbar{height:70px}
+  html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tab-lbl{display:block;font-size:10px;font-weight:600;letter-spacing:-.1px}
+  html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tab-ico{height:24px}
+  html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tab-ico .ico-line{width:23px;height:23px}
+  html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tab-btn{flex-direction:column;gap:1px;padding-bottom:6px}
+}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tab-btn.on{background:transparent;box-shadow:none}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tab-btn.on::after{content:'';position:absolute;left:26%;right:26%;bottom:0;height:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 10px rgba(255,79,154,.8)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tab-btn.on .tab-ico{filter:drop-shadow(0 0 6px rgba(255,79,154,.6))}

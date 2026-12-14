@@ -2583,7 +2583,7 @@ Noch nirgends eingebaut, nur bereitgestellt. **Datenbank:** keine Änderung.
 |---|---|
 | **Einstellungen → Farbwelt** | Zwei neue Welten neben Hell/Dunkel: **Katzennacht** (dunkles Rosa/Violett) und **Katzentag** (hell, Rosa/Lavendel). Palette und Radien aus dem ChatGPT-Design-Blatt. |
 | `shared/base.css` | Variablen `html[data-theme="katzennacht"]` / `"katzentag"` + Vorschau-Kreise |
-| `app/katzennacht.css` (neu) | Start-Optik: schlafende Katze, Katze am Herz, Glas-Karten, Verlaufs-Button; Bilder über `--kn-img-*` austauschbar |
+| `app/katzennacht.css` + `app/katzennacht.js` (neu; JS setzt die Anruf-Knöpfe in die Herz-Karte) | Start-Optik: schlafende Katze, Katze am Herz, Glas-Karten, Verlaufs-Button; Bilder über `--kn-img-*` austauschbar |
 | `app/img/katze/*.png` | Freigestellte Ausschnitte aus dem Blatt (Katzen, Pfoten, Wolken, Mond …) |
 | `shared/look.js`, `app/index.html`, `app/ds.css`, `app/games.css` | neue Namen in der Farbwelt-Liste; Dunkel-/Hell-Regeln gelten auch für die neuen Welten |
 
