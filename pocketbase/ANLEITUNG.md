@@ -2532,3 +2532,14 @@ Nachzeichnen v199: Zoom-Knöpfe im Menü (0,5× / 1× / 2× / 3× / 5×). Echter
 **Neu:** nur noch zwei Farbwelten (Hell, Dunkel), flache getönte Karten, Pill-Navigation, Inter, Spiele als Reihen. Alte Farbwelten werden umgemappt (gluehwein/mondnacht/glut/rosenacht/aurora → Dunkel, übrige → Hell). Winter-Deko bleibt als Schalter in den Einstellungen, ist jetzt standardmäßig **aus**.
 - Dateien: `app/ds.css` (zuletzt geladen), `shared/base.css` (Hell/Dunkel-Variablen), `shared/look.js`, `app/index.html`, `app/games.css` (Brettfarben), `app/winter.js`, `sw.js` wir-v205. Datenbank: keine Änderung (`users.theme` ist Text).
 - **Rücksetz-Weg:** `git checkout vor-design -- app shared` und committen (alte Farbwelten kommen zurück, `users.theme` bleibt gültig).
+
+# Asset-Bibliothek 14.12.2026 (Wir `wir-v208`)
+
+| Wo | Was |
+|---|---|
+| `app/assets/phosphor/` | 46 Phosphor-Icons (MIT) je Regular + Duotone als SVG, Lizenz `LICENSE.txt` |
+| `app/assets/phosphor-sprite.svg` | alle als Sprite: `<svg class="ph"><use href="/assets/phosphor-sprite.svg#ph-heart-duo"/></svg>` |
+| `app/assets.css` | `.ph` (Icon, nimmt Textfarbe) und `.banner-wave` (Banner mit Welle, Farbwelt-Variablen) |
+
+Noch nirgends eingebaut, nur bereitgestellt. **Datenbank:** keine Änderung.
+**Zurück:** `git checkout vor-assets-phosphor -- app pocketbase/ANLEITUNG.md && git rm -rq --cached app/assets app/assets.css 2>/dev/null; git commit -am "Zurück vor Assets" && git push` (neue Dateien ggf. von Hand löschen).

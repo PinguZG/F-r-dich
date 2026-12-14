@@ -1,0 +1,10 @@
+/* Asset-Bibliothek: Phosphor-Icons (MIT) + Banner-Wellen. Nutzung:
+   <svg class="ph"><use href="/assets/phosphor-sprite.svg#ph-heart-duo"/></svg>   (…-duo = Duotone, ohne = Regular)
+   <div class="banner-wave">…</div> – Farbe kommt aus den Farbwelt-Variablen */
+.ph{width:1.25em;height:1.25em;fill:currentColor;vertical-align:-.2em;flex:none}
+.ph.lg{width:2em;height:2em}
+.banner-wave{position:relative;overflow:hidden;border-radius:22px;padding:22px 18px 46px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink,#fff)}
+.banner-wave::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--card,rgba(255,255,255,.5));
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 34' preserveAspectRatio='none'%3E%3Cpath d='M0 18C60 4 110 4 170 16s120 16 230-4v22H0z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 34' preserveAspectRatio='none'%3E%3Cpath d='M0 18C60 4 110 4 170 16s120 16 230-4v22H0z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
