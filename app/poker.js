@@ -17,12 +17,14 @@
   let bots = 2, buyin = 200;
   try { bots = +localStorage.getItem('wir-poker-bots') || 2; } catch (_) {}
 
+  // Kartenbilder: Kenney „Playing Cards Pack“ (CC0), app/assets/karten/. Pixel-Stil, daher image-rendering: pixelated (casino.css).
+  const KSUIT = { s: 'spades', h: 'hearts', d: 'diamonds', c: 'clubs' };
+  const kurl = c => '/assets/karten/' + (c ? KSUIT[c[1]] + '_' + (c[0] === 'T' ? '10' : /\d/.test(c[0]) ? '0' + c[0] : c[0]) : 'back') + '.png';
   function card(c) {
-    if (!c) { const b = el('div', 'pcard back'); return b; }
-    const d = el('div', 'pcard' + (c[1] === 'h' || c[1] === 'd' ? ' red' : ''));
-    const tl = el('span', 'pc-corner');
-    tl.append(el('b', '', RANK[c[0]] || c[0]), el('i', '', SUIT[c[1]]));
-    d.append(tl, el('span', 'pc-suit', SUIT[c[1]]));
+    if (!c) { const b = el('div', 'pcard back kn'); b.style.backgroundImage = 'url(' + kurl() + ')'; return b; }
+    const d = el('div', 'pcard kn' + (c[1] === 'h' || c[1] === 'd' ? ' red' : ''));
+    d.style.backgroundImage = 'url(' + kurl(c) + ')';
+    d.setAttribute('aria-label', (RANK[c[0]] || c[0]) + ' ' + SUIT[c[1]]);
     return d;
   }
 
