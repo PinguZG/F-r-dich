@@ -2476,3 +2476,9 @@ Nachzeichnen v196: Vollbild, Menü als hochwischbares Panel. Zurücksetzen wie o
 ## Pillen-Erinnerung für Ida (Kachel „Pille“, wir-v197)
 - Ab 20 Uhr (Berlin) jede Stunde Push „💊 Pille?“ an Ida, bis sie „Ja“ bestätigt; Popup (deckend, Ja/Nein) beim App-Öffnen, „Nein“ = 1 h Pause. Kalender mit Häkchen sehen beide. Collection `pille_log`, API `/api/pille`, Cron `wir_pille`.
 - Rücksetzen: `git checkout vor-pille -- app pocketbase/pb_hooks push` (kein reset/force); `pille_log` bleibt als ungenutzte Tabelle.
+
+## Redesign Startseite, Farbwelten Hell/Dunkel/System (14.12.2026, wir-v198)
+- **Was:** neue Startseite nach Referenzbildern (Uhr, „Tage zusammen“, „Date planen“, Stimmungskarte mit Dialog, Herz mit Katze, Schlaf/Aktivität, „Liebe senden“), neue Farbwelten `hell`, `dunkel` und `system` (folgt dem Gerät; gespeichert in `users.theme` bzw. `localStorage wir-theme`), schwebende Glas-Navigation.
+- **Dateien:** `app/redesign.css` (Tokens + Layout, zuletzt geladen), `app/redesign.js` (Schlaf/Aktivität, nur manuell, nur auf dem Gerät), `app/katzen.js` (Stimmungsdialog, 11 Stufen), `app/assets/` (Hintergründe, Herz-Katze, Stimmungsbilder), `shared/look.js` (Theme „system“), `app/care.js`, `app/a1.js`, `app/index.html`, `app/sw.js`.
+- **Datenbank:** nur additiv – Migration `1797100000_wir_mood_note.js` (moods.note, Text, max. 140, optional).
+- **Rücksetz-Weg:** `git checkout vor-redesign-start -- app shared pocketbase/pb_migrations` (kein reset/force). Das Feld `moods.note` darf bleiben.

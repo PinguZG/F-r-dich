@@ -6,7 +6,7 @@
 <title>Für dich 💌</title>
 <script>
   // Farbwelt sofort setzen (vor dem ersten Zeichnen), Wert kommt später auch aus der DB
-  try { const t = localStorage.getItem('wir-theme'); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+  try { let t = localStorage.getItem('wir-theme') || 'hell'; document.documentElement.dataset.mode = t; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell'; document.documentElement.dataset.theme = t; } catch (_) {}
   try { if (localStorage.getItem('wir-perf') === '1') document.documentElement.classList.add('perf'); } catch (_) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,6 +54,7 @@
 <link rel="stylesheet" href="/trace.css">
 <link rel="stylesheet" href="/schlank.css">
 <link rel="stylesheet" href="/winter.css">
+<link rel="stylesheet" href="/redesign.css">
 </head>
 <body>
 
@@ -89,9 +90,9 @@
   <svg class="tab-shape" aria-hidden="true" focusable="false"><path id="tabPath" d=""/></svg>
   <span class="tab-ball" id="tabBall" aria-hidden="true"></span>
   <div class="tab-row">
-  <button class="tab-btn" data-go="s-home"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.1 5.6 5.7 2.2-5.7 2.2L12 18.8l-2.1-5.6L4.2 11l5.7-2.2z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="tab-lbl">Start</span></button>
+  <button class="tab-btn" data-go="s-home"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-6h-5.6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg></span><span class="tab-lbl">Start</span></button>
   <button class="tab-btn" data-go="s-memories"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="3"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8.5 5.5 9.8 3.5h4.4l1.3 2"/></svg></span><span class="tab-lbl">Erinnerungen</span></button>
-  <button class="tab-btn tab-house" data-go="s-zuhause"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-6h-5.6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg></span><span class="tab-lbl">Zuhause</span></button>
+  <button class="tab-btn tab-house" data-go="s-zuhause"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span class="tab-lbl">Zuhause</span></button>
   <button class="tab-btn" data-go="s-games"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M7.5 12.5h3M9 11v3"/><circle cx="15.2" cy="11.4" r=".6"/><circle cx="16.8" cy="13.6" r=".6"/></svg><i class="nav-dot" id="navGameDot" hidden></i></span><span class="tab-lbl">Spiele</span></button>
   <button class="tab-btn" data-go="s-wir"><span class="tab-ico"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><i class="nav-dot" id="navOwDot" hidden></i></span><span class="tab-lbl">Wir zwei</span></button>
   </div>
@@ -104,19 +105,19 @@
     <button class="turn-banner glass" id="homeTurns" type="button" hidden></button>
     <div class="st-clockrow">
       <div class="st-clock" id="stClock" aria-live="off">--:--</div>
+    </div>
+    <div class="rd-daterow"><div class="st-date" id="stDate"></div>
       <div class="pp-btns" id="ppBtns">
         <button class="pp-btn" data-kind="chat" type="button" aria-pressed="false" aria-label="Ich kann schreiben: antippen = kurz, halten = ab jetzt"><span class="pp-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span><i class="pp-dot" aria-hidden="true"></i></button>
         <button class="pp-btn" data-kind="call" type="button" aria-pressed="false" aria-label="Ich kann telefonieren: antippen = kurz, halten = ab jetzt"><span class="pp-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><i class="pp-dot" aria-hidden="true"></i></button>
       </div>
     </div>
-    <div class="st-date" id="stDate"></div>
     <div class="st-facts">
-      <div class="st-fact"><span class="st-ic ic-heart"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span><b><span id="dayCount">0</span> Tage zusammen</b></div>
-      <button class="st-fact" id="stMeet" data-go="s-plans" type="button"><span class="st-ic ic-cal"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b id="stMeetText">Wiedersehen</b></button>
+      <button class="st-fact rd-card rd-pink" id="stTogether" data-go="s-wir" type="button" aria-label="Beziehungsübersicht öffnen"><span class="st-ic ic-heart"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span><i class="rd-deco rd-deco-heart" aria-hidden="true"></i><span class="rd-txt"><b><span id="dayCount">0</span> Tage</b><small>zusammen</small></span><i class="rd-chev" aria-hidden="true"></i></button>
     </div>
     <div class="st-mood glass">
-      <div class="st-mm"><b id="stMoodName">–</b><div class="mbar"><i id="stMoodBar"></i></div></div>
-      <button class="st-ask" id="askMood" type="button">Wie geht es dir?</button>
+      <div class="st-mm"><b id="stMoodName">Schatz …</b><small id="stMoodSub">Wie geht es dir heute?</small><div class="mbar" hidden><i id="stMoodBar"></i></div></div>
+      <button class="st-ask" id="askMood" type="button">Wie geht es dir?<i class="rd-chev" aria-hidden="true"></i></button>
     </div>
     <span class="sr-only" id="sinceText"></span>
     <span class="sr-only" id="namePartner"></span><span class="sr-only" id="nameMe"></span>
@@ -127,12 +128,15 @@
 
   <div class="st-right">
     <div class="card glass love-glass">
-      <div class="glass-heart big" id="loveHeart" data-noswipe role="button" tabindex="0" aria-label="Liebe senden – gedrückt halten für Sync"><div class="h-num"><b class="h-count" id="loveTotal">0</b><small>heute</small></div></div>
+      <div class="rd-heartwrap">
+        <img class="rd-heartart" src="/assets/cats/heart-cat-light.webp" alt="" width="840" height="840" decoding="async">
+        <div class="glass-heart big" id="loveHeart" data-noswipe role="button" tabindex="0" aria-label="Liebe senden – gedrückt halten für Sync"><div class="h-num"><b class="h-count" id="loveTotal">0</b><small>heute</small></div></div>
+      </div>
       <div class="love-split">
         <span class="love-who" id="loveWhoPartner"><i class="dot"></i><span class="lw-name" id="lovePartnerLabel">…</span><b id="loveNumPartner">0</b></span>
         <span class="love-who" id="loveWhoMe"><i class="dot"></i><span class="lw-name">Du</span><b id="loveNumMe">0</b></span>
       </div>
-      <button class="love-send" id="loveBtn" type="button">💗 Liebe senden</button>
+      <button class="love-send" id="loveBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l6.5 2.5L12 20z"/><path d="M21 3 9.5 13"/></svg><span>Liebe senden</span><svg class="rd-sendheart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
       <div class="mem-status ping-status"></div>
     </div>
 
@@ -984,6 +988,9 @@
   <div class="card glass set-card">
     <h3>Farbwelt</h3>
     <div class="theme-picker" id="themePicker">
+      <button class="swatch" data-theme="hell" type="button"><i></i><span>Hell</span></button>
+      <button class="swatch" data-theme="dunkel" type="button"><i></i><span>Dunkel</span></button>
+      <button class="swatch" data-theme="system" type="button"><i></i><span>System</span></button>
       <button class="swatch" data-theme="pastell" type="button"><i></i><span>Pastell</span></button>
       <button class="swatch" data-theme="rose" type="button"><i></i><span>Rosé</span></button>
       <button class="swatch" data-theme="gluehwein" type="button"><i></i><span>Glühwein</span></button>
@@ -1608,6 +1615,7 @@
 <script src="/lernen.js"></script>
 <script src="/pixel.js"></script>
 <script src="/katzen.js"></script>
+<script src="/redesign.js"></script>
 <script src="/englisch.js"></script>
 <script src="/politik.js"></script>
 <script src="/kuss.js"></script>

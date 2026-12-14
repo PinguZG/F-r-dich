@@ -50,7 +50,7 @@
   let sliding = false;
   const setBar = (nameId, barId, name, v) => {
     const n = $(nameId), bar = $(barId);
-    if (n) n.textContent = `${name}: ${v == null ? '–' : v} %`;
+    if (n) n.textContent = nameId === 'stMoodName' ? name : `${name}: ${v == null ? '–' : v} %`;
     if (bar) bar.style.width = (v == null ? 0 : v) + '%';
   };
   function renderMoodCard() {
@@ -58,7 +58,7 @@
     const pn = p?.name || 'Schatz', pv = mp ? mp.value : null;
     setBar('stMoodName', 'stMoodBar', pn, pv);
     setBar('wzPName', 'wzPBar', pn, pv);
-    document.dispatchEvent(new CustomEvent('wir:mood', { detail: { me: mm ? mm.value : null, meKatze: mm && mm.katze != null ? mm.katze : -1, partner: pv, partnerKatze: mp && mp.katze != null ? mp.katze : -1, partnerName: pn } }));
+    document.dispatchEvent(new CustomEvent('wir:mood', { detail: { me: mm ? mm.value : null, meKatze: mm && mm.katze != null ? mm.katze : -1, partner: pv, partnerKatze: mp && mp.katze != null ? mp.katze : -1, partnerName: pn, partnerAt: mp ? pbMs(mp.created) : null, partnerNote: mp && mp.note || '', meAt: mm ? pbMs(mm.created) : null, meNote: mm && mm.note || '' } }));
     if (!sliding && $('moodRange')) {
       $('moodRange').value = mm ? mm.value : 50;
       $('wzMeVal').textContent = mm ? mm.value : '–';
@@ -99,7 +99,7 @@
     } catch (err) { toast(UI.errText(err)); }
     finally { setTimeout(() => { btn.disabled = false; }, 1500); }
   }
-  for (const id of ['askMood', 'askMood2']) $(id)?.addEventListener('click', e => askMood(e.currentTarget));
+  for (const id of ['askMood2']) $(id)?.addEventListener('click', e => askMood(e.currentTarget));
 
   // ======================================================================
   // Drehregler

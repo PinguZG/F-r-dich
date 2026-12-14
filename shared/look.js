@@ -22,15 +22,23 @@
     glut:        '#090d1c',
     rosenacht:   '#140a16',
     aurora:      '#06070b',
+    hell:        '#FFF7FB',
+    dunkel:      '#09070D',
   };
+  // „system“ folgt der Geräteeinstellung (hell/dunkel) und wird so gespeichert
+  const sysMq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   function applyTheme(t) {
-    if (!THEMES[t]) t = 'rose';
+    if (t !== 'system' && !THEMES[t]) t = 'hell';
+    const mode = t;
+    if (t === 'system') t = sysMq && sysMq.matches ? 'dunkel' : 'hell';
     document.documentElement.dataset.theme = t;
+    document.documentElement.dataset.mode = mode;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES[t]);
-    document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
-    try { localStorage.setItem('wir-theme', t); } catch (_) {}
+    document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('on', b.dataset.theme === mode));
+    try { localStorage.setItem('wir-theme', mode); } catch (_) {}
   }
-  applyTheme(document.documentElement.dataset.theme || 'rose');
+  applyTheme(document.documentElement.dataset.mode || document.documentElement.dataset.theme || 'hell');
+  if (sysMq) sysMq.addEventListener('change', () => { if (document.documentElement.dataset.mode === 'system') applyTheme('system'); });
 
   document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', async () => {
     applyTheme(b.dataset.theme);
