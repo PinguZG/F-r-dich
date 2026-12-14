@@ -2553,3 +2553,5 @@ Noch nirgends eingebaut, nur bereitgestellt. **Datenbank:** keine Änderung.
 | `app/casino.css` | `.pcard.kn` (pixelated, Schatten per `drop-shadow`) |
 
 **Datenbank:** keine Änderung. **Zurück:** `git checkout vor-poker-karten -- app/poker.js app/casino.css app/sw.js` (Bilder dürfen liegen bleiben), committen, pushen.
+
+**Nachtrag `wir-v210`:** Blackjack (`app/casino.js`, `cardEl()`) nutzt dieselben Kartenbilder wie Poker. **Zurück:** `git checkout vor-blackjack-karten -- app/casino.js app/sw.js`, committen, pushen.
