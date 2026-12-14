@@ -466,7 +466,7 @@ html[data-theme="aurora"] .sd-cell{color:#5a3fd6}
   background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);text-align:center;padding:16px}
 .sn-overlay b{font-size:20px;color:var(--ink)}
 .sn-overlay .mem-btn{width:auto;padding-left:28px;padding-right:28px}
-.sn-pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:8px;justify-content:center;margin:14px 0 4px}
+.sn-pad{display:grid;grid-template-columns:repeat(3,84px);grid-template-rows:repeat(2,68px);gap:10px;justify-content:center;margin:14px 0 4px}
 .sn-pad button{border:none;border-radius:18px;font-size:22px;color:var(--accent-ink);cursor:pointer;touch-action:manipulation;
   background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 5px 14px rgba(var(--shadow),.28)}
 .sn-pad button:active{transform:scale(.92)}
@@ -671,3 +671,31 @@ html[data-theme="aurora"] .sd-cell{color:#5a3fd6}
 .sd-game .sd-num{padding:14px 0}
 .sd-game .sd-msg{order:3;min-height:26px}
 .sd-game .sd-tools{order:4}
+
+/* ---------- Tetris (tetris.js) ---------- */
+.tt-play{display:flex;gap:12px;justify-content:center;align-items:flex-start;touch-action:none;user-select:none;-webkit-user-select:none}
+.tt-wrap{position:relative;width:min(62vw,calc((100dvh - 330px) / 2),270px);min-width:150px}
+.tt-board{display:block;width:100%;aspect-ratio:1/2;border-radius:20px;touch-action:none;
+  background:linear-gradient(170deg,color-mix(in srgb,var(--accent2) 22%,var(--glass-strong)),color-mix(in srgb,var(--accent) 14%,var(--glass-strong)));
+  border:1px solid var(--glass-border);box-shadow:0 10px 28px rgba(var(--shadow),.22),inset 0 0 0 3px rgba(255,255,255,.25)}
+.tt-overlay{border-radius:20px}
+.tt-side{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(24vw,92px);padding:10px 8px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--glass-border)}
+.tt-side small{font-size:11px;color:var(--ink);opacity:.7}
+.tt-next{width:100%;aspect-ratio:1}
+.tt-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:14px auto 4px}
+.tt-pad button{height:58px;border:none;border-radius:18px;font-size:24px;color:var(--accent-ink);cursor:pointer;touch-action:manipulation;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 5px 14px rgba(var(--shadow),.28)}
+.tt-pad button:active{transform:scale(.93)}
+.tt-pad .tt-hard{grid-column:1/-1;height:46px;font-size:20px}
+
+/* Design-System: Brettfarben für Hell / Dunkel */
+html:is([data-theme="hell"],[data-theme="katzentag"]){
+  --board-light:#fbf8fc; --board-dark:#eab9d0; --piece-dark:#5a1f3c; --piece-light:#fffdfb;
+  --tile-me:#ffd6e6; --tile-them:#e3e3ff; --tile-mid:#f5f1f6;
+}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]){
+  --board-light:#f3e9f0; --board-dark:#c98aa8; --piece-dark:#3a1226; --piece-light:#fffaf8;
+  --tile-me:rgba(255,92,147,.30); --tile-them:rgba(128,140,255,.24); --tile-mid:rgba(255,255,255,.07);
+}
+html:is([data-theme="hell"],[data-theme="katzentag"]) .sd-cell{color:#c02a63}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .sd-cell{color:#ff80ad}

@@ -6,7 +6,7 @@
 <title>Für dich 💌</title>
 <script>
   // Farbwelt sofort setzen (vor dem ersten Zeichnen), Wert kommt später auch aus der DB
-  try { let t = localStorage.getItem('wir-theme') || 'hell'; document.documentElement.dataset.mode = t; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell'; document.documentElement.dataset.theme = t; } catch (_) {}
+  try { let t = localStorage.getItem('wir-theme'); const dk = ['gluehwein','mondnacht','glut','rosenacht','aurora']; if (!t) t = 'hell'; document.documentElement.dataset.mode = t; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell'; else if (dk.includes(t)) t = 'dunkel'; else if (!['hell','dunkel','katzennacht','katzentag'].includes(t)) t = 'hell'; document.documentElement.dataset.theme = t; } catch (_) { document.documentElement.dataset.theme = 'hell'; }
   try { if (localStorage.getItem('wir-perf') === '1') document.documentElement.classList.add('perf'); } catch (_) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,10 +24,12 @@
 <link rel="stylesheet" href="/shared/fx.css">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/games.css">
+<link rel="stylesheet" href="/schach-lernen.css">
 <link rel="stylesheet" href="/coins.css">
 <link rel="stylesheet" href="/casino.css">
 <link rel="stylesheet" href="/frames.css">
 <link rel="stylesheet" href="/layout.css">
+<link rel="stylesheet" href="/assets.css">
 <link rel="stylesheet" href="/a1.css">
 <link rel="stylesheet" href="/lernen.css">
 <link rel="stylesheet" href="/kuss.css">
@@ -48,12 +50,15 @@
 <link rel="stylesheet" href="/match.css">
 <link rel="stylesheet" href="/tablet.css">
 <link rel="stylesheet" href="/blume.css">
+<link rel="stylesheet" href="/ibu.css">
 <link rel="stylesheet" href="/advent.css">
 <link rel="stylesheet" href="/pille.css">
 <link rel="stylesheet" href="/spiele-menu.css">
 <link rel="stylesheet" href="/trace.css">
 <link rel="stylesheet" href="/schlank.css">
 <link rel="stylesheet" href="/winter.css">
+<link rel="stylesheet" href="/ds.css">
+<link rel="stylesheet" href="/katzennacht.css">
 <link rel="stylesheet" href="/redesign.css">
 </head>
 <body>
@@ -145,7 +150,6 @@
       <button class="st-tile st-wide" data-go="s-plans" type="button" style="--c:var(--accent2)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b>Dates</b></button>
       <button class="st-tile" data-go="s-wir" data-scroll="owSection" type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><b>Öffne wenn</b></button>
       <button class="st-tile" data-go="s-pille" type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="m9 8.5 6 7"/></svg></span><b>Pille</b></button>
-      <button class="st-tile" data-go="s-advent" type="button" style="--c:var(--accent2)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C10 3 6 4 7.5 6.5 8.5 8 12 8 12 8zM12 8c2-5 6-4 4.5-1.5C15.5 8 12 8 12 8z"/></svg></span><b>Advent</b></button>
       <button class="st-tile" data-go="s-grocery" type="button" style="--c:var(--accent3)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h9.6L19.5 7H7"/><circle cx="9.5" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></svg></span><b>Einkauf</b><small id="homeGroceryInfo"></small></button>
       <button class="st-tile" data-go="s-chat" type="button" style="--c:var(--accent2)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></span><b>Chat</b></button>
       <button class="st-tile" data-support type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15.5 14.2c3 .1 5 1.8 5 4.8"/></svg></span><b>Support</b></button>
@@ -315,7 +319,12 @@
     </div>
     <div class="wz-pn"><b id="partnerName">…</b></div>
     <button class="wz-need" data-support type="button"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15.5 14.2c3 .1 5 1.8 5 4.8"/></svg><span>Ich brauche dich</span></button>
+    <button class="wz-need ibu-send" id="ibuSend" type="button"><span class="ibu-ico" aria-hidden="true">💊</span><span class="ibu-lbl">Ibu senden</span></button>
   </div>
+
+  <div class="wz-hd"><h3 class="list-head">Zum Drehen</h3></div>
+  <div class="card glass wz-deko"><div class="deko-stage" id="dekoStage">…</div>
+    <div class="deko-tabs" id="dekoTabs"><button type="button" data-m="herz" aria-pressed="true">Herz</button><button type="button" data-m="katze" aria-pressed="false">Katze</button><button type="button" data-m="geschenk" aria-pressed="false">Geschenk</button><button type="button" data-m="torte" aria-pressed="false">Torte</button></div></div>
 
   <div class="wz-hd"><h3 class="list-head">Stimmung</h3><button class="st-ask sm" id="askMood2" type="button">Wie geht es dir?</button></div>
   <div class="card glass wz-mood">
@@ -382,8 +391,10 @@
     <button class="g-card glass" data-go="s-sudoku" data-game="sudoku" type="button"><span class="gc-ico" data-icon="sudoku"></span><b>Sudoku</b><small id="gcSudokuStatus"></small><i class="g-badge" id="gbSudoku"></i></button>
     <button class="g-card glass" data-go="s-solitaire" data-game="solitaire" type="button"><span class="gc-ico" data-icon="cards"></span><b>Solitär</b><small id="gcSolitaireStatus"></small><i class="g-badge" id="gbSolitaire"></i></button>
     <button class="g-card glass" data-go="s-chessai" data-game="chessai" type="button"><span class="gc-ico" data-icon="chessai"></span><b>Schach gegen KI</b><small id="gcChessaiStatus"></small><i class="g-badge" id="gbChessai"></i></button>
+    <button class="g-card glass" data-go="s-chesslearn" data-game="chesslearn" type="button"><span class="gc-ico gc-emoji">🎓</span><b>Schach lernen</b><small id="gcChesslearnStatus">Lektionen & Rätsel</small></button>
     <button class="g-card glass" data-go="s-fragen" data-game="fragen" type="button"><span class="gc-ico gc-emoji">💞</span><b>Kartenspiel</b><small>Fragen & Trinkkarten</small></button>
     <button class="g-card glass" data-go="s-snake" data-game="snake" type="button"><span class="gc-ico gc-emoji">🐍</span><b>Snake</b><small id="gcSnakeStatus"></small><i class="g-badge" id="gbSnake"></i></button>
+    <button class="g-card glass" data-go="s-tetris" data-game="tetris" type="button"><span class="gc-ico gc-emoji">🧱</span><b>Tetris</b><small id="gcTetrisStatus"></small></button>
     <button class="g-card glass" data-go="s-trace" data-game="trace" type="button"><span class="gc-ico gc-emoji">✏️</span><b>Nachzeichnen</b><small>Kamera + Vorlage zum Abpausen</small></button>
   </div>
   <h3 class="g-group">Casino</h3>
@@ -548,6 +559,26 @@
 </section>
 
 
+<!-- Schach lernen (schach-lernen.js): Lernpfad, Tagesrätsel, Extra-Rätsel -->
+<section class="screen page sub" id="s-chesslearn" data-tab="s-games" data-title="Schach lernen" data-area="games">
+  <div class="sub-head g-head"><button class="back-btn" data-go="s-games" aria-label="Zurück">←</button><h2>Schach lernen</h2></div>
+  <div id="clHome"></div>
+  <div id="clRun" hidden>
+    <div class="cl-bar"><button class="link-btn" id="clBack" type="button">‹ Übersicht</button><b id="clTitle"></b><small id="clCount"></small></div>
+    <div id="clText" class="cl-text glass" hidden></div>
+    <div id="clQuiz" class="cl-text glass" hidden></div>
+    <p id="clTask" class="cl-task" hidden></p>
+    <div id="clBoardWrap" class="board-wrap glass" hidden><div class="chess-board" id="clBoard"></div></div>
+    <div class="cl-side" id="clSide"></div>
+    <div class="cl-msg" id="clMsg" role="status" aria-live="polite"></div>
+    <div class="cl-actions">
+      <button class="pack-btn" id="clTip" type="button" hidden>💡 Tipp</button>
+      <button class="pack-btn" id="clSolve" type="button" hidden>Lösung zeigen</button>
+      <button class="mem-btn" id="clNext" type="button" hidden>Weiter ›</button>
+    </div>
+  </div>
+</section>
+
 <!-- Schach gegen KI (chessai.js, Stockfish) -->
 <section class="screen page sub" id="s-chessai" data-tab="s-games" data-title="Schach gegen KI" data-area="games">
   <div class="sub-head g-head"><button class="back-btn" data-go="s-games" aria-label="Zurück">←</button><h2>Schach gegen KI</h2><button class="g-menu-btn" data-menu="menu-chessai" type="button" aria-label="Menü">⋯</button></div>
@@ -660,6 +691,8 @@
         <button type="button" data-tcm="grau">Grau</button>
         <button type="button" id="tcMirror">⇋ Spiegeln</button>
       </div>
+      <div class="tc-op"><span>Zoom</span></div>
+      <div class="tc-row" id="tcZoom"></div>
       <div class="tc-row">
         <button type="button" id="tcFlip">🔄 Kamera wechseln</button>
         <button type="button" id="tcTorch" hidden>🔦 Licht</button>
@@ -696,6 +729,39 @@
   <div class="mem-status" id="snMsg"></div>
   <h3 class="list-head">Rangliste</h3>
   <div class="coin-ledger" id="snRank"></div>
+</section>
+
+<!-- Tetris (tetris.js) -->
+<section class="screen page sub" id="s-tetris" data-tab="s-games" data-title="Tetris" data-area="games">
+  <div class="sub-head g-head"><button class="back-btn" data-go="s-games" aria-label="Zurück">←</button><h2>Tetris</h2><button class="g-menu-btn" data-menu="menu-tetris" type="button" aria-label="Menü">⋯</button></div>
+  <div id="ttStart" class="card glass ca-start">
+    <div class="mo-intro-ico">🧱</div>
+    <button class="mem-btn" id="ttStartBtn" type="button">🧱 Los geht’s</button>
+  </div>
+  <div id="ttGame" hidden>
+    <div class="sd-bar">
+      <span class="sd-chip" id="ttScore">⭐ 0</span>
+      <span class="sd-chip" id="ttLevel">Level 1</span>
+      <span class="sd-chip" id="ttLines">▤ 0</span>
+      <span class="sd-chip" id="ttBest">🏆 0</span>
+      <button class="sd-chip sn-pause" id="ttPauseBtn" type="button" aria-label="Pause">⏸</button>
+    </div>
+    <div class="tt-play" id="ttPlay">
+      <div class="tt-wrap">
+        <canvas class="tt-board" id="ttBoard" aria-label="Spielfeld – tippen zum Drehen, ziehen zum Bewegen"></canvas>
+        <div class="sn-overlay tt-overlay" id="ttOverlay" hidden><b id="ttOverlayText">Pause</b><button class="mem-btn" id="ttResume" type="button">Weiter ▶</button></div>
+      </div>
+      <div class="tt-side"><small>Als Nächstes</small><canvas class="tt-next" id="ttNext"></canvas></div>
+    </div>
+    <div class="tt-pad">
+      <button id="ttL" type="button" aria-label="Links">◀</button>
+      <button id="ttRot" type="button" aria-label="Drehen">⟳</button>
+      <button id="ttD" type="button" aria-label="Runter">▼</button>
+      <button id="ttR" type="button" aria-label="Rechts">▶</button>
+      <button id="ttHard" type="button" class="tt-hard" aria-label="Fallen lassen">⤓</button>
+    </div>
+  </div>
+  <div class="mem-status" id="ttMsg"></div>
 </section>
 
 <!-- Poker (poker.js) -->
@@ -943,6 +1009,7 @@
     <button class="link-btn" id="grDelete" type="button">Liste löschen</button>
   </div>
   <div class="gr-open" id="grOpen"></div>
+  <div class="gr-sum glass" id="grSum" hidden></div>
   <div id="grRecentWrap" hidden>
     <div class="gr-head-row"><h3 class="list-head">Zuletzt verwendet</h3><button class="link-btn" id="grClear" type="button">leeren</button></div>
     <div class="gr-grid" id="grRecent"></div>
@@ -991,16 +1058,8 @@
       <button class="swatch" data-theme="hell" type="button"><i></i><span>Hell</span></button>
       <button class="swatch" data-theme="dunkel" type="button"><i></i><span>Dunkel</span></button>
       <button class="swatch" data-theme="system" type="button"><i></i><span>System</span></button>
-      <button class="swatch" data-theme="pastell" type="button"><i></i><span>Pastell</span></button>
-      <button class="swatch" data-theme="rose" type="button"><i></i><span>Rosé</span></button>
-      <button class="swatch" data-theme="gluehwein" type="button"><i></i><span>Glühwein</span></button>
-      <button class="swatch" data-theme="mondnacht" type="button"><i></i><span>Mondnacht</span></button>
-      <button class="swatch" data-theme="zuckerwatte" type="button"><i></i><span>Zuckerwatte</span></button>
-      <button class="swatch" data-theme="pfirsich" type="button"><i></i><span>Pfirsich</span></button>
-      <button class="swatch" data-theme="lavendel" type="button"><i></i><span>Lavendel</span></button>
-      <button class="swatch" data-theme="glut" type="button"><i></i><span>Glut</span></button>
-      <button class="swatch" data-theme="rosenacht" type="button"><i></i><span>Rosé-Nacht</span></button>
-      <button class="swatch" data-theme="aurora" type="button"><i></i><span>Aurora</span></button>
+      <button class="swatch" data-theme="katzennacht" type="button"><i></i><span>Katzennacht</span></button>
+      <button class="swatch" data-theme="katzentag" type="button"><i></i><span>Katzentag</span></button>
     </div>
   </div>
 
@@ -1098,6 +1157,29 @@
     <button class="mem-btn" type="submit">Senden 💗</button>
     <div class="mem-status" id="supStatus"></div>
   </form>
+</div>
+
+<div class="sheet-wrap" id="grEditSheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet gr-sheet">
+    <div class="sheet-grip"></div>
+    <button class="sheet-x" data-close type="button" aria-label="Schließen">✕</button>
+    <div class="gr-ed-top">
+      <button class="gr-ed-img" id="grEdImg" type="button" aria-label="Anderes Bild"><span id="grEdEmoji">🛒</span></button>
+      <input class="mem-input" id="grEdName" maxlength="60" placeholder="Name" autocomplete="off">
+    </div>
+    <button class="link-btn" id="grEdNext" type="button">🔄 Anderes Bild</button>
+    <div class="gr-ed-row">
+      <label>Menge<input class="mem-input" id="grEdQty" type="text" inputmode="decimal" placeholder="1" autocomplete="off"></label>
+      <label>Packung<input class="mem-input" id="grEdSpec" maxlength="40" placeholder="z. B. 1000 g" autocomplete="off"></label>
+      <label>Preis je Stück (€)<input class="mem-input" id="grEdPrice" type="text" inputmode="decimal" placeholder="2,40" autocomplete="off"></label>
+    </div>
+    <div class="gr-ed-total" id="grEdTotal"></div>
+    <div class="gr-ed-btns">
+      <button class="mem-btn" id="grEdSave" type="button">Speichern</button>
+      <button class="link-btn" id="grEdDel" type="button">Von der Liste entfernen</button>
+    </div>
+  </div>
 </div>
 
 <div class="sheet-wrap" id="chatActSheet" hidden>
@@ -1231,6 +1313,22 @@
   </div>
 </div>
 
+<div class="sheet-wrap g-menu" id="menu-tetris" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-grip"></div>
+    <button class="sheet-x" data-close type="button" aria-label="Schließen">✕</button>
+    <h2 class="sheet-title">Tetris 🧱</h2>
+    <div class="g-menu-list"><button class="pack-btn" id="ttNewBtn" type="button">🔄 Neue Runde</button></div>
+    <ul class="g-rules">
+      <li><span>👆</span><span>Tippen auf das Feld = drehen. Nach links/rechts ziehen = bewegen, nach unten ziehen = schneller, nach unten schnippen = sofort fallen lassen.</span></li>
+      <li><span>⌨️</span><span>Am PC: Pfeile, Hoch = drehen, Leertaste = fallen lassen, P = Pause.</span></li>
+      <li><span>▤</span><span>Volle Reihen verschwinden. Vier auf einmal gibt die meisten Punkte. Alle 10 Reihen: nächstes Level.</span></li>
+      <li><span>🏆</span><span>Dein Rekord wird nur auf diesem Gerät gespeichert.</span></li>
+    </ul>
+  </div>
+</div>
+
 <div class="sheet-wrap g-menu" id="menu-snake" hidden>
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet">
@@ -1240,7 +1338,7 @@
     <div class="g-menu-list"><button class="pack-btn" id="snNewBtn" type="button">🔄 Neue Runde</button></div>
     <label class="check"><input type="checkbox" class="switch" id="snPadToggle"><span>Pfeiltasten anzeigen</span></label>
     <ul class="g-rules">
-      <li><span>👆</span><span>Auf dem Feld in die Richtung wischen – oder Pfeiltasten. Am PC: Pfeile/WASD, Leertaste = Pause.</span></li>
+      <li><span>👆</span><span>Irgendwo auf dem Bildschirm in die Richtung wischen – oder Pfeiltasten. Am PC: Pfeile/WASD, Leertaste = Pause.</span></li>
       <li><span>💗</span><span>Jedes Herz macht die Schlange länger und zählt 10 × Level Punkte. Alle 5 Herzen: nächstes Level, schneller.</span></li>
       <li><span>⏸</span><span>Verlässt du das Spiel, pausiert es und bleibt gespeichert.</span></li>
       <li><span>🪙</span><span>Coins pro Runde: ab 100 Punkten 3, ab 250 6, ab 500 10, ab 1000 15.</span></li>
@@ -1579,8 +1677,10 @@
 <script src="/casino.js"></script>
 <script src="/shop.js"></script>
 <script src="/chessai.js"></script>
+<script src="/schach-lernen.js"></script>
 <script src="/solitaire.js"></script>
 <script src="/snake.js"></script>
+<script src="/tetris.js"></script>
 <script src="/trace.js"></script>
 <script src="/fragen.js"></script>
 <script src="/poker.js"></script>
@@ -1608,14 +1708,17 @@
 <script src="/zuhause-claude.js"></script>
 <script src="/zuhause-verlauf.js"></script>
 <script src="/a1.js"></script>
+<script src="/ds.js"></script>
 <script src="/nav.js"></script>
 <script src="/shared/update.js"></script>
 <script src="/blume.js"></script>
+<script src="/ibu.js"></script>
 <script src="/liebe.js"></script>
 <script src="/lernen.js"></script>
 <script src="/pixel.js"></script>
 <script src="/katzen.js"></script>
 <script src="/redesign.js"></script>
+<script src="/katzennacht.js"></script>
 <script src="/englisch.js"></script>
 <script src="/politik.js"></script>
 <script src="/kuss.js"></script>
@@ -1625,5 +1728,6 @@
 <script src="/deutsch.js"></script>
 <script src="/geburtstag.js"></script>
 <script src="/flow.js"></script>
+<script src="/deko3d.js"></script>
 </body>
 </html>

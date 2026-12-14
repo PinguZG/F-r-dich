@@ -339,3 +339,9 @@ button.st-fact{cursor:pointer}
 .km-other{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:12px;border-top:1px dashed var(--card-line);font-size:.9em}
 .km-other img{width:52px;image-rendering:pixelated;flex:none}
 .km-other small{display:block;font-size:.75em;color:var(--ink-soft);margin-top:2px}
+/* Anime-Stimmungskatzen (automatisch nach Prozent, app/assets/stimmung): weich skalieren, breiter als die Pixel-Katzen */
+.st-cat img[src$=".webp"],.km-me img[src$=".webp"],.km-other img[src$=".webp"]{image-rendering:auto}
+.st-cat:has(img[src$=".webp"]){width:84px;height:52px}
+.st-cat img[src$=".webp"]{width:82px}
+.km-me img[src$=".webp"]{width:116px}
+.km-other img[src$=".webp"]{width:84px}

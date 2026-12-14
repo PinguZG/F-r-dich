@@ -11,24 +11,12 @@
   // ======================================================================
   // Farbwelt
   // ======================================================================
-  const THEMES = {
-    pastell:     '#fff1f6',
-    rose:        '#fdeef5',
-    gluehwein:   '#3e0d1e',
-    mondnacht:   '#210635',
-    zuckerwatte: '#F4E7F8',
-    pfirsich:    '#fffaf6',
-    lavendel:    '#f8f2ff',
-    glut:        '#090d1c',
-    rosenacht:   '#140a16',
-    aurora:      '#06070b',
-    hell:        '#FFF7FB',
-    dunkel:      '#09070D',
-  };
+  const THEMES = { hell: '#FFF7FB', dunkel: '#09070D', katzennacht: '#09070d', katzentag: '#fff7fb' };
+  const LEGACY_DARK = ['gluehwein', 'mondnacht', 'glut', 'rosenacht', 'aurora'];
   // „system“ folgt der Geräteeinstellung (hell/dunkel) und wird so gespeichert
   const sysMq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   function applyTheme(t) {
-    if (t !== 'system' && !THEMES[t]) t = 'hell';
+    if (t !== 'system' && !THEMES[t]) t = LEGACY_DARK.includes(t) ? 'dunkel' : 'hell';
     const mode = t;
     if (t === 'system') t = sysMq && sysMq.matches ? 'dunkel' : 'hell';
     document.documentElement.dataset.theme = t;

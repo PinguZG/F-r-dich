@@ -367,6 +367,34 @@
 .gr-search{margin:4px 0 6px}
 .gr-head-row{display:flex;align-items:baseline;justify-content:space-between}
 .cat-obst{--gc:#47b36a}.cat-kuehl{--gc:#4aa3df}.cat-fleisch{--gc:#e05a5a}.cat-brot{--gc:#d39b4a}.cat-vorrat{--gc:#c47a3a}.cat-gewuerz{--gc:#a0866a}
+/* Einkaufsliste: Bilder, Zeilen mit Menge/Preis, Summe, Bearbeiten */
+.gr-tile .gr-emoji,.gr-main .gr-emoji{position:relative;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:15px;overflow:hidden;flex:none}
+.gr-tile .gr-emoji{background:rgba(255,255,255,.22)}
+.gr-emoji img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.gr-tile{min-height:96px}
+.gr-rows{display:flex;flex-direction:column;gap:7px}
+.gr-row{display:flex;align-items:center;gap:6px;border-radius:20px;background:var(--glass-strong);border:1px solid var(--glass-border);border-left:5px solid var(--gc,#e0457b);padding:4px 6px 4px 4px}
+.gr-check{flex:none;width:44px;height:44px;border:none;background:none;cursor:pointer;position:relative}
+.gr-check::before{content:'';position:absolute;inset:11px;border-radius:50%;border:2.5px solid var(--gc,#e0457b);transition:background .15s}
+.gr-check:active::before{background:var(--gc,#e0457b)}
+.gr-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:none;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;padding:4px 4px 4px 0}
+.gr-main .gr-emoji{font-size:28px;background:var(--chip)}
+.gr-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gr-txt b{font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr-txt small{font-size:12px;font-weight:700;color:var(--ink-soft)}
+.gr-rsum{flex:none;font-size:14px;font-weight:800}
+.gr-sum{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;padding:10px 14px;border-radius:18px;font-size:14px;color:var(--ink-soft)}
+.gr-sum b{font-size:18px;color:var(--ink)}
+.gr-sum small{margin-left:auto;font-size:12px;font-weight:700}
+.gr-sheet .gr-ed-top{display:flex;gap:10px;align-items:center;margin-top:6px}
+.gr-ed-img{flex:none;position:relative;width:72px;height:72px;border:none;border-radius:20px;overflow:hidden;background:var(--chip);font-size:38px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.gr-ed-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.gr-ed-top .mem-input{flex:1;min-width:0}
+.gr-ed-row{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:8px;margin:10px 0 4px}
+.gr-ed-row label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:800;color:var(--ink-soft)}
+.gr-ed-total{min-height:22px;font-weight:800;font-size:15px;text-align:center;margin:4px 0}
+.gr-ed-btns{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+
 .cat-suess{--gc:#e0619c}.cat-getraenke{--gc:#3fb7b0}.cat-tk{--gc:#6c8fe6}.cat-haushalt{--gc:#8a7be0}.cat-drogerie{--gc:#c46ad6}.cat-sonst{--gc:#8b8f9c}
 
 /* ======================================================================

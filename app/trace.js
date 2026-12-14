@@ -7,7 +7,7 @@
   let mode = 'normal', mirror = false, locked = false;
   const T = { x: 0, y: 0, s: 1, r: 0 };
   const P = new Map();
-  let img = null;
+  let img = null, zoom = 1, zcaps = null;
 
   const apply = () => {
     if (!img) return;
@@ -24,11 +24,30 @@
       $('tcHint').hidden = !!img; $('tcHint').textContent = 'Bild wählen, dann mit einem Finger schieben, mit zwei zoomen & drehen.';
       const caps = stream.getVideoTracks()[0].getCapabilities?.() || {};
       $('tcTorch').hidden = !caps.torch;
+      zcaps = caps.zoom && typeof caps.zoom.min === 'number' ? caps.zoom : null; buildZoom();
       try { wake = await navigator.wakeLock?.request('screen'); } catch (_) {}
     } catch (e) {
       $('tcHint').hidden = false;
       $('tcHint').textContent = 'Kamera nicht verfügbar. Bitte Zugriff erlauben (Einstellungen → Kamera).';
     }
+  }
+  // Zoom: echter Kamera-Zoom (inkl. 0,5 bei Weitwinkel), sonst digital ab 1x
+  const ZS = [0.5, 1, 2, 3, 5];
+  const fmt = z => String(z).replace('.', ',') + '×';
+  function buildZoom() {
+    const row = $('tcZoom'); row.innerHTML = '';
+    const lo = zcaps ? zcaps.min : 1, hi = zcaps ? zcaps.max : 5;
+    const list = ZS.filter(z => z >= lo - 0.01 && z <= hi + 0.01);
+    if (!list.includes(zoom)) zoom = list.includes(1) ? 1 : list[0];
+    list.forEach(z => { const b = document.createElement('button'); b.type = 'button'; b.textContent = fmt(z); b.dataset.z = z; b.addEventListener('click', () => setZoom(z)); row.appendChild(b); });
+    setZoom(zoom);
+  }
+  async function setZoom(z) {
+    zoom = z;
+    document.querySelectorAll('#tcZoom button').forEach(b => b.classList.toggle('on', +b.dataset.z === z));
+    const t = stream?.getVideoTracks()[0];
+    if (zcaps && t) { try { await t.applyConstraints({ advanced: [{ zoom: z }] }); vid.style.transform = ''; return; } catch (_) {} }
+    vid.style.transform = z > 1 ? `scale(${z})` : '';
   }
   function stop() {
     stream?.getTracks().forEach(t => t.stop()); stream = null; vid.srcObject = null;

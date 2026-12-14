@@ -1,0 +1,166 @@
+/* ======================================================================
+   Design-System (Dez 2026) – wird ZULETZT geladen.
+   Zwei Farbwelten (Hell, Dunkel), eine Optik: ruhige flache Karten, getönte Kacheln,
+   feste Typo-Skala, schwebende Pill-Navigation. Farben nur aus html[data-theme] (shared/base.css).
+   Winter-Deko (winter.css) bleibt als Schalter in den Einstellungen.
+   Zurück zur alten Optik: <link ds.css> aus index.html entfernen (Farbwelten-Daten bleiben).
+   ====================================================================== */
+:root{
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --t-xs:11px; --t-sm:13px; --t-md:15px; --t-lg:17px; --t-xl:22px; --t-xxl:30px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --r-card:24px; --r-tile:20px; --r-pill:999px;
+  --a1-grad:var(--accent);
+  --card-shadow:0 1px 2px rgba(var(--shadow),.04),0 8px 24px rgba(var(--shadow),.06);
+}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]){--card-shadow:none}
+body{font-family:var(--font);background:var(--bg1)}
+body::before{display:none!important}
+button,input,textarea,select{font-family:var(--font)}
+.tab-lbl,.st-ask,.pack-btn,.mem-btn,.seg{font-family:var(--font)}
+
+/* ---------- Karten: flach ---------- */
+.glass,.card.glass{
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--card-shadow);
+}
+.card{border-radius:var(--r-card)}
+
+/* ---------- Kopfleiste ---------- */
+.topbar{background:linear-gradient(var(--bg1) 60%,transparent)}
+.topbar h1{font-weight:800;letter-spacing:-.2px}
+.back-btn{width:44px;height:44px;border-radius:50%!important;background:var(--card)!important;border:1px solid var(--line)!important;
+  color:var(--ink)!important;box-shadow:none!important}
+
+/* ---------- Buttons ---------- */
+.st-ask,.love-send,.mem-btn,.pack-btn,.ping-btn,.seg,.wz-need,.logout{
+  border:0!important;box-shadow:none!important;transition:transform .12s,background .15s}
+.mem-btn,.love-send,.st-ask{background:var(--accent)!important;color:var(--accent-ink)!important;border-radius:var(--r-pill)!important;font-weight:700}
+.st-ask{background:color-mix(in srgb,var(--accent) 16%,var(--card))!important;color:var(--accent)!important}
+.pack-btn,.logout,.wz-need,.ping-btn{background:var(--card-2)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:var(--r-pill)!important}
+.mem-btn:active,.love-send:active,.st-ask:active,.pack-btn:active,.ping-btn:active,.seg:active,.logout:active{transform:scale(.97);filter:brightness(.95)}
+.seg{background:none!important;color:var(--ink-soft)!important;border-radius:var(--r-pill)!important}
+.seg.on{background:var(--accent)!important;color:var(--accent-ink)!important}
+html:is([data-theme="hell"],[data-theme="katzentag"]){--card-2:#f0edf2;--line:rgba(29,21,33,.08)}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]){--card-2:#1d1820;--line:rgba(255,255,255,.08)}
+input:not([type=checkbox]):not([type=range]),textarea,select{background:var(--input-bg);color:var(--input-ink);border-radius:16px}
+.mem-input,.mem-field{border-radius:16px}
+
+/* Runde Anruf-/Schreib-Knöpfe auf der Startseite */
+.pp-btn{--nm-bg:var(--card);background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--ink)}
+.pp-btn.held,.pp-btn.on{background:color-mix(in srgb,var(--accent) 14%,var(--card))!important;box-shadow:none!important}
+
+/* ---------- Navigation: schwebende Pill ---------- */
+.tabbar{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));
+  height:64px;max-width:460px;border-radius:var(--r-pill);background:var(--nav-glass);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(20px) saturate(160%)!important;backdrop-filter:blur(20px) saturate(160%)!important;
+  box-shadow:0 10px 30px rgba(var(--shadow),.14)}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .tabbar{box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.tab-shape,.tab-ball{display:none!important}
+.tab-row{height:100%;padding:6px}
+.tab-btn{position:relative;border-radius:var(--r-pill);color:var(--ink-soft);gap:2px;justify-content:center}
+.tab-btn.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.tab-btn.on .tab-ico .ico-line{opacity:1;transform:none}
+.tab-ico{height:26px}
+.tab-lbl{font-size:10.5px;font-weight:700}
+@media (max-width:767px){.tab-lbl{display:none}.tab-ico{height:30px}.tab-ico .ico-line{width:25px;height:25px}}
+:root{--nav-h:calc(88px + env(safe-area-inset-bottom))}
+body.in-sub{--nav-h:env(safe-area-inset-bottom,0px)}
+
+/* ---------- Typo ---------- */
+.g-group,.sec-title{font-size:var(--t-xs);font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft)}
+h3{font-weight:800}
+
+/* ======================================================================
+   Karten-Tönung: --tint pro Kachel, Fläche = Tint stark verdünnt
+   ====================================================================== */
+.st-tile,.g-card,.st-mood,.love-glass{
+  --tint:var(--accent);
+  background:color-mix(in srgb,var(--tint) var(--tint-mix),var(--card));
+  border:1px solid color-mix(in srgb,var(--tint) 14%,var(--line));
+  box-shadow:none;border-radius:var(--r-card);
+}
+.st-tiles > :nth-child(6n+1),.g-grid > :nth-child(6n+1){--tint:#e8407a}
+.st-tiles > :nth-child(6n+2),.g-grid > :nth-child(6n+2){--tint:#2f86e0}
+.st-tiles > :nth-child(6n+3),.g-grid > :nth-child(6n+3){--tint:#e08a1e}
+.st-tiles > :nth-child(6n+4),.g-grid > :nth-child(6n+4){--tint:#2f9e6a}
+.st-tiles > :nth-child(6n+5),.g-grid > :nth-child(6n+5){--tint:#8a52e8}
+.st-tiles > :nth-child(6n+6),.g-grid > :nth-child(6n+6){--tint:#12a3b3}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+1),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+1){--tint:#ff6b9d}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+2),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+2){--tint:#5aa8ff}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+3),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+3){--tint:#ffa94a}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+4),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+4){--tint:#4cc78a}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+5),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+5){--tint:#b58bff}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+6),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+6){--tint:#3ed6e6}
+.st-tile{--c:var(--tint)}
+.st-di{background:color-mix(in srgb,var(--tint) 18%,transparent);color:var(--tint)}
+.st-tile small{background:var(--tint)!important;color:#fff}
+.g-card .gc-ico{background:color-mix(in srgb,var(--tint) 16%,transparent)}
+.love-glass{--tint:#e8407a}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .love-glass{--tint:#ff6b9d}
+.st-mood{--tint:#8a52e8}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-mood{--tint:#b58bff}
+
+/* ---------- Startseite ---------- */
+.st-clock{font-weight:700;letter-spacing:-2px;font-size:64px}
+.st-date{font-weight:600;font-size:var(--t-lg)}
+.st-facts{grid-template-columns:1fr 1fr;gap:var(--s3)}
+.st-fact{--tint:var(--accent);flex-direction:column;align-items:flex-start;gap:var(--s3);padding:var(--s4);border-radius:var(--r-card);
+  background:color-mix(in srgb,var(--tint) var(--tint-mix),var(--card));border:1px solid color-mix(in srgb,var(--tint) 14%,var(--line))}
+.st-facts > :nth-child(2){--tint:#2f86e0}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-facts > :nth-child(2){--tint:#5aa8ff}
+.st-fact b{font-size:var(--t-md);font-weight:700;white-space:normal;line-height:1.25}
+.st-ic{background:color-mix(in srgb,var(--tint) 18%,transparent);border:0;box-shadow:none;color:var(--tint);border-radius:50%}
+.st-ic.ic-cal{color:var(--tint)}
+.st-mm b{font-weight:700}
+.love-glass{padding:var(--s4)}
+
+/* ---------- Spiele: Reihen mit Bild-Kachel statt großer Kästchen ---------- */
+#s-games .g-grid{display:flex;flex-direction:column;gap:var(--s2)}
+#s-games .g-card{--tint:var(--c,var(--accent));display:grid;grid-template-columns:60px minmax(0,1fr) auto 14px;grid-template-rows:auto auto;column-gap:var(--s3);row-gap:1px;
+  align-items:center;align-content:center;height:auto;min-height:76px;padding:var(--s3) var(--s4) var(--s3) var(--s3);border-radius:var(--r-card);text-align:left;overflow:hidden;
+  background:color-mix(in srgb,var(--tint) var(--tint-mix),var(--card));border:1px solid color-mix(in srgb,var(--tint) 14%,var(--line));box-shadow:none}
+#s-games .g-card::after{content:'';position:static;grid-column:1;grid-row:1/3;width:60px;height:60px;transform:none;border-radius:18px;
+  background:var(--art,none) center/78% no-repeat,color-mix(in srgb,var(--tint) 20%,transparent);filter:none;transition:transform .15s}
+#s-games .g-card:active::after{transform:scale(.94)}
+#s-games .g-card::before{display:none}
+#s-games .g-card b{grid-column:2;grid-row:1;align-self:end;max-width:none;font-size:var(--t-md);font-weight:700;line-height:1.2}
+#s-games .g-card small{grid-column:2;grid-row:2;align-self:start;max-width:none;min-height:0;font-size:var(--t-sm)}
+#s-games .g-card .g-badge{position:static;grid-column:3;grid-row:1/3;align-self:center}
+#s-games .g-card.hot{box-shadow:none;border-color:var(--accent)}
+#s-games .g-group{margin:var(--s5) 2px var(--s2)}
+#s-games .g-group:first-child{margin-top:var(--s2)}
+@media (min-width:700px){#s-games .g-card{height:auto}#s-games .g-card::after{width:60px;height:60px}}
+
+/* ---------- Sheets, Chips ---------- */
+.sheet{background:var(--card);border:1px solid var(--line);box-shadow:none}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .sheet{background:#141016}
+.sheet-backdrop{background:rgba(0,0,0,.45)}
+.love-who{background:var(--card-2)}
+
+/* Herz */
+.h-glass{fill:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.glass-heart:not(.partner) .h-rim{stroke:var(--accent)}
+.seg.on,.seg:active,.mem-btn:active,.pack-btn:active,.st-ask:active,.love-send:active,.ping-btn:active,.logout:active,.wz-need:active{box-shadow:none!important}
+.seg.on{background:var(--accent)!important}
+.tabbar{background:var(--card)}
+html:is([data-theme="hell"],[data-theme="katzentag"]) .tabbar{background:#fff}
+
+/* ---------- Kopfleiste: Avatar links, Titel mittig, Chat rechts ---------- */
+.topbar{gap:var(--s3);padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.topbar .top-left{order:1;flex:0 0 96px;justify-content:flex-start}
+.topbar h1{order:2;flex:1;text-align:center;font-size:var(--t-lg);font-weight:800;letter-spacing:-.2px}
+.topbar .top-right{order:3;flex:0 0 96px;margin-left:0;justify-content:flex-end}
+.chat-top{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--ink)}
+.topbar .avatar.sm{box-shadow:0 0 0 2px var(--bg1),0 0 0 3.5px var(--line)}
+
+/* ---------- Schnellzugriff: Überschrift + waagerechte Kacheln ---------- */
+.ft-h{font-size:var(--t-xl);font-weight:800;letter-spacing:-.3px;color:var(--ink);padding:var(--s2) 2px 0}
+.st-right > .st-tiles{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  margin:calc(-1 * var(--s1)) calc(-1 * max(16px,env(safe-area-inset-left)));padding:var(--s1) max(16px,env(safe-area-inset-left));scroll-padding-inline:max(16px,env(safe-area-inset-left))}
+.st-right > .st-tiles::-webkit-scrollbar{display:none}
+.st-right > .st-tiles > .st-tile{flex:0 0 132px;min-height:112px;scroll-snap-align:start;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  padding:var(--s4);gap:var(--s3)}
+.st-right > .st-tiles > .st-tile[hidden]{display:none}
+.st-right > .st-tiles .st-tile b{white-space:normal;line-height:1.2;font-size:var(--t-md)}
+.st-right > .st-tiles .st-di{width:42px;height:42px}
+@media (min-width:768px){.st-right > .st-tiles{flex-wrap:wrap;overflow:visible;margin:0;padding:0}.st-right > .st-tiles > .st-tile{flex:1 1 150px}}

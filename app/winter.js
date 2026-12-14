@@ -1,6 +1,6 @@
 // Winter-Update: kleine Deko-Bilder auf den Hauptseiten + Schalter (localStorage 'wir-winter', Standard = an).
 (() => {
-  const on = () => { try { return localStorage.getItem('wir-winter') !== '0'; } catch (_) { return true; } };
+  const on = () => { try { return localStorage.getItem('wir-winter') === '1'; } catch (_) { return false; } };
   const apply = () => document.body.classList.toggle('winter', on());
   // screen -> [Bild, Drehung]
   const DECO = { 's-home': ['schneemann', '6deg'], 's-memories': ['baum', '-4deg'], 's-games': ['rentier', '5deg'], 's-wir': ['pinguin', '-5deg'] };

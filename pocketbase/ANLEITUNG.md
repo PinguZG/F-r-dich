@@ -2473,12 +2473,134 @@ Zurücksetzen: `git checkout vor-nachzeichnen -- app/index.html app/spiele-menu.
 
 Nachzeichnen v196: Vollbild, Menü als hochwischbares Panel. Zurücksetzen wie oben (Tag vor-nachzeichnen).
 
+Nachzeichnen v199: Zoom-Knöpfe im Menü (0,5× / 1× / 2× / 3× / 5×). Echter Kamera-Zoom, wenn das Gerät ihn kann (0,5× nur bei Weitwinkel), sonst digital ab 1×. Kein Schema/Server. Zurücksetzen: `git checkout vor-trace-zoom -- app/index.html app/trace.js app/sw.js`; sw-Version danach erhöhen.
+
 ## Pillen-Erinnerung für Ida (Kachel „Pille“, wir-v197)
 - Ab 20 Uhr (Berlin) jede Stunde Push „💊 Pille?“ an Ida, bis sie „Ja“ bestätigt; Popup (deckend, Ja/Nein) beim App-Öffnen, „Nein“ = 1 h Pause. Kalender mit Häkchen sehen beide. Collection `pille_log`, API `/api/pille`, Cron `wir_pille`.
 - Rücksetzen: `git checkout vor-pille -- app pocketbase/pb_hooks push` (kein reset/force); `pille_log` bleibt als ungenutzte Tabelle.
 
+## Ibu senden (11.12.2026, wir-v198)
+**Neu:** In „Wir zwei“ (neben „Ich brauche dich“) der Knopf „Ibu senden 💊“ (`app/ibu.js`, `app/ibu.css`, kein neuer Reiter). Die andere Person bekommt einen Push („💊 <Name> hat dir eine Ibu geschickt“, Art `ibu` in `push_queue`, Dienst `wir-push`). Beim Öffnen/Sichtbarwerden der App und per Realtime läuft eine kleine Katze durch die App (Overlay mit `pointer-events:none`, nur die Tablette nimmt Berührungen an): Finger auf die Tablette = Kuss + Herzen, dann läuft sie raus. Ohne Berührung läuft sie nach 45 s von allein raus und kommt beim nächsten Öffnen wieder (solange die Ibu nicht älter als 24 h ist und kein Kuss erfolgte). `prefers-reduced-motion`: nur Ein-/Ausblenden. Bilder: `app/assets/ibu/{kopf,koerper,schwanz}.webp` (im Service-Worker-Precache).
+**Datenbank:** Migration `1797100000_wir_ibu.js` (nur additiv): Collection `ibus` (from, to, shown_at, kissed_at, created). Lesen nur Absender/Empfänger, Anlegen nur als man selbst, Ändern nur der Empfänger, Löschen durch Nutzer nicht möglich. Hook `pb_hooks/wir_ibu.pb.js`: from/to serverseitig erzwungen, höchstens 1 Ibu pro 10 Minuten und Absender (429), `shown_at`/`kissed_at` nur einmal und mit Serverzeit. `push/index.js`: Art `ibu` öffnet „Start“.
+**Sicherung:** Tag `vor-ibu`, DB-Backup `/home/pingu/backups/vor-ibu-2026-12-11/`. **Rücksetz-Weg:** `git checkout vor-ibu -- app/index.html app/sw.js push/index.js pocketbase/ANLEITUNG.md`, dann `app/ibu.js`, `app/ibu.css`, `app/assets/ibu/`, `pocketbase/pb_hooks/wir_ibu.pb.js` löschen, committen. Die Collection `ibus` bleibt unschädlich bestehen (Migration nicht löschen, sonst läuft sie nicht rückwärts).
+
+## Schach lernen (13.12.2026, wir-v200)
+
+**Neu:** Spiele → „Schach lernen“ (🎓). Lernpfad je Person (Ida: „Schach von Null“, 8 Lektionen; Daniel: „Taktik-Training“, 5 Lektionen; Pfad wechselbar), **Tagesrätsel** mit Streak, **Extra-Rätsel** mit 4 Stufen (steigt/sinkt automatisch nach den letzten Ergebnissen), Links zu „Gegeneinander“ und „Gegen KI“. Außerdem ist die Kachel **Schach (Duell)** wieder sichtbar (`'chess'` aus `HIDDEN_GAMES` in `app/games.js` entfernt).
+
+**Inhalte:** `app/lib/schach-lektionen.json` und `app/lib/schach-raetsel.json` (320+ Rätsel: Matt in 1, Matt in 2, Gratis-Figur, Gabel). Erzeugt und geprüft per `node dev/schach-lektionen.js` und `node dev/schach-raetsel.js [art]` (jede Lösung mit chess.js nachgerechnet). Code: `app/schach-lernen.js`, `app/schach-lernen.css`, Screen `#s-chesslearn` in `app/index.html`.
+
+**Datenbank:** keine Änderung. Fortschritt (erledigte Lektionen, Streak, Stufe) liegt nur im Browser (`localStorage`, Schlüssel `wir-schach-lernen-<nutzer>`), also pro Gerät.
+
+**Sicherung:** nicht nötig (kein Schema, keine Daten). Git-Tag `vor-schach-lernen` (lokal gesetzt, Push vom Cloud-Sitzungs-Proxy scheiterte).
+
+**Rücksetz-Weg:** `git checkout vor-schach-lernen -- app/index.html app/games.js app/sw.js` und die neuen Dateien (`app/schach-lernen.*`, `app/lib/schach-*.json`) löschen; danach `CACHE` in `app/sw.js` hochzählen.
+
+
+# Einkaufsliste: Bilder, Menge, Preise 14.12.2026 (Wir `wir-v201`)
+| Was | Wie |
+|---|---|
+| **Bilder** | Jeder Artikel (Katalog, Suche, Liste) zeigt ein passendes Bild von der deutschen Wikipedia (Suche nach dem Namen), solange keins da ist oder keins gefunden wird das Emoji. Im Gerät gemerkt (`wir-gr-img1`). |
+| **Zeile antippen** | Öffnet „Bearbeiten“: Name, Menge, Packung (z. B. 1000 g), Preis je Stück, Bild wechseln (🔄). Der Kreis links = gekauft. |
+| **Summe** | Unter der Liste: „Geschätzt 9,60 €“ (Menge × Preis aller offenen Artikel), dazu „n ohne Preis“. |
+| **Schnell tippen** | In der Suche z. B. `4x Skyr 1000g 2,40€` → neuer/vorhandener Artikel mit Menge 4, Packung 1000 g, Preis 2,40 €. Bereits auf der Liste + nochmal antippen = Menge +1. |
+
+**Datenbank (nur additiv):** `pb_migrations/1797200000_wir_einkauf_preise.js` – `grocery_entries.qty`, `.price`, `.img` (nur `https://upload.wikimedia.org/…`), `grocery_custom.img`. `spec` bleibt die Packungsgröße.
+**Sicherung:** vor dem Deploy Backup nach `/home/pingu/backups/vor-einkauf-preise-<Datum>/` (Workflow oben).
+**Zurück:** `git checkout vor-einkauf-preise -- app/grocery.js app/index.html app/style.css app/sw.js` (die neuen Felder bleiben ungenutzt in der DB, schaden nicht).
+
+**Nachtrag `wir-v202`:** Wikipedia liefert Vorschaubilder von `thumb.wikimedia.org` (mit `?utm_…`). Die App erlaubt jetzt beide Hosts, schneidet den Query-String ab und merkt sich Bilder neu (`wir-gr-img2`). Migration `1797300000_wir_einkauf_img_host.js` passt das Muster der `img`-Felder an (beide Hosts, bis 500 Zeichen). Zurück: `git checkout vor-einkauf-preise -- app/grocery.js app/sw.js`.
+
+# Tetris + Snake neu gestaltet 14.12.2026 (Wir `wir-v203`)
+
+| Wo | Was |
+|---|---|
+| **Spiele → Denkspiele → 🧱 Tetris** | Neu, nur im Gerät (kein Server, keine Coins, Rekord lokal). Tippen = drehen, ziehen = bewegen/schneller, nach unten schnippen = fallen lassen; Knöpfe und Tastatur (Pfeile, Leertaste, P). Geisterstein, nächster Stein, Level alle 10 Reihen. |
+| **Snake** | Neu gezeichnet (runde Schlange mit Glanz, Zunge, leuchtendes Herz), Wischen jetzt auf dem ganzen Bildschirm (Schwelle kleiner), größere Pfeiltasten, etwas gemächlichere Startgeschwindigkeit. Server/Wertung unverändert. |
+
+**Datenbank:** keine Änderung, keine Sicherung nötig.
+**Zurück:** `git checkout vor-tetris -- app && git rm -q app/tetris.js app/spiele/tetris.svg && git commit -m "Zurück vor Tetris" && git push`.
+
+## Tägliche Frage + Fragen-Arten (14.12.2026, wir-v204) – in wir-v207 wieder entfernt (Dateien fthemen.*, Collection daily_answers bleibt ungenutzt)
+**Neu im Spiele-Tab (ganz oben):** Filter „Du bist dran / Beantwortet / Abgeschlossen“, Reihe „Kategorien“ (Gespräch, Wer würde eher?, Das oder das, Was magst du lieber?, Ja oder Nein), „Tägliche Aktivität“ mit Serie und Countdown. Darunter unverändert die Spiele. 96 Fragen in 24 Unterthemen (8 Themen). Tippen öffnet die Unterthemen, Antworten Schritt für Schritt, danach Vergleich beider Antworten.
+- Dateien: `app/fthemen.js`, `app/fthemen.css` (nur Spiele-Tab, nichts Bestehendes geändert), `sw.js` wir-v204.
+- Datenbank: neue Collection `daily_answers` (`pb_migrations/1797400000_wir_fragen.js`, additiv). Nur eigene Antworten anlegbar/änderbar. Fehlt sie noch, zeigt die Karte „BALD DA“.
+- Fragenliste: Position = Frage-ID, nur hinten anhängen, nie umsortieren.
+- **Rücksetz-Weg:** `git checkout vor-fragen -- app/index.html app/sw.js`, `git rm app/fthemen.js app/fthemen.css`, committen. Die Collection kann bleiben (stört nicht).
+
+## Design-System Hell/Dunkel (14.12.2026, wir-v205)
+**Neu:** nur noch zwei Farbwelten (Hell, Dunkel), flache getönte Karten, Pill-Navigation, Inter, Spiele als Reihen. Alte Farbwelten werden umgemappt (gluehwein/mondnacht/glut/rosenacht/aurora → Dunkel, übrige → Hell). Winter-Deko bleibt als Schalter in den Einstellungen, ist jetzt standardmäßig **aus**.
+- Dateien: `app/ds.css` (zuletzt geladen), `shared/base.css` (Hell/Dunkel-Variablen), `shared/look.js`, `app/index.html`, `app/games.css` (Brettfarben), `app/winter.js`, `sw.js` wir-v205. Datenbank: keine Änderung (`users.theme` ist Text).
+- **Rücksetz-Weg:** `git checkout vor-design -- app shared` und committen (alte Farbwelten kommen zurück, `users.theme` bleibt gültig).
+
+# Asset-Bibliothek 14.12.2026 (Wir `wir-v208`)
+
+| Wo | Was |
+|---|---|
+| `app/assets/phosphor/` | 46 Phosphor-Icons (MIT) je Regular + Duotone als SVG, Lizenz `LICENSE.txt` |
+| `app/assets/phosphor-sprite.svg` | alle als Sprite: `<svg class="ph"><use href="/assets/phosphor-sprite.svg#ph-heart-duo"/></svg>` |
+| `app/assets.css` | `.ph` (Icon, nimmt Textfarbe) und `.banner-wave` (Banner mit Welle, Farbwelt-Variablen) |
+
+Noch nirgends eingebaut, nur bereitgestellt. **Datenbank:** keine Änderung.
+**Zurück:** `git checkout vor-assets-phosphor -- app pocketbase/ANLEITUNG.md && git rm -rq --cached app/assets app/assets.css 2>/dev/null; git commit -am "Zurück vor Assets" && git push` (neue Dateien ggf. von Hand löschen).
+
+# Poker-Kartenbilder 14.12.2026 (Wir `wir-v209`)
+
+| Wo | Was |
+|---|---|
+| `app/assets/karten/` | Kenney „Playing Cards Pack“ (CC0, `LICENSE.txt`): 52 Karten + Rückseite als PNG (Pixel-Stil, 64 px) |
+| `app/poker.js` | `card()` zeigt Bilder statt Text-Karten (`.pcard.kn`), nur Poker; Blackjack unverändert |
+| `app/casino.css` | `.pcard.kn` (pixelated, Schatten per `drop-shadow`) |
+
+**Datenbank:** keine Änderung. **Zurück:** `git checkout vor-poker-karten -- app/poker.js app/casino.css app/sw.js` (Bilder dürfen liegen bleiben), committen, pushen.
+
+**Nachtrag `wir-v210`:** Blackjack (`app/casino.js`, `cardEl()`) nutzt dieselben Kartenbilder wie Poker. **Zurück:** `git checkout vor-blackjack-karten -- app/casino.js app/sw.js`, committen, pushen.
+
+# 3D-Deko „Zum Drehen“ 14.12.2026 (Wir `wir-v211`)
+
+| Wo | Was |
+|---|---|
+| **Wir zwei → Zum Drehen** | Karte mit drehbarem 3D-Modell (Herz, Katze, Geschenk, Torte), Umschalter darunter |
+| `app/deko3d.js` | lädt `model-viewer` erst, wenn die Karte sichtbar wird (nicht im SW-Shell, ≈1 MB) |
+| `app/lib/model-viewer.min.js` | Google model-viewer 4.0.0 (Apache-2.0) |
+| `app/assets/3d/*.glb` | Modelle von poly.pizza, alle CC0 (`CREDITS.txt`) |
+
+**Datenbank:** keine Änderung. **Zurück:** `git checkout vor-3d-deko -- app/index.html app/assets.css app/sw.js`, `git rm -q app/deko3d.js`, committen, pushen (Dateien in `app/assets/3d` und `app/lib` dürfen liegen bleiben).
+
+# Anime-Stimmungskatzen 14.12.2026 (Wir `wir-v212`)
+
+| Wo | Was |
+|---|---|
+| **Start → Stimmungs-Kasten** und **Deine Stimmung** | Steht die Katze auf „Automatisch“, erscheint jetzt eine Anime-Katze passend zur Prozentzahl (nächste von 29 Stufen: 0, 5 … 85, dann 90–100 einzeln). Die 12 Pixel-Katzen bleiben als feste Wahl |
+| `app/assets/stimmung/p<Stufe>.webp` | 29 Bilder (aus der Vorlage zugeschnitten, Hintergrund transparent) |
+| `app/katzen.js`, `app/a1.css` | `catSrc()`/`stufe()`, weiches Skalieren und breitere Darstellung für die webp-Katzen |
+
+**Datenbank:** keine Änderung. **Zurück:** `git checkout vor-katzen-stimmung -- app/katzen.js app/a1.css app/sw.js`, committen, pushen (Bilder dürfen liegen bleiben).
+
+# Farbwelten Katzennacht + Katzentag 14.12.2026 (Wir `wir-v213`)
+
+| Wo | Was |
+|---|---|
+| **Einstellungen → Farbwelt** | Zwei neue Welten neben Hell/Dunkel: **Katzennacht** (dunkles Rosa/Violett) und **Katzentag** (hell, Rosa/Lavendel). Palette und Radien aus dem ChatGPT-Design-Blatt. |
+| `shared/base.css` | Variablen `html[data-theme="katzennacht"]` / `"katzentag"` + Vorschau-Kreise |
+| `app/katzennacht.css` + `app/katzennacht.js` (neu; JS setzt die Anruf-Knöpfe in die Herz-Karte) | Start-Optik: schlafende Katze, Katze am Herz, Glas-Karten, Verlaufs-Button; Bilder über `--kn-img-*` austauschbar |
+| `app/img/katze/*.png` | Freigestellte Ausschnitte aus dem Blatt (Katzen, Pfoten, Wolken, Mond …) |
+| `shared/look.js`, `app/index.html`, `app/ds.css`, `app/games.css` | neue Namen in der Farbwelt-Liste; Dunkel-/Hell-Regeln gelten auch für die neuen Welten |
+
+Katzentag nutzt eigene helle Katzen (`katze-schlaf-hell.png`, `katze-herz-hell.png`, `pfote-hell.png`, Variablen `--kn-img-*`; `wir-v214`).
+**Datenbank:** keine Änderung (`users.theme` ist Text). **Zurück:** `git checkout vor-katzennacht -- shared/base.css shared/look.js app/index.html app/ds.css app/games.css app/sw.js`, `git rm -q app/katzennacht.css`, committen, pushen (Bilder dürfen liegen bleiben). Wer die neue Farbwelt gewählt hat, fällt automatisch auf Hell zurück.
+
+# Katze statt Herzglas, Advent-Kachel weg 14.12.2026 (Wir `wir-v217`)
+
+| Wo | Was |
+|---|---|
+| **Start (Katzennacht/Katzentag)** | Das Herzglas ist durch das Katze-mit-Herz-Bild ersetzt. Antippen/Halten/Partner-Leuchten laufen unverändert über `#loveHeart`; das Glas-SVG ist nur ausgeblendet (`app/katzennacht.css`). |
+| **Start → Kacheln** | Kachel „Advent“ entfernt (`app/index.html`). Der Adventskalender-Screen und die Server-Routen bleiben, nur der Einstieg fehlt. |
+
+**Datenbank:** keine Änderung. **Zurück:** `git checkout vor-katzennacht -- app/index.html` bringt die Advent-Kachel zurück (setzt aber auch den Rest von index.html zurück); besser: Zeile `data-go="s-advent"` aus `git show b48ed37:app/index.html` wieder einfügen. Herzglas wieder: letzten Block „Herzglas ersetzt“ in `app/katzennacht.css` löschen.
+
 ## Redesign Startseite, Farbwelten Hell/Dunkel/System (14.12.2026, wir-v198)
 - **Was:** neue Startseite nach Referenzbildern (Uhr, „Tage zusammen“, „Date planen“, Stimmungskarte mit Dialog, Herz mit Katze, Schlaf/Aktivität, „Liebe senden“), neue Farbwelten `hell`, `dunkel` und `system` (folgt dem Gerät; gespeichert in `users.theme` bzw. `localStorage wir-theme`), schwebende Glas-Navigation.
 - **Dateien:** `app/redesign.css` (Tokens + Layout, zuletzt geladen), `app/redesign.js` (Schlaf/Aktivität, nur manuell, nur auf dem Gerät), `app/katzen.js` (Stimmungsdialog, 11 Stufen), `app/assets/` (Hintergründe, Herz-Katze, Stimmungsbilder), `shared/look.js` (Theme „system“), `app/care.js`, `app/a1.js`, `app/index.html`, `app/sw.js`.
-- **Datenbank:** nur additiv – Migration `1797100000_wir_mood_note.js` (moods.note, Text, max. 140, optional).
+- **Datenbank:** nur additiv – Migration `1797500000_wir_mood_note.js` (moods.note, Text, max. 140, optional).
 - **Rücksetz-Weg:** `git checkout vor-redesign-start -- app shared pocketbase/pb_migrations` (kein reset/force). Das Feld `moods.note` darf bleiben.
