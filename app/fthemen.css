@@ -1,0 +1,109 @@
+/* Tägliche Frage + Fragen-Arten (Spiele-Tab). Eigene Variablen, damit jede Farbwelt passt. */
+#s-games,.q-over,#qSheet{--line:var(--card-line);--card-2:var(--glass-strong);--chip:color-mix(in srgb,var(--accent) 14%,transparent);--tint-mix:12%;
+  --t-xs:11px;--t-sm:13px;--t-md:15px;--t-lg:17px;--t-xl:22px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r-card:24px;--r-tile:20px;--r-pill:999px}
+.ft-act{--tint:var(--accent);background:color-mix(in srgb,var(--tint) var(--tint-mix),var(--card));border:1px solid color-mix(in srgb,var(--tint) 16%,var(--card-line))}
+#s-games > .ft-sec{display:flex;flex-direction:column;gap:var(--s3);margin-bottom:var(--s5)}
+#s-games > .chip-row{margin-bottom:var(--s4)}
+.ft-act{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s4);
+  min-height:150px;padding:var(--s4) var(--s4) var(--s3);border-radius:var(--r-card);text-align:left;color:var(--ink)}
+.ft-act .ft-label{font-size:var(--t-xs);font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--tint)}
+.ft-act .ft-title{font-size:var(--t-lg);font-weight:700;line-height:1.25;margin-top:var(--s1)}
+.ft-act .ft-emoji{position:absolute;top:var(--s4);right:var(--s4);font-size:34px;line-height:1}
+.ft-act .ft-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.ft-act .ft-cta{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:var(--r-pill);
+  background:color-mix(in srgb,var(--tint) 18%,transparent);color:var(--tint);font-size:var(--t-sm);font-weight:700;letter-spacing:.5px;text-transform:uppercase;border:none}
+/* ======================================================================
+   Startseite 2.0: Hero, Sektionen, tägliche Frage, Statistiken, Bevorstehend
+   ====================================================================== */
+#s-home .home-cols{gap:var(--s5)}
+#s-home .home-cols > .ft-sec{display:flex;flex-direction:column;gap:var(--s3)}
+.ft-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:0 2px}
+.ft-head h3{font-size:var(--t-xl);font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+.ft-sub{display:flex;align-items:center;gap:6px;margin:-8px 2px 0;color:var(--ink-soft)}
+.ft-sub .sub-ico{font-size:12px}
+.next-in{font-size:var(--t-xs);font-weight:700;letter-spacing:.8px;font-variant-numeric:tabular-nums}
+.streak-chip{display:inline-flex;align-items:center;padding:6px 12px;border-radius:var(--r-pill);
+  border:1px solid color-mix(in srgb,#ff8a3d 55%,transparent);background:color-mix(in srgb,#ff8a3d 12%,transparent);font-size:var(--t-md);font-weight:800;color:#ff8a3d}
+
+/* Hero: zwei große Avatare, gestrichelte Verbindung, Tage zusammen */
+#s-home .a1-since{flex-direction:column;align-items:center;gap:var(--s3);padding:var(--s5) var(--s4) var(--s4);text-align:center;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 16%,var(--card)),var(--card) 85%);border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line))}
+#s-home .a1-since .couple{position:relative;display:flex;align-items:center;justify-content:center;gap:0;width:100%;max-width:300px;justify-content:space-between}
+#s-home .a1-since .couple::before{content:'';position:absolute;left:78px;right:78px;top:50%;border-top:2.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);transform:translateY(-50%)}
+#s-home .a1-since .couple::after{content:'💗';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:6px 9px;font-size:16px;line-height:1;border-radius:var(--r-pill);background:var(--card);border:1px solid var(--line)}
+#s-home .a1-since .avatar.sm{width:80px;height:80px;font-size:30px;margin:0;box-shadow:0 0 0 3px var(--bg1),0 0 0 4.5px var(--line)}
+.since-txt{flex-direction:column-reverse;align-items:center;gap:2px}
+.since-txt b{font-size:var(--t-xxl);font-weight:800;letter-spacing:-.6px}
+.since-txt b::before{content:none}
+.since-txt small{font-size:var(--t-sm);font-weight:600}
+
+/* Tägliche Frage */
+.q-card{width:100%;font:inherit;cursor:pointer;min-height:170px}
+.q-card .q-top{position:relative;padding-right:52px}
+.q-card .q-avs{display:flex}
+.q-card .q-avs .avatar{width:36px;height:36px;margin:0;box-shadow:0 0 0 2px var(--card)}
+.q-card .q-avs .avatar + .avatar{margin-left:-8px}
+.q-card .q-av{opacity:.45;filter:grayscale(.6)}
+.q-card .q-av.done{opacity:1;filter:none}
+.ft-chev{font-style:normal;font-size:20px;line-height:1;margin-left:2px}
+.ft-cta .ft-chev{font-size:18px}
+.q-sheet{padding-bottom:calc(var(--s5) + env(safe-area-inset-bottom));text-align:left}
+.q-sheet .q-body{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s2) var(--s2) 0}
+.q-title{font-size:var(--t-xl);font-weight:800;line-height:1.25;letter-spacing:-.3px}
+.q-note{font-size:var(--t-sm);color:var(--ink-soft)}
+.q-input{width:100%;resize:none;min-height:110px;line-height:1.45}
+.q-ans{padding:var(--s4);border-radius:var(--r-tile);background:color-mix(in srgb,var(--tint) 12%,var(--card-2))}
+.q-ans small{font-size:var(--t-xs);font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--tint)}
+.q-ans p{margin-top:var(--s1);font-size:var(--t-md);line-height:1.45;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+.q-ans .q-wait{color:var(--ink-soft)}
+
+/* ======================================================================
+   Fragen & Spiele (Spiele-Tab)
+   ====================================================================== */
+#s-games{gap:var(--s5)}
+#s-games > .ft-sec{display:flex;flex-direction:column;gap:var(--s3)}
+.chip-row{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(16px,env(safe-area-inset-left)));padding:0 max(16px,env(safe-area-inset-left))}
+.chip-row::-webkit-scrollbar{display:none}
+.fchip{flex:none;display:inline-flex;align-items:center;gap:var(--s2);padding:10px 16px;border-radius:var(--r-pill);border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-size:var(--t-sm);font-weight:700;cursor:pointer}
+.fchip-ic{font-size:15px}
+.fchip:active{background:var(--chip)}
+
+.type-row{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-left)));padding:2px max(16px,env(safe-area-inset-left));scroll-padding-inline:max(16px,env(safe-area-inset-left))}
+.type-row::-webkit-scrollbar{display:none}
+.type-card{flex:0 0 132px;height:150px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+  padding:var(--s4);border-radius:var(--r-card);cursor:pointer;font:inherit;color:var(--ink);text-align:left;
+  background:color-mix(in srgb,var(--tint) var(--tint-mix),var(--card));border:1px solid color-mix(in srgb,var(--tint) 16%,var(--line))}
+.type-em{font-size:44px;line-height:1}
+.type-card b{font-size:var(--t-md);font-weight:700;line-height:1.2}
+
+/* Listen-Ansicht */
+.q-over{position:fixed;inset:0;z-index:28;background:var(--bg1);display:flex;flex-direction:column;
+  padding:calc(var(--top-h) + 6px) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.q-over[hidden]{display:none}
+.q-over-head{flex:none;width:100%;max-width:460px;margin:0 auto var(--s3)}
+.q-over-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s3);
+  padding-bottom:calc(var(--nav-h) + 24px)}
+.q-over-body .q-card{flex:none}
+.q-empty{text-align:center;color:var(--ink-soft);padding:var(--s6) 0}
+@media (min-width:768px){.q-over{padding-left:calc(var(--side-w,92px) + 28px)}}
+
+/* Antwort-Sheet */
+.q-step{font-size:var(--t-xs);font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--ink-soft)}
+.q-opts{display:flex;flex-direction:column;gap:var(--s2)}
+.q-opt{width:100%;padding:16px;border-radius:var(--r-tile);border:1px solid color-mix(in srgb,var(--tint) 30%,var(--line));
+  background:color-mix(in srgb,var(--tint) 12%,var(--card-2));color:var(--ink);font:inherit;font-size:var(--t-md);font-weight:700;cursor:pointer}
+.q-opt:active{background:color-mix(in srgb,var(--tint) 28%,var(--card-2))}
+.q-opt:disabled{opacity:.6}
+.q-qtext{font-size:var(--t-sm);font-weight:700;color:var(--ink-soft);margin-bottom:var(--s2)}
+.q-line{display:flex;gap:var(--s3);align-items:baseline;padding:2px 0}
+.q-line small{flex:0 0 64px;font-size:var(--t-xs);font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--tint)}
+.q-line span{flex:1;font-size:var(--t-md);line-height:1.4;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+.q-line .q-wait{color:var(--ink-soft)}
+.q-match{display:block;margin-top:var(--s2);font-style:normal;font-size:var(--t-sm);font-weight:700;color:var(--tint)}
+.q-ans + .q-ans{margin-top:0}
+
+/* Spiele: Reihen statt Kästchen */
+.q-over-body .q-card{min-height:128px}
+.q-sheet .ft-label{color:var(--tint)}
