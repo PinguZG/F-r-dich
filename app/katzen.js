@@ -10,7 +10,7 @@
   const esc = t => String(t == null ? '' : t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
   const LABELS = ['Sehr traurig', 'Niedergeschlagen', 'Traurig', 'Erschöpft', 'Leicht unzufrieden', 'Neutral', 'Zufrieden', 'Gut gelaunt', 'Glücklich', 'Sehr glücklich', 'Überglücklich'];
   const step = v => Math.max(0, Math.min(10, Math.round(v / 10)));
-  const img = v => `/assets/moods/mood-${String(step(v) * 10).padStart(3, '0')}.webp`;
+  const img = v => `/assets/moods/mood-${String(step(v) * 10).padStart(3, '0')}.svg`;
   const label = v => LABELS[step(v)];
   const get = () => -1;
   window.WIR_KATZE = { get };
@@ -27,22 +27,18 @@
 
   let st = { me: null, partner: null, partnerName: 'Schatz', partnerAt: null, partnerNote: '', meAt: null, meNote: '' };
 
+  // Stimmungskarte: nur das Katzengesicht der anderen Person (nächste Zehnerstufe) und ihr tatsächlicher Prozentwert; ohne Angabe „—“
   function mount() {
-    const card = document.querySelector('.st-mood'); if (!card) return;
-    let c = $('stCat');
-    if (!c) {
-      c = document.createElement('span'); c.id = 'stCat'; c.className = 'st-cat'; c.innerHTML = '<img alt="" width="64" height="64">'; card.prepend(c);
-    }
-    const im = c.querySelector('img');
-    // ohne Wert: das neutrale Katzengesicht (Standard-Asset), mit Wert: die Stimmungskatze
-    if (st.partner == null) { im.src = '/assets/cats/mood-cat.webp'; im.classList.remove('is-mood'); }
-    else { im.src = img(st.partner); im.classList.add('is-mood'); }
-    c.title = st.partner == null ? st.partnerName : `${st.partnerName}: ${label(st.partner)}`;
-    const name = $('stMoodName'), sub = $('stMoodSub');
-    if (name) name.textContent = (st.partnerName || 'Schatz') + (st.partner == null ? ' …' : '');
-    if (sub) sub.textContent = st.partner == null ? 'Noch keine Angabe' : `${label(st.partner)} · ${st.partner} % · ${ago(st.partnerAt)}`;
-    sub && (sub.title = st.partnerNote || '');
-    // große Herz-Mitte bleibt der Liebeszähler; die Stimmung hat ihren eigenen Platz in der Karte
+    const card = $('askMood'), im = $('stCatImg'), pct = $('stMoodPct'); if (!card || !im || !pct) return;
+    const none = st.partner == null;
+    const src = none ? '/assets/moods/mood-050.svg' : img(st.partner);
+    if (!im.src.endsWith(src)) im.src = src;
+    im.classList.toggle('is-none', none);
+    pct.textContent = none ? '—' : Math.round(st.partner) + ' %';
+    card.setAttribute('aria-label', none
+      ? `Stimmung von ${st.partnerName || 'Schatz'}: noch keine Angabe. Antippen, um deine eigene Stimmung einzutragen`
+      : `Stimmung von ${st.partnerName || 'Schatz'}: ${Math.round(st.partner)} Prozent, ${label(st.partner)}. Antippen, um deine eigene Stimmung einzutragen`);
+    card.title = st.partnerNote || '';
   }
 
   function openSheet() {

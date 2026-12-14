@@ -60,6 +60,7 @@
 <link rel="stylesheet" href="/ds.css">
 <link rel="stylesheet" href="/katzennacht.css">
 <link rel="stylesheet" href="/redesign.css">
+<link rel="stylesheet" href="/start.css">
 </head>
 <body>
 
@@ -105,25 +106,30 @@
 
 <!-- ============ Start ============ -->
 <section class="screen page" id="s-home" data-title="Start">
-<div class="st-cols">
-  <div class="st-left">
+<div class="st-cols st2">
+  <div class="st-left st2-main">
+    <svg class="st2-clouds" viewBox="0 0 393 852" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g><circle cx="6" cy="548" r="34"/><circle cx="46" cy="530" r="28"/><circle cx="80" cy="548" r="22"/><ellipse cx="36" cy="558" rx="58" ry="13"/></g><g><circle cx="392" cy="548" r="36"/><circle cx="352" cy="536" r="26"/><circle cx="326" cy="554" r="17"/><ellipse cx="362" cy="560" rx="52" ry="13"/></g><g><circle cx="4" cy="815" r="52"/><circle cx="66" cy="796" r="36"/><circle cx="112" cy="826" r="30"/><rect x="-40" y="816" width="190" height="60"/></g><g><circle cx="396" cy="806" r="54"/><circle cx="338" cy="824" r="32"/><circle cx="376" cy="846" r="40"/><rect x="300" y="826" width="120" height="50"/></g></svg>
     <button class="turn-banner glass" id="homeTurns" type="button" hidden></button>
-    <div class="st-clockrow">
-      <div class="st-clock" id="stClock" aria-live="off">--:--</div>
-    </div>
-    <div class="rd-daterow"><div class="st-date" id="stDate"></div>
-      <div class="pp-btns" id="ppBtns">
-        <button class="pp-btn" data-kind="chat" type="button" aria-pressed="false" aria-label="Ich kann schreiben: antippen = kurz, halten = ab jetzt"><span class="pp-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span><i class="pp-dot" aria-hidden="true"></i></button>
-        <button class="pp-btn" data-kind="call" type="button" aria-pressed="false" aria-label="Ich kann telefonieren: antippen = kurz, halten = ab jetzt"><span class="pp-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><i class="pp-dot" aria-hidden="true"></i></button>
+    <div class="st2-hero">
+      <div class="st2-time">
+        <div class="st-clock st2-clock" id="stClock" aria-live="off">--:--</div>
+        <div class="st2-datebox"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M8 17h.01"/></svg><span class="st2-date" id="stDate"></span></div>
+        <div class="pp-btns" id="ppBtns">
+          <button class="pp-btn" data-kind="chat" type="button" aria-pressed="false" aria-label="Ich kann schreiben: antippen = kurz, halten = ab jetzt"><span class="pp-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span><i class="pp-dot" aria-hidden="true"></i></button>
+          <button class="pp-btn" data-kind="call" type="button" aria-pressed="false" aria-label="Ich kann telefonieren: antippen = kurz, halten = ab jetzt"><span class="pp-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><i class="pp-dot" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="st2-sleep" aria-hidden="true">
+        <b class="st2-z">z</b>
+        <svg class="st2-sheart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>
+        <img src="/assets/cats/sleeping-cat.png" alt="" width="383" height="229" decoding="async">
       </div>
     </div>
-    <div class="st-facts">
-      <button class="st-fact rd-card rd-pink" id="stTogether" data-go="s-wir" type="button" aria-label="Beziehungsübersicht öffnen"><span class="st-ic ic-heart"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span><i class="rd-deco rd-deco-heart" aria-hidden="true"></i><span class="rd-txt"><b><span id="dayCount">0</span> Tage</b><small>zusammen</small></span><i class="rd-chev" aria-hidden="true"></i></button>
+    <div class="st2-cards">
+      <button class="st2-card st2-pink" id="stTogether" data-go="s-wir" type="button" aria-label="Beziehungsübersicht öffnen"><span class="st2-ic"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span><svg class="st2-mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span class="st2-txt"><b><span id="dayCount">0</span> Tage</b><small>zusammen</small></span><i class="rd-chev" aria-hidden="true"></i></button>
+      <button class="st2-card st2-purple" id="stDate2" data-go="s-plans" type="button"><span class="st2-ic"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M8 17h.01"/></svg></span><svg class="st2-mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span class="st2-txt"><b>Date planen</b></span><i class="rd-chev" aria-hidden="true"></i></button>
     </div>
-    <div class="st-mood glass">
-      <div class="st-mm"><b id="stMoodName">Schatz …</b><small id="stMoodSub">Wie geht es dir heute?</small><div class="mbar" hidden><i id="stMoodBar"></i></div></div>
-      <button class="st-ask" id="askMood" type="button">Wie geht es dir?<i class="rd-chev" aria-hidden="true"></i></button>
-    </div>
+    <button class="st2-mood" id="askMood" type="button" aria-label="Stimmung deines Schatzes: noch keine Angabe. Antippen, um deine eigene Stimmung einzutragen"><img id="stCatImg" src="/assets/moods/mood-050.svg" alt="" width="72" height="54"><b id="stMoodPct">—</b><i class="rd-chev" aria-hidden="true"></i></button>
     <span class="sr-only" id="sinceText"></span>
     <span class="sr-only" id="namePartner"></span><span class="sr-only" id="nameMe"></span>
     <span hidden id="avPartner"></span><span hidden id="avMe"></span>
@@ -131,23 +137,36 @@
     <div id="supportBox"></div>
   </div>
 
-  <div class="st-right">
-    <div class="card glass love-glass">
-      <div class="rd-heartwrap">
-        <img class="rd-heartart" src="/assets/cats/heart-cat-light.webp" alt="" width="840" height="840" decoding="async">
-        <div class="glass-heart big" id="loveHeart" data-noswipe role="button" tabindex="0" aria-label="Liebe senden – gedrückt halten für Sync"><div class="h-num"><b class="h-count" id="loveTotal">0</b><small>heute</small></div></div>
+  <div class="st-right st2-side">
+    <div class="st2-heartzone">
+      <span class="st2-deco d1"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span>
+      <span class="st2-deco d2"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span>
+      <span class="st2-deco d3"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span>
+      <span class="st2-deco sp1"><svg viewBox="0 0 24 24"><path d="M12 2c.6 5 2.8 8.2 8 10-5.2 1.8-7.4 5-8 10-.6-5-2.8-8.2-8-10 5.2-1.8 7.4-5 8-10z"/></svg></span>
+      <span class="st2-deco sp2"><svg viewBox="0 0 24 24"><path d="M12 2c.6 5 2.8 8.2 8 10-5.2 1.8-7.4 5-8 10-.6-5-2.8-8.2-8-10 5.2-1.8 7.4-5 8-10z"/></svg></span>
+      <span class="st2-deco sp3"><svg viewBox="0 0 24 24"><path d="M12 2c.6 5 2.8 8.2 8 10-5.2 1.8-7.4 5-8 10-.6-5-2.8-8.2-8-10 5.2-1.8 7.4-5 8-10z"/></svg></span>
+      <div class="glass-heart big st2-heart" id="loveHeart" data-noswipe role="button" tabindex="0" aria-label="Liebe senden – gedrückt halten für Sync">
+        <svg class="st2-hsvg" viewBox="0 0 300 236" aria-hidden="true">
+          <defs><clipPath id="hc-love"><path d="M150 226 C120 210 8 143 8 77 C8 12 86 -8 150 54 C214 -8 292 12 292 77 C292 143 180 210 150 226 Z"/></clipPath></defs>
+          <g clip-path="url(#hc-love)"><g class="h-fillg" id="loveFill" transform="translate(0 236)">
+            <path class="h-wave" d="M-300 0 Q-225 -9 -150 0 T0 0 T150 0 T300 0 T450 0 T600 0 V300 H-300Z"/>
+            <path class="h-shine" d="M40 40 C28 52 24 70 30 88" />
+          </g></g>
+          <path class="h-outline" d="M150 226 C120 210 8 143 8 77 C8 12 86 -8 150 54 C214 -8 292 12 292 77 C292 143 180 210 150 226 Z"/>
+        </svg>
+        <img class="st2-kitten" src="/assets/cats/heart-kitten.png" alt="" width="311" height="209" decoding="async">
+        <div class="h-num"><b class="h-count" id="loveTotal">0</b><small>heute</small></div>
       </div>
-      <div class="love-split">
-        <span class="love-who" id="loveWhoPartner"><i class="dot"></i><span class="lw-name" id="lovePartnerLabel">…</span><b id="loveNumPartner">0</b></span>
-        <span class="love-who" id="loveWhoMe"><i class="dot"></i><span class="lw-name">Du</span><b id="loveNumMe">0</b></span>
-      </div>
-      <button class="love-send" id="loveBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l6.5 2.5L12 20z"/><path d="M21 3 9.5 13"/></svg><span>Liebe senden</span><svg class="rd-sendheart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
-      <div class="mem-status ping-status"></div>
     </div>
+    <div class="love-split">
+      <span class="love-who" id="loveWhoPartner"><i class="dot"></i><span class="lw-name" id="lovePartnerLabel">…</span><b id="loveNumPartner">0</b></span>
+      <span class="love-who" id="loveWhoMe"><i class="dot"></i><span class="lw-name">Du</span><b id="loveNumMe">0</b></span>
+    </div>
+    <button class="love-send st2-send" id="loveBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l6.5 2.5L12 20z"/><path d="M21 3 9.5 13"/></svg><span>Liebe senden</span><svg class="rd-sendheart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+    <div class="mem-status ping-status st2-status" role="status" aria-live="polite"></div>
 
     <div class="st-tiles">
       <button class="st-tile st-wide" id="lnTile" data-go="s-lernen" type="button" hidden style="--c:var(--accent3)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8v4.2c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.2M21.5 9.5v5"/></svg></span><b>Lernen</b></button>
-      <button class="st-tile st-wide" data-go="s-plans" type="button" style="--c:var(--accent2)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b>Dates</b></button>
       <button class="st-tile" data-go="s-wir" data-scroll="owSection" type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><b>Öffne wenn</b></button>
       <button class="st-tile" data-go="s-pille" type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="m9 8.5 6 7"/></svg></span><b>Pille</b></button>
       <button class="st-tile" data-go="s-grocery" type="button" style="--c:var(--accent3)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h9.6L19.5 7H7"/><circle cx="9.5" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></svg></span><b>Einkauf</b><small id="homeGroceryInfo"></small></button>
@@ -1717,8 +1736,6 @@
 <script src="/lernen.js"></script>
 <script src="/pixel.js"></script>
 <script src="/katzen.js"></script>
-<script src="/redesign.js"></script>
-<script src="/katzennacht.js"></script>
 <script src="/englisch.js"></script>
 <script src="/politik.js"></script>
 <script src="/kuss.js"></script>

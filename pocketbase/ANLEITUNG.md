@@ -2604,3 +2604,10 @@ Katzentag nutzt eigene helle Katzen (`katze-schlaf-hell.png`, `katze-herz-hell.p
 - **Dateien:** `app/redesign.css` (Tokens + Layout, zuletzt geladen), `app/redesign.js` (Schlaf/Aktivität, nur manuell, nur auf dem Gerät), `app/katzen.js` (Stimmungsdialog, 11 Stufen), `app/assets/` (Hintergründe, Herz-Katze, Stimmungsbilder), `shared/look.js` (Theme „system“), `app/care.js`, `app/a1.js`, `app/index.html`, `app/sw.js`.
 - **Datenbank:** nur additiv – Migration `1797500000_wir_mood_note.js` (moods.note, Text, max. 140, optional).
 - **Rücksetz-Weg:** `git checkout vor-redesign-start -- app shared pocketbase/pb_migrations` (kein reset/force). Das Feld `moods.note` darf bleiben.
+
+## Start „WIR-Design-Final“ (14.12.2026, wir-v219)
+- **Was:** Start nach TARGET-dark.webp (Hell/Dunkel gleiche Maße): Uhr/Datum, schlafende Katze, „Tage zusammen“, „Date planen“, Stimmungskarte (nur Katze + Prozent, ganze Karte antippbar → Dialog), Liebesherz mit Füllung (Füllstand = min(100 %, Herzen heute / Tagesziel), Standardziel 100, änderbar per `localStorage 'wir-love-goal'` bzw. `window.WIR_LOVE_GOAL`), „Liebe senden“. Neue Katzen: `app/assets/cats/*.png`, `app/assets/moods/mood-000…100.svg`. Alte KI-Bilder (`heart-cat-*.webp`, `moods/*.webp`, `stimmung/`), `redesign.js`, `katzennacht.js` entfernt.
+- **Liebe zählen:** unverändert aus `pings` (type love/heart seit 00:00 Berlin). Jeder Klick bekommt eine eigene Record-ID → Wiederholen nach Netzfehler zählt nie doppelt („Nochmal“-Knopf).
+- **Dateien:** `app/start.css` (zuletzt geladen), `app/index.html` (Start-Abschnitt), `app/app.js` (Liebe-Block), `app/katzen.js` (Stimmung), `app/sw.js`.
+- **Datenbank:** keine Änderung. Schlaf/Aktivität stehen nicht mehr in der Oberfläche der Startseite; keine Daten gelöscht.
+- **Rücksetz-Weg:** `git checkout vor-start-final -- app` (kein reset/force).
