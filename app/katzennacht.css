@@ -1,0 +1,121 @@
+/* ======================================================================
+   Farbwelt „Katzennacht“ (html[data-theme="katzennacht"]) – dunkles Rosa/Violett mit Katzen.
+   Variablen stehen in shared/base.css, Bilder in /img/katze/ (freigestellt aus dem Design-Blatt).
+   Wird nach ds.css geladen und wirkt nur in dieser Farbwelt.
+   ====================================================================== */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]){
+  --kn-glow:0 0 24px rgba(255,79,154,.35);
+  --kn-btn:linear-gradient(110deg,#ff75b5,#f32d83,#c72d91);
+  --r-card:24px;
+  --kn-img-schlaf:url(/img/katze/katze-schlaf.png);
+  --kn-img-herz:url(/img/katze/katze-herz.png);
+  --kn-img-pfote:url(/img/katze/pfote-dunkel.png);
+}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) body{
+  background:
+    radial-gradient(120% 60% at 85% 0%,rgba(183,138,216,.14),transparent 60%),
+    radial-gradient(90% 50% at 0% 100%,rgba(255,79,154,.10),transparent 60%),
+    var(--bg1);
+}
+
+/* ---------- Glas-Karten ---------- */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .glass,
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .card.glass{
+  background:color-mix(in srgb,var(--card) 88%,transparent);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border:1px solid var(--line);
+}
+
+/* ---------- Startseite ---------- */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #s-home .st-left{position:relative}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-clock{font-size:52px;font-weight:750;letter-spacing:-1px;
+  background:linear-gradient(180deg,#fff,#ffd3e8);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(255,79,154,.35))}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-date{color:var(--ink-soft);font-weight:500;font-size:16px}
+
+/* schlafende Katze auf der Wolke, sitzt oben auf den beiden Karten */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #s-home .st-facts{position:relative;margin-top:62px}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #s-home .st-facts::before{
+  content:'';position:absolute;right:2px;bottom:calc(100% - 14px);width:164px;height:124px;z-index:1;pointer-events:none;
+  background:var(--kn-img-schlaf) right bottom/contain no-repeat;
+  filter:drop-shadow(0 0 14px rgba(255,79,154,.28));
+}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-fact{position:relative;min-height:112px;justify-content:flex-start;padding:16px;
+  border-radius:var(--r-card);border:1px solid var(--line)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-facts > :nth-child(1){background:linear-gradient(150deg,#4a2037,var(--kn-card-pink) 70%);border-color:rgba(255,79,154,.28)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-facts > :nth-child(2){background:linear-gradient(150deg,#2b2444,var(--kn-card-purple) 70%);border-color:rgba(183,138,216,.25);--tint:var(--accent3)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-fact::after{content:'';position:absolute;right:14px;bottom:18px;width:9px;height:9px;
+  border-top:2px solid var(--ink-soft);border-right:2px solid var(--ink-soft);transform:rotate(45deg)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-fact b{font-size:16px;font-weight:700;color:var(--ink)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-ic{width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.08);color:var(--accent2)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-facts > :nth-child(2) .st-ic{color:var(--accent3);background:rgba(183,138,216,.16)}
+
+/* Stimmungs-Karte (die Stimmungskatze kommt aus katzen.js und bleibt) */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-mood{position:relative;padding:12px 14px;min-height:78px;border-radius:var(--r-card);
+  background:linear-gradient(120deg,#2a1830,var(--kn-card-purple));border:1px solid rgba(183,138,216,.22)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-ask{background:linear-gradient(110deg,#e0408c,#c72d91)!important;color:#fff!important;border-radius:var(--r-pill)!important;
+  height:42px;padding:0 16px;box-shadow:0 0 18px rgba(255,79,154,.25)!important}
+
+/* Herz-Karte: Katze schaut über den Herz-Rand */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass{position:relative;margin-top:34px;overflow:visible;padding-top:26px;
+  background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::before,
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::after{content:'';position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:contain}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::before{left:6px;top:46px;width:44px;height:40px;background-image:var(--kn-img-pfote);opacity:.5;transform:rotate(-14deg)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::after{right:8px;top:150px;width:46px;height:42px;background-image:var(--kn-img-pfote);opacity:.5;transform:rotate(16deg)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart{position:relative;margin-top:10px}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart::before{
+  content:'';position:absolute;left:50%;top:-52px;width:178px;height:88px;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);transform:translateX(-50%);z-index:2;pointer-events:none;
+  background:var(--kn-img-herz) center top/178px auto no-repeat;
+  filter:drop-shadow(0 0 10px rgba(255,79,154,.25));
+}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .glass-heart:not(.partner) .h-rim{stroke:var(--accent2);stroke-width:3.2;filter:drop-shadow(0 0 7px rgba(255,79,154,.8))}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .glass-heart svg{filter:drop-shadow(0 0 18px rgba(255,79,154,.4)) drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .h-glass{fill:rgba(255,79,154,.10)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .glass-heart .h-count{color:#fff}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-who{background:rgba(33,27,50,.85);border:1px solid var(--line)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-send{height:56px;border-radius:32px!important;background:var(--kn-btn)!important;
+  box-shadow:var(--kn-glow)!important;font-weight:700;font-size:18px;letter-spacing:.2px}
+
+/* Kacheln darunter etwas weicher */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-tile{border-radius:var(--r-card)}
+
+/* ---------- Untere Leiste ---------- */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tabbar{background:var(--nav-glass);border:1px solid var(--line);
+  box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 1px rgba(255,79,154,.06)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tab-btn.on{color:var(--accent);background:rgba(255,79,154,.14);
+  box-shadow:inset 0 -2px 0 rgba(255,79,154,.7)}
+
+/* Einstellungen: Vorschau-Kreis */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .st-mood .mbar{background:rgba(255,255,255,.1)}
+
+/* ======================================================================
+   Katzentag (hell): gleiche Form, helle Palette. Bilder: /img/katze/hell-*.png,
+   solange die nicht da sind, bleiben die dunklen Katzen (Variablen unten).
+   ====================================================================== */
+html[data-theme="katzentag"]{
+  --kn-glow:0 0 24px rgba(255,79,154,.25);
+  --kn-btn:linear-gradient(110deg,#ff8fc2,#ff4f9a);
+}
+html[data-theme="katzentag"] body{
+  background:
+    radial-gradient(120% 60% at 85% 0%,rgba(183,138,216,.16),transparent 60%),
+    radial-gradient(90% 50% at 0% 100%,rgba(255,143,194,.22),transparent 60%),
+    var(--bg1);
+}
+html[data-theme="katzentag"] .glass,html[data-theme="katzentag"] .card.glass{background:color-mix(in srgb,#fff 88%,transparent);box-shadow:0 6px 22px rgba(255,79,154,.08)}
+html[data-theme="katzentag"] .st-clock{background:linear-gradient(180deg,#1f1320,#7a2c5a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+html[data-theme="katzentag"] .st-facts > :nth-child(1){background:linear-gradient(150deg,#fff,var(--kn-card-pink) 85%);border-color:rgba(255,79,154,.25)}
+html[data-theme="katzentag"] .st-facts > :nth-child(2){background:linear-gradient(150deg,#fff,var(--kn-card-purple) 85%);border-color:rgba(168,85,247,.22)}
+html[data-theme="katzentag"] .st-ic{background:rgba(255,255,255,.75);color:var(--accent)}
+html[data-theme="katzentag"] .st-facts > :nth-child(2) .st-ic{color:#a855f7;background:rgba(255,255,255,.75)}
+html[data-theme="katzentag"] .st-mood{background:linear-gradient(120deg,#fff,var(--kn-card-purple));border-color:rgba(168,85,247,.2)}
+html[data-theme="katzentag"] .st-mm b{color:var(--ink)}
+html[data-theme="katzentag"] .st-mood .mbar{background:rgba(31,19,32,.1)}
+html[data-theme="katzentag"] .love-glass{background:transparent}
+html[data-theme="katzentag"] .h-glass{fill:rgba(255,143,194,.22)}
+html[data-theme="katzentag"] .glass-heart .h-count{color:var(--ink)}
+html[data-theme="katzentag"] .glass-heart:not(.partner) .h-rim{stroke:var(--accent);filter:drop-shadow(0 0 6px rgba(255,79,154,.5))}
+html[data-theme="katzentag"] .love-who{background:#fff;border-color:var(--line)}
+html[data-theme="katzentag"] .tabbar{background:rgba(255,255,255,.88);box-shadow:0 10px 30px rgba(255,79,154,.16)}
+html[data-theme="katzentag"] .love-glass::before,html[data-theme="katzentag"] .love-glass::after{opacity:.35;filter:hue-rotate(0deg) saturate(1.2) brightness(1.6)}

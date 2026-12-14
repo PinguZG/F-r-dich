@@ -13,7 +13,7 @@
   --a1-grad:var(--accent);
   --card-shadow:0 1px 2px rgba(var(--shadow),.04),0 8px 24px rgba(var(--shadow),.06);
 }
-html[data-theme="dunkel"]{--card-shadow:none}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]){--card-shadow:none}
 body{font-family:var(--font);background:var(--bg1)}
 body::before{display:none!important}
 button,input,textarea,select{font-family:var(--font)}
@@ -40,8 +40,8 @@ button,input,textarea,select{font-family:var(--font)}
 .mem-btn:active,.love-send:active,.st-ask:active,.pack-btn:active,.ping-btn:active,.seg:active,.logout:active{transform:scale(.97);filter:brightness(.95)}
 .seg{background:none!important;color:var(--ink-soft)!important;border-radius:var(--r-pill)!important}
 .seg.on{background:var(--accent)!important;color:var(--accent-ink)!important}
-html[data-theme="hell"]{--card-2:#f0edf2;--line:rgba(29,21,33,.08)}
-html[data-theme="dunkel"]{--card-2:#1d1820;--line:rgba(255,255,255,.08)}
+html:is([data-theme="hell"],[data-theme="katzentag"]){--card-2:#f0edf2;--line:rgba(29,21,33,.08)}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]){--card-2:#1d1820;--line:rgba(255,255,255,.08)}
 input:not([type=checkbox]):not([type=range]),textarea,select{background:var(--input-bg);color:var(--input-ink);border-radius:16px}
 .mem-input,.mem-field{border-radius:16px}
 
@@ -54,7 +54,7 @@ input:not([type=checkbox]):not([type=range]),textarea,select{background:var(--in
   height:64px;max-width:460px;border-radius:var(--r-pill);background:var(--nav-glass);border:1px solid var(--line);
   -webkit-backdrop-filter:blur(20px) saturate(160%)!important;backdrop-filter:blur(20px) saturate(160%)!important;
   box-shadow:0 10px 30px rgba(var(--shadow),.14)}
-html[data-theme="dunkel"] .tabbar{box-shadow:0 10px 30px rgba(0,0,0,.6)}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .tabbar{box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .tab-shape,.tab-ball{display:none!important}
 .tab-row{height:100%;padding:6px}
 .tab-btn{position:relative;border-radius:var(--r-pill);color:var(--ink-soft);gap:2px;justify-content:center}
@@ -85,20 +85,20 @@ h3{font-weight:800}
 .st-tiles > :nth-child(6n+4),.g-grid > :nth-child(6n+4){--tint:#2f9e6a}
 .st-tiles > :nth-child(6n+5),.g-grid > :nth-child(6n+5){--tint:#8a52e8}
 .st-tiles > :nth-child(6n+6),.g-grid > :nth-child(6n+6){--tint:#12a3b3}
-html[data-theme="dunkel"] .st-tiles > :nth-child(6n+1),html[data-theme="dunkel"] .g-grid > :nth-child(6n+1){--tint:#ff6b9d}
-html[data-theme="dunkel"] .st-tiles > :nth-child(6n+2),html[data-theme="dunkel"] .g-grid > :nth-child(6n+2){--tint:#5aa8ff}
-html[data-theme="dunkel"] .st-tiles > :nth-child(6n+3),html[data-theme="dunkel"] .g-grid > :nth-child(6n+3){--tint:#ffa94a}
-html[data-theme="dunkel"] .st-tiles > :nth-child(6n+4),html[data-theme="dunkel"] .g-grid > :nth-child(6n+4){--tint:#4cc78a}
-html[data-theme="dunkel"] .st-tiles > :nth-child(6n+5),html[data-theme="dunkel"] .g-grid > :nth-child(6n+5){--tint:#b58bff}
-html[data-theme="dunkel"] .st-tiles > :nth-child(6n+6),html[data-theme="dunkel"] .g-grid > :nth-child(6n+6){--tint:#3ed6e6}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+1),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+1){--tint:#ff6b9d}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+2),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+2){--tint:#5aa8ff}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+3),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+3){--tint:#ffa94a}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+4),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+4){--tint:#4cc78a}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+5),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+5){--tint:#b58bff}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-tiles > :nth-child(6n+6),html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .g-grid > :nth-child(6n+6){--tint:#3ed6e6}
 .st-tile{--c:var(--tint)}
 .st-di{background:color-mix(in srgb,var(--tint) 18%,transparent);color:var(--tint)}
 .st-tile small{background:var(--tint)!important;color:#fff}
 .g-card .gc-ico{background:color-mix(in srgb,var(--tint) 16%,transparent)}
 .love-glass{--tint:#e8407a}
-html[data-theme="dunkel"] .love-glass{--tint:#ff6b9d}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .love-glass{--tint:#ff6b9d}
 .st-mood{--tint:#8a52e8}
-html[data-theme="dunkel"] .st-mood{--tint:#b58bff}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-mood{--tint:#b58bff}
 
 /* ---------- Startseite ---------- */
 .st-clock{font-weight:700;letter-spacing:-2px;font-size:64px}
@@ -107,7 +107,7 @@ html[data-theme="dunkel"] .st-mood{--tint:#b58bff}
 .st-fact{--tint:var(--accent);flex-direction:column;align-items:flex-start;gap:var(--s3);padding:var(--s4);border-radius:var(--r-card);
   background:color-mix(in srgb,var(--tint) var(--tint-mix),var(--card));border:1px solid color-mix(in srgb,var(--tint) 14%,var(--line))}
 .st-facts > :nth-child(2){--tint:#2f86e0}
-html[data-theme="dunkel"] .st-facts > :nth-child(2){--tint:#5aa8ff}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .st-facts > :nth-child(2){--tint:#5aa8ff}
 .st-fact b{font-size:var(--t-md);font-weight:700;white-space:normal;line-height:1.25}
 .st-ic{background:color-mix(in srgb,var(--tint) 18%,transparent);border:0;box-shadow:none;color:var(--tint);border-radius:50%}
 .st-ic.ic-cal{color:var(--tint)}
@@ -133,7 +133,7 @@ html[data-theme="dunkel"] .st-facts > :nth-child(2){--tint:#5aa8ff}
 
 /* ---------- Sheets, Chips ---------- */
 .sheet{background:var(--card);border:1px solid var(--line);box-shadow:none}
-html[data-theme="dunkel"] .sheet{background:#141016}
+html:is([data-theme="dunkel"],[data-theme="katzennacht"]) .sheet{background:#141016}
 .sheet-backdrop{background:rgba(0,0,0,.45)}
 .love-who{background:var(--card-2)}
 
@@ -143,7 +143,7 @@ html[data-theme="dunkel"] .sheet{background:#141016}
 .seg.on,.seg:active,.mem-btn:active,.pack-btn:active,.st-ask:active,.love-send:active,.ping-btn:active,.logout:active,.wz-need:active{box-shadow:none!important}
 .seg.on{background:var(--accent)!important}
 .tabbar{background:var(--card)}
-html[data-theme="hell"] .tabbar{background:#fff}
+html:is([data-theme="hell"],[data-theme="katzentag"]) .tabbar{background:#fff}
 
 /* ---------- Kopfleiste: Avatar links, Titel mittig, Chat rechts ---------- */
 .topbar{gap:var(--s3);padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}

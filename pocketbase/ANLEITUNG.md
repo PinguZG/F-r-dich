@@ -2576,3 +2576,16 @@ Noch nirgends eingebaut, nur bereitgestellt. **Datenbank:** keine Änderung.
 | `app/katzen.js`, `app/a1.css` | `catSrc()`/`stufe()`, weiches Skalieren und breitere Darstellung für die webp-Katzen |
 
 **Datenbank:** keine Änderung. **Zurück:** `git checkout vor-katzen-stimmung -- app/katzen.js app/a1.css app/sw.js`, committen, pushen (Bilder dürfen liegen bleiben).
+
+# Farbwelten Katzennacht + Katzentag 14.12.2026 (Wir `wir-v213`)
+
+| Wo | Was |
+|---|---|
+| **Einstellungen → Farbwelt** | Zwei neue Welten neben Hell/Dunkel: **Katzennacht** (dunkles Rosa/Violett) und **Katzentag** (hell, Rosa/Lavendel). Palette und Radien aus dem ChatGPT-Design-Blatt. |
+| `shared/base.css` | Variablen `html[data-theme="katzennacht"]` / `"katzentag"` + Vorschau-Kreise |
+| `app/katzennacht.css` (neu) | Start-Optik: schlafende Katze, Katze am Herz, Glas-Karten, Verlaufs-Button; Bilder über `--kn-img-*` austauschbar |
+| `app/img/katze/*.png` | Freigestellte Ausschnitte aus dem Blatt (Katzen, Pfoten, Wolken, Mond …) |
+| `shared/look.js`, `app/index.html`, `app/ds.css`, `app/games.css` | neue Namen in der Farbwelt-Liste; Dunkel-/Hell-Regeln gelten auch für die neuen Welten |
+
+Noch offen: eigene helle Katzenbilder (`hell-*.png`) für Katzentag, bisher nutzt er die dunklen Katzen.
+**Datenbank:** keine Änderung (`users.theme` ist Text). **Zurück:** `git checkout vor-katzennacht -- shared/base.css shared/look.js app/index.html app/ds.css app/games.css app/sw.js`, `git rm -q app/katzennacht.css`, committen, pushen (Bilder dürfen liegen bleiben). Wer die neue Farbwelt gewählt hat, fällt automatisch auf Hell zurück.

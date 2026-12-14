@@ -523,5 +523,39 @@ html[data-theme="dunkel"]{
   --chip:rgba(255,255,255,.09); --tint-mix:20%; --nav-glass:rgba(30,24,34,.72);
   --swatch:linear-gradient(135deg,#000000,#1d1820,#ff5c93);
 }
+html[data-theme="katzennacht"]{
+  color-scheme: dark;
+  --bg1:#09070d; --bg2:#09070d; --bg3:#0d0911;
+  --ink:#f8f1f7; --ink-soft:#a99bae; --ink-faint:#625869;
+  --accent:#ff4f9a; --accent2:#ff8fc2; --accent3:#b78ad8; --accent-ink:#fff;
+  --card:#17111d; --card-2:#211b32; --line:rgba(255,143,194,.14);
+  --glass:#17111d; --glass-strong:#211b32; --glass-border:rgba(255,143,194,.14);
+  --shadow:0,0,0;
+  --input-bg:#211b32; --input-ink:#f8f1f7; --placeholder:#8a7d92;
+  --liquid1:#ff8fc2; --liquid2:#ff4f9a;
+  --glow:#ff4f9a; --glow2:#b78ad8;
+  --paper:#f6eee9; --paper-line:#e8d3cc; --paper-ink:#3a1c28; --paper-margin:#ff8fc2;
+  --chip:rgba(255,143,194,.10); --tint-mix:20%; --nav-glass:rgba(23,17,29,.82);
+  --kn-card-pink:#351827; --kn-card-purple:#211b32;
+  --swatch:linear-gradient(135deg,#09070d,#351827,#ff4f9a);
+}
+html[data-theme="katzentag"]{
+  color-scheme: light;
+  --bg1:#fff7fb; --bg2:#fff7fb; --bg3:#fdeef6;
+  --ink:#1f1320; --ink-soft:#6b5a6e; --ink-faint:#a898ab;
+  --accent:#ff4f9a; --accent2:#ff8fc2; --accent3:#b78adb; --accent-ink:#fff;
+  --card:#ffffff; --card-2:#fcecf6; --line:#f2d6e6;
+  --glass:#ffffff; --glass-strong:#fcecf6; --glass-border:#f2d6e6;
+  --shadow:255,79,154;
+  --input-bg:#fcecf6; --input-ink:#1f1320; --placeholder:#a898ab;
+  --liquid1:#ff8fc2; --liquid2:#ff4f9a;
+  --glow:#ff8fc2; --glow2:#b78adb;
+  --paper:#fffaf5; --paper-line:#f0dde5; --paper-ink:#4a2a3a; --paper-margin:#f2a0bf;
+  --chip:#fcecf6; --tint-mix:11%; --nav-glass:rgba(255,255,255,.88);
+  --kn-card-pink:#ffe0ef; --kn-card-purple:#eee6fb;
+  --swatch:linear-gradient(135deg,#ffffff,#ffe0ef,#ff4f9a);
+}
 .swatch[data-theme="hell"] i{background:linear-gradient(135deg,#ffffff,#f0edf2 55%,#e8407a)}
 .swatch[data-theme="dunkel"] i{background:linear-gradient(135deg,#000000,#1d1820 55%,#ff5c93)}
+.swatch[data-theme="katzentag"] i{background:linear-gradient(135deg,#ffffff,#ffe0ef 55%,#ff4f9a)}
+.swatch[data-theme="katzennacht"] i{background:linear-gradient(135deg,#09070d,#351827 55%,#ff4f9a)}

@@ -11,7 +11,7 @@
   // ======================================================================
   // Farbwelt
   // ======================================================================
-  const THEMES = { hell: '#f5f3f6', dunkel: '#000000' };
+  const THEMES = { hell: '#f5f3f6', dunkel: '#000000', katzennacht: '#09070d', katzentag: '#fff7fb' };
   const LEGACY_DARK = ['gluehwein', 'mondnacht', 'glut', 'rosenacht', 'aurora'];
   function applyTheme(t) {
     if (!THEMES[t]) t = LEGACY_DARK.includes(t) ? 'dunkel' : 'hell';
