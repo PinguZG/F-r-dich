@@ -9,7 +9,7 @@ html:is([data-theme="katzennacht"],[data-theme="katzentag"]){
   --r-card:24px;
   --kn-img-schlaf:url(/img/katze/katze-schlaf.png);
   --kn-img-herz:url(/img/katze/katze-herz.png);
-  --kn-img-pfote:url(/img/katze/pfote-dunkel.png);
+  --kn-img-pfote:url(/img/katze/pfote-rosa.png);
 }
 html:is([data-theme="katzennacht"],[data-theme="katzentag"]) body{
   background:
@@ -160,3 +160,24 @@ html:is([data-theme="katzennacht"],[data-theme="katzentag"]){--nav-h:calc(96px +
 html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tab-btn.on{background:transparent;box-shadow:none}
 html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tab-btn.on::after{content:'';position:absolute;left:26%;right:26%;bottom:0;height:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 10px rgba(255,79,154,.8)}
 html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .tab-btn.on .tab-ico{filter:drop-shadow(0 0 6px rgba(255,79,154,.6))}
+
+/* ======================================================================
+   Herz-Bereich nach dem Entwurf: keine Karte, breites Herz, Katze liegt mit den Pfoten auf dem Herz-Rand,
+   Deko (Herzchen, Pfoten, Funkeln) locker drumherum, weiche Wolken unten.
+   ====================================================================== */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass{
+  background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  margin-top:26px;padding-top:26px}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .glass-heart.big svg{transform:scaleX(1.22);transform-origin:50% 55%}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart::before{
+  top:-46px;width:150px;height:76px;background-size:150px auto;background-position:center top;
+  -webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::before{opacity:.9;
+  background-image:var(--kn-img-pfote),var(--kn-img-pfote),url(/img/katze/herz-rosa.png),url(/img/katze/herz-rosa.png),url(/img/katze/funkeln.png),url(/img/katze/funkeln.png),url(/img/katze/funkeln.png),url(/img/katze/funkeln.png);
+  background-size:38px auto,42px auto,26px auto,22px auto,24px auto,18px auto,22px auto,16px auto;
+  background-position:8px 52px,calc(100% - 6px) 200px,calc(50% - 98px) 22px,calc(50% + 78px) 30px,calc(100% - 22px) 78px,34px 150px,calc(100% - 58px) 150px,18px 250px}
+html[data-theme="katzennacht"] .love-glass::before{opacity:.6}
+html[data-theme="katzentag"] .love-glass::after{opacity:1;
+  background-image:radial-gradient(70% 90% at 0% 100%,rgba(255,143,194,.38),transparent 70%),radial-gradient(70% 90% at 100% 100%,rgba(255,143,194,.38),transparent 70%);
+  background-size:100% 100%;background-position:0 0}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::after{left:-16px;right:-16px;bottom:-24px}
