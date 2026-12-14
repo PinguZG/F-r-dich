@@ -30,7 +30,7 @@
   }
 
   // ---------- Bilder (Wikipedia, im Gerät gemerkt) ----------
-  const IMG_KEY = 'wir-gr-img1', IMG_OK = /^https:\/\/upload\.wikimedia\.org\/[^\s"'<>]+$/;
+  const IMG_KEY = 'wir-gr-img2', IMG_OK = /^https:\/\/(?:upload|thumb)\.wikimedia\.org\/[^\s"'<>]+$/;
   let imgCache = {};
   try { imgCache = JSON.parse(localStorage.getItem(IMG_KEY) || '{}') || {}; } catch (_) {}
   let imgSave = 0, imgBusy = 0; const imgQueue = [];
@@ -49,7 +49,7 @@
       const url = 'https://de.wikipedia.org/w/api.php?action=query&generator=search&gsrnamespace=0&gsrlimit=8&prop=pageimages&piprop=thumbnail&pithumbsize=200&pilimit=8&format=json&origin=*&gsrsearch=' + encodeURIComponent(q);
       fetch(url).then(r => r.json()).then(d => {
         const pages = Object.values(d?.query?.pages || {}).sort((a, b) => a.index - b.index);
-        const u = pages.map(p => p.thumbnail?.source).filter(x => x && IMG_OK.test(x) && !/\.svg/i.test(x)).slice(0, 6);
+        const u = pages.map(p => (p.thumbnail?.source || '').split('?')[0]).filter(x => x && IMG_OK.test(x) && !/\.svg/i.test(x)).slice(0, 6);
         imgCache[j.key] = { u, t: Date.now() }; saveImgCache(); j.res(u);
       }).catch(() => j.res([])).finally(() => { imgBusy--; pump(); });
     }
@@ -261,7 +261,7 @@
       spec: $('grEdSpec').value.trim().slice(0, 40),
       price: Math.min(Math.round(num($('grEdPrice').value) * 100) / 100, 99999),
     };
-    if (ed.moved && ed.img.length <= 300) patch.img = ed.img;
+    if (ed.moved && ed.img.length <= 500) patch.img = ed.img;
     try { await pb.collection('grocery_entries').update(it.id, patch); UI.sheet('grEditSheet', false); await load(); }
     catch (err) { alert('Ging nicht: ' + UI.errText(err)); }
   });

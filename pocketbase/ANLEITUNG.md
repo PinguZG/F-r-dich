@@ -2508,3 +2508,5 @@ Nachzeichnen v199: Zoom-Knöpfe im Menü (0,5× / 1× / 2× / 3× / 5×). Echter
 **Datenbank (nur additiv):** `pb_migrations/1797200000_wir_einkauf_preise.js` – `grocery_entries.qty`, `.price`, `.img` (nur `https://upload.wikimedia.org/…`), `grocery_custom.img`. `spec` bleibt die Packungsgröße.
 **Sicherung:** vor dem Deploy Backup nach `/home/pingu/backups/vor-einkauf-preise-<Datum>/` (Workflow oben).
 **Zurück:** `git checkout vor-einkauf-preise -- app/grocery.js app/index.html app/style.css app/sw.js` (die neuen Felder bleiben ungenutzt in der DB, schaden nicht).
+
+**Nachtrag `wir-v202`:** Wikipedia liefert Vorschaubilder von `thumb.wikimedia.org` (mit `?utm_…`). Die App erlaubt jetzt beide Hosts, schneidet den Query-String ab und merkt sich Bilder neu (`wir-gr-img2`). Migration `1797300000_wir_einkauf_img_host.js` passt das Muster der `img`-Felder an (beide Hosts, bis 500 Zeichen). Zurück: `git checkout vor-einkauf-preise -- app/grocery.js app/sw.js`.
