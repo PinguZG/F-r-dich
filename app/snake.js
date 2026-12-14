@@ -143,7 +143,7 @@
       ctx.shadowColor = 'rgba(255,60,120,.65)'; ctx.shadowBlur = cell * 0.7;
       const gr = ctx.createLinearGradient(fx, fy - cell * 0.4, fx, fy + cell * 0.4);
       gr.addColorStop(0, '#ff8fb8'); gr.addColorStop(1, '#e0245e');
-      ctx.fillStyle = gr; heart(fx, fy - cell * 0.04, cell * 0.3 * pulse); ctx.fill();
+      ctx.fillStyle = gr; heart(fx, fy - cell * 0.04, cell * 0.4 * pulse); ctx.fill();
       ctx.restore();
       ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.ellipse(fx - cell * 0.15, fy - cell * 0.2, cell * 0.07, cell * 0.04, -0.6, 0, Math.PI * 2); ctx.fill();
     }

@@ -384,6 +384,7 @@
     <button class="g-card glass" data-go="s-chesslearn" data-game="chesslearn" type="button"><span class="gc-ico gc-emoji">🎓</span><b>Schach lernen</b><small id="gcChesslearnStatus">Lektionen & Rätsel</small></button>
     <button class="g-card glass" data-go="s-fragen" data-game="fragen" type="button"><span class="gc-ico gc-emoji">💞</span><b>Kartenspiel</b><small>Fragen & Trinkkarten</small></button>
     <button class="g-card glass" data-go="s-snake" data-game="snake" type="button"><span class="gc-ico gc-emoji">🐍</span><b>Snake</b><small id="gcSnakeStatus"></small><i class="g-badge" id="gbSnake"></i></button>
+    <button class="g-card glass" data-go="s-tetris" data-game="tetris" type="button"><span class="gc-ico gc-emoji">🧱</span><b>Tetris</b><small id="gcTetrisStatus"></small></button>
     <button class="g-card glass" data-go="s-trace" data-game="trace" type="button"><span class="gc-ico gc-emoji">✏️</span><b>Nachzeichnen</b><small>Kamera + Vorlage zum Abpausen</small></button>
   </div>
   <h3 class="g-group">Casino</h3>
@@ -718,6 +719,39 @@
   <div class="mem-status" id="snMsg"></div>
   <h3 class="list-head">Rangliste</h3>
   <div class="coin-ledger" id="snRank"></div>
+</section>
+
+<!-- Tetris (tetris.js) -->
+<section class="screen page sub" id="s-tetris" data-tab="s-games" data-title="Tetris" data-area="games">
+  <div class="sub-head g-head"><button class="back-btn" data-go="s-games" aria-label="Zurück">←</button><h2>Tetris</h2><button class="g-menu-btn" data-menu="menu-tetris" type="button" aria-label="Menü">⋯</button></div>
+  <div id="ttStart" class="card glass ca-start">
+    <div class="mo-intro-ico">🧱</div>
+    <button class="mem-btn" id="ttStartBtn" type="button">🧱 Los geht’s</button>
+  </div>
+  <div id="ttGame" hidden>
+    <div class="sd-bar">
+      <span class="sd-chip" id="ttScore">⭐ 0</span>
+      <span class="sd-chip" id="ttLevel">Level 1</span>
+      <span class="sd-chip" id="ttLines">▤ 0</span>
+      <span class="sd-chip" id="ttBest">🏆 0</span>
+      <button class="sd-chip sn-pause" id="ttPauseBtn" type="button" aria-label="Pause">⏸</button>
+    </div>
+    <div class="tt-play" id="ttPlay">
+      <div class="tt-wrap">
+        <canvas class="tt-board" id="ttBoard" aria-label="Spielfeld – tippen zum Drehen, ziehen zum Bewegen"></canvas>
+        <div class="sn-overlay tt-overlay" id="ttOverlay" hidden><b id="ttOverlayText">Pause</b><button class="mem-btn" id="ttResume" type="button">Weiter ▶</button></div>
+      </div>
+      <div class="tt-side"><small>Als Nächstes</small><canvas class="tt-next" id="ttNext"></canvas></div>
+    </div>
+    <div class="tt-pad">
+      <button id="ttL" type="button" aria-label="Links">◀</button>
+      <button id="ttRot" type="button" aria-label="Drehen">⟳</button>
+      <button id="ttD" type="button" aria-label="Runter">▼</button>
+      <button id="ttR" type="button" aria-label="Rechts">▶</button>
+      <button id="ttHard" type="button" class="tt-hard" aria-label="Fallen lassen">⤓</button>
+    </div>
+  </div>
+  <div class="mem-status" id="ttMsg"></div>
 </section>
 
 <!-- Poker (poker.js) -->
@@ -1274,6 +1308,22 @@
   </div>
 </div>
 
+<div class="sheet-wrap g-menu" id="menu-tetris" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-grip"></div>
+    <button class="sheet-x" data-close type="button" aria-label="Schließen">✕</button>
+    <h2 class="sheet-title">Tetris 🧱</h2>
+    <div class="g-menu-list"><button class="pack-btn" id="ttNewBtn" type="button">🔄 Neue Runde</button></div>
+    <ul class="g-rules">
+      <li><span>👆</span><span>Tippen auf das Feld = drehen. Nach links/rechts ziehen = bewegen, nach unten ziehen = schneller, nach unten schnippen = sofort fallen lassen.</span></li>
+      <li><span>⌨️</span><span>Am PC: Pfeile, Hoch = drehen, Leertaste = fallen lassen, P = Pause.</span></li>
+      <li><span>▤</span><span>Volle Reihen verschwinden. Vier auf einmal gibt die meisten Punkte. Alle 10 Reihen: nächstes Level.</span></li>
+      <li><span>🏆</span><span>Dein Rekord wird nur auf diesem Gerät gespeichert.</span></li>
+    </ul>
+  </div>
+</div>
+
 <div class="sheet-wrap g-menu" id="menu-snake" hidden>
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet">
@@ -1283,7 +1333,7 @@
     <div class="g-menu-list"><button class="pack-btn" id="snNewBtn" type="button">🔄 Neue Runde</button></div>
     <label class="check"><input type="checkbox" class="switch" id="snPadToggle"><span>Pfeiltasten anzeigen</span></label>
     <ul class="g-rules">
-      <li><span>👆</span><span>Auf dem Feld in die Richtung wischen – oder Pfeiltasten. Am PC: Pfeile/WASD, Leertaste = Pause.</span></li>
+      <li><span>👆</span><span>Irgendwo auf dem Bildschirm in die Richtung wischen – oder Pfeiltasten. Am PC: Pfeile/WASD, Leertaste = Pause.</span></li>
       <li><span>💗</span><span>Jedes Herz macht die Schlange länger und zählt 10 × Level Punkte. Alle 5 Herzen: nächstes Level, schneller.</span></li>
       <li><span>⏸</span><span>Verlässt du das Spiel, pausiert es und bleibt gespeichert.</span></li>
       <li><span>🪙</span><span>Coins pro Runde: ab 100 Punkten 3, ab 250 6, ab 500 10, ab 1000 15.</span></li>
@@ -1625,6 +1675,7 @@
 <script src="/schach-lernen.js"></script>
 <script src="/solitaire.js"></script>
 <script src="/snake.js"></script>
+<script src="/tetris.js"></script>
 <script src="/trace.js"></script>
 <script src="/fragen.js"></script>
 <script src="/poker.js"></script>

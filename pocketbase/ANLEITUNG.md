@@ -2510,3 +2510,13 @@ Nachzeichnen v199: Zoom-Knöpfe im Menü (0,5× / 1× / 2× / 3× / 5×). Echter
 **Zurück:** `git checkout vor-einkauf-preise -- app/grocery.js app/index.html app/style.css app/sw.js` (die neuen Felder bleiben ungenutzt in der DB, schaden nicht).
 
 **Nachtrag `wir-v202`:** Wikipedia liefert Vorschaubilder von `thumb.wikimedia.org` (mit `?utm_…`). Die App erlaubt jetzt beide Hosts, schneidet den Query-String ab und merkt sich Bilder neu (`wir-gr-img2`). Migration `1797300000_wir_einkauf_img_host.js` passt das Muster der `img`-Felder an (beide Hosts, bis 500 Zeichen). Zurück: `git checkout vor-einkauf-preise -- app/grocery.js app/sw.js`.
+
+# Tetris + Snake neu gestaltet 14.12.2026 (Wir `wir-v203`)
+
+| Wo | Was |
+|---|---|
+| **Spiele → Denkspiele → 🧱 Tetris** | Neu, nur im Gerät (kein Server, keine Coins, Rekord lokal). Tippen = drehen, ziehen = bewegen/schneller, nach unten schnippen = fallen lassen; Knöpfe und Tastatur (Pfeile, Leertaste, P). Geisterstein, nächster Stein, Level alle 10 Reihen. |
+| **Snake** | Neu gezeichnet (runde Schlange mit Glanz, Zunge, leuchtendes Herz), Wischen jetzt auf dem ganzen Bildschirm (Schwelle kleiner), größere Pfeiltasten, etwas gemächlichere Startgeschwindigkeit. Server/Wertung unverändert. |
+
+**Datenbank:** keine Änderung, keine Sicherung nötig.
+**Zurück:** `git checkout vor-tetris -- app && git rm -q app/tetris.js app/spiele/tetris.svg && git commit -m "Zurück vor Tetris" && git push`.
