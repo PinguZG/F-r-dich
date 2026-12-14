@@ -2589,3 +2589,12 @@ Noch nirgends eingebaut, nur bereitgestellt. **Datenbank:** keine Änderung.
 
 Katzentag nutzt eigene helle Katzen (`katze-schlaf-hell.png`, `katze-herz-hell.png`, `pfote-hell.png`, Variablen `--kn-img-*`; `wir-v214`).
 **Datenbank:** keine Änderung (`users.theme` ist Text). **Zurück:** `git checkout vor-katzennacht -- shared/base.css shared/look.js app/index.html app/ds.css app/games.css app/sw.js`, `git rm -q app/katzennacht.css`, committen, pushen (Bilder dürfen liegen bleiben). Wer die neue Farbwelt gewählt hat, fällt automatisch auf Hell zurück.
+
+# Katze statt Herzglas, Advent-Kachel weg 14.12.2026 (Wir `wir-v217`)
+
+| Wo | Was |
+|---|---|
+| **Start (Katzennacht/Katzentag)** | Das Herzglas ist durch das Katze-mit-Herz-Bild ersetzt. Antippen/Halten/Partner-Leuchten laufen unverändert über `#loveHeart`; das Glas-SVG ist nur ausgeblendet (`app/katzennacht.css`). |
+| **Start → Kacheln** | Kachel „Advent“ entfernt (`app/index.html`). Der Adventskalender-Screen und die Server-Routen bleiben, nur der Einstieg fehlt. |
+
+**Datenbank:** keine Änderung. **Zurück:** `git checkout vor-katzennacht -- app/index.html` bringt die Advent-Kachel zurück (setzt aber auch den Rest von index.html zurück); besser: Zeile `data-go="s-advent"` aus `git show b48ed37:app/index.html` wieder einfügen. Herzglas wieder: letzten Block „Herzglas ersetzt“ in `app/katzennacht.css` löschen.

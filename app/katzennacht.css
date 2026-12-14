@@ -181,3 +181,21 @@ html[data-theme="katzentag"] .love-glass::after{opacity:1;
   background-image:radial-gradient(70% 90% at 0% 100%,rgba(255,143,194,.38),transparent 70%),radial-gradient(70% 90% at 100% 100%,rgba(255,143,194,.38),transparent 70%);
   background-size:100% 100%;background-position:0 0}
 html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass::after{left:-16px;right:-16px;bottom:-24px}
+
+/* ======================================================================
+   Herzglas ersetzt: die Katze mit dem Herz (Bild) ist jetzt der Liebe-Knopf. Zahl sitzt im Herz,
+   Antippen/Halten/Partner-Leuchten laufen weiter über #loveHeart (app.js), nur das Glas-SVG ist ausgeblendet.
+   ====================================================================== */
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart{width:270px;height:304px;margin:2px auto 0;background:var(--kn-img-herz) center/contain no-repeat;
+  filter:drop-shadow(0 0 16px rgba(255,79,154,.35))}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart::before{display:none}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart > svg{visibility:hidden;position:absolute;inset:0;width:100%;height:100%}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart .h-num{position:absolute;left:0;right:0;top:63%;transform:translateY(-50%);text-align:center}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart .h-count{color:#fff;font-size:52px;text-shadow:0 0 14px rgba(255,79,154,.7)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart .h-num small{color:var(--accent2);font-weight:600}
+html[data-theme="katzentag"] #loveHeart .h-count{color:#fff;text-shadow:0 2px 10px rgba(199,45,145,.55)}
+html[data-theme="katzentag"] #loveHeart .h-num small{color:#fff;text-shadow:0 1px 6px rgba(199,45,145,.5)}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart.pulse{animation:pop .45s ease}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart.partner:not(.holding){filter:drop-shadow(0 0 18px var(--sync-partner,#3b9eff))}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) #loveHeart.full{filter:drop-shadow(0 0 26px var(--heart-me,#ff5fa2))}
+html:is([data-theme="katzennacht"],[data-theme="katzentag"]) .love-glass{margin-top:6px;padding-top:6px}
