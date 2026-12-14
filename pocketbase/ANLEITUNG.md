@@ -2611,3 +2611,6 @@ Katzentag nutzt eigene helle Katzen (`katze-schlaf-hell.png`, `katze-herz-hell.p
 - **Dateien:** `app/start.css` (zuletzt geladen), `app/index.html` (Start-Abschnitt), `app/app.js` (Liebe-Block), `app/katzen.js` (Stimmung), `app/sw.js`.
 - **Datenbank:** keine Änderung. Schlaf/Aktivität stehen nicht mehr in der Oberfläche der Startseite; keine Daten gelöscht.
 - **Rücksetz-Weg:** `git checkout vor-start-final -- app` (kein reset/force).
+
+## Zurückgesetzt auf Stand vor-einkauf-preise (wir-v220)
+App und Design wurden auf `vor-einkauf-preise` zurückgesetzt (Datenbank unberührt). Den Stand davor wiederholen: `git checkout vor-zurueck-einkauf -- app shared`, dann `CACHE` in `app/sw.js` hochzählen.

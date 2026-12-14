@@ -10,7 +10,7 @@
   const key = () => 'wir-snake-' + myId();
   const N = 17, PER_LEVEL = 5;
   const levelOf = h => 1 + Math.floor(h / PER_LEVEL);
-  const speedOf = lv => Math.max(75, 190 - (lv - 1) * 12); // ms pro Schritt
+  const speedOf = lv => Math.max(65, 170 - (lv - 1) * 13); // ms pro Schritt
   const scoreOf = h => { let s = 0; for (let i = 0; i < h; i++) s += 10 * levelOf(i); return s; };
   const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   let g = null, running = false, best = 0, started = false, acc = 0, last = 0, queue = [];
@@ -121,64 +121,38 @@
     colors = { a: cs.getPropertyValue('--accent').trim() || '#e0457b', b: cs.getPropertyValue('--accent2').trim() || '#ff8fb8', ink: cs.getPropertyValue('--ink').trim() || '#5a2340' };
     draw(1);
   }
-  function heart(cx, cy, sz) {
-    ctx.beginPath();
-    ctx.moveTo(cx, cy + sz * 0.9);
-    ctx.bezierCurveTo(cx - sz * 1.5, cy - sz * 0.1, cx - sz * 0.8, cy - sz * 1.2, cx, cy - sz * 0.45);
-    ctx.bezierCurveTo(cx + sz * 0.8, cy - sz * 1.2, cx + sz * 1.5, cy - sz * 0.1, cx, cy + sz * 0.9);
-    ctx.closePath();
-  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); ctx.fill(); }
   function draw(t) {
     const w = cell * N;
     ctx.clearRect(0, 0, w, w);
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-      ctx.fillStyle = (x + y) % 2 ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.34)';
-      ctx.fillRect(x * cell, y * cell, cell, cell);
-    }
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if ((x + y) % 2 === 0) { ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.fillRect(x * cell, y * cell, cell, cell); }
     if (!g) return;
-    const now = performance.now();
     if (g.food) {
-      const fx = g.food[0] * cell + cell / 2, fy = g.food[1] * cell + cell / 2, pulse = 1 + 0.1 * Math.sin(now / 160);
-      ctx.save();
-      ctx.shadowColor = 'rgba(255,60,120,.65)'; ctx.shadowBlur = cell * 0.7;
-      const gr = ctx.createLinearGradient(fx, fy - cell * 0.4, fx, fy + cell * 0.4);
-      gr.addColorStop(0, '#ff8fb8'); gr.addColorStop(1, '#e0245e');
-      ctx.fillStyle = gr; heart(fx, fy - cell * 0.04, cell * 0.4 * pulse); ctx.fill();
-      ctx.restore();
-      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.ellipse(fx - cell * 0.15, fy - cell * 0.2, cell * 0.07, cell * 0.04, -0.6, 0, Math.PI * 2); ctx.fill();
+      const pulse = 0.82 + 0.08 * Math.sin(performance.now() / 180);
+      ctx.font = `${Math.round(cell * pulse)}px system-ui, "Apple Color Emoji", "Segoe UI Emoji"`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('💗', g.food[0] * cell + cell / 2, g.food[1] * cell + cell / 2 + 1);
     }
     const prev = g.prev && running ? g.prev : null;
-    const pts = g.snake.map((sg, i) => {
-      const q = prev && prev[i];
-      const x = q ? q[0] + (sg[0] - q[0]) * t : sg[0], y = q ? q[1] + (sg[1] - q[1]) * t : sg[1];
-      return [x * cell + cell / 2, y * cell + cell / 2];
-    });
-    const n = pts.length;
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.save(); ctx.translate(0, cell * 0.1); ctx.strokeStyle = 'rgba(0,0,0,.14)';
-    ctx.lineWidth = cell * 0.8; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore();
-    for (let i = n - 1; i > 0; i--) {
-      const k = 1 - (i / n) * 0.3;
-      ctx.strokeStyle = i % 2 ? colors.a : colors.b;
-      ctx.lineWidth = cell * 0.8 * k;
-      ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[i - 1][0], pts[i - 1][1]); ctx.stroke();
+    const n = g.snake.length;
+    for (let i = n - 1; i >= 0; i--) {
+      let [x, y] = g.snake[i];
+      if (prev && prev[i]) { x = prev[i][0] + (x - prev[i][0]) * t; y = prev[i][1] + (y - prev[i][1]) * t; }
+      ctx.globalAlpha = 1 - (i / n) * 0.35;
+      ctx.fillStyle = i === 0 ? colors.a : i % 2 ? colors.b : colors.a;
+      const pad = i === 0 ? 0.5 : 1.5;
+      rr(x * cell + pad, y * cell + pad, cell - pad * 2, cell - pad * 2, cell * 0.38);
+      if (i === 0) {
+        ctx.globalAlpha = 1;
+        const [dx, dy] = g.dir, cx = x * cell + cell / 2, cy = y * cell + cell / 2;
+        for (const s of [-1, 1]) {
+          const ex = cx + dx * cell * 0.15 + -dy * s * cell * 0.2, ey = cy + dy * cell * 0.15 + dx * s * cell * 0.2;
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey, cell * 0.14, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#2a1020'; ctx.beginPath(); ctx.arc(ex + dx * cell * 0.04, ey + dy * cell * 0.04, cell * 0.07, 0, Math.PI * 2); ctx.fill();
+        }
+      }
     }
-    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = cell * 0.2;
-    ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1] - cell * 0.12) : ctx.moveTo(p[0], p[1] - cell * 0.12)); ctx.stroke();
-    const [hx, hy] = pts[0], [dx, dy] = g.dir;
-    ctx.fillStyle = colors.a; ctx.beginPath(); ctx.arc(hx, hy, cell * 0.44, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.beginPath(); ctx.arc(hx - dx * cell * 0.05, hy - cell * 0.12, cell * 0.28, 0, Math.PI * 2); ctx.fill();
-    if (running && Math.sin(now / 130) > 0.2) {
-      ctx.strokeStyle = '#ff3b6b'; ctx.lineWidth = cell * 0.07;
-      const tx = hx + dx * cell * 0.62, ty = hy + dy * cell * 0.62;
-      ctx.beginPath(); ctx.moveTo(hx + dx * cell * 0.4, hy + dy * cell * 0.4); ctx.lineTo(tx, ty);
-      ctx.lineTo(tx + (dx - dy) * cell * 0.1, ty + (dy + dx) * cell * 0.1); ctx.moveTo(tx, ty); ctx.lineTo(tx + (dx + dy) * cell * 0.1, ty + (dy - dx) * cell * 0.1); ctx.stroke();
-    }
-    for (const sd of [-1, 1]) {
-      const ex = hx + dx * cell * 0.13 + -dy * sd * cell * 0.2, ey = hy + dy * cell * 0.13 + dx * sd * cell * 0.2;
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey, cell * 0.14, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#2a1020'; ctx.beginPath(); ctx.arc(ex + dx * cell * 0.05, ey + dy * cell * 0.05, cell * 0.075, 0, Math.PI * 2); ctx.fill();
-    }
+    ctx.globalAlpha = 1;
   }
 
   // ======================================================================
@@ -192,19 +166,17 @@
     if (queue.length < 3) queue.push(d);
     if (!running) play();
   }
-  // Wischen geht auf dem ganzen Spiel-Bildschirm (nicht nur auf dem Feld)
   let sx = 0, sy = 0, down = false;
-  const area = $('s-snake');
-  area.addEventListener('pointerdown', e => { if (e.target.closest('button,label,.sn-overlay')) return; down = true; sx = e.clientX; sy = e.clientY; });
-  area.addEventListener('pointermove', e => {
+  cv.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sy = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', e => {
     if (!down) return;
     const dx = e.clientX - sx, dy = e.clientY - sy;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 10) return;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
     turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
     sx = e.clientX; sy = e.clientY;
   });
-  for (const ev of ['pointerup', 'pointercancel']) area.addEventListener(ev, () => { down = false; });
-  area.addEventListener('touchmove', e => { if (g && !g.over && !e.target.closest('.coin-ledger')) e.preventDefault(); }, { passive: false });
+  for (const ev of ['pointerup', 'pointercancel']) cv.addEventListener(ev, () => { down = false; });
+  cv.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
   document.querySelectorAll('#snPad [data-dir]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); turn(b.dataset.dir); }));
   document.addEventListener('keydown', e => {
     if (!isActive() || e.target.closest('input,textarea') || document.querySelector('.sheet-wrap:not([hidden])')) return;

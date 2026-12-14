@@ -35,7 +35,7 @@
     const ms = window.WIR_COUNTDOWN?.next?.();
     const btn = $('stMeet');
     if (!btn) return;
-    if (!ms) { set('stMeetText', ''); btn.dataset.plan = '1'; return; }
+    if (!ms) { set('stMeetText', 'Date planen'); btn.dataset.plan = '1'; return; }
     delete btn.dataset.plan;
     const n = Math.round((UI.berlinMidnight(ms) - UI.berlinMidnight()) / UI.DAY);
     set('stMeetText', n <= 0 ? 'Heute Wiedersehen' : n === 1 ? 'Wiedersehen morgen' : `Wiedersehen in ${n} Tagen`);

@@ -28,16 +28,14 @@
   const SUIT = { S: '♠', H: '♥', D: '♦', C: '♣' };
   const RANK = { T: '10', J: 'B', Q: 'D', K: 'K', A: 'A' }; // deutsche Bilder: Bube, Dame, König
 
-  // Kartenbilder: Kenney „Playing Cards Pack“ (CC0), app/assets/karten/ (Pixel-Stil, siehe casino.css .pcard.kn)
-  const KSUIT = { S: 'spades', H: 'hearts', D: 'diamonds', C: 'clubs' };
-  const kurl = c => '/assets/karten/' + (c ? KSUIT[c[1]] + '_' + (c[0] === 'T' ? '10' : /\d/.test(c[0]) ? '0' + c[0] : c[0]) : 'back') + '.png';
-
   function cardEl(c) {
-    if (c === '??') { const b = el('div', 'pcard back kn'); b.style.backgroundImage = 'url(' + kurl() + ')'; b.setAttribute('aria-label', 'verdeckte Karte'); return b; }
+    if (c === '??') { const b = el('div', 'pcard back'); b.setAttribute('aria-label', 'verdeckte Karte'); return b; }
     const r = RANK[c[0]] || c[0], s = SUIT[c[1]];
-    const d = el('div', 'pcard kn' + (c[1] === 'H' || c[1] === 'D' ? ' red' : ''));
-    d.style.backgroundImage = 'url(' + kurl(c) + ')';
+    const d = el('div', 'pcard' + (c[1] === 'H' || c[1] === 'D' ? ' red' : ''));
     d.setAttribute('aria-label', r + ' ' + s);
+    const tl = el('span', 'pc-corner');
+    tl.append(el('b', '', r), el('i', '', s));
+    d.append(tl, el('span', 'pc-suit', s));
     return d;
   }
 

@@ -1,91 +1,66 @@
-// Stimmung auf der Startseite (Redesign 14.12.2026): Im Stimmungs-Kasten sitzt die Katze der ANDEREN Person passend zu ihrem Wert
-// (11 Stufen, nächstgelegene Stufe). Der Knopf „Wie geht es dir?“ öffnet den Dialog für den EIGENEN Wert (0–100), mit Katze, Prozent
-// und optionaler Nachricht. Gespeichert wird in moods (value, note); die andere Person sieht es sofort in ihrer Karte.
-// Ein noch nicht angegebener Wert bleibt leer (null) und wird nie als 0 % dargestellt.
+// Stimmungskatze auf der Startseite (27.11.2026): im Stimmungs-Kasten links sitzt die Katze der ANDEREN Person (ihre gewählte Katze, sonst automatisch
+// passend zu ihrer Stimmung). Tippen auf den Kasten öffnet „Deine Stimmung“: eigenen Wert und eigene Katze ändern (12 Pixel-Katzen oder automatisch).
+// Von der anderen Person lässt sich nichts ändern. Die gewählte Katze geht mit dem Stimmungs-Eintrag (moods.katze, -1 = automatisch) an die andere Person.
 (() => {
-  const pb = window.WIR_PB;
-  if (!pb) return;
+  const P = window.WIR_PIXEL, pb = window.WIR_PB;
+  if (!P || !pb) return;
   const $ = id => document.getElementById(id);
   const me = () => pb.authStore.record || pb.authStore.model;
-  const esc = t => String(t == null ? '' : t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
-  const LABELS = ['Sehr traurig', 'Niedergeschlagen', 'Traurig', 'Erschöpft', 'Leicht unzufrieden', 'Neutral', 'Zufrieden', 'Gut gelaunt', 'Glücklich', 'Sehr glücklich', 'Überglücklich'];
-  const step = v => Math.max(0, Math.min(10, Math.round(v / 10)));
-  const img = v => `/assets/moods/mood-${String(step(v) * 10).padStart(3, '0')}.svg`;
-  const label = v => LABELS[step(v)];
-  const get = () => -1;
+  const KEY = () => 'wir-katze-' + (me()?.id || 'x');
+  // eigene Wahl: -1 = automatisch, 0–11 = Katze
+  const get = () => { try { const v = localStorage.getItem(KEY()); return v == null || v === 'auto' ? -1 : +v; } catch (_) { return -1; } };
+  const set = v => { try { localStorage.setItem(KEY(), String(v)); } catch (_) {} };
   window.WIR_KATZE = { get };
-  window.WIR_MOODCAT = { img, label };
+  let st = { me: null, meKatze: -1, partner: null, partnerKatze: -1, partnerName: 'Schatz' };
+  const idxOf = (v, k) => k != null && k >= 0 ? k : P.catForMood(v);
 
-  function ago(ms) {
-    if (!ms) return '';
-    const s = Math.round((Date.now() - ms) / 1000);
-    if (s < 90) return 'gerade eben';
-    if (s < 3600) return `vor ${Math.round(s / 60)} Min.`;
-    if (s < 86400) return `vor ${Math.round(s / 3600)} Std.`;
-    const d = Math.round(s / 86400); return d === 1 ? 'gestern' : `vor ${d} Tagen`;
-  }
-
-  let st = { me: null, partner: null, partnerName: 'Schatz', partnerAt: null, partnerNote: '', meAt: null, meNote: '' };
-
-  // Stimmungskarte: nur das Katzengesicht der anderen Person (nächste Zehnerstufe) und ihr tatsächlicher Prozentwert; ohne Angabe „—“
   function mount() {
-    const card = $('askMood'), im = $('stCatImg'), pct = $('stMoodPct'); if (!card || !im || !pct) return;
-    const none = st.partner == null;
-    const src = none ? '/assets/moods/mood-050.svg' : img(st.partner);
-    if (!im.src.endsWith(src)) im.src = src;
-    im.classList.toggle('is-none', none);
-    pct.textContent = none ? '—' : Math.round(st.partner) + ' %';
-    card.setAttribute('aria-label', none
-      ? `Stimmung von ${st.partnerName || 'Schatz'}: noch keine Angabe. Antippen, um deine eigene Stimmung einzutragen`
-      : `Stimmung von ${st.partnerName || 'Schatz'}: ${Math.round(st.partner)} Prozent, ${label(st.partner)}. Antippen, um deine eigene Stimmung einzutragen`);
-    card.title = st.partnerNote || '';
+    const card = document.querySelector('.st-mood'); if (!card) return;
+    let c = $('stCat');
+    if (!c) {
+      c = document.createElement('span'); c.id = 'stCat'; c.className = 'st-cat'; c.innerHTML = '<img alt="">'; card.prepend(c);
+      card.classList.add('st-click'); card.setAttribute('role', 'button'); card.tabIndex = 0;
+      card.addEventListener('click', e => { if (e.target.closest('#askMood')) return; openSheet(); });
+      card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('#askMood')) { e.preventDefault(); openSheet(); } });
+    }
+    const i = idxOf(st.partner, st.partnerKatze), img = c.querySelector('img');
+    img.src = P.cat(i); c.title = st.partnerName + ': ' + P.CAT_NAMES[i];
   }
 
   function openSheet() {
     document.querySelector('.cat-ov')?.remove();
-    let val = st.me == null ? 50 : st.me, touched = st.me != null;
+    let val = st.me == null ? 50 : st.me, choice = get();
     const ov = document.createElement('div'); ov.className = 'cat-ov';
-    ov.innerHTML = `<div class="cat-sh" role="dialog" aria-modal="true" aria-label="Wie geht es dir?">
-      <h3>Wie geht es dir?</h3>
-      <div class="km-cat"><img id="kmPrev" alt="" width="200" height="200"></div>
-      <div class="km-big"><b id="kmVal"></b><span id="kmLbl"></span></div>
-      <input type="range" id="kmRange" min="0" max="100" step="1" value="${val}" aria-label="Stimmung in Prozent">
-      <textarea id="kmNote" maxlength="140" rows="2" placeholder="Nachricht (optional)">${esc(st.meNote)}</textarea>
-      <small class="km-last">${st.meAt ? 'Zuletzt aktualisiert: ' + ago(st.meAt) : 'Noch keine Stimmung angegeben'}</small>
-      <div class="km-btns"><button type="button" class="km-cancel" id="kmCancel">Abbrechen</button><button type="button" class="cat-save" id="kmSave">Speichern</button></div>
-      <button type="button" class="km-ask" id="kmAsk">${esc(st.partnerName || 'Schatz')} fragen, wie es ihr/ihm geht</button>
-    </div>`;
+    const pi = idxOf(st.partner, st.partnerKatze);
+    ov.innerHTML = `<div class="cat-sh"><h3>Deine Stimmung</h3>
+      <div class="km-me"><img id="kmPrev" alt=""><div><b id="kmVal"></b><input type="range" id="kmRange" min="0" max="100" value="${val}"></div></div>
+      <h3>Deine Katze</h3><div class="cat-grid">${P.CAT_NAMES.map((n, i) => `<button type="button" data-i="${i}"><img alt="" src="${P.cat(i)}">${n}</button>`).join('')}</div>
+      <button type="button" class="cat-auto" data-i="-1">Automatisch nach Stimmung</button>
+      <button type="button" class="cat-save" id="kmSave">Speichern</button>
+      <div class="km-other"><img alt="" src="${P.cat(pi)}"><span><b>${(st.partnerName || 'Schatz').replace(/[<>&]/g, '')}</b>${st.partner == null ? '' : ': ' + st.partner + ' %'}<small>Nur ansehen – das kann nur sie/er selbst ändern.</small></span></div></div>`;
     const paint = () => {
-      const r = ov.querySelector('#kmRange'); r.style.setProperty('--rv', val + '%');
       ov.querySelector('#kmVal').textContent = val + ' %';
-      ov.querySelector('#kmLbl').textContent = label(val);
-      const im = ov.querySelector('#kmPrev'), src = img(val);
-      if (!im.src.endsWith(src)) im.src = src;
+      ov.querySelector('#kmPrev').src = P.cat(idxOf(val, choice));
+      ov.querySelectorAll('.cat-grid button').forEach(b => b.classList.toggle('on', +b.dataset.i === choice));
+      ov.querySelector('.cat-auto').classList.toggle('on', choice < 0);
     };
-    ov.addEventListener('input', e => { if (e.target.id === 'kmRange') { val = +e.target.value; touched = true; paint(); } });
+    ov.addEventListener('input', e => { if (e.target.id === 'kmRange') { val = +e.target.value; paint(); } });
     ov.addEventListener('click', async e => {
-      if (e.target === ov || e.target.id === 'kmCancel') return ov.remove();
-      if (e.target.id === 'kmAsk') {
-        e.target.disabled = true;
-        try { await pb.send('/api/mood/ask', { method: 'POST' }); e.target.textContent = 'Gefragt 💗'; }
-        catch (_) { e.target.disabled = false; e.target.textContent = 'Ging nicht – nochmal?'; }
-        return;
-      }
+      if (e.target === ov) return ov.remove();
+      const b = e.target.closest('[data-i]');
+      if (b) { choice = +b.dataset.i; paint(); return; }
       if (e.target.id === 'kmSave') {
         e.target.disabled = true;
         try {
-          const note = ov.querySelector('#kmNote').value.trim().slice(0, 140);
-          await pb.collection('moods').create({ user: me().id, value: Math.round(val), katze: -1, note });
+          set(choice);
+          await pb.collection('moods').create({ user: me().id, value: Math.round(val), katze: choice });
           await window.WIR_MOODS?.reload();
           ov.remove();
         } catch (err) { e.target.disabled = false; e.target.textContent = 'Ging nicht – nochmal?'; }
       }
     });
     document.body.appendChild(ov); paint();
-    ov.querySelector('#kmRange').focus({ preventScroll: true });
   }
-
-  $('askMood')?.addEventListener('click', e => { e.stopPropagation(); openSheet(); });
   document.addEventListener('wir:mood', e => { st = Object.assign(st, e.detail || {}); mount(); });
   document.addEventListener('wir:show', e => { if (e.detail === 's-home') mount(); });
   mount();

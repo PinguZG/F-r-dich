@@ -137,7 +137,3 @@
 .pk-log{margin-top:12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--ink-soft);white-space:pre-wrap;text-align:center}
 #pkNext{margin-top:10px}
 .pk-board .pcard,.pk-hole .pcard,.pk-cards .pcard{margin-left:0}
-/* Poker: Kenney-Kartenbilder (Pixel-Stil, quadratische Bilder mit Karte in der Mitte) */
-.pcard.kn,.pcard.back.kn{background-color:transparent;background-repeat:no-repeat;background-position:center;background-size:auto 100%;
-  image-rendering:pixelated;box-shadow:none;border-radius:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.28))}
-.pcard.back.kn::after{content:none}

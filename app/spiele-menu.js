@@ -27,7 +27,6 @@
                   stats: rs => [['Siege', rs.filter(r => r.result === 'win').length], ['Remis', rs.filter(r => r.result === 'draw').length], ['Niederlagen', rs.filter(r => r.result === 'loss').length]] },
     snake:      { name: 'Snake', c: '#8bd450', art: 'snake', tip: 'Rekorde jagen', col: 'snake_games', who: 'user="@"', row: r => [`${r.score ?? 0} Punkte`, `Level ${r.level ?? 1}`],
                   stats: rs => [['Runden', rs.length], ['Rekord', rs.length ? Math.max(...rs.map(r => r.score || 0)) : 0], ['Ø Punkte', rs.length ? Math.round(rs.reduce((a, r) => a + (r.score || 0), 0) / rs.length) : 0]] },
-    tetris:     { name: 'Tetris', c: '#a98bff', art: 'tetris', direct: 1 },
     bj:         { name: 'Blackjack', c: '#2fbf8f', art: 'bj', tip: 'Gegen die Bank', col: 'casino_rounds', who: 'user="@"', row: r => [r.status === 'done' || r.payout != null ? `Einsatz ${r.bet}` : 'Läuft', `${(r.payout || 0) - (r.bet || 0) >= 0 ? '+' : ''}${(r.payout || 0) - (r.bet || 0)}`],
                   stats: rs => [['Runden', rs.length], ['Gewonnen', rs.filter(r => (r.payout || 0) > (r.bet || 0)).length], ['Saldo', rs.reduce((a, r) => a + (r.payout || 0) - (r.bet || 0), 0)]] },
     pokerai:    { name: 'Poker gegen KI', c: '#ffb36b', art: 'pokerai', tip: 'Texas Hold’em mit Spielgeld' },

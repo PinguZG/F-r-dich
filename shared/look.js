@@ -11,22 +11,26 @@
   // ======================================================================
   // Farbwelt
   // ======================================================================
-  const THEMES = { hell: '#FFF7FB', dunkel: '#09070D', katzennacht: '#09070d', katzentag: '#fff7fb' };
-  const LEGACY_DARK = ['gluehwein', 'mondnacht', 'glut', 'rosenacht', 'aurora'];
-  // „system“ folgt der Geräteeinstellung (hell/dunkel) und wird so gespeichert
-  const sysMq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  const THEMES = {
+    pastell:     '#fff1f6',
+    rose:        '#fdeef5',
+    gluehwein:   '#3e0d1e',
+    mondnacht:   '#210635',
+    zuckerwatte: '#F4E7F8',
+    pfirsich:    '#fffaf6',
+    lavendel:    '#f8f2ff',
+    glut:        '#090d1c',
+    rosenacht:   '#140a16',
+    aurora:      '#06070b',
+  };
   function applyTheme(t) {
-    if (t !== 'system' && !THEMES[t]) t = LEGACY_DARK.includes(t) ? 'dunkel' : 'hell';
-    const mode = t;
-    if (t === 'system') t = sysMq && sysMq.matches ? 'dunkel' : 'hell';
+    if (!THEMES[t]) t = 'rose';
     document.documentElement.dataset.theme = t;
-    document.documentElement.dataset.mode = mode;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES[t]);
-    document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('on', b.dataset.theme === mode));
-    try { localStorage.setItem('wir-theme', mode); } catch (_) {}
+    document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
+    try { localStorage.setItem('wir-theme', t); } catch (_) {}
   }
-  applyTheme(document.documentElement.dataset.mode || document.documentElement.dataset.theme || 'hell');
-  if (sysMq) sysMq.addEventListener('change', () => { if (document.documentElement.dataset.mode === 'system') applyTheme('system'); });
+  applyTheme(document.documentElement.dataset.theme || 'rose');
 
   document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', async () => {
     applyTheme(b.dataset.theme);

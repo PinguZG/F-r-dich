@@ -839,48 +839,126 @@
     }
   });
 
-  // ---------- Liebe-Herz: EIN gemeinsames Herz; die Füllung steigt mit den gemeinsamen Herzen des Tages ----------
-  // Autoritative Zahl = gespeicherte pings (type love/heart) seit 00:00 Berlin, beide Richtungen. Jeder Klick bekommt eine eigene
-  // Record-ID: ein Wiederholen nach Netzfehler kann nie doppelt zählen (zweiter Versuch mit gleicher ID = „gibt es schon“ = Erfolg).
+  // ---------- Liebe-Glas: EIN gemeinsames Herz, ab dem ersten Tipp voll, harter Schnitt zwischen beiden Herzfarben ----------
+  const HEART = 'M50 88 C22 68 4 52 4 31 C4 15 15 4 29 4 C38 4 46 9 50 17 C54 9 62 4 71 4 C85 4 96 15 96 31 C96 52 78 68 50 88Z';
   const love = { mine: 0, theirs: 0 };
-  const loveGoal = () => Math.max(1, Math.floor(+(window.WIR_LOVE_GOAL || localStorage.getItem('wir-love-goal')) || 100));
-  const loveFillOf = (n, goal) => Math.min(1, Math.max(0, n / goal));   // min(100 %, Anzahl / Ziel)
-  window.WIR_LOVE = { fillOf: loveFillOf };
+  const heartHex = { me: '#3b9eff', partner: '#ff5fa2' };
   let midnightTimer = null;
-  const HEART_Y0 = 236, HEART_Y1 = -12;  // Füllhöhe in viewBox-Einheiten: leer = unter der Spitze, voll = über den Rundungen
 
-  let shownFill = 0, targetFill = 0, anim = 0;
+  // Flüssigkeit: oben meine Farbe, unten die der anderen Person, harte Kante dazwischen
+  $('loveHeart').insertAdjacentHTML('afterbegin', `
+<svg viewBox="0 0 100 92" aria-hidden="true">
+  <defs>
+    <clipPath id="hc-love"><path d="${HEART}"/></clipPath>
+    <linearGradient id="hl-love" gradientUnits="userSpaceOnUse" x1="0" y1="-6" x2="0" y2="88">
+      <stop class="s-me" offset="0"/><stop class="s-me" offset=".45"/>
+      <stop class="s-pa" offset=".55"/><stop class="s-pa" offset="1"/>
+    </linearGradient>
+    <linearGradient id="hs-love" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".14"/>
+    </linearGradient>
+  </defs>
+  <path class="h-glass" d="${HEART}"/>
+  <g clip-path="url(#hc-love)">
+    <g class="h-liquid" transform="translate(0 92)">
+      <path class="h-wave back" d="M-100 2 Q-75 -5 -50 2 T0 2 T50 2 T100 2 T150 2 T200 2 V120 H-100Z" fill="url(#hl-love)"/>
+      <path class="h-wave" d="M-100 0 Q-75 6 -50 0 T0 0 T50 0 T100 0 T150 0 T200 0 V120 H-100Z" fill="url(#hl-love)"/>
+    </g>
+    <rect x="0" y="0" width="100" height="92" fill="url(#hs-love)"/>
+  </g>
+  <path class="h-sync" d="${HEART}"/>
+  <path class="h-rim" d="${HEART}"/>
+  <path class="h-shine" d="M21 18 C14 22 11 29 12 37"/>
+  <circle class="h-shine2" cx="25" cy="45" r="2.4"/>
+</svg>`);
+
+  // weich zum Ziel gleiten (Füllstand + Anteil), statt zu springen
+  const shown = { fill: 0, share: 0.5 };
+  const target = { fill: 0, share: 0.5 };
+  let anim = 0;
+  // Fläche des Herzens pro Zeile (von oben aufsummiert) -> Schnitt so, dass der Anteil der FLÄCHE stimmt
+  const heartRows = (() => {
+    const out = new Float64Array(93);
+    try {
+      const ctx = document.createElement('canvas').getContext('2d'), p = new Path2D(HEART);
+      for (let y = 0; y < 92; y++) {
+        let n = 0;
+        for (let x = 0; x < 100; x += 0.5) if (ctx.isPointInPath(p, x, y + 0.5)) n++;
+        out[y + 1] = out[y] + n;
+      }
+    } catch (_) { for (let y = 0; y < 92; y++) out[y + 1] = y + 1; }
+    return out;
+  })();
+  // Markierungen bei 25/50/75 % (nach Fläche, volles Herz): kurze Striche innen am linken und rechten Rand
+  (function drawTicks() {
+    let ctx, p;
+    try { ctx = document.createElement('canvas').getContext('2d'); p = new Path2D(HEART); } catch (_) { return; }
+    const marks = [0.25, 0.5, 0.75].map(share => {
+      const y = cutY(4, share);
+      let l = 50, r = 50;
+      while (l > 0 && ctx.isPointInPath(p, l - 0.25, y)) l -= 0.25;
+      while (r < 100 && ctx.isPointInPath(p, r + 0.25, y)) r += 0.25;
+      const len = share === 0.5 ? 9 : 6;
+      return `<path class="h-tick${share === 0.5 ? ' mid' : ''}" d="M${(l + 1.5).toFixed(2)} ${y.toFixed(2)}h${len}M${(r - 1.5).toFixed(2)} ${y.toFixed(2)}h-${len}"/>`;
+    }).join('');
+    $('loveHeart').querySelector('svg .h-rim').insertAdjacentHTML('beforebegin', `<g class="h-ticks">${marks}</g>`);
+  })();
+  function cutY(top, share) {
+    const t0 = Math.max(0, Math.floor(top)), total = heartRows[92] - heartRows[t0];
+    const want = heartRows[t0] + share * total;
+    let y = t0;
+    while (y < 92 && heartRows[y + 1] < want) y++;
+    const row = heartRows[y + 1] - heartRows[y];
+    return y + (row ? (want - heartRows[y]) / row : 0);
+  }
   function drawLove() {
-    const g = $('loveFill'); if (!g) return;
-    g.setAttribute('transform', `translate(0 ${(HEART_Y0 + (HEART_Y1 - HEART_Y0) * shownFill).toFixed(2)})`);
-    g.style.opacity = shownFill > 0.002 ? 1 : 0;
+    const box = $('loveHeart');
+    const top = 92 - shown.fill * 88; // 92 = leer, 4 = randvoll
+    box.querySelector('.h-liquid').setAttribute('transform', `translate(0 ${top.toFixed(2)})`);
+    // Verlauf in Koordinaten der Flüssigkeit: 0 = Oberfläche (inkl. Welle), unten = Herzspitze
+    const g = box.querySelector('#hl-love');
+    g.setAttribute('y2', (88 - top).toFixed(2));
+    // harte Kante: beide Stopps an derselben Stelle (y-Werte in Koordinaten der Flüssigkeit, Verlauf läuft von -6 bis 88 - top)
+    const a = Math.min(1, Math.max(0, shown.share));
+    const local = cutY(top, a) - top;
+    const off = Math.min(1, Math.max(0, (local + 6) / (88 - top + 6)));
+    const st = g.querySelectorAll('stop');
+    st[1].setAttribute('offset', a >= 1 ? 1 : a <= 0 ? 0 : off);
+    st[2].setAttribute('offset', a >= 1 ? 1 : a <= 0 ? 0 : off);
+    box.classList.toggle('wet', shown.fill >= 0.42);
   }
   function stepLove() {
-    const d = targetFill - shownFill;
-    if (Math.abs(d) > 0.002 && !UI.reduced()) { shownFill += d * 0.12; anim = requestAnimationFrame(stepLove); }
-    else { shownFill = targetFill; anim = 0; }
+    const k = UI.reduced() ? 1 : 0.12;
+    let moving = false;
+    for (const p of ['fill', 'share']) {
+      const d = target[p] - shown[p];
+      if (Math.abs(d) > 0.001) { shown[p] += d * k; moving = true; } else shown[p] = target[p];
+    }
     drawLove();
+    anim = moving ? requestAnimationFrame(stepLove) : 0;
   }
+  function paintColors() {
+    const st = $('loveHeart').querySelectorAll('#hl-love stop');
+    st[0].setAttribute('stop-color', heartHex.me); st[1].setAttribute('stop-color', heartHex.me);
+    st[2].setAttribute('stop-color', heartHex.partner); st[3].setAttribute('stop-color', heartHex.partner);
+    $('loveWhoMe').style.setProperty('--c', heartHex.me);
+    $('loveWhoPartner').style.setProperty('--c', heartHex.partner);
+    document.documentElement.style.setProperty('--heart-me', heartHex.me);
+  }
+  paintColors();
+  document.addEventListener('wir:hearts', e => { Object.assign(heartHex, e.detail); paintColors(); });
+
   function renderLove() {
     const total = love.mine + love.theirs;
-    targetFill = loveFillOf(total, loveGoal());
+    target.fill = total ? 1 : 0;
+    if (total) target.share = love.mine / total;
     if (!anim) anim = requestAnimationFrame(stepLove);
     $('loveTotal').textContent = total;
     $('loveNumMe').textContent = love.mine;
     $('loveNumPartner').textContent = love.theirs;
     $('loveHeart').classList.toggle('full', total > 0);
-    $('loveHeart').classList.toggle('hi', targetFill >= 0.55);
-    $('loveHeart').setAttribute('aria-label', `Liebe senden – heute ${total} Herzen (${Math.round(targetFill * 100)} % vom Tagesziel ${loveGoal()}), gedrückt halten für Sync`);
   }
-  function paintColors() {
-    $('loveWhoMe').style.setProperty('--c', heartHex.me);
-    $('loveWhoPartner').style.setProperty('--c', heartHex.partner);
-    document.documentElement.style.setProperty('--heart-me', heartHex.me);
-  }
-  const heartHex = { me: '#9a7bd0', partner: '#e0607e' };
-  paintColors();
-  document.addEventListener('wir:hearts', e => { Object.assign(heartHex, e.detail); paintColors(); });
-  drawLove();
 
   function pulse(box) {
     box.classList.remove('pulse');
@@ -933,21 +1011,8 @@
     }
   }
 
-  const ID_CH = 'abcdefghijklmnopqrstuvwxyz0123456789';
-  const newPingId = () => Array.from(crypto.getRandomValues(new Uint8Array(15)), b => ID_CH[b % 36]).join('');
-  // Status-Zeile unter dem Knopf; bei Fehler mit „Nochmal“ (gleiche ID = nie doppelt gezählt)
-  function loveStatus(text, retryId) {
-    const box = document.querySelector('#s-home .st2-status'); if (!box) { pingStatus(text); return; }
-    box.textContent = text;
-    if (retryId) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'st2-retry'; b.textContent = 'Nochmal';
-      b.addEventListener('click', () => { box.textContent = ''; sendLove($('loveBtn'), retryId); });
-      box.append(' ', b);
-    }
-  }
-  async function sendLove(btn, retryId) {
-    if (!partner) { loveStatus('Niemand zum Anschicken gefunden 🥺'); return; }
-    const id = retryId || newPingId();
+  async function sendLove(btn) {
+    if (!partner) { pingStatus('Niemand zum Anschicken gefunden 🥺'); return; }
     love.mine++;
     pendingLove++;
     renderLove();
@@ -955,13 +1020,12 @@
     floatHearts(btn);
     navigator.vibrate?.(15);
     try {
-      try { await pb.collection('pings').create({ id, from: me(), to: partner.id, type: 'love' }); }
-      catch (err) { if (!(err?.status === 400 && err?.response?.data?.id)) throw err; /* ID gibt es schon = beim ersten Versuch gespeichert */ }
-      loveStatus('💗 Liebe an ' + (partner.name || 'Schatz') + ' geschickt');
+      await pb.collection('pings').create({ from: me(), to: partner.id, type: 'love' });
+      pingStatus('💗 Liebe an ' + (partner.name || 'Schatz') + ' geschickt');
     } catch (err) {
       love.mine = Math.max(0, love.mine - 1);
       renderLove();
-      loveStatus('Senden fehlgeschlagen: ' + errText(err), id);
+      pingStatus('Senden fehlgeschlagen: ' + errText(err));
     } finally {
       pendingLove--;
       reloadPings();
@@ -1048,7 +1112,6 @@
       pb.collection('tab_entries').subscribe('*', e => { if (e.record.tab === currentTab) reloadEntries(); }),
       pb.collection('pings').subscribe('*', e => {
         reloadPings();
-        if (e.action === 'create' && e.record.from === me() && isLove(e.record.type)) reloadLove();
         if (e.action === 'create' && e.record.to === me()) {
           if (isLove(e.record.type)) {
             love.theirs++;
