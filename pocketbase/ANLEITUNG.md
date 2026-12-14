@@ -2555,3 +2555,14 @@ Noch nirgends eingebaut, nur bereitgestellt. **Datenbank:** keine Änderung.
 **Datenbank:** keine Änderung. **Zurück:** `git checkout vor-poker-karten -- app/poker.js app/casino.css app/sw.js` (Bilder dürfen liegen bleiben), committen, pushen.
 
 **Nachtrag `wir-v210`:** Blackjack (`app/casino.js`, `cardEl()`) nutzt dieselben Kartenbilder wie Poker. **Zurück:** `git checkout vor-blackjack-karten -- app/casino.js app/sw.js`, committen, pushen.
+
+# 3D-Deko „Zum Drehen“ 14.12.2026 (Wir `wir-v211`)
+
+| Wo | Was |
+|---|---|
+| **Wir zwei → Zum Drehen** | Karte mit drehbarem 3D-Modell (Herz, Katze, Geschenk, Torte), Umschalter darunter |
+| `app/deko3d.js` | lädt `model-viewer` erst, wenn die Karte sichtbar wird (nicht im SW-Shell, ≈1 MB) |
+| `app/lib/model-viewer.min.js` | Google model-viewer 4.0.0 (Apache-2.0) |
+| `app/assets/3d/*.glb` | Modelle von poly.pizza, alle CC0 (`CREDITS.txt`) |
+
+**Datenbank:** keine Änderung. **Zurück:** `git checkout vor-3d-deko -- app/index.html app/assets.css app/sw.js`, `git rm -q app/deko3d.js`, committen, pushen (Dateien in `app/assets/3d` und `app/lib` dürfen liegen bleiben).
