@@ -144,3 +144,23 @@ html[data-theme="dunkel"] .sheet{background:#141016}
 .seg.on{background:var(--accent)!important}
 .tabbar{background:var(--card)}
 html[data-theme="hell"] .tabbar{background:#fff}
+
+/* ---------- Kopfleiste: Avatar links, Titel mittig, Chat rechts ---------- */
+.topbar{gap:var(--s3);padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.topbar .top-left{order:1;flex:0 0 96px;justify-content:flex-start}
+.topbar h1{order:2;flex:1;text-align:center;font-size:var(--t-lg);font-weight:800;letter-spacing:-.2px}
+.topbar .top-right{order:3;flex:0 0 96px;margin-left:0;justify-content:flex-end}
+.chat-top{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--ink)}
+.topbar .avatar.sm{box-shadow:0 0 0 2px var(--bg1),0 0 0 3.5px var(--line)}
+
+/* ---------- Schnellzugriff: Überschrift + waagerechte Kacheln ---------- */
+.ft-h{font-size:var(--t-xl);font-weight:800;letter-spacing:-.3px;color:var(--ink);padding:var(--s2) 2px 0}
+.st-right > .st-tiles{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  margin:calc(-1 * var(--s1)) calc(-1 * max(16px,env(safe-area-inset-left)));padding:var(--s1) max(16px,env(safe-area-inset-left));scroll-padding-inline:max(16px,env(safe-area-inset-left))}
+.st-right > .st-tiles::-webkit-scrollbar{display:none}
+.st-right > .st-tiles > .st-tile{flex:0 0 132px;min-height:112px;scroll-snap-align:start;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  padding:var(--s4);gap:var(--s3)}
+.st-right > .st-tiles > .st-tile[hidden]{display:none}
+.st-right > .st-tiles .st-tile b{white-space:normal;line-height:1.2;font-size:var(--t-md)}
+.st-right > .st-tiles .st-di{width:42px;height:42px}
+@media (min-width:768px){.st-right > .st-tiles{flex-wrap:wrap;overflow:visible;margin:0;padding:0}.st-right > .st-tiles > .st-tile{flex:1 1 150px}}

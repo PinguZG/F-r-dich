@@ -299,3 +299,8 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && pb.authStore.isValid) loadAnswers().catch(() => {}); });
 
 })();
+// Überschrift „Schnellzugriff“ über den Kacheln der Startseite (Design-System)
+(() => {
+  const t = document.querySelector('#s-home .st-right > .st-tiles');
+  if (t && !document.getElementById('ftQuickH')) { const h = document.createElement('h3'); h.className = 'ft-h'; h.id = 'ftQuickH'; h.textContent = 'Schnellzugriff'; t.before(h); }
+})();
