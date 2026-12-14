@@ -2521,7 +2521,7 @@ Nachzeichnen v199: Zoom-Knöpfe im Menü (0,5× / 1× / 2× / 3× / 5×). Echter
 **Datenbank:** keine Änderung, keine Sicherung nötig.
 **Zurück:** `git checkout vor-tetris -- app && git rm -q app/tetris.js app/spiele/tetris.svg && git commit -m "Zurück vor Tetris" && git push`.
 
-## Tägliche Frage + Fragen-Arten (14.12.2026, wir-v204)
+## Tägliche Frage + Fragen-Arten (14.12.2026, wir-v204) – in wir-v207 wieder entfernt (Dateien fthemen.*, Collection daily_answers bleibt ungenutzt)
 **Neu im Spiele-Tab (ganz oben):** Filter „Du bist dran / Beantwortet / Abgeschlossen“, Reihe „Kategorien“ (Gespräch, Wer würde eher?, Das oder das, Was magst du lieber?, Ja oder Nein), „Tägliche Aktivität“ mit Serie und Countdown. Darunter unverändert die Spiele. 96 Fragen in 24 Unterthemen (8 Themen). Tippen öffnet die Unterthemen, Antworten Schritt für Schritt, danach Vergleich beider Antworten.
 - Dateien: `app/fthemen.js`, `app/fthemen.css` (nur Spiele-Tab, nichts Bestehendes geändert), `sw.js` wir-v204.
 - Datenbank: neue Collection `daily_answers` (`pb_migrations/1797400000_wir_fragen.js`, additiv). Nur eigene Antworten anlegbar/änderbar. Fehlt sie noch, zeigt die Karte „BALD DA“.
