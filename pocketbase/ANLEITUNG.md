@@ -2614,3 +2614,8 @@ Katzentag nutzt eigene helle Katzen (`katze-schlaf-hell.png`, `katze-herz-hell.p
 
 ## Zurückgesetzt auf Stand vor-einkauf-preise (wir-v220)
 App und Design wurden auf `vor-einkauf-preise` zurückgesetzt (Datenbank unberührt). Den Stand davor wiederholen: `git checkout vor-zurueck-einkauf -- app shared`, dann `CACHE` in `app/sw.js` hochzählen.
+
+
+## wir-v221 – Spiele, Winter und Partnerkatzen
+
+Frontend: Snake-Pixelwiese, klassische Schach-SVGs, Sudoku-Papierdesign, dezente Lichterketten und Schneeauflagen, automatische schwarze/weiße Partnerkatzen nach 0–100 %. Keine Schema- oder Hook-Änderungen. Cache wir-v221. Rücknahme: betroffene Dateien aus 89053d0 wiederherstellen, Cache erneut erhöhen und als neuen Commit pushen. Browser- und Live-Prüfung noch ausstehend.
