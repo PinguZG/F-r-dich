@@ -339,3 +339,27 @@ button.st-fact{cursor:pointer}
 .km-other{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:12px;border-top:1px dashed var(--card-line);font-size:.9em}
 .km-other img{width:52px;image-rendering:pixelated;flex:none}
 .km-other small{display:block;font-size:.75em;color:var(--ink-soft);margin-top:2px}
+
+/* Matt: eigenständige Oberflächen, ohne andere Farbwelten anzufassen. */
+html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]){--r-card:20px;--r-tile:16px;--a1-grad:var(--accent)}
+html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) body::before{background:var(--bg1);filter:none}
+html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) :is(.glass,.st-tile,.opt,.hub-card,.date,.g-card,.st-ic,.chat-top,.pack-btn){background:var(--glass);border:1px solid var(--glass-border);box-shadow:0 3px 9px rgba(var(--shadow),.06);backdrop-filter:none;-webkit-backdrop-filter:none}
+html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) :is(.love-send,.mem-btn,.a1-fab){background:var(--accent);color:var(--accent-ink);box-shadow:none;border-radius:14px}
+html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .st-fact{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:8px 10px}
+html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .st-fact b{font-size:15px}
+html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .st-clock{color:var(--ink);background:none;-webkit-text-fill-color:currentColor;font-weight:600}
+html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .love-glass{border-radius:20px}
+@media(max-width:767px){
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .st-clock{font-size:54px}
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .st-date{font-size:15px}
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .st-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .st-fact{flex-direction:column;align-items:flex-start;gap:6px}
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .st-fact b{white-space:normal}
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .st-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .st-tile{min-width:0;min-height:76px;padding:8px;border-radius:14px}
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .st-tile b{font-size:12px;white-space:normal}
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) #tabbar{background:var(--bg2);border-top:1px solid var(--glass-border)}
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) #tabbar :is(.tab-ball,.tab-shape){display:none}
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) #tabbar .tab-btn.on .ico-line{opacity:1;transform:none;color:var(--accent)}
+ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) #tabbar .tab-btn.on{background:var(--glass);border-radius:12px}
+}
