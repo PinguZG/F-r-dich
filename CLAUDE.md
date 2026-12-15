@@ -1,5 +1,7 @@
 # Wir – private Paar-App (PWA) für Daniel und Partnerin
 
+> **Gemeinsame Doku für alle KI-Agenten (Claude Code und ChatGPT/Codex):** Die allgemeinen Projektregeln stehen in [`AGENTS.md`](AGENTS.md), die Details in `docs/` ([PROJECT_CONTEXT](docs/PROJECT_CONTEXT.md), [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md), [GAME_INTEGRATION](docs/GAME_INTEGRATION.md), [DEPLOYMENT](docs/DEPLOYMENT.md), [HANDOVER](docs/HANDOVER.md)). Diese Datei enthält die ursprünglichen Claude-Code-Anweisungen (Workflow, Agenten, Arbeitsweise). Bei Widerspruch gilt `AGENTS.md`; bei Design-Fragen `docs/DESIGN_SYSTEM.md` (aktueller Stand).
+
 Fotos, Dates, Briefe, Liebe-Pings, Chat, Spiele (nur Spielgeld) und „Zuhause“ (Smart Home über Home Assistant).
 Frontend: plain JS/CSS (kein Build). Backend: PocketBase 0.40.5 + JS-Hooks, dazu zwei Node-Dienste.
 
