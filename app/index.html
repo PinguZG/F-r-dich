@@ -306,22 +306,25 @@
 <section class="screen page" id="s-wir" data-title="Wir zwei">
  <div class="wz-grid">
   <div class="wz-main">
-  <div class="partner card glass wz-partner">
-    <div class="couple small">
-      <div class="avatar md js-partner-av" id="avPartner2"></div>
-      <div class="avatar md" id="avMe2"></div>
-    </div>
-    <div class="wz-pn"><b id="partnerName">…</b></div>
-    <button class="wz-need" data-support type="button"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15.5 14.2c3 .1 5 1.8 5 4.8"/></svg><span>Ich brauche dich</span></button>
+  <div class="wz-profile">
+    <div class="couple small"><div class="avatar md js-partner-av" id="avPartner2"></div><div class="avatar md" id="avMe2"></div></div>
+    <h2 id="wzNames">Wir zwei</h2><p>Seit 31. Dezember 2025 zusammen</p><span id="partnerName" class="wz-partner-name"></span>
+  </div>
+  <div class="card glass wz-stats"><div><b id="wzDays">–</b><small>Tage zusammen</small></div><div><b id="wzLove">–</b><small>Liebe heute</small></div></div>
+  <div class="wz-actions">
+    <button class="ping-btn glass" data-ping="love" type="button"><span>♡</span>Liebe senden</button>
     <button class="wz-need ibu-send" id="ibuSend" type="button"><span class="ibu-ico" aria-hidden="true">💊</span><span class="ibu-lbl">Ibu senden</span></button>
+    <button class="ping-btn glass" data-msg type="button"><span>✉</span>Nachricht</button>
+    <button class="ping-btn glass" data-go="s-dates" type="button"><span>▦</span>Dates</button>
   </div>
-
-  <div class="wz-hd"><h3 class="list-head">Stimmung</h3><button class="st-ask sm" id="askMood2" type="button">Wie geht es dir?</button></div>
+    <div class="wz-hd"><h3 class="list-head">Stimmung</h3><button class="st-ask sm" id="askMood2" type="button">Wie geht es dir?</button></div>
   <div class="card glass wz-mood">
-    <div class="wz-m wz-m-p" id="wzPartnerMood" role="button" tabindex="0"><b id="wzPName">–</b><div class="mbar"><i id="wzPBar"></i></div></div>
-    <div class="wz-m"><b>Du: <span id="wzMeVal">–</span> %</b><input type="range" id="moodRange" min="0" max="100" step="1" value="50" aria-label="Meine Stimmung in Prozent"></div>
+    <div class="wz-m wz-m-p" id="wzPartnerMood" role="button" tabindex="0"><img id="wzCatPartner" class="wz-cat" alt=""><b id="wzPName">–</b><div class="mbar"><i id="wzPBar"></i></div></div>
+    <div class="wz-m"><img id="wzCatMe" class="wz-cat" alt=""><b>Du: <span id="wzMeVal">–</span> %</b><input type="range" id="moodRange" min="0" max="100" step="1" value="50" aria-label="Meine Stimmung in Prozent"></div>
   </div>
 
+
+  <div class="wz-more"><h3 class="list-head">Für dich</h3><div class="wz-actions wz-secondary"><button class="wz-need" data-support type="button"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15.5 14.2c3 .1 5 1.8 5 4.8"/></svg><span>Ich brauche dich</span></button><button class="ping-btn glass" data-ping="call" type="button"><span>☎</span>Anruf</button><button class="ping-btn glass" data-go="s-draw" type="button"><span>✎</span>Zeichnen</button></div></div>
   <div id="owSection">
     <h3 class="list-head">Öffne wenn …</h3>
     <div class="segmented" role="tablist">
@@ -347,13 +350,6 @@
     <button class="card glass bl-card" id="blOpen" type="button"><span class="bl-em">💐</span><span><b>Eine Blume für dich</b><small>Drück drauf</small></span></button>
   </div>
 
-  <h3 class="list-head">Schicken</h3>
-  <div class="ping-grid">
-    <button class="ping-btn glass" data-ping="love" type="button"><span>💗</span>Liebe</button>
-    <button class="ping-btn glass" data-ping="call" type="button"><span>📞</span>Anruf</button>
-    <button class="ping-btn glass" data-msg type="button"><span>✏️</span>Nachricht</button>
-    <button class="ping-btn glass" data-go="s-draw" type="button"><span>🎨</span>Zeichnen</button>
-  </div>
   <div class="mem-status ping-status" id="pingStatus"></div>
   </div>
   <div class="wz-side">
