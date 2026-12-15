@@ -110,3 +110,6 @@ Flache SVG-Illustrationen, zwei bis vier Spalten, kompakte Filter und eine Forts
 
 ### Fotoalbum (wir-v229)
 Erinnerungen startet schreibgeschützt mit einem Einband. Im Buch zeigt das Handy eine Seite, ab 720 px erscheinen zwei. Wischen, Seitenecken und Pfeile blättern. Bei reduzierter Bewegung erfolgt der Wechsel direkt. Der kleine Stift oben rechts hat ein 44-px-Tippziel. Notizen stehen ohne Eingaberahmen auf Papierlinien. Nur während der Bearbeitung sind Raster, Verwaltung und Upload sichtbar.
+
+## Mein Tag auf Port 8443
+Eigenständige dunkle Oberfläche mit mintfarbenen Aktionen und Tagesübersicht. Kontoinhalte erst nach serverseitiger Freigabe anzeigen. Auf dem Handy stehen Aufgaben, Finanzen und Training untereinander.

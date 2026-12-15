@@ -2660,3 +2660,8 @@ Migration 1797700000_wir_album.js ergänzt ausschließlich photos.album_note (op
 
 ### Albumcover (wir-v230)
 Das Herzkatzenmotiv aus der Vorschau bleibt auf dem Einband. Innen zeigt das Album die vorhandenen Erinnerungen ohne vorgegebene Texte. Keine weitere Datenbankänderung. Rückweg zum vorherigen Cover mit `git checkout cc456cf -- app/album.js` und höherer Cache-Version.
+
+## Mein Tag auf Port 8443
+Die eigenständige PWA in mein-tag nutzt den Wir-Login mit eigener Sitzung. Private Aufgaben, Buchungen (Cent) und Training (Gramm) liegen in tag_tasks, tag_money und tag_training. tag_access ist schreibgeschützt. Die Migration trägt die einmalig ermittelte Daniel-ID in die Regeln ein. Ohne eindeutigen Treffer bleibt alles gesperrt. Gemeinsame Aufgaben ändern den Erledigt-Status in home_todos. Keine private Antwort im Offline-Cache.
+
+Sicherung über den vorhandenen PocketBase-Backupweg, vor dem Rollout zusätzlich die Datenbank sichern. Rückweg über den Tag vor-mein-tag-privat für deploy/autodeploy.sh als neuen Commit und das gesicherte Demo-Verzeichnis auf Port 8443. Die neuen Tabellen bleiben erhalten. Keine Änderung der Wir-App oder ihrer Cache-Version.

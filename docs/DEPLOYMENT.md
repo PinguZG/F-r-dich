@@ -81,3 +81,6 @@ Weitere Schlüsseldateien (`pocketbase/cockpit.key`, `cowork.key`) liegen nur au
 5. **Server-Umzug zurück auf den Pi:** Schrittfolge in `ANLEITUNG.md`, Abschnitt „Umzug auf den VPS → Zurück auf den Pi“.
 6. **Push-Probleme nach Key-Wechsel:** VAPID-Public-Key in `app/app.js` muss zu `VAPID_PUBLIC_KEY` im Server passen; sonst alle Geräte neu abonnieren. Deshalb Keys nie ändern.
 7. Nach jedem Rollback: einmal `wait-deploy.sh`, Live-Seite öffnen, Chronik-Eintrag in `ANLEITUNG.md` ergänzen.
+
+## Mein Tag
+Port 8443 verwendet mein-tag/ aus main. Der Wir-Timer ruft deploy/mein-tag.sh auf, auch ohne neue Commits zur Wiederholung nach Fehlern. Die letzte Änderung an mein-tag oder dem gemeinsamen PocketBase-SDK bestimmt die Cache-Version. Das frühere Dashboard-Repo nicht mehr deployen. Lokal die Dateien mit dem SDK aus shared unter derselben Webadresse bereitstellen und eine separate Test-PocketBase auf Port 18092 starten.

@@ -35,7 +35,10 @@ main() {
   local old new
   old="$(git rev-parse HEAD)"
   new="$(git rev-parse "origin/$BRANCH")"
-  [ "$old" = "$new" ] && return 0   # nichts Neues -> still
+  if [ "$old" = "$new" ]; then
+    bash deploy/mein-tag.sh || return 1
+    return 0
+  fi
 
   if git merge-base --is-ancestor "$new" "$old"; then return 0; fi   # lokal sogar weiter als origin
   if ! git merge-base --is-ancestor "$old" "$new"; then
@@ -107,6 +110,7 @@ main() {
   if echo "$changed" | grep -qE '^deploy/.*\.(service|timer)$|^(push|home)/.*\.service$'; then
     log "Hinweis: systemd-Dateien haben sich geändert – bei Bedarf von Hand neu installieren (ANLEITUNG.md)"
   fi
+  if [ "$rc" = 0 ]; then bash deploy/mein-tag.sh || rc=1; fi
   return $rc
 }
 
