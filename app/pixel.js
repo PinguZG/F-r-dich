@@ -141,7 +141,7 @@
       <path d="M34 68q-12 9-11 24q0 10 17 10h31q17 0 17-11q0-14-13-24" fill="${fur}"/>
       <path d="M42 82q-6 10-3 18m30-18q6 10 3 18"/>
       <g transform="translate(0 ${3-lift/2}) rotate(${tilt} 53 49)">
-      <path d="M22 40L20 ${ear}q0-4 4-2l19 ${27-ear+2}q12-4 23 0L85 ${ear}q4-2 4 3l-2 ${42-ear-3}q9 12 2 24q-9 14-35 14q-27 0-35-15q-6-12 3-25z" fill="${fur}"/>
+      <path d="M22 40L20 ${ear}q0-4 4-2L43 27q12-4 23 0L85 ${ear}q4-2 4 3L87 42q9 12 2 24q-9 14-35 14q-27 0-35-15q-6-12 3-25z" fill="${fur}"/>
       <path d="M26 ${ear+7}l12 ${Math.max(3,25-ear)}-12 7zm57 0-12 ${Math.max(3,25-ear)} 12 7z" fill="${inner}" stroke="none"/>
       <path d="${eyes}" stroke="${face}" stroke-width="3.3"/>
       <path d="M50 55q3-2 6 0l-3 3z" fill="${inner}" stroke="none"/>
