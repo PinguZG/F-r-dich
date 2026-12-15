@@ -986,29 +986,37 @@
 
   let pendingLove = 0;
   // Herzen fliegen von überall auf den Knopf zu und verschwinden darin (bei jedem Tipp neu, ohne Pause)
-  function floatHearts(btn) {
-    const r = btn.getBoundingClientRect();
-    const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
-    const n = UI.reduced() ? 2 : 9;
-    const faces = ['❤️', '💗', '💖', '❤️', '💕'];
-    for (let i = 0; i < n; i++) {
-      const h = document.createElement('span');
-      h.className = 'fly-heart';
-      h.textContent = faces[i % faces.length];
-      const ang = Math.random() * Math.PI * 2, dist = 130 + Math.random() * 190;
-      const sx = Math.max(24, Math.min(innerWidth - 24, tx + Math.cos(ang) * dist));
-      const sy = Math.max(24, Math.min(innerHeight - 24, ty + Math.sin(ang) * dist));
-      const size = 22 + Math.random() * 26;
-      h.style.cssText = 'left:' + sx + 'px;top:' + sy + 'px;font-size:' + size + 'px';
-      document.body.append(h);
-      const dx = tx - sx, dy = ty - sy, delay = i * 55, dur = 520 + Math.random() * 200;
-      const anim = h.animate([
-        { transform: 'translate(-50%,-50%) scale(.2) rotate(' + (Math.random() * 40 - 20) + 'deg)', opacity: 0 },
-        { transform: 'translate(-50%,-50%) scale(1.15)', opacity: 1, offset: .25 },
-        { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(.25)', opacity: .9 },
-      ], { duration: dur, delay, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'both' });
-      anim.onfinish = () => { h.remove(); btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 160 }); };
+
+  // Liebe-Katze: dieselbe Figur wie bei der Stimmung, mit einzeln bewegten SVG-Gelenken.
+  let loveCatFx = null;
+  function animateLoveCat(user, incoming) {
+    if (document.hidden || !window.WIR_PIXEL) return;
+    loveCatFx?.remove();
+    const own = pb.authStore.record || pb.authStore.model;
+    const ida = u => /(^|\s)ida(\s|$)/i.test(String(u?.name || '').trim());
+    const ownWhite = ida(own) || /daniel|pingu/i.test(partner?.name || '');
+    const white = incoming ? !ownWhite : ownWhite;
+    const host = document.createElement('div');
+    host.className = 'love-cat-fx';
+    host.setAttribute('aria-hidden','true');
+    const stage = document.createElement('div'); stage.className = 'love-cat-stage';
+    const cat = document.createElement('div'); cat.className = 'love-cat-actor';
+    const uri = window.WIR_PIXEL.cat(100, white ? 'white' : 'black');
+    cat.innerHTML = decodeURIComponent(uri.slice(uri.indexOf(',')+1));
+    const svg = cat.querySelector('svg');
+    const parts = svg?.firstElementChild?.children;
+    if (parts?.length >= 4) {
+      parts[0].classList.add('love-cat-tail');
+      parts[2].classList.add('love-cat-paws');
+      parts[3].classList.add('love-cat-head');
     }
+    const heart = document.createElement('div'); heart.className = 'love-cat-gift';
+    heart.innerHTML = '<svg viewBox="0 0 64 64"><path fill="currentColor" d="M32 55C25 49 4 35 4 19 4 3 23 0 32 14 41 0 60 3 60 19 60 35 39 49 32 55Z"/></svg>';
+    heart.style.color = incoming ? heartHex.partner : heartHex.me;
+    stage.append(cat,heart); host.append(stage); document.body.append(host); loveCatFx=host;
+    const finish=()=>{host.remove();if(loveCatFx===host)loveCatFx=null;};
+    if(UI.reduced()){setTimeout(finish,1300);return;}
+    setTimeout(finish,3600);
   }
 
   async function sendLove(btn) {
@@ -1017,10 +1025,11 @@
     pendingLove++;
     renderLove();
     pulse($('loveHeart'));
-    floatHearts(btn);
+
     navigator.vibrate?.(15);
     try {
       await pb.collection('pings').create({ from: me(), to: partner.id, type: 'love' });
+      animateLoveCat(pb.authStore.record || pb.authStore.model, false);
       pingStatus('💗 Liebe an ' + (partner.name || 'Schatz') + ' geschickt');
     } catch (err) {
       love.mine = Math.max(0, love.mine - 1);
@@ -1117,6 +1126,7 @@
             love.theirs++;
             renderLove();
             pulse($('loveHeart'));
+            animateLoveCat(partner, true);
             reloadLove();
           } else if ($('s-wir').classList.contains('active') || $('s-home').classList.contains('active')) {
             UI.burst(window.innerWidth / 2, window.innerHeight / 3, 22);
