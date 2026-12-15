@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="style.css">
-<header><span id="heading">◒ Mein Tag</span> <button id="logout" hidden>Abmelden</button></header>
+<header><span id="heading">◒ Mein Tag</span> <button id="theme" aria-label="Farbschema wechseln"></button><button id="logout" hidden>Abmelden</button></header>
 <p id="status" role="status"></p>
 <section id="login">
   <h1>Willkommen</h1>
@@ -38,18 +38,22 @@
 </form><div id="history"></div></article>
 </main></div>
 <div id="financeView" hidden>
-<article><h2>C24 · Bankverbindung</h2><p id="bankStatus" role="status"></p>
-<button id="connectBank">C24 verbinden</button>
-<div id="bankUpdates"></div></article>
-<h2>Importierte Monatsauszüge</h2>
+<div class="topline"><h2>Gehaltsmonat</h2>
 <div class="period"><button id="prev" aria-label="Voriger Monat">‹</button><input type="month" aria-label="Monat" id="month" required><button id="next" aria-label="Nächster Monat">›</button></div>
-<section><div id="asof"></div><h1 id="total"></h1><div id="cashflow"></div></section><p id="coverage"></p>
-<article><h2>Konten &amp; Pockets</h2><div id="accounts"></div></article>
-<article><h2>Buchungen <small id="count"></small></h2>
+</div><div class="columns"><div class="overview"><section class="card"><div id="asof"></div><div class="balanceLabel">Kontostand</div><h1 id="total"></h1><div id="cashflow"></div></section><p id="coverage"></p>
+<h2>Konten &amp; Pockets <button id="jump">Buchungen ↓</button></h2><div id="accounts"></div>
+<article class="chart"><h2>Ausgaben <span id="spent"></span></h2><div id="bars"></div><small id="barNote"></small></article>
+<article><h2>Nach Zahlungsart</h2><div id="split"><div id="ring"></div><div id="legend"></div></div></article>
+</div><div class="activity">
+<article class="bank"><details id="connection"><summary>C24 · Bankverbindung</summary><p id="bankStatus" role="status"></p>
+<button id="connectBank">C24 verbinden</button>
+<div id="bankUpdates"></div></details></article>
+
+<article class="transactions" tabindex="-1"><h2>Buchungen <small id="count"></small></h2>
 <div class="filters"><input type="search" id="search" placeholder="Buchung suchen" aria-label="Buchung suchen">
 <select id="kind" aria-label="Buchungen filtern"><option value="">Alle Buchungen</option><option value="out">Ausgaben</option><option value="in">Einnahmen</option><option value="transfer">Umbuchungen</option></select></div>
 <div id="entries"></div><button id="more">Weitere anzeigen</button></article>
-<article><h2>Manuelle Buchungen</h2><small>Separat geführt. Diese Einträge ändern die C24-Salden nicht.</small><br>
+<article class="manual"><details><summary>Manuelle Buchungen</summary><small>Separat geführt. Diese Einträge ändern die C24-Salden nicht.</small><br>
 
 <strong id="balance"></strong><p id="summary"></p>
 <form id="money">
@@ -57,7 +61,7 @@
 <input name="title" placeholder="Beschreibung" aria-label="Beschreibung" required maxlength="120">
 <label>Betrag (€)<input type="number" step=".01" min=".01" max="9999999.99" required name="amount"></label>
 <label>Datum<input type="date" name="day" required></label><button>Buchung speichern</button>
-</form><div id="ledger"></div></article>
+</form><div id="ledger"></div></details></article></div></div>
 
 </div></div>
 <script src="pocketbase.umd.js"></script><script src="tag.js"></script>

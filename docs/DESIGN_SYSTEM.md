@@ -119,3 +119,6 @@ Der Finanzreiter trennt den Stand zum Auszugsdatum von manuellen Buchungen. Die 
 Mein Tag nutzt unten zwei feste Navigationsziele mit aktiver Markierung und Abstand zum Homeindikator. Finanzen ist über /finanzen/ direkt erreichbar. Die Monatswahl hat zusätzlich Vor- und Zurück-Tasten.
 
 Die Bankverbindung steht im Finanzreiter über den importierten Auszügen. Der letzte Abruf und die Freigabedauer bleiben sichtbar. Neue Umsätze erscheinen separat aufklappbar.
+
+## Mein Tag – Gehaltsmonat
+Die separate PWA folgt dem Systemfarbschema, bis der Schalter im Kopfbereich Hell oder Dunkel lokal speichert. Auf dem Handy sind die Konten horizontal wischbar. Ab 760 px stehen Auswertung und Buchungen nebeneinander, ab 1000 px sitzt die Navigation oben. Die violette Karte zeigt den berechneten Kontostand, die Diagramme zeigen Ausgaben ohne interne Umbuchungen. Zeitraumgrenzen folgen dem tatsächlichen Gehaltstag einschließlich bis zur nächsten Gehaltsbuchung ausschließlich. Ohne belegten Eingang gilt vorläufig der letzte Kalendertag.
