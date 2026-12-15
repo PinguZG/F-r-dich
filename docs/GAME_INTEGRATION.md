@@ -94,3 +94,6 @@ Vorbild bestehender Assets (aktueller Stand): `app/assets/ibu/`, `app/winter/`, 
 Gemeinsames Rätselspiel ohne Punkte. In Kapitel I erschließen ein Lesezeichen und eine Melodie den Zugang zum Garten. Kapitel II verbindet Blüten, Brunnen, Fernrohr und Sternenuhr. Beide Personen dürfen jeden Schritt übernehmen. Jeder Client hat eine eigene Kamera und Ansicht. Ein bestätigter Zug synchronisiert den Schritt und damit Inventar und Raum. Die Revisionsnummer steigt auch beim gemeinsamen Neustart nach dem Ende.
 
 Die Vollbildansicht von s-geheimnisse verwendet eine orthografische Projektion in geheimwelt.js. Eine unsichtbare Farbkarte aus denselben Flächen entscheidet, welcher Gegenstand berührt wurde. Keine sichtbaren Zielmarkierungen. Horizontal wischen dreht, vertikal wischen neigt die Kamera zwischen 16 und 70 Grad. Zwei Finger zoomen. Mit ↑ und ↓ sind die gleichen Neigungen erreichbar. Das Haus setzt den Blick zurück. Optionale Tipps stehen im Inventar. Der Pfeil führt zur vorherigen Seite.
+
+### Katalog ab wir-v228
+Die ursprünglichen Schaltflächen bleiben in gmSources für Status und Navigation. Neue Kacheln in app/spiele-menu.js in catalog, targets und art eintragen. Das Untermenü öffnet über launch das bestehende Spiel.

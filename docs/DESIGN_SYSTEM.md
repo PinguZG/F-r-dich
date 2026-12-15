@@ -104,3 +104,6 @@ Ab wir-v226 erscheinen Notenheft und Tagebuch als aufgeschlagene Bücher über d
 
 ### Ibu-Katzen (wir-v227)
 Die Fellfarbe folgt der sendenden Person wie bei den Stimmungskatzen. Daniel ist schwarz, Ida weiß. Die transparenten WebP-Bögen in `app/assets/ibu/` enthalten je 12 × 10 Posen à 256 px bei 30 fps. Bilder 0–23 zeigen den Lauf, 24–44 das Anbieten, 45–95 die Übergabe mit Luftkuss, 96–119 den Abgang. Bei reduzierter Bewegung ersetzt eine Blende den Lauf. Nur die Tablette reagiert auf Berührung (72 × 72 px).
+
+### Spiele (wir-v228)
+Flache SVG-Illustrationen, zwei bis vier Spalten, kompakte Filter und eine Fortsetzen-Karte aus echten Spielständen. Verwandte Modi teilen sich eine Kachel. Kein zusätzlicher Tab.

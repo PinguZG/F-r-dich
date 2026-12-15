@@ -143,5 +143,14 @@
     });
   }
   init();
+  // Direkte Kategorieauswahl aus dem Spielemenü.
+  window.WIR_FRAGEN = key => {
+    on.clear();
+    Object.keys(CATS).forEach((k,i) => {
+      if (key === 'mix' ? k !== 'D' : key === k) on.add(k);
+      $('fqChips').children[i].classList.toggle('on', on.has(k));
+    });
+    build();
+  };
   document.addEventListener('wir:show', e => { if (e.detail === 's-fragen' && !built) build(); });
 })();

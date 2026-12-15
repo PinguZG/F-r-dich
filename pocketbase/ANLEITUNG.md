@@ -2649,3 +2649,6 @@ Vertikale Wischbewegungen ändern die Neigung, zwei Finger zoomen. Das Notenheft
 Die Partnerkatze bringt die Ibu als Sprite-Animation. Daniel sendet die schwarze Katze und Ida die weiße. Nach Berührung folgt ein Luftkuss mit Herzen. Ohne Berührung bleibt die Ibu nach 45 Sekunden offen. Keine Änderung an Datenbank, Hooks oder Push.
 
 Sicherung und Rücksetz-Weg über Tag `vor-ibu-sprites`. Mit `git checkout vor-ibu-sprites -- app/ibu.js app/ibu.css app/sw.js` zurückholen, Cache-Version auf die nächste freie Nummer erhöhen, testen, committen und auf main pushen. Die beiden unbenutzten WebP-Dateien können liegen bleiben.
+
+## Spielesammlung (15.12.2026, wir-v228)
+15 Kacheln mit SVG-Illustrationen, Suche, Zufall, Moduswahl und Favoriten im lokalen Speicher je Benutzer. Herzstadt, Herzspur, Tic Tac Toe und Poker sind wieder sichtbar. Spielstände, Regeln und Datenbank bleiben unverändert. Sicherung per Tag vor-spiele-kacheln. Rücksetzen mit `git checkout vor-spiele-kacheln -- app/fragen.js app/games.js app/index.html app/puzzle.js app/spiele-menu.css app/spiele-menu.js`, Cache hochzählen, testen und als neuen Commit pushen.

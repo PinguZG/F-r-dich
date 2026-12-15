@@ -207,5 +207,5 @@
     if (e.detail !== 's-puzzleplay' && view) { clearInterval(view.t); if (cur) pb.collection('puzzles').unsubscribe(cur).catch(() => {}); }
   });
   document.addEventListener('wir:started', () => { load().catch(() => {}); });
-  window.WIR_PUZZLE = { open: openPuzzle, list: () => list };
+  window.WIR_PUZZLE = { open: openPuzzle, create: openNew, list: () => list };
 })();
