@@ -7,7 +7,7 @@
   const today = () => new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'});
   const euros = n => (n/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
   const short = row => row.day.slice(0,10).split('-').reverse().join('.');
-  let money = [], busy = false;
+  let statements = [], money = [], busy = false;
   function dates(){
     document.querySelectorAll('[name=day]').forEach(input => input.value = today());
   }
@@ -80,19 +80,75 @@
     }
   }
   function finance(){
+    renderBank();
     const rows = money.filter(row=>row.day.startsWith(el('month').value || today().slice(0,7)));
     const total = kind => rows.reduce((sum,row)=>sum+(row.kind===kind ? row.cents : 0),0);
     el('balance').textContent = euros(total('in')-total('out'))+' Saldo';
     el('summary').textContent = euros(total('in'))+' Einnahmen · '+euros(total('out'))+' Ausgaben';
     list('ledger',rows,'tag_money',r=>short(r)+' · '+r.title+' · '+euros(r.kind==='in'?r.cents:-r.cents));
   }
-  el('month').onchange = finance;
+  // Auszugssalden bleiben unabhängig von den manuellen Buchungen.
+  let account = '', limit = 30;
+  function showFinance(active){
+    el('homeView').hidden = active;
+    el('financeView').hidden = !active;
+    el('homeTab').setAttribute('aria-pressed',String(!active));
+    el('financeTab').setAttribute('aria-pressed',String(active));
+  }
+  el('homeTab').onclick = ()=>showFinance(false);
+  el('financeTab').onclick = ()=>showFinance(true);
+  function node(tag,text){
+    const item = document.createElement(tag);
+    item.textContent = text;
+    return item;
+  }
+  function renderBank(){
+    const month = el('month').value;
+    const all = statements.filter(a=>a.month===month).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+    if(!all.some(a=>a.name===account)) account = '';
+    const selected = all.filter(a=>!account || account===a.name);
+    const sum = selected.reduce((n,a)=>n+a.closing,0);
+    const rows = selected.flatMap(a=>a.rows.map(r=>({...r,account:a.name}))).sort((a,b)=>b.day-a.day);
+    const category = r=>r.internal?'transfer':r.value>0?'in':'out';
+    const total = kind=>rows.reduce((n,r)=>n+(category(r)===kind?r.value:0),0);
+    el('asof').textContent = all.length ? 'C24 · '+(account||'Alle vorliegenden Konten')+' · Stand '+all[0].until : 'C24';
+    el('total').textContent = all.length ? euros(sum) : 'Kein Auszug';
+    el('cashflow').textContent = all.length ? 'Einnahmen '+euros(total('in'))+' · Ausgaben '+euros(-total('out'))+' (ohne Umbuchungen)' : 'Für diesen Monat liegen keine Bankdaten vor.';
+    const accounts = el('accounts');
+    accounts.replaceChildren();
+    for(const a of all.length ? [{name:''},...all] : []){
+      const button = node('button',a.name||'Alle Konten');
+      button.setAttribute('aria-pressed',String(a.name===account));
+      if(a.name) button.append(node('span',euros(a.closing)));
+      button.onclick = ()=>{account=a.name;limit=30;renderBank();};
+      accounts.append(button);
+    }
+    const query = el('search').value.trim().toLowerCase();
+    const filtered = rows.filter(r=>(!el('kind').value || category(r)===el('kind').value) &&
+      [r.title,r.account,r.type].join(' ').toLowerCase().includes(query));
+    el('count').textContent = String(filtered.length);
+    el('entries').textContent = filtered.length ? '' : 'Keine passenden Buchungen';
+    for(const r of filtered.slice(0,limit)){
+      const line = node('div','');
+      line.className = 'row '+category(r);
+      const info = node('div',r.title);
+      info.append(node('small',r.day+'.'+month.slice(5)+'. · '+r.account+' · '+(r.internal?'Umbuchung':r.type)));
+      line.append(info,node('span',euros(r.value)));
+      el('entries').append(line);
+    }
+    el('more').hidden = filtered.length<=limit;
+  }
+  el('more').onclick = ()=>{limit+=30;renderBank();};
+  el('search').oninput = el('kind').onchange = ()=>{limit=30;renderBank();};
+  el('month').onchange = ()=>{limit=30;finance();};
+
   async function load(){
-    const [tasks,shared,ledger,training] = await Promise.all([
+    const [tasks,shared,ledger,training,bank] = await Promise.all([
       pb.collection('tag_tasks').getFullList({sort:'done,-created'}),
       pb.collection('home_todos').getFullList({filter:'list="gemeinsam" && who!="i"',sort:'done,-created'}),
       pb.collection('tag_money').getFullList({sort:'-day'}),
-      pb.collection('tag_training').getFullList({sort:'-day'})
+      pb.collection('tag_training').getFullList({sort:'-day'}),
+      pb.collection('tag_statements').getFullList()
     ]);
     const open = [...tasks,...shared].filter(t=>!t.done);
     document.querySelector('time').textContent = new Date().toLocaleDateString('de-DE',{dateStyle:'full',timeZone:'Europe/Berlin'});
@@ -100,6 +156,7 @@
     list('todo',tasks,'tag_tasks');
     list('shared',shared,'home_todos');
     list('history',training,'tag_training',r=>short(r)+' · '+r.title+' · '+r.sets+' × '+r.reps+' · '+(r.grams/1000).toLocaleString('de-DE')+' kg');
+    statements = bank.map(row=>JSON.parse(row.payload));
     money = ledger;
     finance();
   }

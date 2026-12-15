@@ -18,21 +18,13 @@
   </form>
 </section>
 <div id="private" hidden>
-<section><time></time><h1>Hallo, Daniel!</h1><p id="brief"></p><button id="refresh">Aktualisieren</button></section>
+<nav><button id="homeTab" aria-pressed="true">Mein Tag</button><button id="financeTab" aria-pressed="false">Finanzen</button></nav>
+<div id="homeView"><section><time></time><h1>Hallo, Daniel!</h1><p id="brief"></p><button id="refresh">Aktualisieren</button></section>
 <main>
 <article><h2>Meine Aufgaben</h2>
 <form id="tasks"><input name="title" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe" required maxlength="120"><button>Hinzufügen</button></form>
 <div id="todo"></div>
 <h2>Gemeinsam aus Wir</h2><div id="shared"></div></article>
-<article><h2>Finanzen</h2>
-<label>Monat<input type="month" id="month" required></label>
-<strong id="balance"></strong><p id="summary"></p>
-<form id="money">
-<select name="kind" aria-label="Buchungsart"><option value="out">Ausgabe</option><option value="in">Einnahme</option></select>
-<input name="title" placeholder="Beschreibung" aria-label="Beschreibung" required maxlength="120">
-<label>Betrag (€)<input type="number" step=".01" min=".01" max="9999999.99" required name="amount"></label>
-<label>Datum<input type="date" name="day" required></label><button>Buchung speichern</button>
-</form><div id="ledger"></div></article>
 <article><h2>Training</h2>
 <form id="training">
 <input name="title" placeholder="Übung" aria-label="Übung" required maxlength="120">
@@ -42,5 +34,24 @@
 <label>Datum<input type="date" name="day" required></label><button>Training speichern</button>
 </form><div id="history"></div></article>
 </main></div>
+<div id="financeView" hidden>
+<label>Auszugsmonat<input type="month" id="month" required></label>
+<section><div id="asof"></div><h1 id="total"></h1><div id="cashflow"></div></section>
+<article><h2>Konten &amp; Pockets</h2><div id="accounts"></div></article>
+<article><h2>Buchungen <small id="count"></small></h2>
+<div class="filters"><input type="search" id="search" placeholder="Buchung suchen" aria-label="Buchung suchen">
+<select id="kind" aria-label="Buchungen filtern"><option value="">Alle Buchungen</option><option value="out">Ausgaben</option><option value="in">Einnahmen</option><option value="transfer">Umbuchungen</option></select></div>
+<div id="entries"></div><button id="more">Weitere anzeigen</button></article>
+<article><h2>Manuelle Buchungen</h2><small>Separat geführt. Diese Einträge ändern die C24-Salden nicht.</small><br>
+
+<strong id="balance"></strong><p id="summary"></p>
+<form id="money">
+<select name="kind" aria-label="Buchungsart"><option value="out">Ausgabe</option><option value="in">Einnahme</option></select>
+<input name="title" placeholder="Beschreibung" aria-label="Beschreibung" required maxlength="120">
+<label>Betrag (€)<input type="number" step=".01" min=".01" max="9999999.99" required name="amount"></label>
+<label>Datum<input type="date" name="day" required></label><button>Buchung speichern</button>
+</form><div id="ledger"></div></article>
+
+</div></div>
 <script src="pocketbase.umd.js"></script><script src="tag.js"></script>
 </html>

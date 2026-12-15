@@ -113,3 +113,5 @@ Erinnerungen startet schreibgeschützt mit einem Einband. Im Buch zeigt das Hand
 
 ## Mein Tag auf Port 8443
 Eigenständige dunkle Oberfläche mit mintfarbenen Aktionen und Tagesübersicht. Kontoinhalte erst nach serverseitiger Freigabe anzeigen. Auf dem Handy stehen Aufgaben, Finanzen und Training untereinander.
+
+Der Finanzreiter trennt den Stand zum Auszugsdatum von manuellen Buchungen. Die Kontokarten filtern die Buchungsliste. Fehlende Auszüge bleiben als Datenlücke sichtbar.

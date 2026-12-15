@@ -38,3 +38,19 @@ label input:not([type=checkbox]){width:0}
 #shared,#todo,#history,#ledger{margin:12px 0 24px}
 button:disabled{opacity:.55}
 @media(min-width:850px){main article:last-child{grid-column:1/-1}}
+nav,.filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+nav button,.filters>*{flex:1}
+button[aria-pressed=false]{background:var(--panel);color:var(--mint);border:1px solid var(--mint)}
+#financeView article{margin:16px 0}
+#accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+#accounts button{text-align:left}
+#accounts span,#entries small{display:block}
+#accounts span{font-size:20px}
+#entries span{white-space:nowrap;font-weight:700}
+#entries .in span{color:var(--mint)}
+#entries .transfer span{opacity:.75}
+#more{margin-top:16px}
+#financeView section{font-size:15px}
+#financeView h1{font-size:clamp(25px,6vw,48px)}
+.filters input{min-width:min(100%,155px)}
+#month{min-width:0}
