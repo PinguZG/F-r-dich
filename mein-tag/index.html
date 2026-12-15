@@ -19,7 +19,8 @@
   <form id="factor" hidden>
     <p id="stepInfo"></p>
     <label id="inviteLabel" hidden>Einrichtungscode<input id="invite" type="password" autocomplete="off"></label>
-    <code id="setupKey" hidden></code>
+    <canvas id="setupQR" width="490" height="490" role="img" aria-label="QR-Code für die Authenticator-App" hidden></canvas>
+    <details id="manualKey" hidden><summary>Schlüssel manuell eingeben</summary><code id="setupKey"></code></details>
     <label id="codeLabel">Authenticator-Code<input id="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
     <button>Bestätigen</button><button type="button" id="restart">Zurück</button>
   </form>

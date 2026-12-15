@@ -129,3 +129,5 @@ Das Sparziel zeigt den letzten bekannten Gesamtstand des gewählten Kontos unabh
 Im Finanzreiter stehen manuelle Klarna- und PayPal-Vormerkungen unter den Konten. Der Monat der Fälligkeit bestimmt die Reservierung. Überfällige offene Käufe erscheinen zusätzlich im aktuellen Plan. Der tatsächliche Bankstand und die Ausgabenstatistik bleiben unverändert.
 
 Beim ersten Zugriff auf Mein Tag wird die Einrichtung der Authenticator-App nach dem Wir-Login angeboten. Beide Personen sehen dieselben Inhalte. Die erneute Bankfreigabe bleibt beim Kontoinhaber.
+
+Die Authenticator-Ersteinrichtung zeigt nach gültigem Einrichtungscode einen lokal gezeichneten QR-Code mit weißer Ruhezone, auch im Dunkelmodus. Für die Einrichtung auf demselben Gerät ist der manuelle Schlüssel aufklappbar.

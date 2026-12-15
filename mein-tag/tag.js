@@ -53,7 +53,7 @@
         el('private').hidden = true;
         el('login').hidden = false;
         el('logout').hidden = true;
-        if(error.status===401){el('auth').hidden=false;el('factor').hidden=true;el('setupKey').textContent='';}
+        if(error.status===401){el('auth').hidden=false;el('factor').hidden=true;clearSetup();}
         el('status').textContent = error.status===429?'Zu viele Versuche. Bitte 15 Minuten warten.':error.status===400?'Code ungültig. Bitte prüfe die Eingabe.':error.status === 0 ? 'Verbindung fehlgeschlagen.' : 'Anmeldung fehlgeschlagen oder kein Zugriff auf Mein Tag.';
       } else {
         el('status').textContent = 'Fehler beim Speichern oder Laden. Bitte aktualisieren und Eingaben prüfen.';
@@ -810,12 +810,101 @@
       });
     };
   }
+  // Nur für kurze otpauth-Adressen: QR-Version 6, Fehlerkorrektur M, Maske 0.
+  // Keine Schlüssel in Bild-URLs, Netzwerkanfragen oder persistenten Speichern.
+  function drawSetupCode(secret){
+    if(!/^[A-Z2-7]{32}$/.test(secret)) throw Error('Ungültiger Schlüssel');
+    const label=el('auth').elements.identity.value.trim().split('@')[0]
+      .replace(/[^a-zA-Z0-9._-]/g,'').slice(0,18)||'Wir';
+    const uri='otpauth://totp/Mein%20Tag:'+label+'?secret='+secret+'&issuer=Mein%20Tag';
+    const payload=new TextEncoder().encode(uri);
+    if(payload.length>106) throw Error('QR-Inhalt zu lang');
+    // Byte-Modus, acht Längenbits, vier Abschlussbits und Füllwörter.
+    const bytes=[0x40|(payload.length>>4)];
+    let prev=payload.length;
+    for(const value of payload){
+      bytes.push(((prev&15)<<4)|(value>>4));
+      prev=value;
+    }
+    bytes.push((prev&15)<<4);
+    for(let i=0;bytes.length<108;i++) bytes.push(i%2?17:236);
+
+    // Vier Reed-Solomon-Blöcke mit je 27 Daten- und 16 Prüfwörtern.
+    function mul(a,b){
+      let product=0;
+      while(b){
+        if(b&1) product^=a;
+        a=(a<<1)^((a&128)?0x11d:0);
+        b>>=1;
+      }
+      return product;
+    }
+    const poly=[1];
+    for(let i=0,root=1;i<16;i++,root=mul(root,2)){
+      poly.push(0);
+      for(let j=poly.length-1;j>0;j--) poly[j]^=mul(poly[j-1],root);
+    }
+    const words=[];
+    for(let i=0;i<4;i++){
+      const data=bytes.slice(i*27,i*27+27);
+      const block=data.concat(Array(16).fill(0));
+      for(let j=0;j<27;j++){
+        const lead=block[j];
+        for(let k=0;k<=16;k++) block[j+k]^=mul(lead,poly[k]);
+      }
+      data.concat(block.slice(27)).forEach((value,k)=>{words[k*4+i]=value;});
+    }
+    const size=41,grid=Array.from({length:size},()=>Array(size).fill(null));
+    function marker(x,y,radius){
+      for(let j=-radius;j<=radius;j++) for(let i=-radius;i<=radius;i++){
+        const d=Math.max(Math.abs(i),Math.abs(j));
+        if(grid[y+j]&&x+i>=0&&x+i<size) grid[y+j][x+i]=radius===4?d===3||d<2:d!==1;
+      }
+    }
+    marker(3,3,4);marker(37,3,4);marker(3,37,4);marker(34,34,2);
+    for(let i=8;i<33;i++) grid[i][6]=grid[6][i]=i%2===0;
+    for(let i=0;i<15;i++){
+      const bit=!!(0x5412&(1<<i));
+      grid[i<6?i:i<8?i+1:i+26][8]=bit;
+      grid[8][i<8?40-i:i===8?7:14-i]=bit;
+    }
+    grid[33][8]=true;
+    let pos=0,up=true;
+    for(let x=40;x>0;x-=2){
+      if(x===6) x--;
+      for(let step=0;step<size;step++){
+        const y=up?40-step:step;
+        for(const col of [x,x-1]){
+          if(grid[y][col]!==null) continue;
+          const bit=((words[pos>>3]||0)>>(7-pos%8))&1;
+          grid[y][col]=Boolean(bit)!==((y+col)%2===0);
+          pos++;
+        }
+      }
+      up=!up;
+    }
+    const canvas=el('setupQR'),ctx=canvas.getContext('2d');
+    ctx.fillStyle='white';
+    ctx.fillRect(0,0,490,490);
+    ctx.fillStyle='black';
+    grid.forEach((row,y)=>row.forEach((dark,x)=>{
+      if(dark) ctx.fillRect((x+4)*10,(y+4)*10,10,10);
+    }));
+  }
+  function clearSetup(){
+    el('setupQR').width=490;
+    el('setupQR').hidden=true;
+    el('setupKey').textContent='';
+    el('manualKey').open=false;
+    el('manualKey').hidden=true;
+  }
+  window.addEventListener('pagehide',clearSetup);
   async function enter(){
     const profile=await auth('session');
     owner=profile.name;
     document.querySelector('#homeView h1').textContent='Hallo, '+owner+'!';
     el('connectBank').hidden=owner!=='Daniel';
-    el('setupKey').textContent='';
+    clearSetup();
     el('factor').hidden=true;
     await load();
     el('login').hidden=true;
@@ -832,7 +921,7 @@
       el('factor').hidden=false;
       el('inviteLabel').hidden=!setup;
       el('codeLabel').hidden=setup;
-      el('setupKey').hidden=true;
+      clearSetup();
       el('stepInfo').textContent=setup?'Einmalig den persönlichen Einrichtungscode eingeben.':'Gib den aktuellen sechsstelligen Code aus deiner Authenticator-App ein.';
     });
   };
@@ -844,9 +933,16 @@
       const result=await request;
       if(result.setupKey){
         el('inviteLabel').hidden=true;
-        el('stepInfo').textContent='In der Authenticator-App ein neues Konto „Mein Tag“ mit diesem geheimen Schlüssel anlegen (zeitbasiert). Anschließend den erzeugten Code eingeben.';
         el('setupKey').textContent=result.setupKey;
-        el('setupKey').hidden=el('codeLabel').hidden=false;
+        el('manualKey').hidden=el('codeLabel').hidden=false;
+        try{
+          drawSetupCode(result.setupKey);
+          el('setupQR').hidden=false;
+          el('stepInfo').textContent='Öffne in der Authenticator-App „Konto hinzufügen“ und scanne den QR-Code. Gib danach den sechsstelligen Code ein. Halte den QR-Code geheim.';
+        }catch{
+          el('manualKey').open=true;
+          el('stepInfo').textContent='Füge den Schlüssel in der Authenticator-App als zeitbasiertes Konto hinzu.';
+        }
       }else await enter();
     });
   };
