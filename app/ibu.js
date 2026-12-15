@@ -43,7 +43,7 @@
     const walk = mk('div', 'ibu-walk', fig), bump = mk('div', 'ibu-bump', walk), sq = mk('div', 'ibu-sq', bump);
     const bodyHop = mk('div', 'ibu-part', sq);
     const own = pb.authStore.record || pb.authStore.model;
-    const sender = window.WIR_LOOK?.partner();
+    const sender = window.WIR_LOOK?.partner?.();
     const isIda = u => /(^|\s)ida(\s|$)/i.test(String(u?.name || '').trim());
     const white = sender?.id === rec.from ? isIda(sender) || /daniel|pingu/i.test(own?.name || '') : !isIda(own);
     const actor = mk('div', 'ibu-actor', bodyHop);
