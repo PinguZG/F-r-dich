@@ -128,37 +128,46 @@
   }
 
   // ---------- Stimmungskatzen (12) ----------
-  const CW = 22, CH = 20;
-  const CAT_PAL = { o: '#6d5a72', b: '#faf6f1', d: '#ece4dc', p: '#f7a8bd', k: '#6d5a72', c: '#a9d4ea', C: '#7fb3cf', r: '#ee5a6f', h: '#f78fb0', B: '#bcdcee' };
   const CAT_NAMES = ['Verlegen', 'Mies drauf', 'Müde', 'Neutral', 'Weinen', 'Glücklich', 'Schüchtern', 'Sauer', 'Trällern', 'Verliebt', 'Überrascht', 'Singen'];
-  const NOTE1 = ['..kk.', '..k.k', '..k..', '..k..', '.kk..', 'kkk..', '.k...'];
-  const NOTE2 = ['.kkkkk', '.k...k', '.k...k', '.k...k', 'kk..kk', 'kk..kk'];
+  // Handgezeichnete Sticker: matte Farben, asymmetrische Konturen, keine Raster- oder Glanzeffekte.
   function cat(i) {
-    i = Math.max(0, Math.min(11, i | 0));
-    const ck = 'cat' + i; if (cache.has(ck)) return cache.get(ck);
-    const g = mk(CW, CH);
-    ell(g, 10.5, 13.4, 8.2, 5.6, 'b'); for (let x = 0; x < CW; x++) if (g[18][x] === 'b') g[18][x] = 'd';
-    rect(g, 18, 16, 3, 2, 'b'); put(g, 21, 15, 'b'); put(g, 21, 14, 'b'); put(g, 20, 14, 'b');
-    earTri(g, 5, 4, 5, 'b', 'p');
-    outline(g);
-    pat(g, 0, 11, ['oo'], {}); pat(g, 0, 13, ['oo'], {}); pat(g, 20, 11, ['oo'], {}); pat(g, 20, 13, ['oo'], {});
-    const dots = (y) => { put(g, 7, y, 'k'); put(g, 7, y + 1, 'k'); put(g, 14, y, 'k'); put(g, 14, y + 1, 'k'); };
-    const blush = (y) => { rect(g, 5, y, 2, 1, 'p'); rect(g, 15, y, 2, 1, 'p'); };
-    switch (i) {
-      case 0: dots(11); blush(13); break;
-      case 1: for (let y = 8; y < 11; y++) for (let x = 0; x < CW; x++) if (g[y][x] === 'b') g[y][x] = 'B'; dots(12); for (let j = 0; j < 3; j++) rect(g, 16 + j * 2, 1, 1, 4, j === 1 ? 'C' : 'c'); break;
-      case 2: rect(g, 6, 12, 3, 1, 'k'); rect(g, 13, 12, 3, 1, 'k'); break;
-      case 3: dots(12); break;
-      case 4: rect(g, 7, 11, 2, 7, 'c'); rect(g, 13, 11, 2, 7, 'c'); break;
-      case 5: pat(g, 6, 11, ['k.', '.k', 'k.'], {}); pat(g, 14, 11, ['.k', 'k.', '.k'], {}); blush(14); break;
-      case 6: dots(11); for (let y = 12; y < 15; y++) for (let x = 4; x < 18; x++) if (((x - y) % 4 + 4) % 4 < 2) put(g, x, y, 'p'); break;
-      case 7: pat(g, 6, 11, ['kk', '.k'], {}); pat(g, 14, 11, ['kk', 'k.'], {}); pat(g, 15, 0, ['rr.rr', 'r...r', '.....', 'r...r', 'rr.rr'], {}); dots(13); break;
-      case 8: dots(12); pat(g, 8, 0, NOTE1, {}); break;
-      case 9: dots(12); blush(14); pat(g, 8, 1, ['.h.h.', 'hhhhh', '.hhh.', '..h..'], {}); break;
-      case 10: pat(g, 6, 11, ['kkk', 'k.k', 'kkk'], {}); pat(g, 13, 11, ['kkk', 'k.k', 'kkk'], {}); break;
-      case 11: dots(12); pat(g, 8, 0, NOTE2, {}); break;
-    }
-    const url = paint(g, CAT_PAL); cache.set(ck, url); return url;
+    i=Math.max(0,Math.min(11,i|0));
+    const ck='cat'+i;if(cache.has(ck))return cache.get(ck);
+    const eyes=[
+      'M39 49l1 3M65 49l1 3','M34 49q6 4 12 0M59 49q6 4 12 0',
+      'M34 51q6 3 12 0M59 51q6 3 12 0','M40 48v4M65 48v4',
+      'M34 49q6-5 12 0M59 49q6-5 12 0','M33 51q6-10 13 0M59 51q6-10 13 0',
+      'M40 51v3M65 51v3','M33 45l13 5M59 50l13-5','M39 48v4M65 48v4',
+      'M34 51q6-9 12 0M59 51q6-9 12 0','M40 46v7M65 46v7','M34 51q6-9 12 0M59 51q6-9 12 0'
+    ];
+    const mouths=['M49 61q4 3 8 0','M48 64q5-5 10 0','M50 61h6','M48 60q5 5 10 0','M48 65q5-7 10 0','M46 59q7 12 14 0','M50 61h6','M47 64q6-6 12 0','M50 59q8-2 6 6q-7 4-6-6','M46 59q7 9 14 0','M50 58q7-3 7 4q-3 7-7 0z','M47 59q7-3 13 0q-6 13-13 0z'];
+    const extra=[
+      '<path d="M32 58l-2 4m7-4-2 4m34-4-2 4m7-4-2 4" stroke="#cf897c"/>',
+      '<path d="M87 14v10m6-12v9" stroke="#82909b"/>',
+      '<path d="M83 13h9l-9 10h9m5-18h7l-7 8h7" stroke="#897b70"/>','',
+      '<path d="M36 55q-7 12-1 14q7 0 1-14m33 0q-7 12-1 14q7 0 1-14" fill="#91bacb" stroke="none"/>','',
+      '<path d="M29 58l-2 5m7-5-2 5m40-5-2 5m7-5-2 5" stroke="#cf897c"/>',
+      '<path d="M86 10v7h7m-1 5h-7v7" stroke="#b65d50"/>',
+      '<path d="M85 28V12l10 3v5l-10-3m0 11q-9-3-8 3q4 4 8-3" fill="#8b8068"/>',
+      '<path d="M89 23c-15-9-3-19 2-11c7-9 17 2-2 11z" fill="#c77d82" stroke="none"/>',
+      '<path d="M90 10v9m0 5v1" stroke="#b88d55"/>',
+      '<path d="M83 26V9l15-3v17m-15 3q-10-3-9 3q4 5 9-3m15-3q-10-3-9 3q4 5 9-3" stroke="#8b8068"/>'
+    ];
+    const tilt=[-5,3,-7,0,-3,4,-8,2,5,-4,0,6][i];
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><g stroke="#665348" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M77 88q26 6 23-12q-1-8-7-8q-5 1-2 7q4 8-12 5" fill="#c99b73"/>
+      <path d="M34 68q-12 9-11 24q0 10 17 10h31q17 0 17-11q0-14-13-24" fill="#e5c4a0"/>
+      <path d="M42 82q-6 10-3 18m30-18q6 10 3 18"/>
+      <path d="M46 78q10 6 18 0l5 20H41z" fill="#f5e5ce" stroke="none"/>
+      <g transform="rotate(${tilt} 53 49)">
+      <path d="M22 40L20 16q0-4 4-2l19 13q12-4 23 0l19-14q4-2 4 3l-2 26q9 12 2 24q-9 14-35 14q-27 0-35-15q-6-12 3-25z" fill="#e5c4a0"/>
+      <path d="M26 23l12 9-12 7zm57-1-12 10 12 7z" fill="#d69c91" stroke="none"/>
+      <path d="M42 29l4 9m9-10v10m9-9-4 9M21 45l8 3m-9 5 8 2m59-10-8 3m9 5-8 2" stroke="#b88964" stroke-width="3"/>
+      <path d="M35 64q8-9 18-3q10-6 19 3q-4 12-19 12q-14 0-18-12" fill="#f5e5ce" stroke="none"/>
+      <path d="${eyes[i]}" stroke-width="3.3"/><path d="M50 55q3-2 6 0l-3 3z" fill="#b77e73" stroke-width="1.3"/><path d="${mouths[i]}" stroke-width="2"/>
+      <path d="M24 59l-9-2m10 7-9 2m65-7 9-2m-10 7 9 2" stroke-width="1.5"/>
+      </g>${extra[i]}</g></svg>`;
+    const url='data:image/svg+xml,'+encodeURIComponent(svg);cache.set(ck,url);return url;
   }
   // Stimmung 0–100 -> passende Katze
   const catForMood = v => v == null ? 3 : v < 12 ? 4 : v < 25 ? 1 : v < 38 ? 3 : v < 50 ? 2 : v < 62 ? 0 : v < 72 ? 8 : v < 82 ? 5 : v < 92 ? 11 : 9;
