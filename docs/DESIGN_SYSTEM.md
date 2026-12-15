@@ -107,3 +107,6 @@ Die Fellfarbe folgt der sendenden Person wie bei den Stimmungskatzen. Daniel ist
 
 ### Spiele (wir-v228)
 Flache SVG-Illustrationen, zwei bis vier Spalten, kompakte Filter und eine Fortsetzen-Karte aus echten Spielständen. Verwandte Modi teilen sich eine Kachel. Kein zusätzlicher Tab.
+
+### Fotoalbum (wir-v229)
+Erinnerungen startet schreibgeschützt mit einem Einband. Im Buch zeigt das Handy eine Seite, ab 720 px erscheinen zwei. Wischen, Seitenecken und Pfeile blättern. Bei reduzierter Bewegung erfolgt der Wechsel direkt. Der kleine Stift oben rechts hat ein 44-px-Tippziel. Notizen stehen ohne Eingaberahmen auf Papierlinien. Nur während der Bearbeitung sind Raster, Verwaltung und Upload sichtbar.

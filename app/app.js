@@ -42,6 +42,20 @@
     const sort = sortable ? 'order,-created' : '-created';
     const visible = () => filter ? records.filter(r => r.folder === filter) : records;
 
+    const album = folders && window.WIR_ALBUM({
+      pb, getUrl: r => pb.files.getURL(r, r.image, { thumb: '800x0', token: fileToken }),
+      choose: id => { filter = id; render(); },
+      open: async (r, editable) => {
+        await refreshToken();
+        const actions = [];
+        if (editable && album.editing()) {
+          actions.push({ label: '📁 Ordner', onClick: () => openMove(r) });
+          if (r.author === me()) actions.push({ label: '🗑 Löschen', onClick: () => remove(r) });
+        }
+        UI.lightbox(pb.files.getURL(r, r.image, { token: fileToken }), r.caption || '', actions);
+      }
+    });
+
     function card(r) {
       const d = document.createElement('div');
       d.className = 'photo polaroid live';
@@ -65,6 +79,7 @@
       d.addEventListener('click', async () => {
         await refreshToken();
         const actions = [];
+        if (folders && !album.editing()) return;
         if (folders) actions.push({ label: '📁 Ordner', onClick: () => openMove(r) });
         if (r.author === me()) actions.push({ label: '🗑 Löschen', onClick: () => remove(r) });
         UI.lightbox(pb.files.getURL(r, r.image, { token: fileToken }), capText, actions);
@@ -93,7 +108,7 @@
         e.textContent = filter ? 'Noch keine Fotos' : empty;
         grid.append(e);
       }
-      if (folders) renderFolders();
+      if (folders) { renderFolders(); album.update(list, folderList, filter); }
     }
 
     async function load() {
@@ -230,6 +245,7 @@
           if (sortable) fd.append('order', Math.min(0, ...records.map(x => x.order || 0)) - 1 - i);
           await pb.collection(collection).create(fd);
         }
+        if (album) album.first();
         status.textContent = 'Hochgeladen ✓';
         caption.value = '';
         await load();
@@ -253,7 +269,7 @@
 
       grid.addEventListener('pointerdown', e => {
         const el = e.target.closest('.photo.live');
-        if (!el || e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        if ((album && !album.editing()) || !el || e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
         sx = e.clientX; sy = e.clientY;
         clearTimeout(timer);
         timer = setTimeout(() => {

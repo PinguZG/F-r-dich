@@ -2652,3 +2652,8 @@ Sicherung und Rücksetz-Weg über Tag `vor-ibu-sprites`. Mit `git checkout vor-i
 
 ## Spielesammlung (15.12.2026, wir-v228)
 15 Kacheln mit SVG-Illustrationen, Suche, Zufall, Moduswahl und Favoriten im lokalen Speicher je Benutzer. Herzstadt, Herzspur, Tic Tac Toe und Poker sind wieder sichtbar. Spielstände, Regeln und Datenbank bleiben unverändert. Sicherung per Tag vor-spiele-kacheln. Rücksetzen mit `git checkout vor-spiele-kacheln -- app/fragen.js app/games.js app/index.html app/puzzle.js app/spiele-menu.css app/spiele-menu.js`, Cache hochzählen, testen und als neuen Commit pushen.
+
+## Erinnerungsbuch (15.12.2026, wir-v229)
+Erinnerungen öffnet ein gebundenes Fotoalbum. Im Lesemodus Fotos ansehen und blättern. Der Stift schaltet gemeinsame Notizen, Upload und das Raster mit Ordnern und Sortierung frei. Beim Verlassen endet die Bearbeitung. Automatisches Speichern je Bild, bei gleichzeitigem Bearbeiten zählt der zuletzt gespeicherte Text.
+
+Migration 1797700000_wir_album.js ergänzt ausschließlich photos.album_note (optional, 500 Zeichen). Bildunterschrift, Dateien, Autor und Berechtigungen bleiben unverändert. Sicherung des vorherigen Codes per Tag vor-album-buch. Zum Rücksetzen `git checkout vor-album-buch -- app/app.js app/index.html app/sw.js`, Cache auf die nächste freie Version setzen, testen und neu committen. Das zusätzliche Feld einschließlich Notizen bleibt erhalten.

@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="/genshin-hub.css">
 <link rel="stylesheet" href="/genshin-db.css">
 <link rel="stylesheet" href="/swipe.css">
+<link rel="stylesheet" href="/album.css">
 <link rel="stylesheet" href="/match.css">
 <link rel="stylesheet" href="/tablet.css">
 <link rel="stylesheet" href="/blume.css">
@@ -170,6 +171,22 @@
 
 <!-- ============ Erinnerungen ============ -->
 <section class="screen page" id="s-memories" data-title="Erinnerungen">
+  <div class="ab-top">
+    <select id="abFolder" aria-label="Album auswählen"></select>
+    <button id="abGrid" type="button" hidden>Raster</button>
+    <button id="abEdit" type="button" aria-label="Bearbeitungsmodus" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z"/></svg>
+    </button>
+  </div>
+  <div id="abAlbum">
+    <div id="abBook"></div>
+    <div class="ab-foot">
+      <button id="abPrev" aria-label="Zurückblättern" type="button">‹</button>
+      <button id="abPage" type="button" aria-live="polite"></button>
+      <button id="abNext" aria-label="Weiterblättern" type="button">›</button>
+    </div>
+    <div id="abStatus" role="status"></div>
+  </div>
   <div class="folder-bar" id="folderBar"></div>
   <div class="folder-tools" id="folderTools" hidden>
     <span id="folderLabel"></span>
@@ -1589,6 +1606,7 @@
 })();
 </script>
 <script src="/shared/pocketbase.umd.js"></script>
+<script src="/album.js"></script>
 <script src="/app.js"></script>
 <script src="/shared/look.js"></script>
 <script src="/shared/push.js"></script>
