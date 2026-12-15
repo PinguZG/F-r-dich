@@ -40,8 +40,24 @@
 <div id="financeView" hidden>
 <div class="topline"><h2>Gehaltsmonat</h2>
 <div class="period"><button id="prev" aria-label="Voriger Monat">‹</button><input type="month" aria-label="Monat" id="month" required><button id="next" aria-label="Nächster Monat">›</button></div>
-</div><div class="columns"><div class="overview"><section class="card"><div id="asof"></div><div class="balanceLabel">Kontostand</div><h1 id="total"></h1><div id="cashflow"></div></section><p id="coverage"></p>
+</div><div class="columns"><div class="overview"><section class="card"><div id="asof"></div><div class="balanceLabel">Kontostand</div><h1 id="total"></h1><div id="cashflow"></div><div id="afterDues" hidden></div></section><p id="coverage"></p>
 <h2>Konten &amp; Pockets <button id="jump">Buchungen ↓</button></h2><div id="accounts"></div>
+<article id="later">
+<h2>Später bezahlen <button id="newDue">+ Neu</button></h2>
+<p id="reserved"></p><small id="forecast"></small>
+<form id="dueForm" hidden>
+<label>Anbieter<select name="provider"><option>Klarna</option><option>PayPal</option></select></label>
+<label>Kauf<input name="title" placeholder="Händler oder Artikel" required maxlength="100"></label>
+<label>Betrag (€)<input type="number" step=".01" name="amount" min=".01" max="9999999.99" inputmode="decimal" required></label>
+<label>Fällig am<input type="date" name="due" required></label>
+<label>Abbuchung<select name="pocket" required></select></label>
+<button>Speichern</button><button type="button" id="cancelDue">Abbrechen</button>
+</form>
+<div id="dueList"></div>
+<details><summary id="otherTitle"></summary><div id="otherDues"></div></details>
+<details><summary id="paidTitle"></summary><div id="paidList"></div></details>
+<small>Nur Planung. Nach der Abbuchung als bezahlt markieren. Die Ausgabe zählt über die Bankbuchung.</small>
+</article>
 <article id="goalCard">
 <h2>Sparziel <button id="editGoal" type="button">Anpassen</button></h2>
 <div id="goalView">

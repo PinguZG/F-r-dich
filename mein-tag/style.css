@@ -168,3 +168,12 @@ body:has(dialog[open]){overflow:hidden}
 @media(min-width:650px){#zones{display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:7px}}
 @media(min-width:760px){.activity{position:sticky;top:10px}}
 @media(max-height:700px){.activity{position:static}}
+#later{margin-top:12px}
+#newDue,.dueRow button{padding:7px 10px;font-size:13px}
+#reserved{font-size:17px;color:var(--accent);margin-bottom:5px}
+#afterDues{margin-top:12px;border-top:1px solid #ffffff47;padding-top:10px;font-size:14px}
+.dueRow{padding:12px 0;border-bottom:1px solid var(--line)}
+.dueRow small{display:block;margin:4px 0 8px}
+.dueRow .urgent{color:var(--accent);font-weight:700}
+.dueRow div{display:flex;flex-wrap:wrap;gap:6px}
+.dueRow button+button,#cancelDue{background:var(--soft);color:var(--accent)}

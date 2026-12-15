@@ -260,6 +260,94 @@
     const end=dates.get(m)||previousDay(monthShift(m,1)+'-01');
     return {start,end,estimated:!dates.has(prev)||!dates.has(m),prev,m};
   }
+  // Zahlungstermine werden nur in der Planung reserviert, nie als Bankumsatz gebucht.
+  let deferred=[],editingDue='';
+  const dueForm=el('dueForm');
+  const dueCollection=pb.collection('tag_deferred');
+  const owed=list=>list.reduce((sum,r)=>sum+r.cents,0);
+  function openDue(item){
+    editingDue=item?.id||'';
+    const f=dueForm.elements;
+    const names=new Set([...statements.map(a=>a.name),...liveAccounts.map(a=>a.name)]);
+    if(item) names.add(item.pocket);
+    f.pocket.replaceChildren(...[...names].map(name=>new Option(name,name)));
+    f.pocket.value=item?.pocket||account||(names.has('Hauptkonto')?'Hauptkonto':f.pocket.value);
+    f.title.value=item?.title||'';
+    f.amount.value=item?item.cents/100:'';
+    f.due.value=item?.due.slice(0,10)||'';
+    f.provider.value=item?.provider||'Klarna';
+    dueForm.hidden=false;
+    dueForm.scrollIntoView({block:'nearest'});
+  }
+  el('newDue').onclick=()=>openDue();
+  el('cancelDue').onclick=()=>{dueForm.hidden=true;};
+  dueForm.onsubmit=event=>{
+    event.preventDefault();
+    const {provider,title,amount,due,pocket}=Object.fromEntries(new FormData(dueForm));
+    const data={provider,title:title.trim(),pocket,cents:Math.round(Number(amount)*100),due:due+' 00:00:00.000Z'};
+    run(async()=>{
+      if(editingDue) await dueCollection.update(editingDue,data);
+      else await dueCollection.create(data);
+      dueForm.hidden=true;
+      account='';
+      chosen=true;
+      el('month').value=payMonth(due<today()?today():due);
+      await load();
+    });
+  };
+  function dueRow(item){
+    const row=node('div','');
+    row.className='dueRow';
+    const date=item.due.slice(0,10);
+    const caption=node('strong',item.title+' · '+euros(item.cents));
+    const note=node('small',item.provider+' · '+item.pocket+' · '+pretty(date));
+    if(!item.paid&&date<=today()){
+      note.append(date===today()?' · Heute fällig':' · Überfällig');
+      note.className='urgent';
+    }
+    const actions=node('div','');
+    const paid=node('button',item.paid?'Wieder öffnen':'Bezahlt');
+    paid.onclick=()=>run(async()=>{
+      await dueCollection.update(item.id,{paid:!item.paid});
+      if(editingDue===item.id) dueForm.hidden=true;
+      await load();
+    });
+    const edit=node('button','Ändern');
+    edit.onclick=()=>openDue(item);
+    const remove=node('button','Löschen');
+    remove.onclick=()=>{
+      if(confirm('Vormerkung „'+item.title+'“ löschen?')) run(async()=>{
+        await dueCollection.delete(item.id);
+        if(editingDue===item.id) dueForm.hidden=true;
+        await load();
+      });
+    };
+    actions.append(paid,edit,remove);
+    row.append(caption,note,actions);
+    return row;
+  }
+  function showDues(start,end,net,hasData){
+    const now=today(),current=now>=start&&now<end;
+    const open=deferred.filter(r=>!r.paid);
+    const selected=open.filter(r=>{
+      const date=r.due.slice(0,10);
+      return (!account||account===r.pocket)&&date<end&&(current||date>=start);
+    });
+    const other=open.filter(r=>!selected.includes(r));
+    const paid=deferred.filter(r=>r.paid);
+    const reserved=owed(selected);
+    el('reserved').textContent=euros(reserved)+' offen'+(current?' inkl. Überfälligem':' im Gehaltsmonat');
+    el('forecast').textContent=(hasData?'Einnahmen minus Ausgaben und offene Beträge: '+euros(net-reserved)+'. ':'')+
+      'Alle offenen Käufe: '+euros(owed(open))+'.';
+    el('dueList').replaceChildren(...selected.map(dueRow));
+    el('otherTitle').textContent='Weitere offene Käufe ('+other.length+')';
+    el('otherDues').replaceChildren(...other.map(dueRow));
+    el('paidTitle').textContent='Bezahlt ('+paid.length+')';
+    el('paidList').replaceChildren(...paid.map(dueRow));
+    for(const id of ['otherDues','paidList']) el(id).parentNode.hidden=!el(id).childElementCount;
+    el('afterDues').textContent=reserved?'Nach offenen Zahlungen: '+euros(net-reserved):'';
+    el('afterDues').hidden=!reserved||!hasData;
+  }
   // Sparziel ist unabhängig vom betrachteten historischen Gehaltsmonat.
   let goal, liveAccounts=[], overrides=new Map(), focusGroup=null;
   function showGoal(){
@@ -277,10 +365,12 @@
     const deadline=goal.deadline.slice(0,10),now=today();
     el('goalName').textContent=goal.pocket+' · bis '+pretty(deadline);
     el('target').textContent='von '+euros(goal.cents);
-    el('saved').textContent=current==null?'Stand fehlt':euros(current);
-    const pct=Math.max(0,Math.min(100,(current??0)/goal.cents*100));
+
+    const commitments=owed(deferred.filter(r=>!r.paid&&r.pocket===goal.pocket&&r.due.slice(0,10)<=deadline));
+    el('saved').textContent=current==null?'Stand fehlt':euros(current-commitments);
+    const pct=Math.max(0,Math.min(100,((current??0)-commitments)/goal.cents*100));
     el('progress').value=pct;
-    const gap=Math.max(0,goal.cents-(current??0));
+    const gap=Math.max(0,goal.cents-(current??0)+commitments);
     el('goalInfo').textContent=current==null?'':Math.floor(pct)+' % erreicht · '+euros(gap)+' fehlen';
     const days=(Date.parse(deadline)-Date.parse(now))/86400000;
     let paydays=0;
@@ -290,7 +380,7 @@
     el('plan').textContent=current==null?'Kein Kontostand verfügbar.':!gap?'Ziel erreicht!':days<=0?'Zieldatum erreicht.':
       (paydays?euros(Math.ceil(gap/paydays))+' je Gehalt bei '+paydays+' erwarteten Gehaltseingängen. ':'')+
       'Im Schnitt '+euros(Math.ceil(gap/days))+' pro Tag.';
-    el('source').textContent=(bank?'C24 · '+pretty(lastSync):'Auszug · '+(report?.until||'unbekannt'))+
+    el('source').textContent=(commitments?euros(commitments)+' für offene Käufe bis zum Ziel reserviert. ':'')+(bank?'C24 · '+pretty(lastSync):'Auszug · '+(report?.until||'unbekannt'))+
       ' · Gesamtes Konto zählt. Geplant zum Monatsende, ohne Zinsen.';
   }
   el('editGoal').onclick=()=>{
@@ -626,6 +716,7 @@
     identify(expenses(rows));
     pendingRows=expenses(rows).filter(r=>classify(r)==='Nicht zugeordnet');
     el('openSort').textContent=pendingRows.length?'Sortieren · '+pendingRows.length+' offen':'Buchungen sortieren';
+    showDues(start,end,total('in')-total('out'),hasData);
     stats(rows,total('in')-total('out'),m);
     charts(rows,start,end);
     const accounts = el('accounts');
@@ -662,13 +753,13 @@
   el('month').onchange = ()=>{chosen=true;limit=30;finance();};
 
   async function load(){
-    const [tasks,shared,ledger,training,bank,goals,labelsData] = await Promise.all([
+    const [tasks,shared,ledger,training,bank,goals,labelsData,dues] = await Promise.all([
       pb.collection('tag_tasks').getFullList({sort:'done,-created'}),
       pb.collection('home_todos').getFullList({filter:'list="gemeinsam" && who!="i"',sort:'done,-created'}),
       pb.collection('tag_money').getFullList({sort:'-day'}),
       pb.collection('tag_training').getFullList({sort:'-day'}),
       pb.collection('tag_statements').getFullList(),
-      pb.collection('tag_goal').getFullList(),pb.collection('tag_categories').getFullList()
+      pb.collection('tag_goal').getFullList(),pb.collection('tag_categories').getFullList(),dueCollection.getFullList({sort:'due'})
     ]);
     const open = [...tasks,...shared].filter(t=>!t.done);
     document.querySelector('time').textContent = new Date().toLocaleDateString('de-DE',{dateStyle:'full',timeZone:'Europe/Berlin'});
@@ -677,6 +768,7 @@
     list('shared',shared,'home_todos');
     list('history',training,'tag_training',r=>short(r)+' · '+r.title+' · '+r.sets+' × '+r.reps+' · '+(r.grams/1000).toLocaleString('de-DE')+' kg');
     statements = bank.map(row=>JSON.parse(row.payload));
+    deferred=dues;
     goal=goals[0];
     overrides=new Map(labelsData.map(item=>[item.booking,item]));
     el('knownLabels').replaceChildren(...labels().map(name=>new Option(name,name)));
