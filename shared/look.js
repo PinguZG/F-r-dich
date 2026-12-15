@@ -12,6 +12,8 @@
   // Farbwelt
   // ======================================================================
   const THEMES = {
+    hellmatt: '#f8f2ef',
+    dunkelmatt: '#242226',
     pastell:     '#fff1f6',
     rose:        '#fdeef5',
     gluehwein:   '#3e0d1e',
