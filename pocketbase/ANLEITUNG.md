@@ -2668,3 +2668,6 @@ Sicherung über den vorhandenen PocketBase-Backupweg, vor dem Rollout zusätzlic
 
 ## Mein Tag – Finanzen
 Eigener Reiter mit Monats- und Kontofilter, Suchfeld und getrennten manuellen Einträgen. Die additive Collection tag_statements übernimmt die Leseregeln von tag_access. Alle Schreibrechte sind für App-Konten gesperrt. Je Monat und Konto gibt es höchstens einen Auszug. Nur administrativer Import geprüfter Daten, keine PDFs oder Nutzerdaten in Git. Umbuchungen zählen nicht zum externen Geldfluss. Vor Import SQLite-Sicherung außerhalb des Webroots anlegen. Rückweg über den Tag vor-mein-tag-finanzen für mein-tag mit neuem Commit. Die Collection bleibt erhalten.
+
+## Mein Tag – Finanznavigation und CSV-Historie
+Eigener Einstieg /finanzen/ und feste Navigation auf Port 8443. Der Deploy kopiert dieselbe Startdatei für beide Routen. Fehlende Monate werden einmalig aus den privaten CSV-Exporten ergänzt. Bestehende Kontoauszüge bleiben vorrangig. Keine Schemaänderung. SQLite-Sicherung vor dem Import außerhalb des Webroots. Rückweg über vor-mein-tag-csv für mein-tag und deploy/mein-tag.sh per neuem Commit. Bei Datenkorrekturen nur ergänzte Monatsdatensätze mit Quelle csv gegen die Sicherung abgleichen.

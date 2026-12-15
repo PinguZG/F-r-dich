@@ -2,11 +2,11 @@
 <html lang="de">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mein Tag</title>
+<base href="/"><title>Mein Tag</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="style.css">
-<header>◒ Mein Tag <button id="logout" hidden>Abmelden</button></header>
+<header><span id="heading">◒ Mein Tag</span> <button id="logout" hidden>Abmelden</button></header>
 <p id="status" role="status"></p>
 <section id="login">
   <h1>Willkommen</h1>
@@ -18,7 +18,10 @@
   </form>
 </section>
 <div id="private" hidden>
-<nav><button id="homeTab" aria-pressed="true">Mein Tag</button><button id="financeTab" aria-pressed="false">Finanzen</button></nav>
+<nav aria-label="Hauptnavigation">
+<a href="/" id="homeTab"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Mein Tag</a>
+<a href="/finanzen/" id="financeTab"><svg viewBox="0 0 24 24"><path d="M3 5H20V20H3Z M20 10H14V15H20 M3 5L17 2V5"/></svg>Finanzen</a>
+</nav>
 <div id="homeView"><section><time></time><h1>Hallo, Daniel!</h1><p id="brief"></p><button id="refresh">Aktualisieren</button></section>
 <main>
 <article><h2>Meine Aufgaben</h2>
@@ -35,8 +38,8 @@
 </form><div id="history"></div></article>
 </main></div>
 <div id="financeView" hidden>
-<label>Auszugsmonat<input type="month" id="month" required></label>
-<section><div id="asof"></div><h1 id="total"></h1><div id="cashflow"></div></section>
+<div class="period"><button id="prev" aria-label="Voriger Monat">‹</button><input type="month" aria-label="Monat" id="month" required><button id="next" aria-label="Nächster Monat">›</button></div>
+<section><div id="asof"></div><h1 id="total"></h1><div id="cashflow"></div></section><p id="coverage"></p>
 <article><h2>Konten &amp; Pockets</h2><div id="accounts"></div></article>
 <article><h2>Buchungen <small id="count"></small></h2>
 <div class="filters"><input type="search" id="search" placeholder="Buchung suchen" aria-label="Buchung suchen">

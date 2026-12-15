@@ -115,3 +115,5 @@ Erinnerungen startet schreibgeschützt mit einem Einband. Im Buch zeigt das Hand
 Eigenständige dunkle Oberfläche mit mintfarbenen Aktionen und Tagesübersicht. Kontoinhalte erst nach serverseitiger Freigabe anzeigen. Auf dem Handy stehen Aufgaben, Finanzen und Training untereinander.
 
 Der Finanzreiter trennt den Stand zum Auszugsdatum von manuellen Buchungen. Die Kontokarten filtern die Buchungsliste. Fehlende Auszüge bleiben als Datenlücke sichtbar.
+
+Mein Tag nutzt unten zwei feste Navigationsziele mit aktiver Markierung und Abstand zum Homeindikator. Finanzen ist über /finanzen/ direkt erreichbar. Die Monatswahl hat zusätzlich Vor- und Zurück-Tasten.

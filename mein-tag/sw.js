@@ -1,7 +1,7 @@
 // Nur die statische Oberfläche offline speichern.
 const VERSION = 'BUILD_ID';
 const CACHE = 'wir-dashboard-' + VERSION;
-const files = ['/', '/index.html', '/manifest.webmanifest', '/tag/', '/tag.js', '/pocketbase.umd.js',
+const files = ['/', '/finanzen/', '/index.html', '/manifest.webmanifest', '/tag/', '/tag.js', '/pocketbase.umd.js',
   '/style.css', '/fonts/quicksand-latin-wght-normal.woff2',
   '/icons/icon-192.png', '/icons/icon-512.png'];
 self.addEventListener('install', event => {

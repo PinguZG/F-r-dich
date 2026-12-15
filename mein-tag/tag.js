@@ -89,14 +89,36 @@
   }
   // Auszugssalden bleiben unabhängig von den manuellen Buchungen.
   let account = '', limit = 30;
-  function showFinance(active){
+  function route(){
+    const active = location.pathname === '/finanzen/';
     el('homeView').hidden = active;
     el('financeView').hidden = !active;
-    el('homeTab').setAttribute('aria-pressed',String(!active));
-    el('financeTab').setAttribute('aria-pressed',String(active));
+    document.title = active ? 'Finanzen · Mein Tag' : 'Mein Tag';
+    el('heading').textContent = active ? '◒ Finanzen' : '◒ Mein Tag';
+    for(const id of ['homeTab','financeTab']){
+      const link = el(id);
+      if(link.pathname === location.pathname) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    window.scrollTo(0,0);
   }
-  el('homeTab').onclick = ()=>showFinance(false);
-  el('financeTab').onclick = ()=>showFinance(true);
+  for(const id of ['homeTab','financeTab']){
+    el(id).onclick = event=>{
+      if(event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      if(location.pathname!==el(id).pathname) history.pushState(null,'',el(id).pathname);
+      route();
+    };
+  }
+  window.addEventListener('popstate',route);
+  route();
+  function shiftMonth(delta){
+    const [year,month] = (el('month').value || today().slice(0,7)).split('-').map(Number);
+    el('month').value = new Date(Date.UTC(year,month-1+delta,1)).toISOString().slice(0,7);
+    el('month').onchange();
+  }
+  el('prev').onclick = ()=>shiftMonth(-1);
+  el('next').onclick = ()=>shiftMonth(1);
   function node(tag,text){
     const item = document.createElement(tag);
     item.textContent = text;
@@ -114,6 +136,9 @@
     el('asof').textContent = all.length ? 'C24 · '+(account||'Alle vorliegenden Konten')+' · Stand '+all[0].until : 'C24';
     el('total').textContent = all.length ? euros(sum) : 'Kein Auszug';
     el('cashflow').textContent = all.length ? 'Einnahmen '+euros(total('in'))+' · Ausgaben '+euros(-total('out'))+' (ohne Umbuchungen)' : 'Für diesen Monat liegen keine Bankdaten vor.';
+    el('coverage').textContent = all.some(a=>a.source==='csv')
+      ? 'Aus CSV berechnete Salden. Es zählen nur die vorliegenden Konten. Für einzelne Pockets können Buchungen fehlen.'
+      : all.length ? 'Stand laut Kontoauszügen · kein Live-Bankabruf' : '';
     const accounts = el('accounts');
     accounts.replaceChildren();
     for(const a of all.length ? [{name:''},...all] : []){
