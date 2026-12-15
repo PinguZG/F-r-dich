@@ -363,3 +363,25 @@ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .love-glass{border-ra
  html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) #tabbar .tab-btn.on .ico-line{opacity:1;transform:none;color:var(--accent)}
  html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) #tabbar .tab-btn.on{background:var(--glass);border-radius:12px}
 }
+
+/* Wir zwei – kompakte Paarübersicht, bestehende Farbwelt bleibt maßgeblich. */
+#s-wir .wz-profile{text-align:center;padding:12px 8px 18px}
+#s-wir .wz-profile .couple{justify-content:center;margin:0 auto 10px}
+#s-wir .wz-profile h2{font-size:25px;margin:0 0 5px;color:var(--ink)}
+#s-wir .wz-profile p{font-size:13px;margin:0;color:var(--ink-soft)}
+#s-wir .wz-partner-name{display:none}
+#s-wir .wz-stats{display:grid;grid-template-columns:1fr 1fr;padding:14px 8px;margin:0 0 12px;border-radius:22px;text-align:center}
+#s-wir .wz-stats>div+div{border-left:1px solid var(--glass-border)}
+#s-wir .wz-stats b{display:block;font-size:26px;line-height:1.2}
+#s-wir .wz-stats small{font-size:12px;color:var(--ink-soft)}
+#s-wir .wz-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#s-wir .wz-actions button{min-width:0;width:100%;height:auto;min-height:84px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px 3px;border-radius:18px;font:inherit;font-size:12px;font-weight:650;text-align:center;color:var(--ink);background:var(--glass);border:1px solid var(--glass-border)}
+#s-wir .wz-actions button>span:first-child{font-size:27px;line-height:1;color:var(--accent)}
+#s-wir .wz-mood{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;text-align:center}
+#s-wir .wz-cat{display:block;width:76px;height:76px;object-fit:contain;margin:0 auto 4px}
+#s-wir .wz-m b{font-size:14px;overflow-wrap:anywhere}
+#s-wir .wz-mood input[type=range]{margin:12px 0 4px}
+#s-wir .wz-secondary{grid-template-columns:repeat(3,minmax(0,1fr))}
+#s-wir .wz-secondary button{min-height:66px}
+#s-wir .wz-side .pings{border-radius:20px;overflow:hidden}
+@media(min-width:900px){#s-wir .wz-profile{padding-top:6px}#s-wir .wz-actions button{min-height:90px}}

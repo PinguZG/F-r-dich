@@ -12,6 +12,12 @@
   const partnerColor = () => ownColor()==='black'?'white':'black';
 
   function mount() {
+    const own = $('wzCatMe'), other = $('wzCatPartner');
+    if (own) own.src = P.cat(st.me, ownColor());
+    if (other) other.src = P.cat(st.partner, partnerColor());
+    if ($('wzNames')) $('wzNames').textContent = (me()?.name || 'Du') + ' ♡ ' + (st.partnerName || 'Schatz');
+    if ($('wzDays')) $('wzDays').textContent = $('dayCount')?.textContent || '–';
+    if ($('wzLove')) $('wzLove').textContent = $('loveTotal')?.textContent || '–';
     const card = document.querySelector('.st-mood'); if (!card) return;
     let c = $('stCat');
     if (!c) {
@@ -51,6 +57,10 @@
     document.body.appendChild(ov); paint();
   }
   document.addEventListener('wir:mood', e => { st = Object.assign(st, e.detail || {}); mount(); });
-  document.addEventListener('wir:show', e => { if (e.detail === 's-home') mount(); });
+  document.addEventListener('wir:show', e => { if (e.detail === 's-home' || e.detail === 's-wir') mount(); });
+  for (const id of ['dayCount','loveTotal']) {
+    const source = $(id);
+    if (source) new MutationObserver(mount).observe(source,{childList:true,characterData:true,subtree:true});
+  }
   mount();
 })();
