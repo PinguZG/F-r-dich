@@ -101,3 +101,6 @@ Format-Konventionen: Deko als **WebP** (transparent), Illustrationen **PNG**, Ic
 Die Spielbühne nutzt in allen Farbwelten eine eigene dunkle Illustrationspalette mit Messing, warmem Holz und Türkisschattierungen. Bedienelemente verwenden die lokalen Variablen in geheimnisse.css. Die PWA füllt den verfügbaren Bildschirm unter Beachtung der Safe Areas. Der Ausstieg bleibt oben links erreichbar. Bei reduzierter Bewegung entfallen Kamerafahrten und Einblendungen.
 
 Ab wir-v226 erscheinen Notenheft und Tagebuch als aufgeschlagene Bücher über dem abgedunkelten Raum. Lesezeichen, Sternenkarte und Brief haben eigene Ansichten. Die Blätteranimation entfällt bei reduzierter Bewegung.
+
+### Ibu-Katzen (wir-v227)
+Die Fellfarbe folgt der sendenden Person wie bei den Stimmungskatzen. Daniel ist schwarz, Ida weiß. Die transparenten WebP-Bögen in `app/assets/ibu/` enthalten je 12 × 10 Posen à 256 px bei 30 fps. Bilder 0–23 zeigen den Lauf, 24–44 das Anbieten, 45–95 die Übergabe mit Luftkuss, 96–119 den Abgang. Bei reduzierter Bewegung ersetzt eine Blende den Lauf. Nur die Tablette reagiert auf Berührung (72 × 72 px).

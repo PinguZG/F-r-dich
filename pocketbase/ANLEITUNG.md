@@ -2644,3 +2644,8 @@ Sicherung über das übliche PocketBase-Backup einschließlich kg_story. Der Cod
 ## Kleine Geheimnisse – Blickwinkel und Schriftstücke (wir-v226)
 
 Vertikale Wischbewegungen ändern die Neigung, zwei Finger zoomen. Das Notenheft lässt sich umblättern. Tagebuch, Sternenkarte, Band und Schlussbrief öffnen eigene Leseansichten. Die Datenbank und gemeinsame Spielstände bleiben unverändert. Sicherung ist e81fb29. Zum Rücksetzen app/geheimnisse.js, app/geheimwelt.js und app/geheimnisse.css aus diesem Commit wiederherstellen und mit höherer Cache-Version neu committen.
+
+## Ibu mit Luftkuss (15.12.2026, wir-v227)
+Die Partnerkatze bringt die Ibu als Sprite-Animation. Daniel sendet die schwarze Katze und Ida die weiße. Nach Berührung folgt ein Luftkuss mit Herzen. Ohne Berührung bleibt die Ibu nach 45 Sekunden offen. Keine Änderung an Datenbank, Hooks oder Push.
+
+Sicherung und Rücksetz-Weg über Tag `vor-ibu-sprites`. Mit `git checkout vor-ibu-sprites -- app/ibu.js app/ibu.css app/sw.js` zurückholen, Cache-Version auf die nächste freie Nummer erhöhen, testen, committen und auf main pushen. Die beiden unbenutzten WebP-Dateien können liegen bleiben.
