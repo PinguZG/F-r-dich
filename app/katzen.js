@@ -8,7 +8,7 @@
   window.WIR_KATZE = { get: () => -1 };
   let st = { me: null, partner: null, partnerName: 'Schatz' };
   const isIda = name => /(^|\s)ida(\s|$)/i.test(String(name||'').trim());
-  const ownColor = () => isIda(me()?.name) || (!me()?.name && /daniel|pingu/i.test(st.partnerName)) ? 'white' : 'black';
+  const ownColor = () => isIda(me()?.name) || /daniel|pingu/i.test(st.partnerName) ? 'white' : 'black';
   const partnerColor = () => ownColor()==='black'?'white':'black';
 
   function mount() {
