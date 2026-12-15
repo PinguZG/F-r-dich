@@ -15,9 +15,15 @@
   };
   scheme.addEventListener('change',applyTheme);
   applyTheme();
-  const local = ['127.0.0.1','localhost'].includes(location.hostname);
-  const pb = new PocketBase(local ? 'http://127.0.0.1:18092' : 'https://wir.geep-flops.ts.net');
-  const users = pb.collection('users');
+  // Der Gateway prüft das Sitzungscookie, der Browser bekommt kein Wir-Token.
+  const pb = new PocketBase(location.origin);
+  pb.authStore.clear();
+  async function auth(action,data){
+    const res=await fetch('/auth/'+action,{method:data?'POST':'GET',cache:'no-store',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    if(!res.ok) throw Object.assign(Error('Anmeldung'),{status:res.status});
+    return res.json();
+  }
   const today = () => new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'});
   const euros = n => (n/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
   const short = row => row.day.slice(0,10).split('-').reverse().join('.');
@@ -25,14 +31,14 @@
   function dates(){
     document.querySelectorAll('[name=day]').forEach(input => input.value = today());
   }
-  function logout(){
-    pb.authStore.clear();
-    location.reload();
+  async function logout(){
+    el('private').hidden=true;
+    try{ await auth('logout',{}); location.reload(); }
+    catch{el('status').textContent='Abmeldung fehlgeschlagen. Verbindung prüfen und erneut abmelden.';}
   }
-  el('logout').onclick = logout;
-  pb.authStore.onChange(token => {
-    if(!el('private').hidden && (!token || pb.authStore.record?.id !== owner)) location.reload();
-  });
+  el('logout').onclick=logout;
+  el('restart').onclick=logout;
+  window.addEventListener('pageshow',e=>{if(e.persisted) location.reload();});
   let owner;
   async function run(action){
     if(busy) return;
@@ -46,8 +52,9 @@
       if(error.status === 401 || error.status === 403 || el('private').hidden){
         el('private').hidden = true;
         el('login').hidden = false;
-        el('logout').hidden = !pb.authStore.isValid;
-        el('status').textContent = error.status === 0 ? 'Verbindung fehlgeschlagen.' : 'Anmeldung fehlgeschlagen oder kein Zugriff auf Mein Tag.';
+        el('logout').hidden = true;
+        if(error.status===401){el('auth').hidden=false;el('factor').hidden=true;el('setupKey').textContent='';}
+        el('status').textContent = error.status===429?'Zu viele Versuche. Bitte 15 Minuten warten.':error.status===400?'Code ungültig. Bitte prüfe die Eingabe.':error.status === 0 ? 'Verbindung fehlgeschlagen.' : 'Anmeldung fehlgeschlagen oder kein Zugriff auf Mein Tag.';
       } else {
         el('status').textContent = 'Fehler beim Speichern oder Laden. Bitte aktualisieren und Eingaben prüfen.';
         await load().catch(()=>{});
@@ -97,7 +104,7 @@
   let bankTimer;
   async function bankRequest(action){
     const res = await fetch('/api/banking/'+action,{
-      method:'POST',headers:{Authorization:pb.authStore.token},cache:'no-store'
+      method:'POST',cache:'no-store'
     });
     if(!res.ok) throw Error('Bankdienst');
     return res.json();
@@ -196,7 +203,7 @@
       if(link.pathname === location.pathname) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
-    if(active && owner && !local) bankStatus();
+    if(active && owner) bankStatus();
     window.scrollTo(0,0);
   }
   for(const id of ['homeTab','financeTab']){
@@ -755,7 +762,7 @@
   async function load(){
     const [tasks,shared,ledger,training,bank,goals,labelsData,dues] = await Promise.all([
       pb.collection('tag_tasks').getFullList({sort:'done,-created'}),
-      pb.collection('home_todos').getFullList({filter:'list="gemeinsam" && who!="i"',sort:'done,-created'}),
+      pb.collection('home_todos').getFullList({filter:'list="gemeinsam"',sort:'done,-created'}),
       pb.collection('tag_money').getFullList({sort:'-day'}),
       pb.collection('tag_training').getFullList({sort:'-day'}),
       pb.collection('tag_statements').getFullList(),
@@ -774,7 +781,7 @@
     el('knownLabels').replaceChildren(...labels().map(name=>new Option(name,name)));
     money = ledger;
     if(!chosen) el('month').value=payMonth(today());
-    if(!local) bankStatus();
+    bankStatus();
     finance();
   }
   for(const id of ['tasks','money','training']){
@@ -804,27 +811,52 @@
     };
   }
   async function enter(){
-    const access = await pb.collection('tag_access').getFullList();
-    if(!access.some(a=>a.owner===pb.authStore.record.id)){ pb.authStore.clear(); throw new Error('Zugriff verweigert'); }
-    owner = pb.authStore.record.id;
+    const profile=await auth('session');
+    owner=profile.name;
+    document.querySelector('#homeView h1').textContent='Hallo, '+owner+'!';
+    el('connectBank').hidden=owner!=='Daniel';
+    el('setupKey').textContent='';
+    el('factor').hidden=true;
     await load();
-    el('login').hidden = true;
-    el('private').hidden = el('logout').hidden = false;
+    el('login').hidden=true;
+    el('private').hidden=el('logout').hidden=false;
   }
-  el('auth').onsubmit = event=>{
+  el('auth').onsubmit=event=>{
     event.preventDefault();
-    const form = event.target;
+    const form=event.target;
     run(async()=>{
-      const {identity,password} = form.elements;
-      const request = users.authWithPassword(identity.value.trim(),password.value);
-      password.value = '';
-      await request;
-      await enter();
+      const values=Object.fromEntries(new FormData(form));
+      form.elements.password.value='';
+      const {setup}=await auth('login',values);
+      el('auth').hidden=true;
+      el('factor').hidden=false;
+      el('inviteLabel').hidden=!setup;
+      el('codeLabel').hidden=setup;
+      el('setupKey').hidden=true;
+      el('stepInfo').textContent=setup?'Einmalig den persönlichen Einrichtungscode eingeben.':'Gib den aktuellen sechsstelligen Code aus deiner Authenticator-App ein.';
+    });
+  };
+  el('factor').onsubmit=event=>{
+    event.preventDefault();
+    run(async()=>{
+      const request=auth('verify',{invite:el('invite').value,code:el('otp').value});
+      el('invite').value=el('otp').value='';
+      const result=await request;
+      if(result.setupKey){
+        el('inviteLabel').hidden=true;
+        el('stepInfo').textContent='In der Authenticator-App ein neues Konto „Mein Tag“ mit diesem geheimen Schlüssel anlegen (zeitbasiert). Anschließend den erzeugten Code eingeben.';
+        el('setupKey').textContent=result.setupKey;
+        el('setupKey').hidden=el('codeLabel').hidden=false;
+      }else await enter();
     });
   };
   dates();
-  el('month').value = today().slice(0,7);
-  el('refresh').onclick = ()=>run(load);
-  if(pb.authStore.isValid) run(async()=>{ await users.authRefresh(); await enter(); });
-  if(!local && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+  el('month').value=today().slice(0,7);
+  el('refresh').onclick=()=>run(load);
+  run(async()=>{try{await enter();}catch(e){if(e.status!==401) throw e;}});
+  if('serviceWorker' in navigator){
+    const sw=navigator.serviceWorker;
+    if(sw.controller) sw.addEventListener('controllerchange',()=>location.reload(),{once:true});
+    sw.register('/sw.js',{updateViaCache:'none'}).catch(()=>{});
+  }
 })();

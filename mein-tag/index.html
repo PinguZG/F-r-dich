@@ -16,15 +16,22 @@
     <label>Passwort<input type="password" name="password" autocomplete="current-password" required></label>
     <button>Anmelden</button>
   </form>
+  <form id="factor" hidden>
+    <p id="stepInfo"></p>
+    <label id="inviteLabel" hidden>Einrichtungscode<input id="invite" type="password" autocomplete="off"></label>
+    <code id="setupKey" hidden></code>
+    <label id="codeLabel">Authenticator-Code<input id="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+    <button>Bestätigen</button><button type="button" id="restart">Zurück</button>
+  </form>
 </section>
 <div id="private" hidden>
 <nav aria-label="Hauptnavigation">
 <a href="/" id="homeTab"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Mein Tag</a>
 <a href="/finanzen/" id="financeTab"><svg viewBox="0 0 24 24"><path d="M3 5H20V20H3Z M20 10H14V15H20 M3 5L17 2V5"/></svg>Finanzen</a>
 </nav>
-<div id="homeView"><section><time></time><h1>Hallo, Daniel!</h1><p id="brief"></p><button id="refresh">Aktualisieren</button></section>
+<div id="homeView"><section><time></time><h1>Hallo!</h1><p id="brief"></p><button id="refresh">Aktualisieren</button></section>
 <main>
-<article><h2>Meine Aufgaben</h2>
+<article><h2>Unsere Aufgaben</h2>
 <form id="tasks"><input name="title" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe" required maxlength="120"><button>Hinzufügen</button></form>
 <div id="todo"></div>
 <h2>Gemeinsam aus Wir</h2><div id="shared"></div></article>

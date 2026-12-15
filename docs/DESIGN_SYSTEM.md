@@ -127,3 +127,5 @@ Die separate PWA folgt dem Systemfarbschema, bis der Schalter im Kopfbereich Hel
 Das Sparziel zeigt den letzten bekannten Gesamtstand des gewählten Kontos unabhängig vom Monatsfilter. Die Ausgabenliste und die sechs Vergleichsmonate folgen der Kontoauswahl. Der Sortierdialog unterstützt Ziehen am Touchgriff, Maus und Auswahl per Tastatur oder Antippen. Kategorien und Empfänger filtern die Buchungen. Nicht eindeutige Treffer bleiben offen.
 
 Im Finanzreiter stehen manuelle Klarna- und PayPal-Vormerkungen unter den Konten. Der Monat der Fälligkeit bestimmt die Reservierung. Überfällige offene Käufe erscheinen zusätzlich im aktuellen Plan. Der tatsächliche Bankstand und die Ausgabenstatistik bleiben unverändert.
+
+Beim ersten Zugriff auf Mein Tag wird die Einrichtung der Authenticator-App nach dem Wir-Login angeboten. Beide Personen sehen dieselben Inhalte. Die erneute Bankfreigabe bleibt beim Kontoinhaber.

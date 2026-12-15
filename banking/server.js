@@ -99,7 +99,7 @@ async function handle(req,res){
   }
   if(req.method!=='POST'||req.headers.origin!==origin||!req.headers.authorization) return end(403);
   const auth=await fetch('http://127.0.0.1:8090/api/collections/tag_access/records?fields=id',{
-    headers:{Authorization:req.headers.authorization},signal:AbortSignal.timeout(5000)});
+    headers:{Authorization:req.headers.authorization,'X-Tag-Gate':req.headers['x-tag-gate']||''},signal:AbortSignal.timeout(5000)});
   if(!auth.ok||!(await auth.json()).items?.length) return end(403);
   if(path==='/status'){
     const s=get('session'), snap=get('snapshot');

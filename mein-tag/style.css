@@ -177,3 +177,5 @@ body:has(dialog[open]){overflow:hidden}
 .dueRow .urgent{color:var(--accent);font-weight:700}
 .dueRow div{display:flex;flex-wrap:wrap;gap:6px}
 .dueRow button+button,#cancelDue{background:var(--soft);color:var(--accent)}
+
+#setupKey{user-select:all;overflow-wrap:anywhere;letter-spacing:1px;background:var(--soft);padding:16px;border-radius:12px}
