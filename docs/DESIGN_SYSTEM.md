@@ -95,3 +95,7 @@ Format-Konventionen: Deko als **WebP** (transparent), Illustrationen **PNG**, Ic
 7. Keine neue Schriftfamilie ohne Rückfrage (der Google-Fonts-Link in `index.html` ist die einzige Quelle).
 8. Bestehende IDs/Klassen, auf die JS zugreift (`#loveHeart`, `.tab-btn`, `.g-card`, `.swatch`, `.st-*`, `.glass-heart`), nicht umbenennen; Optik über CSS ändern.
 9. Bei App-Änderungen `CACHE` in `app/sw.js` erhöhen (siehe `AGENTS.md`).
+
+### Kleine Geheimnisse
+
+Die Spielbühne nutzt in allen Farbwelten eine eigene dunkle Illustrationspalette mit Messing, warmem Holz und Türkisschattierungen. Bedienelemente verwenden die lokalen Variablen in geheimnisse.css. Die PWA füllt den verfügbaren Bildschirm unter Beachtung der Safe Areas. Der Ausstieg bleibt oben links erreichbar. Bei reduzierter Bewegung entfallen Kamerafahrten und Einblendungen.

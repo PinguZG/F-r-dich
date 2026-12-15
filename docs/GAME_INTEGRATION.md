@@ -88,3 +88,9 @@ Vorbild bestehender Assets (aktueller Stand): `app/assets/ibu/`, `app/winter/`, 
 - Bei neuen Spielen **nicht** `app/games.js` (1415 Zeilen, Schach/TTT/Sudoku) erweitern, sondern eigene Datei anlegen (Muster `snake.js`).
 - Keine neuen Reiter in der unteren Leiste; Spiele nur in „Spiele“.
 - Vor dem Push: lokale Vorschau (`node dev/lokal.js`), Handy-Größe, mehrere Welten (hell/dunkel), Pause/Verlassen/Zurückkehren, Server-Fehlerfall (Route nicht erreichbar → Spiel darf nicht abstürzen, Meldung `UI.errText(err)`).
+
+## Kleine Geheimnisse ab wir-v225
+
+Gemeinsames Rätselspiel ohne Punkte. In Kapitel I erschließen ein Lesezeichen und eine Melodie den Zugang zum Garten. Kapitel II verbindet Blüten, Brunnen, Fernrohr und Sternenuhr. Beide Personen dürfen jeden Schritt übernehmen. Jeder Client hat eine eigene Kamera und Ansicht. Ein bestätigter Zug synchronisiert den Schritt und damit Inventar und Raum. Die Revisionsnummer steigt auch beim gemeinsamen Neustart nach dem Ende.
+
+Die Vollbildansicht von s-geheimnisse verwendet eine orthografische Projektion in geheimwelt.js. Eine unsichtbare Farbkarte aus denselben Flächen entscheidet, welcher Gegenstand berührt wurde. Keine sichtbaren Zielmarkierungen. Horizontal wischen dreht, vertikal wischen oder zwei Finger zoomen. Optionale Tipps stehen im Inventar. Der Pfeil führt zur vorherigen Seite.

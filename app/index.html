@@ -55,6 +55,7 @@
 <link rel="stylesheet" href="/spiele-menu.css">
 <link rel="stylesheet" href="/trace.css">
 <link rel="stylesheet" href="/schlank.css">
+<link rel="stylesheet" href="/geheimnisse.css">
 <link rel="stylesheet" href="/winter.css">
 </head>
 <body>
@@ -380,6 +381,7 @@
     <button class="g-card glass" data-go="s-chesslearn" data-game="chesslearn" type="button"><span class="gc-ico gc-emoji">🎓</span><b>Schach lernen</b><small id="gcChesslearnStatus">Lektionen & Rätsel</small></button>
     <button class="g-card glass" data-go="s-fragen" data-game="fragen" type="button"><span class="gc-ico gc-emoji">💞</span><b>Kartenspiel</b><small>Fragen & Trinkkarten</small></button>
     <button class="g-card glass" data-go="s-snake" data-game="snake" type="button"><span class="gc-ico gc-emoji">🐍</span><b>Snake</b><small id="gcSnakeStatus"></small><i class="g-badge" id="gbSnake"></i></button>
+    <button class="g-card glass" data-go="s-geheimnisse" data-game="geheimnisse" type="button"><span class="gc-ico gc-emoji">✧</span><b>Kleine Geheimnisse</b><small>Ein Rätsel für zwei</small></button>
     <button class="g-card glass" data-go="s-trace" data-game="trace" type="button"><span class="gc-ico gc-emoji">✏️</span><b>Nachzeichnen</b><small>Kamera + Vorlage zum Abpausen</small></button>
   </div>
   <h3 class="g-group">Casino</h3>
@@ -684,6 +686,17 @@
       </div>
       <p class="tc-note">Handy fest aufstellen, Bild ausrichten, „Sperren“, nachzeichnen. Alles bleibt auf dem Gerät.</p>
     </div>
+  </div>
+</section>
+<!-- Gemeinsames Rätselhaus -->
+<section class="screen page sub" id="s-geheimnisse" data-tab="s-games" data-title="Kleine Geheimnisse" data-area="games">
+  <div class="sub-head g-head"><button class="back-btn" data-go="s-games" aria-label="Zurück">←</button><h2>Kleine Geheimnisse</h2><button id="kgSound" aria-label="Klang umschalten">♪</button></div>
+  <div id="kgGame">
+    <div id="kgTitle"></div>
+    <div id="kgStage"><canvas id="kgCanvas"></canvas><div id="kgPins"></div></div>
+    <div id="kgControls"></div>
+    <div id="kgPanel"></div>
+    <div id="kgStatus" role="status"></div>
   </div>
 </section>
 <!-- Snake (snake.js) -->
@@ -1598,6 +1611,8 @@
 <script src="/chessai.js"></script>
 <script src="/schach-lernen.js"></script>
 <script src="/solitaire.js"></script>
+<script src="/geheimwelt.js"></script>
+<script src="/geheimnisse.js"></script>
 <script src="/snake.js"></script>
 <script src="/trace.js"></script>
 <script src="/fragen.js"></script>

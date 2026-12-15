@@ -2632,3 +2632,11 @@ Persönliche SVG-Stimmungskatze und weichere Bewegungen in ibu.js/ibu.css. Keine
 
 ## Wir zwei – Paarübersicht (wir-v224)
 Kompakter Profilkopf, Tages- und Liebeszähler, Schnellaktionen, bestehende Stimmungskatzen. Briefe, Fürsorge, Anruf, Zeichnen und Verlauf bleiben erhalten. Keine Datenbankänderung. Rücknahme: index.html, a1.css und katzen.js aus vorherigem main wiederherstellen, Cache erhöhen. Browserprüfung offen.
+
+## Kleine Geheimnisse (wir-v225)
+
+Musiksalon, Wintergarten und Sternwarte bilden zwei Kapitel mit einem gemeinsamen Spielstand. Die App rendert die Geometrie lokal. Fundstücke und zugängliche Räume folgen aus dem Fortschritt. Der Pfeil verlässt das Spiel. Ein Neustart ist erst nach dem Schluss und Bestätigung möglich und gilt für beide.
+
+Die additive Migration 1797600000 legt kg_story mit einem Datensatz an. Angemeldete users lesen den Stand. Nur der Hook POST /api/wir/geheimnisse schreibt Schritt, Revision und letzte Nutzer-ID in einer Transaktion. Keine Coins, keine Änderung bestehender Collections. Realtime mit periodischem Abruf als Rückfall.
+
+Sicherung über das übliche PocketBase-Backup einschließlich kg_story. Der Code vor der Änderung liegt unter vor-kleine-geheimnisse. Zum Rücksetzen die Einbindungen in app/index.html, spiele-menu.js und sw.js anhand dieses Tags zurücknehmen, Cache-Version weiter erhöhen und als neuen Commit ausrollen. Die additive Collection kann unverändert bleiben. Der Deploy kopiert Hooks nur additiv. Bei vollständiger Stilllegung die Route durch einen Hook ohne Routenregistrierung in derselben Datei ersetzen und PocketBase über den regulären Deploy neu starten.
