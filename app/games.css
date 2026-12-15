@@ -671,3 +671,54 @@ html[data-theme="aurora"] .sd-cell{color:#5a3fd6}
 .sd-game .sd-num{padding:14px 0}
 .sd-game .sd-msg{order:3;min-height:26px}
 .sd-game .sd-tools{order:4}
+
+/* Brettspiel-Edition: eigenständige Spielpaletten, keine globalen Theme-Änderungen. */
+:is(#s-chess,#s-chessai,#s-chesslearn) .board-wrap {
+  padding:8px; border-radius:9px; background:#604332;
+  border:1px solid #39291f; box-shadow:0 4px 0 #39291f,0 8px 18px #24170e33;
+}
+:is(#s-chess,#s-chessai,#s-chesslearn) .chess-board {
+  --board-light:#f2dfbd; --board-dark:#ad8059;
+  --piece-light:#fff4dc; --piece-dark:#302b29;
+  border-radius:2px; box-shadow:0 0 0 1px #39291f;
+}
+:is(#s-chess,#s-chessai,#s-chesslearn) .sq {border-radius:0;box-shadow:none}
+:is(#s-chess,#s-chessai,#s-chesslearn) .sq .pc {width:86%;height:86%}
+:is(#s-chess,#s-chessai,#s-chesslearn) .sq .pc-w {fill:#fff4dc;stroke:#42352c;color:#42352c}
+:is(#s-chess,#s-chessai,#s-chesslearn) .sq .pc-b {fill:#302b29;stroke:#201c1a;color:#e4cbaa}
+:is(#s-chess,#s-chessai,#s-chesslearn) .sq.last::before {background:#d9bd5270}
+:is(#s-chess,#s-chessai,#s-chesslearn) .sq.sel::before {background:#e8c85b77;box-shadow:inset 0 0 0 3px #73551e}
+:is(#s-chess,#s-chessai,#s-chesslearn) .sq.dot::after {width:23%;height:23%;background:#293c27;opacity:.65}
+:is(#s-chess,#s-chessai,#s-chesslearn) .sq.cap::after {border-color:#293c27;opacity:.75}
+:is(#s-chess,#s-chessai,#s-chesslearn) .co {color:#35281e;opacity:1;font-size:10px}
+:is(#s-chess,#s-chessai,#s-chesslearn) .ch-player {border-radius:8px;border:1px solid transparent;padding:8px}
+:is(#s-chess,#s-chessai,#s-chesslearn) .ch-player.turn {border-color:var(--card-line);background:var(--card);box-shadow:inset 3px 0 var(--accent)}
+:is(#s-chess,#s-chessai,#s-chesslearn) .ch-moves {border-radius:8px;border:1px solid var(--card-line);box-shadow:none}
+#s-sudoku .sd-grid {
+  --board-light:#fffdf5;--board-dark:#d4e5e9;--piece-dark:#24323b;
+  padding:2px;border:2px solid #53656c;border-radius:5px;background:#53656c;box-shadow:0 3px 0 #53656c;
+}
+#s-sudoku .sd-cell {
+  background:#fffdf5;color:#205d83;border-radius:0;
+  font:600 clamp(17px,5.4vw,25px)/1 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;box-shadow:inset -1px -1px #c5cbd0;
+}
+#s-sudoku .sd-cell.given {color:#24323b;font-weight:750}
+#s-sudoku .sd-cell.br {box-shadow:inset -2px -1px #53656c}
+#s-sudoku .sd-cell.bb {box-shadow:inset -1px -2px #53656c}
+#s-sudoku .sd-cell.br.bb {box-shadow:inset -2px -2px #53656c}
+#s-sudoku .sd-cell.peer {background:#edf3f3}
+#s-sudoku .sd-cell.same {background:#c9e0e9}
+#s-sudoku .sd-cell.sel {background:#a9d2e5;outline:2px solid #205d83;outline-offset:-2px}
+#s-sudoku .sd-cell.err {background:#ffe0dc;color:#a52a35}
+#s-sudoku .sd-cell.mate {outline:3px dashed #9b497a;outline-offset:-3px}
+#s-sudoku .sd-notes i {color:#435661;opacity:1;font-family:system-ui,sans-serif}
+#s-sudoku .sd-notes i.hl {color:#205d83;font-weight:800}
+#s-sudoku .sd-chip {border-radius:7px;background:var(--card);box-shadow:none}
+#s-sudoku .sd-tool span {border-radius:10px;box-shadow:0 2px 0 var(--card-line);background:var(--card)}
+#s-sudoku .sd-tool.on span {background:var(--accent);color:var(--accent-ink)}
+#s-sudoku .sd-num {min-height:48px;border-radius:7px;background:var(--card);border:1px solid var(--card-line);box-shadow:0 2px 0 var(--card-line)}
+#s-sudoku .sd-num b {font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){
+  :is(#s-chess,#s-chessai,#s-chesslearn) .sq .pc,#s-sudoku .sd-num {transition:none}
+}
