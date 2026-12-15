@@ -2628,3 +2628,7 @@ Breitbildnavigation ab 768px, optionale Hell Matt/Dunkel Matt Farbwelten pro Nut
 
 ## Ibu-Katzenanimation (wir-v223)
 Persönliche SVG-Stimmungskatze und weichere Bewegungen in ibu.js/ibu.css. Keine Änderung an Liebe senden oder Datenbank. Rücknahme: beide Dateien aus vorherigem main wiederherstellen und Cache erhöhen. Browserprüfung offen.
+
+
+## Wir zwei – Paarübersicht (wir-v224)
+Kompakter Profilkopf, Tages- und Liebeszähler, Schnellaktionen, bestehende Stimmungskatzen. Briefe, Fürsorge, Anruf, Zeichnen und Verlauf bleiben erhalten. Keine Datenbankänderung. Rücknahme: index.html, a1.css und katzen.js aus vorherigem main wiederherstellen, Cache erhöhen. Browserprüfung offen.
