@@ -694,31 +694,6 @@ html[data-theme="aurora"] .sd-cell{color:#5a3fd6}
 :is(#s-chess,#s-chessai,#s-chesslearn) .ch-player {border-radius:8px;border:1px solid transparent;padding:8px}
 :is(#s-chess,#s-chessai,#s-chesslearn) .ch-player.turn {border-color:var(--card-line);background:var(--card);box-shadow:inset 3px 0 var(--accent)}
 :is(#s-chess,#s-chessai,#s-chesslearn) .ch-moves {border-radius:8px;border:1px solid var(--card-line);box-shadow:none}
-#s-sudoku .sd-grid {
-  --board-light:#fffdf5;--board-dark:#d4e5e9;--piece-dark:#24323b;
-  padding:2px;border:2px solid #53656c;border-radius:5px;background:#53656c;box-shadow:0 3px 0 #53656c;
-}
-#s-sudoku .sd-cell {
-  background:#fffdf5;color:#205d83;border-radius:0;
-  font:600 clamp(17px,5.4vw,25px)/1 system-ui,sans-serif;
-  font-variant-numeric:tabular-nums;box-shadow:inset -1px -1px #c5cbd0;
-}
-#s-sudoku .sd-cell.given {color:#24323b;font-weight:750}
-#s-sudoku .sd-cell.br {box-shadow:inset -2px -1px #53656c}
-#s-sudoku .sd-cell.bb {box-shadow:inset -1px -2px #53656c}
-#s-sudoku .sd-cell.br.bb {box-shadow:inset -2px -2px #53656c}
-#s-sudoku .sd-cell.peer {background:#edf3f3}
-#s-sudoku .sd-cell.same {background:#c9e0e9}
-#s-sudoku .sd-cell.sel {background:#a9d2e5;outline:2px solid #205d83;outline-offset:-2px}
-#s-sudoku .sd-cell.err {background:#ffe0dc;color:#a52a35}
-#s-sudoku .sd-cell.mate {outline:3px dashed #9b497a;outline-offset:-3px}
-#s-sudoku .sd-notes i {color:#435661;opacity:1;font-family:system-ui,sans-serif}
-#s-sudoku .sd-notes i.hl {color:#205d83;font-weight:800}
-#s-sudoku .sd-chip {border-radius:7px;background:var(--card);box-shadow:none}
-#s-sudoku .sd-tool span {border-radius:10px;box-shadow:0 2px 0 var(--card-line);background:var(--card)}
-#s-sudoku .sd-tool.on span {background:var(--accent);color:var(--accent-ink)}
-#s-sudoku .sd-num {min-height:48px;border-radius:7px;background:var(--card);border:1px solid var(--card-line);box-shadow:0 2px 0 var(--card-line)}
-#s-sudoku .sd-num b {font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){
-  :is(#s-chess,#s-chessai,#s-chesslearn) .sq .pc,#s-sudoku .sd-num {transition:none}
+  :is(#s-chess,#s-chessai,#s-chesslearn) .sq .pc {transition:none}
 }

@@ -2677,3 +2677,6 @@ Die zwei öffentlichen Informationsseiten /datenschutz/ und /nutzungsbedingungen
 
 ### wir-v232 – Mobile Infoseiten
 Lange Überschriften auf kleinen Displays umbrechen. Keine Datenänderung. Rückweg über Git-Revert mit Cache-Erhöhung.
+
+### wir-v233 – Sudoku-Design zurück
+Das Sudoku-Brettspiel-Design aus Commit 9558f5a (nur CSS in app/games.css) wurde entfernt, Sudoku sieht wieder aus wie vor der ChatGPT-Änderung. Schach-Design bleibt. Keine Datenänderung. Rückweg: `git checkout vor-sudoku-design -- app/games.css app/sw.js` (Cache dann erhöhen).
