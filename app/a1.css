@@ -363,3 +363,20 @@ html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) .love-glass{border-ra
  html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) #tabbar .tab-btn.on .ico-line{opacity:1;transform:none;color:var(--accent)}
  html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]) #tabbar .tab-btn.on{background:var(--glass);border-radius:12px}
 }
+
+/* Persönliche Liebeskatze: nicht blockierender Overlay, ohne externe Assets. */
+.love-cat-fx{position:fixed;inset:0;z-index:90;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.love-cat-stage{position:relative;width:min(280px,76vw);height:190px}
+.love-cat-actor{position:absolute;width:136px;height:136px;left:calc(50% - 68px);bottom:20px;animation:love-cat-travel 3.5s cubic-bezier(.4,0,.2,1) both}
+.love-cat-actor svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px rgba(0,0,0,.16))}
+.love-cat-tail{transform-box:fill-box;transform-origin:10% 85%;animation:love-cat-tail .65s ease-in-out infinite alternate}
+.love-cat-head{animation:love-cat-nod 3.5s ease-in-out both;transform-origin:53px 70px}
+.love-cat-paws{transform-origin:53px 82px;animation:love-cat-paws 3.5s ease-in-out both}
+.love-cat-gift{position:absolute;width:52px;height:52px;left:calc(50% - 26px);bottom:55px;animation:love-cat-gift 3.5s ease-in-out both;filter:drop-shadow(0 3px 4px rgba(0,0,0,.14))}
+.love-cat-gift svg{width:100%;height:100%}
+@keyframes love-cat-travel{0%{transform:translateX(-55vw) rotate(-7deg);opacity:0} 8%{opacity:1} 17%{transform:translate(-65px,-5px) rotate(4deg)} 25%{transform:translate(-28px,0) rotate(-3deg)} 34%,72%{transform:translate(0,0) rotate(0)} 82%{transform:translate(40px,-4px) rotate(4deg);opacity:1} 100%{transform:translateX(55vw) rotate(-4deg);opacity:0}}
+@keyframes love-cat-tail{from{transform:rotate(-12deg)}to{transform:rotate(15deg)}}
+@keyframes love-cat-nod{0%,34%,72%,100%{rotate:0deg} 44%{rotate:-7deg} 56%{rotate:5deg} 64%{rotate:0deg}}
+@keyframes love-cat-paws{0%,34%,72%,100%{transform:none} 46%{transform:translateY(-8px) scaleY(.8)} 57%{transform:translateY(-12px) scaleY(.7)}}
+@keyframes love-cat-gift{0%,34%{opacity:0;transform:translateY(12px) scale(.3)} 43%{opacity:1;transform:translateY(0) scale(.85)} 56%{opacity:1;transform:translateY(-14px) scale(1.05)} 76%{opacity:1;transform:translateY(-100px) scale(1.2)} 90%,100%{opacity:0;transform:translateY(-155px) scale(.8)}}
+@media(prefers-reduced-motion:reduce){.love-cat-fx *{animation:none!important}.love-cat-gift{bottom:110px}}
