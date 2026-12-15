@@ -122,3 +122,6 @@ Die Bankverbindung steht im Finanzreiter über den importierten Auszügen. Der l
 
 ## Mein Tag – Gehaltsmonat
 Die separate PWA folgt dem Systemfarbschema, bis der Schalter im Kopfbereich Hell oder Dunkel lokal speichert. Auf dem Handy sind die Konten horizontal wischbar. Ab 760 px stehen Auswertung und Buchungen nebeneinander, ab 1000 px sitzt die Navigation oben. Die violette Karte zeigt den berechneten Kontostand, die Diagramme zeigen Ausgaben ohne interne Umbuchungen. Zeitraumgrenzen folgen dem tatsächlichen Gehaltstag einschließlich bis zur nächsten Gehaltsbuchung ausschließlich. Ohne belegten Eingang gilt vorläufig der letzte Kalendertag.
+
+## Statistik und Sparziel in Mein Tag
+Das Sparziel zeigt den letzten bekannten Gesamtstand des gewählten Kontos unabhängig vom Monatsfilter. Die Ausgabenliste und die sechs Vergleichsmonate folgen der Kontoauswahl. Der Sortierdialog unterstützt Ziehen am Touchgriff, Maus und Auswahl per Tastatur oder Antippen. Kategorien und Empfänger filtern die Buchungen. Nicht eindeutige Treffer bleiben offen.

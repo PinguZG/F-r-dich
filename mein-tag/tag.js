@@ -114,6 +114,7 @@
     }
   };
   function renderUpdates(accounts){
+    liveAccounts=accounts;
     const target = el('bankUpdates');
     target.replaceChildren();
     const updates = [];
@@ -253,12 +254,298 @@
     const m=date.slice(0,7);
     return date>=(payroll().get(m)||previousDay(monthShift(m,1)+'-01'))?monthShift(m,1):m;
   }
-  function period(){
-    const dates=payroll(),m=el('month').value||payMonth(today()),prev=monthShift(m,-1);
+  function period(month){
+    const dates=salaryDates,m=month||el('month').value||payMonth(today()),prev=monthShift(m,-1);
     const start=dates.get(prev)||previousDay(m+'-01');
     const end=dates.get(m)||previousDay(monthShift(m,1)+'-01');
     return {start,end,estimated:!dates.has(prev)||!dates.has(m),prev,m};
   }
+  // Sparziel ist unabhängig vom betrachteten historischen Gehaltsmonat.
+  let goal, liveAccounts=[], overrides=new Map(), focusGroup=null;
+  function showGoal(){
+    const form=el('goalForm');
+    const names=[...new Set([...statements.map(a=>a.name),...liveAccounts.map(a=>a.name)])];
+    if(!form.elements.pocket.options.length){
+      for(const name of names) form.elements.pocket.add(new Option(name,name));
+    }
+    el('goalView').hidden=!goal;
+    el('editGoal').textContent=goal?'Anpassen':'Ziel anlegen';
+    if(!goal) return;
+    const bank=liveAccounts.find(a=>a.name===goal.pocket&&Number.isInteger(a.balance));
+    const report=statements.filter(a=>a.name===goal.pocket).sort((a,b)=>b.month.localeCompare(a.month))[0];
+    const current=bank?.balance??report?.closing;
+    const deadline=goal.deadline.slice(0,10),now=today();
+    el('goalName').textContent=goal.pocket+' · bis '+pretty(deadline);
+    el('target').textContent='von '+euros(goal.cents);
+    el('saved').textContent=current==null?'Stand fehlt':euros(current);
+    const pct=Math.max(0,Math.min(100,(current??0)/goal.cents*100));
+    el('progress').value=pct;
+    const gap=Math.max(0,goal.cents-(current??0));
+    el('goalInfo').textContent=current==null?'':Math.floor(pct)+' % erreicht · '+euros(gap)+' fehlen';
+    const days=(Date.parse(deadline)-Date.parse(now))/86400000;
+    let paydays=0;
+    for(let m=now.slice(0,7);m<deadline.slice(0,7);m=monthShift(m,1)){
+      if(previousDay(monthShift(m,1)+'-01')>=now && !salaryDates.has(m)) paydays++;
+    }
+    el('plan').textContent=current==null?'Kein Kontostand verfügbar.':!gap?'Ziel erreicht!':days<=0?'Zieldatum erreicht.':
+      (paydays?euros(Math.ceil(gap/paydays))+' je Gehalt bei '+paydays+' erwarteten Gehaltseingängen. ':'')+
+      'Im Schnitt '+euros(Math.ceil(gap/days))+' pro Tag.';
+    el('source').textContent=(bank?'C24 · '+pretty(lastSync):'Auszug · '+(report?.until||'unbekannt'))+
+      ' · Gesamtes Konto zählt. Geplant zum Monatsende, ohne Zinsen.';
+  }
+  el('editGoal').onclick=()=>{
+    const form=el('goalForm');
+    form.hidden=!form.hidden;
+    if(!form.hidden&&goal){
+      form.elements.amount.value=goal.cents/100;
+      form.elements.deadline.value=goal.deadline.slice(0,10);
+      form.elements.pocket.value=goal.pocket;
+    }
+  };
+  el('goalForm').onsubmit=event=>{
+    event.preventDefault();
+    const form=event.target;
+    const data=Object.fromEntries(new FormData(form));
+    const body={slot:'main',cents:Math.round(Number(data.amount)*100),deadline:data.deadline+' 00:00:00.000Z',pocket:data.pocket};
+    run(async()=>{
+      const goals=pb.collection('tag_goal');
+      goal=goal?await goals.update(goal.id,body):await goals.create(body);
+      form.hidden=true;
+      showGoal();
+    });
+  };
+  function classify(r){
+    return overrides.get(r.key)?.label||r.category||'Nicht zugeordnet';
+  }
+  function expenses(rows){
+    return rows.filter(r=>!r.internal&&r.value<0);
+  }
+  function groupRows(rows,field,target,max){
+    const groups=new Map();
+    const total=rows.reduce((s,r)=>s-r.value,0);
+    for(const row of rows){
+      const label=field==='category'?classify(row):row.title;
+      groups.set(label,(groups.get(label)||0)-row.value);
+    }
+    const container=el(target);
+    container.textContent=total?'':'Keine Ausgaben erfasst';
+    for(const [label,value] of [...groups].sort((a,b)=>b[1]-a[1]).slice(0,max)){
+      const button=node('button','');
+      button.type='button';
+      button.className='breakdown';
+      button.append(node('span',label),node('b',euros(value)),node('small',Math.round(value/total*100)+' %'));
+      const bar=node('progress','');
+      bar.max=total;bar.value=value;
+      button.append(bar);
+      button.onclick=()=>{
+        focusGroup={field,label};
+        el('search').value='';
+        el('kind').value='out';
+        limit=30;
+        renderBank();
+        document.querySelector('.transactions').scrollIntoView({block:'start'});
+      };
+      container.append(button);
+    }
+  }
+  function stats(rows,net,m){
+    const out=expenses(rows);
+    showGoal();
+    el('net').textContent='Einnahmen minus Ausgaben · '+euros(net);
+    groupRows(out,'category','categories',Infinity);
+    groupRows(out,'title','recipients',8);
+    const unknown=out.filter(r=>classify(r)==='Nicht zugeordnet');
+    el('accuracy').textContent=(out.length-unknown.length)+' von '+out.length+' Ausgaben zugeordnet. '+
+      'Offen: '+euros(unknown.reduce((s,r)=>s-r.value,0))+'. Kategorien antippen, um Buchungen zu prüfen. Ohne Umbuchungen und manuelle Einträge. Erstattungen zählen als Einnahmen.';
+    const list=statements.filter(a=>!account||a.name===account);
+    const items=list.flatMap(a=>a.rows.map(r=>({...r,date:a.month+'-'+r.day}))).concat(extra.filter(r=>!account||r.account===account));
+    const data=[];
+    for(let i=-5;i<=0;i++){
+      const month=monthShift(m,i);
+      const {start,end}=period(month);
+      const part=items.filter(r=>r.date>=start&&r.date<end&&!r.internal);
+      const income=part.reduce((s,r)=>s+Math.max(0,r.value),0);
+      const spending=part.reduce((s,r)=>s+Math.max(0,-r.value),0);
+      const known=part.length>0||list.some(a=>a.month===month&&a.until.split('.').reverse().join('-')>=start);
+      data.push({month,income,spending,known});
+    }
+    const peak=Math.max(1,...data.flatMap(r=>[r.income,r.spending]));
+    el('months').replaceChildren();
+    for(const r of data){
+      const button=node('button','');
+      const pair=node('div',r.known?'':'–');
+      if(r.known) for(const amount of [r.income,r.spending]){
+        const bar=node('i','');
+        bar.style.height=amount/peak*100+'%';
+        pair.append(bar);
+      }
+      const label=new Date(r.month+'-15').toLocaleString('de-DE',{month:'short'});
+      button.title=r.month+' · '+(r.known?euros(r.income)+' rein · '+euros(r.spending)+' raus':'Keine Daten');
+      button.setAttribute('aria-label',button.title);
+      button.append(pair,label);
+      button.onclick=()=>{el('month').value=r.month;el('month').onchange();};
+      el('months').append(button);
+    }
+    const last=data.at(-1),before=data.at(-2);
+    el('comparison').textContent=last.known&&before.known?
+      'Ausgaben gegenüber dem Vormonat: '+(last.spending>before.spending?'+':'')+euros(last.spending-before.spending):'';
+  }
+  function categoryEditor(row,info){
+    const edit=node('button',classify(row)+' ✎');
+    edit.className='editCategory';
+    edit.onclick=()=>{
+      const dialog=el('categoryDialog');
+      el('categoryTitle').textContent=row.title+' · '+euros(row.value);
+      el('categoryValue').value=classify(row)==='Nicht zugeordnet'?'':classify(row);
+      el('categoryForm').onsubmit=event=>{
+        event.preventDefault();
+        const label=el('categoryValue').value.trim();
+        if(!label) return;
+        dialog.close();
+        run(async()=>{
+          await setLabel(row,label);
+          renderBank();
+        });
+      };
+      dialog.showModal();
+    };
+    info.append(edit);
+  }
+  // Gleiche Buchungen am selben Tag behalten getrennte Vorkommen.
+  function identify(rows){
+    const occurrences=new Map();
+    for(const r of rows){
+      const fingerprint=JSON.stringify([r.account,r.date,r.value,r.title.slice(0,200)]);
+      const index=occurrences.get(fingerprint)||0;
+      r.key=fingerprint+':'+index;
+      occurrences.set(fingerprint,index+1);
+    }
+    return rows;
+  }
+  function allExpenses(){
+    return identify(expenses(statements.flatMap(a=>a.rows.map(r=>({...r,account:a.name,date:a.month+'-'+r.day}))).concat(extra)))
+      .sort((a,b)=>b.date.localeCompare(a.date));
+  }
+  function labels(){
+    const choices=new Set(['Lebensmittel','Wohnen & Haushalt','Mobilität','Shopping','Freizeit & Unterhaltung','Restaurant/ Café/ Bar','Gesundheit','Reisen & Urlaub','Abos','Versicherungen','Sonstige']);
+    for(const a of statements) for(const row of a.rows) if(row.category) choices.add(row.category);
+    for(const row of overrides.values()) choices.add(row.label);
+    return [...choices].sort((a,b)=>a.localeCompare(b,'de'));
+  }
+  let pendingRows=[],picked=null,drag=null,undo=null,saving=false;
+  const sorter=el('sortDialog');
+  async function setLabel(row,label){
+    const col=pb.collection('tag_categories'),old=overrides.get(row.key);
+    if(!label){
+      if(old) await col.delete(old.id);
+      overrides.delete(row.key);
+    }else{
+      const changed=old?await col.update(old.id,{label}):await col.create({booking:row.key,label});
+      overrides.set(row.key,changed);
+    }
+  }
+  async function assign(row,label,reverse=false){
+    if(!row||saving) return;
+    saving=true;
+    const previous=overrides.get(row.key)?.label;
+    sorter.setAttribute('aria-busy','true');
+    try{
+      await setLabel(row,label);
+      undo=reverse?null:{row,previous};
+      el('undoSort').disabled=!undo;
+      el('sortStatus').textContent=reverse?'Zuordnung zurückgenommen':label+' · gespeichert';
+      renderBank();
+      drawBoard();
+    }catch{el('sortStatus').textContent='Speichern fehlgeschlagen. Bitte erneut versuchen.';}
+    finally{saving=false;sorter.removeAttribute('aria-busy');}
+  }
+  function finishDrag(){
+    if(!drag) return;
+    drag.ghost?.remove();
+    drag.zone?.classList.remove('over');
+    cancelAnimationFrame(drag.frame);
+    drag=null;
+  }
+  function moveDrag(){
+    if(!drag?.ghost) return;
+    const {x,y}=drag,box=el('zones').getBoundingClientRect();
+    if(x>=box.left&&x<=box.right){
+      if(y>box.bottom-30) el('zones').scrollTop+=5;
+      if(y<box.top+30) el('zones').scrollTop-=5;
+    }
+    drag.zone?.classList.remove('over');
+    drag.zone=document.elementFromPoint(x,y)?.closest('#zones button');
+    drag.zone?.classList.add('over');
+    drag.frame=requestAnimationFrame(moveDrag);
+  }
+  function draggable(button,row){
+    button.onclick=()=>{
+      if(button.dataset.moved){delete button.dataset.moved;return;}
+      picked=row;
+      for(const b of el('queue').children) b.setAttribute('aria-pressed',String(b===button));
+      el('sortStatus').textContent='Kategorie auswählen';
+    };
+    button.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0||saving||(e.pointerType!=='mouse'&&!e.target.closest('i'))) return;
+      delete button.dataset.moved;
+      button.setPointerCapture(e.pointerId);
+      drag={x:e.clientX,y:e.clientY,id:e.pointerId};
+    };
+    button.onpointermove=e=>{
+      if(!drag||drag.id!==e.pointerId) return;
+      if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6) return;
+      drag.x=e.clientX;drag.y=e.clientY;
+      if(!drag.ghost){
+        button.dataset.moved='1';
+        drag.ghost=node('div',euros(row.value));
+        drag.ghost.className='ghost';
+        sorter.append(drag.ghost);
+        moveDrag();
+      }
+      drag.ghost.style.left=e.clientX+'px';
+      drag.ghost.style.top=e.clientY+'px';
+    };
+    button.onpointerup=e=>{
+      if(!drag||drag.id!==e.pointerId) return;
+      const zone=drag.ghost&&document.elementFromPoint(e.clientX,e.clientY)?.closest('#zones button');
+      finishDrag();
+      if(zone) assign(row,zone.textContent);
+    };
+    button.onpointercancel=finishDrag;
+  }
+  function drawBoard(){
+    finishDrag();
+    picked=null;
+    const queue=el('queue'),zones=el('zones');
+    const pending=(el('sortRange').value==='all'?allExpenses():pendingRows).filter(r=>classify(r)==='Nicht zugeordnet');
+    queue.textContent=pending.length?'':'Alles zugeordnet';
+    el('sortHint').textContent=pending.length+' offen · Am Griff ziehen oder Buchung und Kategorie antippen.';
+    for(const row of pending){
+      const button=node('button','');
+      const info=node('span',row.title);
+      info.append(node('small',pretty(row.date)+' · '+row.account),node('b',euros(row.value)));
+      button.append(node('i','⠿'),info);
+      draggable(button,row);
+      queue.append(button);
+    }
+    zones.replaceChildren();
+    for(const label of labels()){
+      const zone=node('button',label);
+      zone.onclick=()=>{if(picked) assign(picked,label);else el('sortStatus').textContent='Erst eine Buchung auswählen';};
+      zones.append(zone);
+    }
+  }
+  el('openSort').onclick=()=>{
+    el('sortRange').value=pendingRows.length?'month':'all';
+    drawBoard();
+    sorter.showModal();
+  };
+  el('sortRange').onchange=drawBoard;
+  el('closeSort').onclick=()=>sorter.close();
+  sorter.onclose=finishDrag;
+  el('undoSort').onclick=()=>{if(undo) assign(undo.row,undo.previous,true);};
+  el('cancelCategory').onclick=()=>el('categoryDialog').close();
+  el('clearGroup').onclick=()=>{focusGroup=null;el('kind').value='';renderBank();};
   function charts(rows,start,end){
     const days=(Date.parse(end)-Date.parse(start))/86400000;
     const groups=Array.from({length:Math.ceil(days/5)},()=>0);
@@ -301,7 +588,9 @@
     });
     el('ring').style.background=total?'conic-gradient('+stops.join(',')+')':'var(--soft)';
   }
+  let salaryDates=new Map();
   function renderBank(){
+    salaryDates=payroll();
     const {start,end,estimated,prev,m}=period();
     const reports=statements.filter(a=>a.month===prev||a.month===m);
     const inside=date=>date>=start&&date<end;
@@ -334,6 +623,10 @@
     const latest=[...selected.map(a=>a.until),lastSync].filter(Boolean).sort().at(-1);
     el('coverage').textContent=(hasData?'Aus vorhandenen Konten berechnet'+(latest&&latest<end?' · Stand '+pretty(latest):''):'Kein Auszug')+
       (estimated?' · Zeitraum vorläufig':'')+(reports.some(a=>a.source==='csv')?' · CSV teils unvollständig':'');
+    identify(expenses(rows));
+    pendingRows=expenses(rows).filter(r=>classify(r)==='Nicht zugeordnet');
+    el('openSort').textContent=pendingRows.length?'Sortieren · '+pendingRows.length+' offen':'Buchungen sortieren';
+    stats(rows,total('in')-total('out'),m);
     charts(rows,start,end);
     const accounts = el('accounts');
     const scroll=accounts.scrollLeft;
@@ -347,7 +640,9 @@
     }
     accounts.scrollLeft=scroll;
     const query = el('search').value.trim().toLowerCase();
-    const filtered = rows.filter(r=>(!el('kind').value || category(r)===el('kind').value) &&
+    el('clearGroup').hidden=!focusGroup;
+    if(focusGroup) el('clearGroup').textContent=focusGroup.label+' ×';
+    const filtered = rows.filter(r=>(!focusGroup||(focusGroup.field==='category'?classify(r):r.title)===focusGroup.label)&&(!el('kind').value || category(r)===el('kind').value) &&
       [r.title,r.account,r.type].join(' ').toLowerCase().includes(query));
     el('count').textContent = String(filtered.length);
     el('entries').textContent = filtered.length ? '' : 'Keine passenden Buchungen';
@@ -356,6 +651,7 @@
       line.className = 'row '+category(r);
       const info = node('div',r.title);
       info.append(node('small',pretty(r.date).slice(0,5)+' · '+r.account+' · '+(r.internal?'Umbuchung':r.type)));
+      if(r.value<0&&!r.internal) categoryEditor(r,info);
       line.append(node('i',r.internal?'⇄':r.title.slice(0,1).toUpperCase()),info,node('span',(r.value>0?'+':'')+euros(r.value)));
       el('entries').append(line);
     }
@@ -366,12 +662,13 @@
   el('month').onchange = ()=>{chosen=true;limit=30;finance();};
 
   async function load(){
-    const [tasks,shared,ledger,training,bank] = await Promise.all([
+    const [tasks,shared,ledger,training,bank,goals,labelsData] = await Promise.all([
       pb.collection('tag_tasks').getFullList({sort:'done,-created'}),
       pb.collection('home_todos').getFullList({filter:'list="gemeinsam" && who!="i"',sort:'done,-created'}),
       pb.collection('tag_money').getFullList({sort:'-day'}),
       pb.collection('tag_training').getFullList({sort:'-day'}),
-      pb.collection('tag_statements').getFullList()
+      pb.collection('tag_statements').getFullList(),
+      pb.collection('tag_goal').getFullList(),pb.collection('tag_categories').getFullList()
     ]);
     const open = [...tasks,...shared].filter(t=>!t.done);
     document.querySelector('time').textContent = new Date().toLocaleDateString('de-DE',{dateStyle:'full',timeZone:'Europe/Berlin'});
@@ -380,6 +677,9 @@
     list('shared',shared,'home_todos');
     list('history',training,'tag_training',r=>short(r)+' · '+r.title+' · '+r.sets+' × '+r.reps+' · '+(r.grams/1000).toLocaleString('de-DE')+' kg');
     statements = bank.map(row=>JSON.parse(row.payload));
+    goal=goals[0];
+    overrides=new Map(labelsData.map(item=>[item.booking,item]));
+    el('knownLabels').replaceChildren(...labels().map(name=>new Option(name,name)));
     money = ledger;
     if(!chosen) el('month').value=payMonth(today());
     if(!local) bankStatus();

@@ -42,6 +42,34 @@
 <div class="period"><button id="prev" aria-label="Voriger Monat">‹</button><input type="month" aria-label="Monat" id="month" required><button id="next" aria-label="Nächster Monat">›</button></div>
 </div><div class="columns"><div class="overview"><section class="card"><div id="asof"></div><div class="balanceLabel">Kontostand</div><h1 id="total"></h1><div id="cashflow"></div></section><p id="coverage"></p>
 <h2>Konten &amp; Pockets <button id="jump">Buchungen ↓</button></h2><div id="accounts"></div>
+<article id="goalCard">
+<h2>Sparziel <button id="editGoal" type="button">Anpassen</button></h2>
+<div id="goalView">
+<small id="goalName"></small>
+<div class="goalTotal"><strong id="saved"></strong><span id="target"></span></div>
+<progress id="progress" max="100" aria-label="Sparfortschritt"></progress>
+<div id="goalInfo"></div><p id="plan"></p><small id="source"></small>
+</div>
+<form id="goalForm" hidden>
+<label>Ziel (€)<input type="number" step=".01" min=".01" max="9999999.99" name="amount" required></label>
+<label>Bis zum<input type="date" name="deadline" required></label>
+<label>Konto<select name="pocket" required></select></label>
+<button>Speichern</button>
+</form>
+</article>
+<article id="spending">
+<h2>Wohin geht mein Geld?</h2>
+<p id="net"></p>
+<div id="categories"></div>
+<button id="openSort">Buchungen sortieren</button><small id="accuracy"></small>
+<details><summary>Größte Zahlungsempfänger</summary><div id="recipients"></div></details>
+</article>
+<article><h2>Sechs Gehaltsmonate</h2>
+<div class="chartKey"><span>Einnahmen</span><span>Ausgaben</span></div>
+<div id="months"></div>
+<p id="comparison"></p>
+<small>Antippen für den Monat. Fehlende Daten sind mit – markiert. Offene Monate zeigen den bisherigen Stand.</small>
+</article>
 <article class="chart"><h2>Ausgaben <span id="spent"></span></h2><div id="bars"></div><small id="barNote"></small></article>
 <article><h2>Nach Zahlungsart</h2><div id="split"><div id="ring"></div><div id="legend"></div></div></article>
 </div><div class="activity">
@@ -52,7 +80,7 @@
 <article class="transactions" tabindex="-1"><h2>Buchungen <small id="count"></small></h2>
 <div class="filters"><input type="search" id="search" placeholder="Buchung suchen" aria-label="Buchung suchen">
 <select id="kind" aria-label="Buchungen filtern"><option value="">Alle Buchungen</option><option value="out">Ausgaben</option><option value="in">Einnahmen</option><option value="transfer">Umbuchungen</option></select></div>
-<div id="entries"></div><button id="more">Weitere anzeigen</button></article>
+<button id="clearGroup" hidden></button><div id="entries"></div><button id="more">Weitere anzeigen</button></article>
 <article class="manual"><details><summary>Manuelle Buchungen</summary><small>Separat geführt. Diese Einträge ändern die C24-Salden nicht.</small><br>
 
 <strong id="balance"></strong><p id="summary"></p>
@@ -64,5 +92,18 @@
 </form><div id="ledger"></div></details></article></div></div>
 
 </div></div>
+<dialog id="categoryDialog">
+<h2 id="categoryTitle"></h2>
+<form id="categoryForm"><label>Kategorie<input list="knownLabels" id="categoryValue" maxlength="60" required></label>
+<datalist id="knownLabels"></datalist><button>Speichern</button>
+<button type="button" id="cancelCategory">Abbrechen</button></form>
+</dialog>
+<dialog id="sortDialog">
+<div class="sortTop"><h2>Ausgaben sortieren</h2><button id="closeSort" aria-label="Schließen">×</button></div>
+<select id="sortRange" aria-label="Zeitraum"><option value="month">Gewählter Gehaltsmonat</option><option value="all">Alle Monate</option></select>
+<small id="sortHint">Am Griff ziehen oder erst die Buchung und dann die Kategorie antippen.</small>
+<div class="board"><div id="queue"></div><div id="zones"></div></div>
+<div class="sortTop"><small role="status" id="sortStatus"></small><button id="undoSort" disabled>Rückgängig</button></div>
+</dialog>
 <script src="pocketbase.umd.js"></script><script src="tag.js"></script>
 </html>
