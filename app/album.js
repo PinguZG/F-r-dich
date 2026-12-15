@@ -55,7 +55,7 @@ window.WIR_ALBUM = ({pb, getUrl, choose, open}) => {
     if (photos.length) {
       const img = make('img','ab-coverpic');
       img.alt = '';
-      img.src = getUrl(photos[0]);
+      img.src = '/advent/heartcat.png';
       b.append(img);
     }
     b.append(make('span','ab-open',photos.length ? 'Album öffnen  ›' : 'Noch keine Fotos'));

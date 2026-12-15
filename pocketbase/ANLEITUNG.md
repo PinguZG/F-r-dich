@@ -2657,3 +2657,6 @@ Sicherung und Rücksetz-Weg über Tag `vor-ibu-sprites`. Mit `git checkout vor-i
 Erinnerungen öffnet ein gebundenes Fotoalbum. Im Lesemodus Fotos ansehen und blättern. Der Stift schaltet gemeinsame Notizen, Upload und das Raster mit Ordnern und Sortierung frei. Beim Verlassen endet die Bearbeitung. Automatisches Speichern je Bild, bei gleichzeitigem Bearbeiten zählt der zuletzt gespeicherte Text.
 
 Migration 1797700000_wir_album.js ergänzt ausschließlich photos.album_note (optional, 500 Zeichen). Bildunterschrift, Dateien, Autor und Berechtigungen bleiben unverändert. Sicherung des vorherigen Codes per Tag vor-album-buch. Zum Rücksetzen `git checkout vor-album-buch -- app/app.js app/index.html app/sw.js`, Cache auf die nächste freie Version setzen, testen und neu committen. Das zusätzliche Feld einschließlich Notizen bleibt erhalten.
+
+### Albumcover (wir-v230)
+Das Herzkatzenmotiv aus der Vorschau bleibt auf dem Einband. Innen zeigt das Album die vorhandenen Erinnerungen ohne vorgegebene Texte. Keine weitere Datenbankänderung. Rückweg zum vorherigen Cover mit `git checkout cc456cf -- app/album.js` und höherer Cache-Version.
