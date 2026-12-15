@@ -131,3 +131,5 @@ Im Finanzreiter stehen manuelle Klarna- und PayPal-Vormerkungen unter den Konten
 Beim ersten Zugriff auf Mein Tag wird die Einrichtung der Authenticator-App nach dem Wir-Login angeboten. Beide Personen sehen dieselben Inhalte. Die erneute Bankfreigabe bleibt beim Kontoinhaber.
 
 Die Authenticator-Ersteinrichtung zeigt nach gültigem Einrichtungscode einen lokal gezeichneten QR-Code mit weißer Ruhezone, auch im Dunkelmodus. Für die Einrichtung auf demselben Gerät ist der manuelle Schlüssel aufklappbar.
+
+Im Finanzreiter stehen monatliche Rechnungen neben der separaten Planung für spätere Käufe. Der Saldo addiert vorzeichenbehaftete Beträge. Die Vorschläge werden erst durch Speichern zur Serie. Genau ein passender Umsatz in einem Fenster von fünf Tagen vor oder nach dem Termin ersetzt die Vormerkung. Die tatsächliche Buchung bestimmt dann den Gehaltsmonat.

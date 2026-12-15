@@ -146,7 +146,7 @@ async function handle(req,res){
     if(callback&&bank.status===303){res.writeHead(303,{Location:bank.headers.get('location')});return res.end();}
     return end(bank.status,await bank.json());
   }
-  const match=route.match(/^\/api\/collections\/(tag_(?:tasks|money|training|statements|goal|categories|deferred)|home_todos)\/records(?:\/([a-z0-9]{15}))?$/);
+  const match=route.match(/^\/api\/collections\/(tag_(?:tasks|money|training|statements|goal|categories|deferred|bills|billpaid)|home_todos)\/records(?:\/([a-z0-9]{15}))?$/);
   if(!match||!(match[2]?['PATCH','DELETE']:['GET','POST']).includes(method)) return end(404);
   if(match[1]==='home_todos'&&!['GET','PATCH'].includes(method)) return end(403);
   const q=new URLSearchParams();

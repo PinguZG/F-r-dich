@@ -50,6 +50,28 @@
 <div class="period"><button id="prev" aria-label="Voriger Monat">‹</button><input type="month" aria-label="Monat" id="month" required><button id="next" aria-label="Nächster Monat">›</button></div>
 </div><div class="columns"><div class="overview"><section class="card"><div id="asof"></div><div class="balanceLabel">Kontostand</div><h1 id="total"></h1><div id="cashflow"></div><div id="afterDues" hidden></div></section><p id="coverage"></p>
 <h2>Konten &amp; Pockets <button id="jump">Buchungen ↓</button></h2><div id="accounts"></div>
+<article id="bills">
+<h2>Monatliche Rechnungen <button id="newBill">+ Neu</button></h2>
+<p id="billTotal"></p>
+<small id="budget"></small>
+<form id="billForm" hidden>
+<label>Name<input name="title" maxlength="120" placeholder="z. B. Miete" required></label>
+<label>Art<select name="kind"><option>Miete</option><option>Vertrag</option><option>Abo</option><option>Versicherung</option><option>Sonstiges</option></select></label>
+<label>Betrag (€)<input type="number" step=".01" name="amount" min=".01" max="9999999.99" inputmode="decimal" required></label>
+<label>Fälligkeitstag<input type="number" min="1" max="31" name="day" required></label>
+<small>Tag 31 steht für den letzten Tag des Monats.</small>
+<label>Ab Monat<input type="month" name="start" required></label>
+<label>Konto<select name="pocket" required></select></label>
+<label>Empfänger<input name="payee" maxlength="250" placeholder="Optional für Abgleich"></label>
+<small>Änderungen gelten für die gesamte Serie. Der Abgleich prüft Konto, Empfänger, Betrag und Termin (± 5 Tage).</small>
+<button>Speichern</button><button type="button" id="cancelBill">Abbrechen</button>
+</form>
+<div id="billList"></div>
+<details id="suggestions"><summary id="suggestionTitle"></summary>
+<small>Aus den letzten sechs Monaten. Erst nach deiner Bestätigung werden Beträge eingeplant.</small>
+<div id="suggestionList"></div></details>
+<details><summary>Alle Serien verwalten</summary><div id="allBills"></div></details>
+</article>
 <article id="later">
 <h2>Später bezahlen <button id="newDue">+ Neu</button></h2>
 <p id="reserved"></p><small id="forecast"></small>

@@ -2698,3 +2698,6 @@ Migration tag_gate bindet die zwei vorhandenen IDs und verlangt zusätzlich ein 
 
 ## Mein Tag – QR-Code für die Ersteinrichtung
 Der Browser erzeugt aus dem bereits gelieferten TOTP-Schlüssel direkt eine otpauth-Grafik (QR 6-M). Kein externer Dienst, kein separater Bildabruf, keine neue Speicherung. Nur bei der Ersteinrichtung. Bestehende Konten und Datenbank unverändert. Sicherung per Git, Rückweg über Revert dieses Commits. Die Cache-Version von Mein Tag folgt dem Deploy-Commit.
+
+## Mein Tag – monatliche Rechnungen und Vorzeichen
+Neue Collections tag_bills und tag_billpaid mit denselben Zwei-Faktor-Regeln wie tag_access. Gateway-Freigabeliste in banking/access.js separat aktualisieren. Wiederkehrende Abbuchungen mit mindestens drei unterschiedlichen Monaten im letzten Halbjahr und festem Betrag werden zur Prüfung vorgeschlagen. Offene Rechnungen und spätere Käufe vom Überschuss abziehen, negative Ausgaben nur einmal berücksichtigen. Keine Bankzahlung. SQLite-Sicherung vor-tag-rechnungen. Rückweg per Git-Tag vor-tag-rechnungen für mein-tag und banking/access.js, neuer Commit und erneuter Gateway-Rollout. Tabellen bleiben bestehen.

@@ -333,7 +333,145 @@
     row.append(caption,note,actions);
     return row;
   }
-  function showDues(start,end,net,hasData){
+  // Monatsserien getrennt von gebuchten Umsätzen führen. Vorschläge sind unverbindlich.
+  let bills=[],paidBills=[],editingBill='';
+  const billForm=el('billForm');
+  const billStore=pb.collection('tag_bills'),paymentStore=pb.collection('tag_billpaid');
+  const normalized=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
+  const dayNumber=d=>Date.parse(d)/86400000;
+  function billDate(month,day){
+    const last=previousDay(monthShift(month,1)+'-01');
+    return month+'-'+String(Math.min(day,+last.slice(8))).padStart(2,'0');
+  }
+  function recurring(rows){
+    const groups=new Map(),now=today().slice(0,7);
+    for(const r of rows){
+      const month=r.date.slice(0,7);
+      if(month<monthShift(now,-5)||month>now||!r.title||/paypal|klarna|^bankbuchung$|^bargeld/i.test(r.title)) continue;
+      const key=JSON.stringify([r.account,normalized(r.title),r.value]);
+      if(!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(r);
+    }
+    const result=[];
+    for(const series of groups.values()){
+      const latest=series[0];
+      if(series.length<3||latest.date.slice(0,7)<monthShift(now,-1)) continue;
+      if(new Set(series.map(r=>r.date.slice(0,7))).size!==series.length) continue;
+      const days=series.map(r=>+r.date.slice(8)).sort((a,b)=>a-b);
+      if(days.at(-1)-days[0]>6) continue;
+      const payee=latest.title,pocket=latest.account,cents=-latest.value;
+      if(bills.some(b=>b.pocket===pocket&&normalized(b.payee||b.title)===normalized(payee)&&b.cents===cents)) continue;
+      const day=series.every(r=>dayNumber(billDate(r.date.slice(0,7),31))-dayNumber(r.date)<=2)?31:days[Math.floor(days.length/2)];
+      const category=classify(latest);
+      const kind=/miete|vermiet/i.test(payee)||(/Wohnen/.test(category)&&/überweisung/i.test(latest.type))?'Miete':
+        /versicher/i.test(payee)?'Versicherung':/freizeit|unterhaltung/i.test(category)?'Abo':'Vertrag';
+      result.push({title:payee.slice(0,120),payee,pocket,cents,kind,day,start:series.at(-1).date.slice(0,7),hits:series.length});
+    }
+    return result.sort((a,b)=>b.cents-a.cents);
+  }
+  function openBill(item){
+    editingBill=item?.id||'';
+    const f=billForm.elements;
+    const names=new Set([...statements.map(a=>a.name),...liveAccounts.map(a=>a.name)]);
+    if(item) names.add(item.pocket);
+    f.pocket.replaceChildren(...[...names].map(name=>new Option(name,name)));
+    f.pocket.value=item?.pocket||account||(names.has('Hauptkonto')?'Hauptkonto':f.pocket.value);
+    f.title.value=item?.title||'';
+    f.payee.value=item?.payee||'';
+    f.amount.value=item?item.cents/100:'';
+    f.day.value=item?.day||1;
+    f.start.value=item?.start||el('month').value;
+    f.kind.value=item?.kind||'Vertrag';
+    billForm.hidden=false;
+    billForm.scrollIntoView({block:'nearest'});
+  }
+  el('newBill').onclick=()=>openBill();
+  el('cancelBill').onclick=()=>{billForm.hidden=true;};
+  billForm.onsubmit=event=>{
+    event.preventDefault();
+    const {amount,day,title,payee,...rest}=Object.fromEntries(new FormData(billForm));
+    const data={...rest,cents:Math.round(Number(amount)*100),day:Number(day),title:title.trim(),payee:payee.trim()};
+    run(async()=>{
+      if(editingBill) await billStore.update(editingBill,data);
+      else await billStore.create(data);
+      billForm.hidden=true;
+      await load();
+    });
+  };
+  function instances(start,end,history){
+    const list=[],used=new Set();
+    for(const b of bills){
+      if(account&&account!==b.pocket) continue;
+      const title=normalized(b.payee||b.title);
+      for(let month=monthShift(start.slice(0,7),-1);month<=end.slice(0,7);month=monthShift(month,1)){
+        if(month<b.start) continue;
+        const due=billDate(month,b.day);
+        const possible=history.filter(r=>r.account===b.pocket&&r.value===-b.cents&&
+          normalized(r.title)===title&&Math.abs(dayNumber(r.date)-dayNumber(due))<=5&&!used.has(r.key));
+        const matched=possible.length===1?possible[0]:null;
+        if(matched) used.add(matched.key);
+        const date=matched?.date||due;
+        if(date<start||date>=end) continue;
+        const manual=paidBills.find(p=>p.bill===b.id&&p.month===month);
+        list.push({...b,month,date,manual,matched,paid:!!(matched||manual)});
+      }
+    }
+    return list.sort((a,b)=>a.date.localeCompare(b.date));
+  }
+  function billRow(b,mode){
+    const row=node('div','');
+    row.className='dueRow';
+    const title=node('strong',b.title+' · '+euros(b.cents));
+    const info=node('small',b.kind+' · '+b.pocket+' · '+(b.date?pretty(b.date):b.day===31?'Monatsende':'Tag '+b.day));
+    const actions=node('div','');
+    function action(text,fn){
+      const button=node('button',text);
+      button.onclick=fn;
+      actions.append(button);
+    }
+    if(mode==='suggest'){
+      info.append(' · '+b.hits+' Treffer');
+      action('Prüfen und übernehmen',()=>openBill(b));
+    }else if(mode==='manage'){
+      action('Ändern',()=>openBill(b));
+      action('Entfernen',()=>{
+        if(confirm('Serie „'+b.title+'“ und ihre Markierungen entfernen? Bankbuchungen bleiben erhalten.')) run(async()=>{
+          await billStore.delete(b.id);
+          billForm.hidden=true;
+          await load();
+        });
+      });
+    }else{
+      info.append(b.matched?' · Gebucht':b.manual?' · Bezahlt':b.date<today()?' · Überfällig':' · Offen');
+      if(!b.matched) action(b.manual?'Wieder öffnen':'Bezahlt',()=>run(async()=>{
+        if(b.manual) await paymentStore.delete(b.manual.id);
+        else await paymentStore.create({bill:b.id,month:b.month});
+        await load();
+      }));
+      action('Ändern',()=>openBill(b));
+    }
+    row.append(title,info,actions);
+    return row;
+  }
+  function showBills(start,end,net,hasData,later){
+    const history=allExpenses();
+    const list=instances(start,end,history);
+    const open=owed(list.filter(b=>!b.paid));
+    const suggestions=recurring(history);
+    el('billTotal').textContent=euros(owed(list))+' im Gehaltsmonat · '+euros(open)+' offen';
+    const remaining=net-open-later;
+    el('budget').textContent=hasData?'Monatsüberschuss nach offenen Rechnungen und späteren Zahlungen: '+euros(remaining):
+      'Offen mit „Später bezahlen“: '+euros(open+later);
+    el('afterDues').textContent='Monatsüberschuss nach Vormerkungen: '+euros(remaining);
+    el('afterDues').hidden=!hasData||!(open+later);
+    el('billList').replaceChildren(...list.map(b=>billRow(b,'month')));
+    el('allBills').replaceChildren(...bills.map(b=>billRow(b,'manage')));
+    if(!bills.length) el('allBills').textContent='Noch keine Serien angelegt.';
+    el('suggestionTitle').textContent='Vorschläge prüfen ('+suggestions.length+')';
+    el('suggestionList').replaceChildren(...suggestions.map(b=>billRow(b,'suggest')));
+    if(!suggestions.length) el('suggestionList').textContent='Keine weiteren regelmäßigen Zahlungen erkannt.';
+  }
+  function showDues(start,end){
     const now=today(),current=now>=start&&now<end;
     const open=deferred.filter(r=>!r.paid);
     const selected=open.filter(r=>{
@@ -344,16 +482,14 @@
     const paid=deferred.filter(r=>r.paid);
     const reserved=owed(selected);
     el('reserved').textContent=euros(reserved)+' offen'+(current?' inkl. Überfälligem':' im Gehaltsmonat');
-    el('forecast').textContent=(hasData?'Einnahmen minus Ausgaben und offene Beträge: '+euros(net-reserved)+'. ':'')+
-      'Alle offenen Käufe: '+euros(owed(open))+'.';
+    el('forecast').textContent='Alle offenen Käufe: '+euros(owed(open))+'.';
     el('dueList').replaceChildren(...selected.map(dueRow));
     el('otherTitle').textContent='Weitere offene Käufe ('+other.length+')';
     el('otherDues').replaceChildren(...other.map(dueRow));
     el('paidTitle').textContent='Bezahlt ('+paid.length+')';
     el('paidList').replaceChildren(...paid.map(dueRow));
     for(const id of ['otherDues','paidList']) el(id).parentNode.hidden=!el(id).childElementCount;
-    el('afterDues').textContent=reserved?'Nach offenen Zahlungen: '+euros(net-reserved):'';
-    el('afterDues').hidden=!reserved||!hasData;
+    return reserved;
   }
   // Sparziel ist unabhängig vom betrachteten historischen Gehaltsmonat.
   let goal, liveAccounts=[], overrides=new Map(), focusGroup=null;
@@ -723,8 +859,11 @@
     identify(expenses(rows));
     pendingRows=expenses(rows).filter(r=>classify(r)==='Nicht zugeordnet');
     el('openSort').textContent=pendingRows.length?'Sortieren · '+pendingRows.length+' offen':'Buchungen sortieren';
-    showDues(start,end,total('in')-total('out'),hasData);
-    stats(rows,total('in')-total('out'),m);
+    // Ausgänge sind bereits negativ. Nur offene Vormerkungen separat abziehen.
+    const net=total('in')+total('out');
+    const later=showDues(start,end);
+    showBills(start,end,net,hasData,later);
+    stats(rows,net,m);
     charts(rows,start,end);
     const accounts = el('accounts');
     const scroll=accounts.scrollLeft;
@@ -760,13 +899,14 @@
   el('month').onchange = ()=>{chosen=true;limit=30;finance();};
 
   async function load(){
-    const [tasks,shared,ledger,training,bank,goals,labelsData,dues] = await Promise.all([
+    const [tasks,shared,ledger,training,bank,goals,labelsData,dues,series,marks] = await Promise.all([
       pb.collection('tag_tasks').getFullList({sort:'done,-created'}),
       pb.collection('home_todos').getFullList({filter:'list="gemeinsam"',sort:'done,-created'}),
       pb.collection('tag_money').getFullList({sort:'-day'}),
       pb.collection('tag_training').getFullList({sort:'-day'}),
       pb.collection('tag_statements').getFullList(),
-      pb.collection('tag_goal').getFullList(),pb.collection('tag_categories').getFullList(),dueCollection.getFullList({sort:'due'})
+      pb.collection('tag_goal').getFullList(),pb.collection('tag_categories').getFullList(),dueCollection.getFullList({sort:'due'}),
+      billStore.getFullList(),paymentStore.getFullList()
     ]);
     const open = [...tasks,...shared].filter(t=>!t.done);
     document.querySelector('time').textContent = new Date().toLocaleDateString('de-DE',{dateStyle:'full',timeZone:'Europe/Berlin'});
@@ -776,6 +916,8 @@
     list('history',training,'tag_training',r=>short(r)+' · '+r.title+' · '+r.sets+' × '+r.reps+' · '+(r.grams/1000).toLocaleString('de-DE')+' kg');
     statements = bank.map(row=>JSON.parse(row.payload));
     deferred=dues;
+    bills=series;
+    paidBills=marks;
     goal=goals[0];
     overrides=new Map(labelsData.map(item=>[item.booking,item]));
     el('knownLabels').replaceChildren(...labels().map(name=>new Option(name,name)));

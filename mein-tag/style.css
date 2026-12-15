@@ -183,3 +183,9 @@ body:has(dialog[open]){overflow:hidden}
 #setupQR{display:block;width:min(100%,294px);height:auto;margin:auto;image-rendering:pixelated}
 #setupKey{display:block}
 #manualKey summary{line-height:1.4;padding:10px 0}
+
+#bills{margin-top:14px}
+#newBill,#cancelBill{padding:7px 10px;font-size:13px}
+#billTotal{font-weight:700;color:var(--accent);margin-bottom:6px}
+#bills summary{line-height:1.4;padding:12px 0}
+#bills .dueRow button{max-width:100%}
