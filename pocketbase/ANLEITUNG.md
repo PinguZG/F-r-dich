@@ -2674,3 +2674,6 @@ Eigener Einstieg /finanzen/ und feste Navigation auf Port 8443. Der Deploy kopie
 
 ## Mein Tag – Registrierung der Bankanwendung (wir-v231)
 Die zwei öffentlichen Informationsseiten /datenschutz/ und /nutzungsbedingungen/ gehören zur privaten Finanzanwendung. Sie sind bewusst nicht in der Offline-Shell. Die Rückkehrseite auf Port 8443 unter /api/banking/callback/ bleibt im Tailnet und bereinigt die Browseradresse. Noch kein Codeaustausch. Vor echten Bankfreigaben einen serverseitigen Handler mit Zustandsprüfung und ohne Protokollierung der Parameter einsetzen. Keine Datenbankänderung, Sicherung über Git. Rückweg durch Revert des Einrichtungscommits und neue Cache-Version. Die statisch kopierte Rückkehrseite beim Rückbau separat deaktivieren.
+
+### wir-v232 – Mobile Infoseiten
+Lange Überschriften auf kleinen Displays umbrechen. Keine Datenänderung. Rückweg über Git-Revert mit Cache-Erhöhung.
