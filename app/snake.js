@@ -117,42 +117,82 @@
     cv.width = w * dpr; cv.height = w * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cell = w / N;
+    ctx.imageSmoothingEnabled = false;
+    cv.style.background = '#d6dfa5';
+    cv.style.borderRadius = '8px';
+    cv.style.boxShadow = '0 0 0 3px #344d35, 0 5px 0 3px #81965b';
     const cs = getComputedStyle(document.documentElement);
     colors = { a: cs.getPropertyValue('--accent').trim() || '#e0457b', b: cs.getPropertyValue('--accent2').trim() || '#ff8fb8', ink: cs.getPropertyValue('--ink').trim() || '#5a2340' };
     draw(1);
   }
-  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); ctx.fill(); }
+  // Eigenes Pixel-Art-Set: 16x16 Raster, feste Arcade-Palette, keine Emoji-Grafiken.
+  const art = {
+    head: [
+      '................','....OOOOOO......','..OOGGGGGGOO....','.OGGGGGGGGGGOO..',
+      '.OGLLGGGGGGGGO..','OGLLGGGGGWWGGOO.','OGGGGGGGGKWGGGO.','OGGGGGGGGGGGGGO.',
+      'OGGGGGGGGGGGGGO.','OGGGGGGGGKWGGGO.','OGDDGGGGGWWGGOO.','.ODDGGGGGGGGGO..',
+      '.ODDDDDGGGGGOO..','..OODDDDDDOO....','....OOOOOO......','................'],
+    heart: [
+      '................','................','...OO...OO......','..ORRO.ORRO.....',
+      '.ORLLRORRRRO....','.ORLRRRRRRRO....','.ORRRRRRRRRO....','..ORRRRRRRO.....',
+      '...ORRRRRO......','....ORRRO.......','.....ORO........','......O.........',
+      '................','................','................','................']
+  };
+  const palette = {O:'#243c30',G:'#80bd63',L:'#c9e69a',D:'#4d914e',W:'#fff5d5',K:'#182b25',R:'#e95b72'};
+  function sprite(rows, x, y, angle, scale = 1) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+    const p = cell * scale / 16;
+    rows.forEach((row, j) => [...row].forEach((v, i) => {
+      if (!palette[v]) return;
+      ctx.fillStyle = v === 'O' && rows === art.heart ? '#793b50' : v === 'L' && rows === art.heart ? '#ffc2b3' : palette[v];
+      ctx.fillRect((i - 8) * p, (j - 8) * p, p + .04, p + .04);
+    })); ctx.restore();
+  }
   function draw(t) {
     const w = cell * N;
     ctx.clearRect(0, 0, w, w);
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if ((x + y) % 2 === 0) { ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.fillRect(x * cell, y * cell, cell, cell); }
-    if (!g) return;
-    if (g.food) {
-      const pulse = 0.82 + 0.08 * Math.sin(performance.now() / 180);
-      ctx.font = `${Math.round(cell * pulse)}px system-ui, "Apple Color Emoji", "Segoe UI Emoji"`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('💗', g.food[0] * cell + cell / 2, g.food[1] * cell + cell / 2 + 1);
-    }
-    const prev = g.prev && running ? g.prev : null;
-    const n = g.snake.length;
-    for (let i = n - 1; i >= 0; i--) {
-      let [x, y] = g.snake[i];
-      if (prev && prev[i]) { x = prev[i][0] + (x - prev[i][0]) * t; y = prev[i][1] + (y - prev[i][1]) * t; }
-      ctx.globalAlpha = 1 - (i / n) * 0.35;
-      ctx.fillStyle = i === 0 ? colors.a : i % 2 ? colors.b : colors.a;
-      const pad = i === 0 ? 0.5 : 1.5;
-      rr(x * cell + pad, y * cell + pad, cell - pad * 2, cell - pad * 2, cell * 0.38);
-      if (i === 0) {
-        ctx.globalAlpha = 1;
-        const [dx, dy] = g.dir, cx = x * cell + cell / 2, cy = y * cell + cell / 2;
-        for (const s of [-1, 1]) {
-          const ex = cx + dx * cell * 0.15 + -dy * s * cell * 0.2, ey = cy + dy * cell * 0.15 + dx * s * cell * 0.2;
-          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey, cell * 0.14, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#2a1020'; ctx.beginPath(); ctx.arc(ex + dx * cell * 0.04, ey + dy * cell * 0.04, cell * 0.07, 0, Math.PI * 2); ctx.fill();
-        }
+    ctx.fillStyle = '#d6dfa5'; ctx.fillRect(0, 0, w, w);
+    // Deterministische Wiesen-Kacheln: keine zufällige Bewegung pro Frame.
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const px = x * cell, py = y * cell, p = cell / 16;
+      ctx.fillStyle = (x + y) % 2 ? '#cbd99a' : '#d6dfa5';
+      ctx.fillRect(px, py, cell, cell);
+      const h = (x * 37 + y * 61 + x * y * 13) % 23;
+      if (h < 4) {
+        ctx.fillStyle = '#a5bc78';
+        ctx.fillRect(px + 3*p, py + 11*p, p, 2*p);
+        ctx.fillRect(px + 4*p, py + 12*p, p, p);
+        ctx.fillRect(px + 5*p, py + 10*p, p, 3*p);
       }
     }
-    ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#81965b'; ctx.lineWidth = Math.max(2, cell*.13);
+    ctx.strokeRect(0, 0, w, w);
+    if (!g) return;
+    if (g.food) {
+      const x = (g.food[0]+.5)*cell, y = (g.food[1]+.5)*cell;
+      const bob = running && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.sin(performance.now()/220)*cell*.055 : 0;
+      ctx.fillStyle = '#a9b879'; ctx.fillRect(x-cell*.23,y+cell*.28,cell*.46,cell*.10);
+      sprite(art.heart,x+cell*.06,y+cell*.09+bob,0,1.15);
+    }
+    const prev = g.prev && running ? g.prev : null;
+    const points = g.snake.map(([x,y],i) => {
+      if (prev && prev[i]) { x = prev[i][0]+(x-prev[i][0])*t; y = prev[i][1]+(y-prev[i][1])*t; }
+      return [(x+.5)*cell,(y+.5)*cell];
+    });
+    function bodyPath() {
+      ctx.beginPath(); points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+      ctx.lineJoin='round'; ctx.lineCap='round';
+    }
+    bodyPath(); ctx.strokeStyle='#344d35'; ctx.lineWidth=cell*.76; ctx.stroke();
+    bodyPath(); ctx.strokeStyle='#57934e'; ctx.lineWidth=cell*.61; ctx.stroke();
+    bodyPath(); ctx.strokeStyle='#91c66b'; ctx.lineWidth=cell*.40; ctx.stroke();
+    for(let i=1;i<points.length;i++){
+      const [x,y]=points[i],p=cell/16;
+      ctx.fillStyle='#b8d987'; ctx.fillRect(x-2*p,y-2*p,3*p,2*p);
+      ctx.fillStyle='#4d914e'; ctx.fillRect(x+p,y+p,2*p,2*p);
+    }
+    const [dx,dy]=g.dir;
+    sprite(art.head,points[0][0],points[0][1],Math.atan2(dy,dx),1.08);
   }
 
   // ======================================================================

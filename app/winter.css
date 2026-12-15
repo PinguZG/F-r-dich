@@ -7,17 +7,19 @@ body.winter .wd{display:block;position:absolute;left:112px;top:6px;width:54px;he
 #wdFx{display:none}
 body.winter #wdFx{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #wdChain{position:absolute;inset:0}
-#wdChain .wd-row{position:absolute;left:0;right:0}
-#wdChain .wd-row>svg.wd-wire{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-#wdChain .wd-row path{fill:none;stroke:#D9B8C4;stroke-width:1.5}
-#wdChain .wd-st{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;animation:wdTw 4s ease-in-out infinite;
-  filter:drop-shadow(0 0 3px rgba(255,190,60,.9)) drop-shadow(0 0 7px rgba(255,200,90,.55))}
-@keyframes wdTw{0%,100%{opacity:1}50%{opacity:.55}}
+#wdChain .wd-garland{position:absolute;left:0;width:100%;height:100px;overflow:visible;opacity:.72}
+#wdChain .wd-cable{fill:none;stroke:#596454;stroke-width:1.6;stroke-linecap:round}
+#wdChain .wd-socket{fill:#4e594a}
+#wdChain .wd-halo{fill:#ffcc72;opacity:.12;filter:blur(5px)}
+#wdChain .wd-bulb{fill:#ffe6a5;stroke:#c79b55;stroke-width:.65}
+#wdChain .wd-glint{fill:none;stroke:#fff9df;stroke-width:1;stroke-linecap:round}
+body.winter .wd{opacity:.85}
+
 #wdFx .wd-f{position:absolute;top:-24px;will-change:transform;animation:wdFall linear infinite}
 #wdFx .wd-f.img{background:url(/winter/flocke1.webp) center/contain no-repeat}
-#wdFx .wd-f.dot{border-radius:50%;background:#fff;box-shadow:0 0 4px 1px rgba(150,185,235,.85)}
+#wdFx .wd-f.dot{border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(190,205,225,.35)}
 @keyframes wdFall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(22px,52vh,0) rotate(120deg)}100%{transform:translate3d(-12px,108vh,0) rotate(240deg)}}
-@media (prefers-reduced-motion:reduce){#wdFx .wd-f,#wdChain .wd-st{animation:none}}
+@media (prefers-reduced-motion:reduce){#wdFx .wd-f{display:none}}
 /* Schnee auf den Spiele-Balken und den großen Karten */
 /* kleine Akzente */
 body.winter #s-games .g-group:first-child::after{content:"";display:inline-block;width:22px;height:22px;margin-left:8px;vertical-align:-6px;background:url(/winter/zuckerstange.webp) center/contain no-repeat}
@@ -26,5 +28,5 @@ body:not(.winter) .wd-hs{display:none}
 
 /* Schnee überall: winter.js erzeugt pro Objekt eine passende Haube (--snow) */
 body.winter .wd-rel{position:relative}
-body.winter .wd-sn::before{content:"";display:block!important;position:absolute;left:0;top:-4px;width:100%;height:var(--snowh,30px);pointer-events:none;z-index:3;
+body.winter .wd-sn::before{content:"";display:block!important;position:absolute;left:0;top:-8px;width:100%;height:var(--snowh,30px);pointer-events:none;z-index:3;
   background:var(--snow) no-repeat 0 0/100% 100%;border-radius:0;filter:none;opacity:1;transform:none}

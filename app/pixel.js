@@ -127,41 +127,29 @@
     const url = paint(g, sp.pal); cache.set(ck, url); return url;
   }
 
-  // ---------- Stimmungskatzen (12) ----------
-  const CW = 22, CH = 20;
-  const CAT_PAL = { o: '#6d5a72', b: '#faf6f1', d: '#ece4dc', p: '#f7a8bd', k: '#6d5a72', c: '#a9d4ea', C: '#7fb3cf', r: '#ee5a6f', h: '#f78fb0', B: '#bcdcee' };
-  const CAT_NAMES = ['Verlegen', 'Mies drauf', 'Müde', 'Neutral', 'Weinen', 'Glücklich', 'Schüchtern', 'Sauer', 'Trällern', 'Verliebt', 'Überrascht', 'Singen'];
-  const NOTE1 = ['..kk.', '..k.k', '..k..', '..k..', '.kk..', 'kkk..', '.k...'];
-  const NOTE2 = ['.kkkkk', '.k...k', '.k...k', '.k...k', 'kk..kk', 'kk..kk'];
-  function cat(i) {
-    i = Math.max(0, Math.min(11, i | 0));
-    const ck = 'cat' + i; if (cache.has(ck)) return cache.get(ck);
-    const g = mk(CW, CH);
-    ell(g, 10.5, 13.4, 8.2, 5.6, 'b'); for (let x = 0; x < CW; x++) if (g[18][x] === 'b') g[18][x] = 'd';
-    rect(g, 18, 16, 3, 2, 'b'); put(g, 21, 15, 'b'); put(g, 21, 14, 'b'); put(g, 20, 14, 'b');
-    earTri(g, 5, 4, 5, 'b', 'p');
-    outline(g);
-    pat(g, 0, 11, ['oo'], {}); pat(g, 0, 13, ['oo'], {}); pat(g, 20, 11, ['oo'], {}); pat(g, 20, 13, ['oo'], {});
-    const dots = (y) => { put(g, 7, y, 'k'); put(g, 7, y + 1, 'k'); put(g, 14, y, 'k'); put(g, 14, y + 1, 'k'); };
-    const blush = (y) => { rect(g, 5, y, 2, 1, 'p'); rect(g, 15, y, 2, 1, 'p'); };
-    switch (i) {
-      case 0: dots(11); blush(13); break;
-      case 1: for (let y = 8; y < 11; y++) for (let x = 0; x < CW; x++) if (g[y][x] === 'b') g[y][x] = 'B'; dots(12); for (let j = 0; j < 3; j++) rect(g, 16 + j * 2, 1, 1, 4, j === 1 ? 'C' : 'c'); break;
-      case 2: rect(g, 6, 12, 3, 1, 'k'); rect(g, 13, 12, 3, 1, 'k'); break;
-      case 3: dots(12); break;
-      case 4: rect(g, 7, 11, 2, 7, 'c'); rect(g, 13, 11, 2, 7, 'c'); break;
-      case 5: pat(g, 6, 11, ['k.', '.k', 'k.'], {}); pat(g, 14, 11, ['.k', 'k.', '.k'], {}); blush(14); break;
-      case 6: dots(11); for (let y = 12; y < 15; y++) for (let x = 4; x < 18; x++) if (((x - y) % 4 + 4) % 4 < 2) put(g, x, y, 'p'); break;
-      case 7: pat(g, 6, 11, ['kk', '.k'], {}); pat(g, 14, 11, ['kk', 'k.'], {}); pat(g, 15, 0, ['rr.rr', 'r...r', '.....', 'r...r', 'rr.rr'], {}); dots(13); break;
-      case 8: dots(12); pat(g, 8, 0, NOTE1, {}); break;
-      case 9: dots(12); blush(14); pat(g, 8, 1, ['.h.h.', 'hhhhh', '.hhh.', '..h..'], {}); break;
-      case 10: pat(g, 6, 11, ['kkk', 'k.k', 'kkk'], {}); pat(g, 13, 11, ['kkk', 'k.k', 'kkk'], {}); break;
-      case 11: dots(12); pat(g, 8, 0, NOTE2, {}); break;
-    }
-    const url = paint(g, CAT_PAL); cache.set(ck, url); return url;
+  // Prozentbasierte Partnerkatzen, 101 Abstufungen je Fellfarbe.
+  const CAT_NAMES = ['Automatisch'];
+  const catForMood = v => v == null ? 50 : Math.max(0,Math.min(100,Math.round(Number(v)||0)));
+  function cat(value, color='white') {
+    const v=catForMood(value), t=v/100, dark=color==='black', ck='moodcat:'+color+':'+v;
+    if(cache.has(ck))return cache.get(ck);
+    const fur=dark?'#35343a':'#faf7f0', edge=dark?'#77717c':'#8d8278', face=dark?'#f0e5d9':'#514741', inner=dark?'#ad858b':'#e5b3ad';
+    const lift=7*t, ear=13+12*(1-t), bend=9*(t-.5), tilt=-7*(1-t);
+    const eyes=t>.78?'M34 51q6-9 12 0M59 51q6-9 12 0':`M40 48v${2+4*t}M65 48v${2+4*t}`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><g stroke="${edge}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M77 88q26 6 23-12q-1-8-7-8q-5 1-2 7q4 8-12 5" fill="${fur}"/>
+      <path d="M34 68q-12 9-11 24q0 10 17 10h31q17 0 17-11q0-14-13-24" fill="${fur}"/>
+      <path d="M42 82q-6 10-3 18m30-18q6 10 3 18"/>
+      <g transform="translate(0 ${3-lift/2}) rotate(${tilt} 53 49)">
+      <path d="M22 40L20 ${ear}q0-4 4-2L43 27q12-4 23 0L85 ${ear}q4-2 4 3L87 42q9 12 2 24q-9 14-35 14q-27 0-35-15q-6-12 3-25z" fill="${fur}"/>
+      <path d="M26 ${ear+7}l12 ${Math.max(3,25-ear)}-12 7zm57 0-12 ${Math.max(3,25-ear)} 12 7z" fill="${inner}" stroke="none"/>
+      <path d="${eyes}" stroke="${face}" stroke-width="3.3"/>
+      <path d="M50 55q3-2 6 0l-3 3z" fill="${inner}" stroke="none"/>
+      <path d="M46 61q7 ${bend*2} 14 0" stroke="${face}" stroke-width="2"/>
+      <path d="M24 59l-9-2m10 7-9 2m65-7 9-2m-10 7 9 2" stroke="${edge}" stroke-width="1.5"/>
+      ${v<15?'<path d="M36 55q-7 12-1 14q7 0 1-14m33 0q-7 12-1 14q7 0 1-14" fill="#91bacb" stroke="none"/>':''}
+      </g></g></svg>`;
+    const url='data:image/svg+xml,'+encodeURIComponent(svg);cache.set(ck,url);return url;
   }
-  // Stimmung 0–100 -> passende Katze
-  const catForMood = v => v == null ? 3 : v < 12 ? 4 : v < 25 ? 1 : v < 38 ? 3 : v < 50 ? 2 : v < 62 ? 0 : v < 72 ? 8 : v < 82 ? 5 : v < 92 ? 11 : 9;
-
   window.WIR_PIXEL = { animal, cat, catForMood, CAT_NAMES, KEYS, names: Object.fromEntries(KEYS.map(k => [k, SP[k].name])) };
 })();

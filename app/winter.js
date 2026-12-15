@@ -9,34 +9,33 @@
   function fx() {
     if (document.getElementById('wdFx')) return;
     const box = document.createElement('div'); box.id = 'wdFx'; box.setAttribute('aria-hidden', 'true');
-    // Lichterkette wie im Adventskalender (gleiche Kurven und Sterne), mehrere Stränge quer über den Hintergrund
-    const ch = document.createElement('div'); ch.id = 'wdChain'; ch.setAttribute('aria-hidden', 'true'); box.append(ch);
-    const PATHS = ['M-10 110 C50 150 90 40 150 55 S250 120 300 60 S370 30 390 45', 'M-10 50 C60 20 110 120 170 100 S270 30 330 70 S380 110 390 90', 'M-10 90 C40 40 100 40 140 90 S230 140 270 80 S350 20 390 70', 'M-10 70 C50 120 110 120 160 70 S260 20 310 80 S370 130 390 100'];
-    const F = [.06, .15, .25, .35, .45, .56, .66, .76, .87, .96];
+    // Zwei ruhige, durchhängende Kabel mit direkt angesetzten Fassungen.
+    const ch = document.createElement('div'); ch.id = 'wdChain'; box.append(ch);
     function chains() {
       ch.replaceChildren();
-      const W = window.innerWidth, H = Math.round(window.innerHeight * .15);
-      [0.0, .27, .54, .8].forEach((top, r) => {
-        const row = document.createElement('div'); row.className = 'wd-row'; row.style.cssText = `top:${(top * 100).toFixed(0)}%;height:${H}px`;
-        const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'wd-wire'); svg.setAttribute('viewBox', '0 0 380 150'); svg.setAttribute('preserveAspectRatio', 'none');
-        const p = document.createElementNS(NS, 'path'); p.setAttribute('d', PATHS[r]); p.setAttribute('vector-effect', 'non-scaling-stroke'); svg.append(p); row.append(svg);
-        const L = p.getTotalLength();
-        F.forEach((f, i) => {
-          const q = p.getPointAtLength(L * f), s = document.createElementNS(NS, 'svg');
-          s.setAttribute('class', 'wd-st'); s.setAttribute('viewBox', '0 0 40 40');
-          s.style.left = Math.min(W - 10, Math.max(10, q.x * W / 380)) + 'px'; s.style.top = (q.y * H / 150 + 9) + 'px';
-          s.style.animationDuration = (3.5 + Math.random() * 3).toFixed(1) + 's'; s.style.animationDelay = '-' + (Math.random() * 6).toFixed(1) + 's';
-          s.innerHTML = '<use href="#av-st"/>'; row.append(s);
-        });
-        ch.append(row);
+      const W = Math.max(320, innerWidth);
+      [0, 1].forEach(r => {
+        const svg = document.createElementNS(NS,'svg');
+        svg.setAttribute('class','wd-garland');
+        svg.setAttribute('viewBox', '0 0 '+W+' 100');
+        svg.style.top = r ? '57%' : '0';
+        const y = t => 12 + 54 * Math.sin(Math.PI*t);
+        const wire = Array.from({length:65},(_,i)=>(i?'L':'M')+(W*i/64).toFixed(2)+' '+y(i/64).toFixed(2)).join(' ');
+        let html = '<path class="wd-cable" d="'+wire+'"/>';
+        const count = Math.max(7,Math.round(W/38));
+        for(let i=0;i<count;i++){
+          const t=(i+.5)/count, angle=-Math.atan(54*Math.PI*Math.cos(Math.PI*t)/W)*180/Math.PI;
+          html += '<g transform="translate('+(W*t).toFixed(2)+' '+y(t).toFixed(2)+') rotate('+angle.toFixed(2)+')"><ellipse class="wd-halo" cx="0" cy="12" rx="13" ry="15"/><rect class="wd-socket" x="-2.5" y="0" width="5" height="5" rx="1"/><path class="wd-bulb" d="M-2.5 5 Q-6 10 -3 15 Q0 19 3 15 Q6 10 2.5 5Z"/><path class="wd-glint" d="M-2 8 Q-3 10 -2 12"/></g>';
+        }
+        svg.innerHTML=html;ch.append(svg);
       });
     }
     chains();
-    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(chains, 250); });
-    for (let i = 0; i < 24; i++) {
-      const f = document.createElement('i'), img = i % 3 === 0, sz = img ? 12 + Math.random() * 10 : 3 + Math.random() * 3.5;
-      f.className = 'wd-f ' + (img ? 'img' : 'dot');
-      f.style.cssText = `left:${(Math.random() * 98).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;opacity:${(.5 + Math.random() * .45).toFixed(2)};animation-duration:${(11 + Math.random() * 12).toFixed(1)}s;animation-delay:-${(Math.random() * 22).toFixed(1)}s`;
+    let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(chains,250)});
+    for(let i=0;i<20;i++){
+      const f=document.createElement('i'), sz=1.5+Math.random()*3;
+      f.className='wd-f dot';
+      f.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;opacity:${.25+Math.random()*.55};animation-duration:${16+Math.random()*18}s;animation-delay:-${Math.random()*34}s`;
       box.append(f);
     }
     document.body.prepend(box);
@@ -48,37 +47,35 @@
   let pend = new Set(), tmr = 0;
   // Eigener Schnee: weiche Wülste (Halbkreis-Buckel) mit wenigen Tropfen, Farbverlauf und Schatten auf dem Objekt.
   // Dicke t(s) entlang der Kante: Grundschicht + größter Buckel an der Stelle (unit = Umrechnung px -> Zeicheneinheiten)
-  function thicknessFn(L, k, u, tp, m0) {
-    tp = tp || 10; m0 = m0 || 14;
-    const bumps = [];
-    for (let c = Math.random() * 10; c < L; c += (11 + Math.random() * 12)) bumps.push({ c, w: 7 + Math.random() * 6, a: (2.2 + Math.random() * 3.6) * k });
-    for (let i = 0, n = Math.max(1, Math.round(L / 110 / u)); i < n; i++) bumps.push({ c: m0 + Math.random() * Math.max(1, L - 2 * m0), w: 3 + Math.random() * 1.8, a: 8 + Math.random() * 6 });
+  function thicknessFn(L,k,u) {
     return s => {
-      let m = 0;
-      for (const b of bumps) { const q = (s - b.c) / b.w; if (q > -1 && q < 1) m = Math.max(m, b.a * Math.sqrt(1 - q * q)); }
-      const e = Math.min(s, L - s) / tp, taper = e < 1 ? Math.max(.25, e) : 1;     // an den Enden auslaufen
-      return (4 * k + m) * taper * u;
+      const t=Math.max(0,Math.min(1,s/Math.max(1,L)));
+      const taper=Math.min(1,t*9,(1-t)*9);
+      return (3.2+1.3*Math.sin(s*.11)+.7*Math.cos(s*.23))*k*u*Math.max(0,taper);
     };
   }
-  function capSvgParts(top, nrm, t, u) {
-    const out = [], inn = [];
-    top.forEach((p, i) => { out.push([p[0] - nrm[i][0] * 1.4 * u, p[1] - nrm[i][1] * 1.4 * u]); const d = t(i * STEP_S); inn.push([p[0] + nrm[i][0] * d, p[1] + nrm[i][1] * d]); });
-    const P = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join('');
-    const rev = a => a.slice().reverse();
-    const body = P(out) + P(rev(inn)).replace(/^M/, 'L') + 'Z';
-    const sh = P(out.map((p, i) => [p[0], p[1] + 1.3 * u])) + P(rev(inn).map(p => [p[0], p[1] + 1.8 * u])).replace(/^M/, 'L') + 'Z';
-    return { body, sh, edge: P(inn), hi: P(out) };
+  function capSvgParts(top,nrm,t,u) {
+    const out=[],inn=[];
+    top.forEach((p,i)=>{
+      const d=t(i*STEP_S), n=nrm[i];
+      out.push([p[0]-n[0]*d*.85,p[1]-n[1]*d*.85]);
+      inn.push([p[0]+n[0]*d*.55,p[1]+n[1]*d*.55]);
+    });
+    const P=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join('');
+    const body=P(out)+P(inn.slice().reverse()).replace(/^M/,'L')+'Z';
+    const sh=P(out.map(p=>[p[0],p[1]+u]))+P(inn.slice().reverse().map(p=>[p[0],p[1]+1.5*u])).replace(/^M/,'L')+'Z';
+    return {body,sh,edge:P(inn),hi:P(out)};
   }
   const STEP_S = 2;
-  const GRAD = id => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f3f7fe"/><stop offset="1" stop-color="#d9e5f5"/></linearGradient>`;
+  const GRAD = id => `<linearGradient id="${id}" x1="0" y1="0" x2="0%" y2="100%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f3f7fe"/><stop offset="1" stop-color="#d9e5f5"/></linearGradient>`;
   function snowSvg(w, r, span, k) {
     span = span || [0, 1]; k = k || 1;
-    const O = 4, arc = x => x >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - x) * (r - x)));
+    const O = 8, arc = x => x >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - x) * (r - x)));
     const x0 = Math.max(2, span[0] ? w * span[0] : r * .3), x1 = span[1] < 1 ? w * span[1] : w - Math.max(2, r * .3);
     const top = [], nrm = [];
     for (let x = x0; x <= x1; x += STEP_S) { top.push([x, (x < r ? arc(x) : (w - x < r ? arc(w - x) : 0)) + O]); nrm.push([0, 1]); }
     const t = thicknessFn((top.length - 1) * STEP_S, k, 1), parts = capSvgParts(top, nrm, t, 1);
-    const H = Math.ceil(O + 38);
+    const H = Math.ceil(O + 24);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${H}" viewBox="0 0 ${w} ${H}"><defs>${GRAD('g')}</defs>`
       + `<path d="${parts.sh}" fill="rgba(45,65,110,.17)"/><path d="${parts.body}" fill="url(#g)"/>`
       + `<path d="${parts.edge}" fill="none" stroke="rgba(150,175,215,.55)" stroke-width=".9" stroke-linejoin="round"/>`
@@ -99,29 +96,34 @@
       top.push([a.x, a.y]); nrm.push([-ty / m, tx / m]);     // nach innen (Herz-Inneres)
     }
     p.remove();
-    const t0 = thicknessFn(n * STEP_S, .8, u, 34, 50);
-    // Mulde in der Mitte (50,17): dort sammelt sich mehr Schnee
-    const dip = i => { const q = (top[i][0] - 50) / 9; return Math.abs(q) < 1 ? 4.2 * (1 - q * q) : 0; };
-    const parts = capSvgParts(top, nrm, s => t0(s) + dip(Math.round(s / STEP_S)), u);
     const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'wd-hs'); g.setAttribute('pointer-events', 'none');
-    g.innerHTML = `<defs>${GRAD('gh')}</defs><path d="${parts.sh}" fill="rgba(45,65,110,.17)"/><path d="${parts.body}" fill="url(#gh)"/>`
-      + `<path d="${parts.edge}" fill="none" stroke="rgba(150,175,215,.55)" stroke-width=".5" stroke-linejoin="round"/><path d="${parts.hi}" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round"/>`;
+    // Zwei getrennte Auflagen auf den nach oben gerichteten Herzrundungen.
+    const patches = [[12,38],[62,86]];
+    const shapes = patches.map(([lo,hi],j)=>{
+      const pts=[], normals=[];
+      top.forEach((p,i)=>{if(p[0]>=lo && p[0]<=hi && nrm[i][1]>.55){pts.push(p);normals.push(nrm[i]);}});
+      if(pts.length<2)return '';
+      const L=(pts.length-1)*STEP_S;
+      const parts=capSvgParts(pts,normals,s=>Math.sin(Math.PI*Math.min(1,s/L))*(j?2.8:3.7)*u,u);
+      return `<path d="${parts.sh}" fill="rgba(45,65,110,.13)"/><path d="${parts.body}" fill="url(#gh)"/>`;
+    }).join('');
+    g.innerHTML = `<defs>${GRAD('gh')}</defs>${shapes}`;
     svg.append(g);
   }
   // Muster wechseln sich ab; ein Teil der Objekte bleibt ohne Schnee
-  const PATS = [[null, 30], [[0, 1], 14], [[0, .58], 16], [[.42, 1], 16], [[.22, .7], 12], [[0, .3], 6], [[.7, 1], 6]];
+  const PATS = [[null, 40], [[0, 1], 25], [[0, .58], 15], [[.42, 1], 15], [[.22, .7], 5]];
   const pick = () => { let t = Math.random() * 100; for (const [p, wgt] of PATS) { if ((t -= wgt) < 0) return p; } return null; };
   function mark(el) {
     if (!el.matches || !el.matches(SNOW) || el.matches(SKIP) || el.closest('.topbar,.tabbar')) return;
     const w = el.offsetWidth, h = el.offsetHeight, small = el.matches('.pp-btn');
     if (w < (small ? 56 : 130) || h < (small ? 56 : 46)) return;
-    if (!el.matches('.g-card') && getComputedStyle(el, '::before').content !== 'none') return;
+    if (getComputedStyle(el, '::before').content !== 'none') return;
     const cs = getComputedStyle(el);
     if (cs.position === 'static') el.classList.add('wd-rel');
-    const pat = pick();
+    const pat = el.matches('.ping-btn') ? [0,.28] : pick();
     if (!pat) { el.classList.add('wd-no'); return; }
     const r = Math.max(8, Math.min(parseFloat(cs.borderTopLeftRadius) || 14, 34, w / 2.2, h / 2.2));
-    const s = snowSvg(w, r, pat, .8);
+    const s = snowSvg(w, r, pat, el.matches('.ping-btn') ? .65 : .8);
     el.style.setProperty('--snow', s.url); el.style.setProperty('--snowh', s.h + 'px');
     el.classList.add('wd-sn');
   }
