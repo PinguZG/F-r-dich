@@ -131,23 +131,21 @@
   const CAT_NAMES = ['Automatisch'];
   const catForMood = v => v == null ? 50 : Math.max(0,Math.min(100,Math.round(Number(v)||0)));
   function cat(value, color='white') {
-    const v=catForMood(value), t=v/100, dark=color==='black', ck='moodcat:'+color+':'+v;
+    const v=catForMood(value), t=v/100, blue=color==='black'||color==='blue', ck='moodcat:'+color+':'+v;
     if(cache.has(ck))return cache.get(ck);
-    const fur=dark?'#35343a':'#faf7f0', edge=dark?'#77717c':'#8d8278', face=dark?'#f0e5d9':'#514741', inner=dark?'#ad858b':'#e5b3ad';
-    const lift=7*t, ear=13+12*(1-t), bend=9*(t-.5), tilt=-7*(1-t);
-    const eyes=t>.78?'M34 51q6-9 12 0M59 51q6-9 12 0':`M40 48v${2+4*t}M65 48v${2+4*t}`;
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><g stroke="${edge}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M77 88q26 6 23-12q-1-8-7-8q-5 1-2 7q4 8-12 5" fill="${fur}"/>
-      <path d="M34 68q-12 9-11 24q0 10 17 10h31q17 0 17-11q0-14-13-24" fill="${fur}"/>
-      <path d="M42 82q-6 10-3 18m30-18q6 10 3 18"/>
-      <g transform="translate(0 ${3-lift/2}) rotate(${tilt} 53 49)">
-      <path d="M22 40L20 ${ear}q0-4 4-2L43 27q12-4 23 0L85 ${ear}q4-2 4 3L87 42q9 12 2 24q-9 14-35 14q-27 0-35-15q-6-12 3-25z" fill="${fur}"/>
-      <path d="M26 ${ear+7}l12 ${Math.max(3,25-ear)}-12 7zm57 0-12 ${Math.max(3,25-ear)} 12 7z" fill="${inner}" stroke="none"/>
-      <path d="${eyes}" stroke="${face}" stroke-width="3.3"/>
-      <path d="M50 55q3-2 6 0l-3 3z" fill="${inner}" stroke="none"/>
-      <path d="M46 61q7 ${bend*2} 14 0" stroke="${face}" stroke-width="2"/>
-      <path d="M24 59l-9-2m10 7-9 2m65-7 9-2m-10 7 9 2" stroke="${edge}" stroke-width="1.5"/>
-      ${v<15?'<path d="M36 55q-7 12-1 14q7 0 1-14m33 0q-7 12-1 14q7 0 1-14" fill="#91bacb" stroke="none"/>':''}
+    const fur=blue?'#b9dafa':'#fff3f6', ear=13+7*(1-t), bend=9*(t-.5);
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><g stroke="#191619" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M83 91q17 8 22-4q4-11-3-13q-5-1-5 5q-2 5-11 2" fill="${fur}"/>
+      <path d="M25 57Q15 70 20 85L18 99q0 5 5 3q4 4 8 0q5 3 8-2l5-7h23l6 8q4 4 8 0q5 4 9 0q4 2 4-4L89 78Q96 67 83 57" fill="${fur}"/>
+      <path d="M25 66q-10 7-5 16m63-16q10 7 5 16"/>
+      <g transform="translate(0 ${2*(1-t)})">
+      <path d="M23 60q-7-8-4-19L22 ${ear}q1-5 6-2l17 12q11-2 22 0l17-12q5-3 6 3l3 25q4 10-3 19q-12 9-33 9q-22 0-34-7z" fill="${fur}"/>
+      <path d="M18 42l-4-2m4 7-4 1m80-7 4-2m-4 7 4 1" stroke-width="2.8"/>
+      <path d="M34 45q5 ${-5*t+2} 9 0m26 0q5 ${-5*t+2} 9 0" stroke-width="4.6"/>
+      <path d="M49 48q3-3 7 0q4-3 7 0M49 50q7 ${bend} 14 0" stroke-width="3.4"/>
+      <g fill="#efa6b8" stroke="none" opacity="${.25+.5*t}"><ellipse cx="30" cy="52" rx="6" ry="3"/><ellipse cx="82" cy="52" rx="6" ry="3"/></g>
+      ${blue?'':'<g fill="#f3a9c5" stroke="none"><path d="M25 25Q8 10 8 23q-3 12 15 7Q9 42 17 45l10-15q9 13 13 5q4-9-11-10z"/><circle cx="25" cy="27" r="4"/></g>'}
+      ${v<20?'<path d="M37 50q-6 10-1 13q6 0 1-13m37 0q-6 10-1 13q6 0 1-13" fill="#85bce5" stroke="none"/>':''}
       </g></g></svg>`;
     const url='data:image/svg+xml,'+encodeURIComponent(svg);cache.set(ck,url);return url;
   }
