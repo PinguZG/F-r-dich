@@ -96,13 +96,18 @@
       top.push([a.x, a.y]); nrm.push([-ty / m, tx / m]);     // nach innen (Herz-Inneres)
     }
     p.remove();
-    const t0 = thicknessFn(n * STEP_S, .8, u, 34, 50);
-    // Mulde in der Mitte (50,17): dort sammelt sich mehr Schnee
-    const dip = i => { const q = (top[i][0] - 50) / 9; return Math.abs(q) < 1 ? 1.8 * (1 - q * q) : 0; };
-    const parts = capSvgParts(top, nrm, s => t0(s) + dip(Math.min(top.length - 1, Math.round(s / STEP_S))), u);
     const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'wd-hs'); g.setAttribute('pointer-events', 'none');
-    g.innerHTML = `<defs>${GRAD('gh')}</defs><path d="${parts.sh}" fill="rgba(45,65,110,.17)"/><path d="${parts.body}" fill="url(#gh)"/>`
-      + `<path d="${parts.edge}" fill="none" stroke="rgba(150,175,215,.55)" stroke-width=".5" stroke-linejoin="round"/><path d="${parts.hi}" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round"/>`;
+    // Zwei getrennte Auflagen auf den nach oben gerichteten Herzrundungen.
+    const patches = [[12,38],[62,86]];
+    const shapes = patches.map(([lo,hi],j)=>{
+      const pts=[], normals=[];
+      top.forEach((p,i)=>{if(p[0]>=lo && p[0]<=hi && nrm[i][1]>.55){pts.push(p);normals.push(nrm[i]);}});
+      if(pts.length<2)return '';
+      const L=(pts.length-1)*STEP_S;
+      const parts=capSvgParts(pts,normals,s=>Math.sin(Math.PI*Math.min(1,s/L))*(j?2.8:3.7)*u,u);
+      return `<path d="${parts.sh}" fill="rgba(45,65,110,.13)"/><path d="${parts.body}" fill="url(#gh)"/>`;
+    }).join('');
+    g.innerHTML = `<defs>${GRAD('gh')}</defs>${shapes}`;
     svg.append(g);
   }
   // Muster wechseln sich ab; ein Teil der Objekte bleibt ohne Schnee
@@ -115,10 +120,10 @@
     if (getComputedStyle(el, '::before').content !== 'none') return;
     const cs = getComputedStyle(el);
     if (cs.position === 'static') el.classList.add('wd-rel');
-    const pat = pick();
+    const pat = el.matches('.ping-btn') ? [0,.28] : pick();
     if (!pat) { el.classList.add('wd-no'); return; }
     const r = Math.max(8, Math.min(parseFloat(cs.borderTopLeftRadius) || 14, 34, w / 2.2, h / 2.2));
-    const s = snowSvg(w, r, pat, .8);
+    const s = snowSvg(w, r, pat, el.matches('.ping-btn') ? .65 : .8);
     el.style.setProperty('--snow', s.url); el.style.setProperty('--snowh', s.h + 'px');
     el.classList.add('wd-sn');
   }
