@@ -2624,3 +2624,7 @@ Frontend: Snake-Pixelwiese, klassische Schach-SVGs, Sudoku-Papierdesign, dezente
 ## Tablet, Desktop und matte Farbwelten
 
 Breitbildnavigation ab 768px, optionale Hell Matt/Dunkel Matt Farbwelten pro Nutzer. Keine Schemaänderung. Rücknahme: betroffene Dateien aus dem vorherigen main-Stand wiederherstellen und Cache erneut erhöhen. Browserprüfung ausstehend.
+
+
+## Ibu-Katzenanimation (wir-v223)
+Persönliche SVG-Stimmungskatze und weichere Bewegungen in ibu.js/ibu.css. Keine Änderung an Liebe senden oder Datenbank. Rücknahme: beide Dateien aus vorherigem main wiederherstellen und Cache erhöhen. Browserprüfung offen.
