@@ -59,3 +59,56 @@
 #s-geheimnisse .sub-head {width:auto!important;max-width:none!important}
 #s-geheimnisse #kgSound {position:absolute;right:0;top:0}
 #s-geheimnisse .sub-head .back-btn {filter:none!important}
+#kgControls {gap:clamp(1px,calc((100vw - 310px)/6),5px)}
+#kgControls button {padding:0;width:44px}
+
+/* Papier, geprägter Leinenrücken und astronomische Zeichnung */
+#kgGame {position:relative}
+#kgPanel.kgReading {
+  --paper:#ffedc5;--print:#4a3028;--leather:#773f38;--gilt:#cf974c;
+  position:absolute;z-index:3;inset:62px 0 0;max-height:none;margin:0;
+  padding:12px 9px 24px;display:flex;flex-direction:column;justify-content:safe center;
+  gap:28px;background:linear-gradient(#191524a6,#191524ed);border:0;border-radius:0;
+}
+#kgGame:has(.kgReading) :is(#kgControls,#kgStatus) {visibility:hidden}
+#kgPanel .kgPaper {width:100%;perspective:1050px;flex-shrink:0;color:var(--print);font:italic 16px/1.45 Georgia,serif}
+#kgPanel .kgBinding {
+  position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;
+  width:min(100%,580px);border:5px solid var(--leather);border-radius:12px;
+  background:var(--leather);box-shadow:0 2px var(--gilt),0 6px var(--leather),0 22px 32px #080413aa;
+}
+#kgPanel .kgPaper article {
+  position:relative;padding:22px 12px;box-sizing:border-box;min-width:0;
+  background:radial-gradient(ellipse at 12% 16%,#c47c3426,transparent 23%),
+    repeating-linear-gradient(3deg,#8c5a2910 0 1px,transparent 1px 4px),var(--paper);
+  color:var(--print);box-shadow:inset 0 0 16px #80562740,0 2px #bf935c,0 4px var(--paper);
+}
+#kgPanel .kgBinding article {min-height:clamp(240px,36vh,380px);border-radius:10px 24% 5px 8px / 8px 10px 5px 6px}
+#kgPanel .kgBinding article+article {border-radius:24% 8px 7px 5px / 10px 8px 6px 5px;transform-origin:left center}
+#kgPanel .kgBinding::after {content:"";position:absolute;inset:0 42%;background:linear-gradient(90deg,transparent,#ae834832 37%,#67452787 50%,#7c4c272e 61%,transparent);pointer-events:none}
+#kgPanel .kgPaper h3 {font:normal clamp(17px,4vw,25px)/1.2 Georgia,serif;color:inherit;margin:4px 0 12px;letter-spacing:0}
+#kgPanel .kgPaper h3::after {display:block;content:"─ ✦ ─";color:var(--gilt);font:13px Georgia;margin-top:8px}
+#kgPanel .kgPaper p {font:italic clamp(15px,3vw,19px)/1.38 Georgia,serif;margin:12px auto;color:inherit}
+#kgPanel .kgPaper em {display:block;font:italic 23px Georgia;text-align:right;margin:16px 8px 0}
+#kgPanel .kgPaper svg {width:100%;display:block}
+#kgPanel .kgRibbon {display:block;position:absolute;right:11%;bottom:-22px;width:32px;padding:8px 0 16px;background:var(--leather);color:var(--paper);clip-path:polygon(0 0,100% 0,100% 100%,50% 85%,0 100%)}
+#kgPanel .kgPaper .kgChart {width:min(94%,450px);border:3px double var(--gilt);background:radial-gradient(ellipse,#34496b,#19162d);color:var(--kg-light)}
+#kgPanel .kgChart div {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#kgPanel .kgChart figure {margin:0;font:17px Georgia}
+#kgPanel .kgPaper .kgBookmark {width:184px;border:6px double var(--gilt);color:var(--paper);background:repeating-linear-gradient(45deg,#55273433 0 2px,transparent 2px 4px),var(--leather)}
+#kgPanel .kgBookmark div {font:24px/1.9 Georgia;color:var(--kg-light)}
+#kgPanel .kgLetter {width:min(90%,420px);transform:rotate(-2deg);padding:30px}
+#kgPanel .kgLetter footer {border:1px dashed var(--leather);padding:8px;font:14px Georgia;margin-top:23px}
+@media (prefers-reduced-motion:no-preference){
+  #kgPanel .kgBinding article+article {animation:kgPage .52s ease-out}
+  #kgPanel .kgPaper {animation:kgPaper .36s ease-out}
+  @keyframes kgPage{from{transform:rotateY(-155deg)}}
+  @keyframes kgPaper{from{transform:translateY(25px) scale(.86);opacity:.2}}
+}
+@media (max-height:520px) {
+  #kgPanel.kgReading {grid-area:auto;gap:12px;padding:4px 12px 10px}
+  #kgPanel .kgBinding article {min-height:0;padding:8px 18px}
+  #kgPanel .kgBinding svg {width:130px;margin:auto}
+  #kgPanel .kgPaper p {font-size:15px;margin:6px 0}
+  #kgPanel .kgPaper h3 {margin:0 0 4px}
+}

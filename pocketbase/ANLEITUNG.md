@@ -2640,3 +2640,7 @@ Musiksalon, Wintergarten und Sternwarte bilden zwei Kapitel mit einem gemeinsame
 Die additive Migration 1797600000 legt kg_story mit einem Datensatz an. Angemeldete users lesen den Stand. Nur der Hook POST /api/wir/geheimnisse schreibt Schritt, Revision und letzte Nutzer-ID in einer Transaktion. Keine Coins, keine Änderung bestehender Collections. Realtime mit periodischem Abruf als Rückfall.
 
 Sicherung über das übliche PocketBase-Backup einschließlich kg_story. Der Code vor der Änderung liegt unter vor-kleine-geheimnisse. Zum Rücksetzen die Einbindungen in app/index.html, spiele-menu.js und sw.js anhand dieses Tags zurücknehmen, Cache-Version weiter erhöhen und als neuen Commit ausrollen. Die additive Collection kann unverändert bleiben. Der Deploy kopiert Hooks nur additiv. Bei vollständiger Stilllegung die Route durch einen Hook ohne Routenregistrierung in derselben Datei ersetzen und PocketBase über den regulären Deploy neu starten.
+
+## Kleine Geheimnisse – Blickwinkel und Schriftstücke (wir-v226)
+
+Vertikale Wischbewegungen ändern die Neigung, zwei Finger zoomen. Das Notenheft lässt sich umblättern. Tagebuch, Sternenkarte, Band und Schlussbrief öffnen eigene Leseansichten. Die Datenbank und gemeinsame Spielstände bleiben unverändert. Sicherung ist e81fb29. Zum Rücksetzen app/geheimnisse.js, app/geheimwelt.js und app/geheimnisse.css aus diesem Commit wiederherstellen und mit höherer Cache-Version neu committen.

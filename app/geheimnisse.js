@@ -41,6 +41,9 @@
     };
     return paths[id]?'<svg aria-hidden="true" width="100" height="64" viewBox="0 0 100 64" fill="none" stroke="#ffd681" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+paths[id]+'</svg>':'';
   }
+  const defaultTilt=.535;
+  const clampTilt=value=>Math.max(.28,Math.min(1.22,value));
+  let tilt=defaultTilt;
   let n=0,revision=-1,room=0,focus='',panel='',digits='',angle=.61,zoom=1,active=false,busy=false;
   let sound=true,audio,frame,timer,unsubscribe,epoch=0,anim=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -64,7 +67,7 @@
     frame=0;if(!active||!stage.clientWidth)return;
     const d=Math.min(2,devicePixelRatio),w=stage.clientWidth,h=stage.clientHeight;
     canvas.width=w*d;canvas.height=h*d;
-    const hits=window.kgScene(canvas,room,angle,zoom,focus,n);
+    const hits=window.kgScene(canvas,room,angle,zoom,focus,n,tilt);
     const pins=$('Pins');
     pins.replaceChildren();
     if(focus||panel||revision<0||n===10)return;
@@ -76,27 +79,60 @@
   }
   function paint(){if(!frame)frame=requestAnimationFrame(draw);}
   new ResizeObserver(paint).observe(stage);
-  function camera(a,z){
+  function camera(a,z,targetTilt=tilt){
     cancelAnimationFrame(anim);
-    const from=angle,start=zoom,t=performance.now();
+    const initialTilt=tilt,from=angle,start=zoom,t=performance.now();
     function tick(now){
       const f=reduced.matches?1:1-Math.pow(1-Math.min(1,(now-t)/340),3);
-      angle=from+(a-from)*f;zoom=start+(z-start)*f;paint();
+      tilt=initialTilt+(targetTilt-initialTilt)*f;angle=from+(a-from)*f;zoom=start+(z-start)*f;paint();
       if(f<1)anim=requestAnimationFrame(tick);
     }
     anim=requestAnimationFrame(tick);
   }
   const btn=(id,label,primary=false)=>`<button data-action="${id}" class="${primary?'kgMain':''}">${label}</button>`;
+  // Lesbare Doppelseiten mit Falz und eigener Notenschrift.
+  let spread=0;
+  function paper(id,actions){
+    const sheet=(a,b)=>'<div class="kgBinding"><article>'+a+'</article><article>'+b+'</article></div>';
+    const heading=t=>'<h3>'+t+'</h3>';
+    const para=t=>'<p>'+t+'</p>';
+    let content='';
+    if(id==='score'){
+      const staff='<svg viewBox="0 0 160 108" role="img" aria-label="Vier Noten auf den Linien zwei, vier, eins und drei von unten" stroke="currentColor" fill="none"><path d="M5 32H155M5 50H155M5 68H155M5 86H155M6 32V86M151 32V86M155 32V86"/>'+
+        [68,32,86,50].map((y,i)=>'<g transform="translate('+(21+37*i)+' '+y+')"><ellipse rx="8" ry="5.5" fill="currentColor" transform="rotate(-20)"/><path d="M7 0v-29" stroke-width="2"/></g>').join('')+'</svg>';
+      content=spread===0?sheet(
+        heading('Für Leo')+para('Vier Töne, die du im Halbschlaf gesummt hast.')+'<em>Mira</em>',
+        heading('Abendlied')+'<i>Andante</i>'+staff+para('Leise, wie damals.')):
+        sheet(heading('Am Klavier')+para('Vier Linien für vier Tasten. Die unterste singt am tiefsten.'),
+        heading('Noch einmal')+staff+para('Links beginnt die Tiefe. Lies die Noten von links nach rechts.'));
+      actions=btn('turn',spread?'‹ Vorherige Seiten':'Umblättern ›',true)+actions;
+    }else if(id==='book'){
+      content=sheet(heading('Tagebuch')+para('12. September')+para('Leo hat mir heute das kleine Band geschenkt.'),heading('Später')+para('Ich habe den Himmel darauf gestickt. So vergesse ich die Zahlen der Schatulle nie.')+(!n?'<b class="kgRibbon">☾<br>✦</b>':'<em>M.</em>'));
+    }else if(id==='map'){
+      const animals=['Fuchs','Hase','Bär','Schwan'];
+      const paths=[[[8,16],[31,6],[43,26],[58,8],[87,21]],[[16,7],[37,32],[44,6],[54,29],[85,36]],[[6,9],[30,11],[47,22],[69,32],[84,9],[58,5],[47,22]],[[6,33],[36,18],[79,5],[36,18],[26,4],[36,18],[55,38]]];
+      content='<article class="kgChart">'+heading('Atlas der Sternenuhr')+'<div>'+animals.map((name,i)=>'<figure><svg viewBox="0 0 94 44"><polyline points="'+paths[i].map(p=>p.join(',')).join(' ')+'" fill="none" stroke="currentColor"/>'+paths[i].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2.4" fill="currentColor"/>').join('')+'</svg><figcaption>'+['Ⅰ','Ⅱ','Ⅲ','Ⅳ'][i]+' · '+name+'</figcaption></figure>').join('')+'</div></article>';
+    }else if(id==='note'){
+      content='<article class="kgBookmark">'+heading('Miras Band')+'<div aria-label="Drei Monde, eine Sonne, vier Sterne">☾ ☾ ☾<br>☀<br>✦ ✦ ✦ ✦</div>'+para('Zähle von oben nach unten.')+'</article>';
+    }else if(id==='letter'){
+      content='<article class="kgLetter">'+heading('Mein lieber Leo,')+para('… denn als du im dunklen Garten meine Hand gesucht hast, wusste ich, wo ich zu Hause bin.')+'<em>Deine Mira</em><footer>2 Fahrkarten · Ziel unbekannt</footer></article>';
+    }
+    if(!content)return false;
+    $('Panel').classList.add('kgReading');
+    $('Panel').innerHTML='<div class="kgPaper">'+content+'</div><div>'+actions+'</div>';
+    $('Panel').scrollTop=0;
+    return true;
+  }
   function show(){
     const bag=inventory[n];
     $('Title').innerHTML='<small>Kapitel '+(n<5?'I · Die Melodie':'II · Unter Sternen')+'</small><strong>'+rooms[room]+'</strong>';
-    $('Controls').innerHTML=btn('left','↶')+btn('minus','−')+btn('center','⌂')+btn('plus','＋')+btn('right','↷');
-    [...$('Controls').children].forEach((b,i)=>b.ariaLabel=['Links drehen','Verkleinern','Ansicht zurücksetzen','Vergrößern','Rechts drehen'][i]);
+    $('Controls').innerHTML=btn('left','↶')+btn('up','↑')+btn('minus','−')+btn('center','⌂')+btn('plus','＋')+btn('down','↓')+btn('right','↷');
+    [...$('Controls').children].forEach((b,i)=>b.ariaLabel=['Links drehen','Mehr Draufsicht','Verkleinern','Ansicht zurücksetzen','Vergrößern','Flacher ansehen','Rechts drehen'][i]);
     let title='',text=n<5?'Miras Brief an Leo bricht mitten im Satz ab. Wo ist der Rest?':n<7?'Auf der anderen Seite der Tür riecht es nach Regen und Rosmarin.':'Über dem Haus geht der Mond auf.',actions='',extra='',label='Gemeinsame Spur',keys=false;
     const use=(id,verb)=>{actions=btn('use-'+id,verb,true);};
     if(revision<0){text='Spielstand wird geladen …';actions=btn('retry','Erneut laden');}
     else if(panel==='reset'){title='Von vorn beginnen?';text='Das startet für euch beide eine neue Geschichte.';actions=btn('use-reset','Gemeinsam neu starten',true);}
-    else if(n===10){[title,text]=objects.letter;label='Ende · Zwei unter einem Himmel';extra=illustration('letter');actions=btn('reset','Noch einmal');}
+    else if(n===10){actions=btn('reset','Noch einmal');}
     else if(panel==='hint'){title='Ein kleiner Hinweis';text=goals[n];}
     else if(panel==='bag'){
       title='Inventar';extra=illustration(bag[0]);text=bag.length?'Wählt euren Fund aus.':'Ihr tragt gerade nichts bei euch.';
@@ -116,7 +152,7 @@
         case 'desk':
           text=n>=2?'Im Samt ist der Abdruck einer Sonne.':!n?'Ein dreistelliges Schloss. Mira liebte es, in ihren Büchern Spuren zu hinterlassen.':objects.note[1];
           if(n===1){text='Drei kleine Räder, daneben ein Mond, eine Sonne und ein Stern.';code(3);}break;
-        case 'score':text='„Vom tiefsten Ton links zum höchsten rechts.“ Vier Linien für vier Tasten.';extra='<svg width="200" height="64" viewBox="0 0 200 64" stroke="currentColor"><path d="M8 16h184M8 28h184M8 40h184M8 52h184"/>'+[40,16,52,28].map((y,i)=>'<g transform="translate('+(31+46*i)+' '+y+')"><ellipse rx="7" ry="4" fill="currentColor" transform="rotate(-20)"/><path d="M6 0v-15" stroke-width="2"/></g>').join('')+'</svg>';break;
+        case 'score':break;
         case 'piano':
           text=n<3?'Der Deckel ist mit einem goldenen Sonnenschloss gesichert.':n===3?'Vier Elfenbeintasten. Spielt die Folge aus dem Notenheft.':'Das Geheimfach unter den Tasten steht offen.';
           if(n===2)use('sun','Sonnenschlüssel drehen');
@@ -127,7 +163,7 @@
         case 'flowers':text='Die drei Sorten blühen nur bei Mondschein.';extra='<output class="kgPetals"><span>Rot　✿✿✿✿✿</span><span>Weiß　✿✿</span><span>Violett　✿✿✿✿✿✿✿</span></output>';break;
         case 'safe':text=n===7?'Die Plakette nennt die Reihenfolge. Zählt die Blüten im Wintergarten.':'Im leeren Tresor liegt ein Stück dunkelblauer Samt.';if(n===7)code(3);break;
         case 'scope':text=n===9?objects.sky[1]:'Das Mondlicht fällt durch eine leere Fassung.';if(n===8)use('lens','Linse einsetzen');break;
-        case 'map':text='Von links nach rechts heißen die vier Tasten der Uhr Fuchs, Hase, Bär und Schwan.';extra='<output>Ⅰ　Ⅱ　Ⅲ　Ⅳ</output>';break;
+        case 'map':break;
         case 'stars':text=n===9?'Folgt dem Weg aus dem Fernrohr. Die Karte übersetzt ihn in Tasten.':'Das Zifferblatt wartet auf Mondlicht.';if(n===9)code(4,['Ⅰ','Ⅱ','Ⅲ','Ⅳ']);break;
       }
     }else{
@@ -135,17 +171,19 @@
       if(n>=7)actions+=btn('travel',room===1?'Zur Sternwarte':'Zum Garten',true);
     }
     if(panel||focus)actions+=btn('back','Zurück');
+    $('Panel').classList.remove('kgReading');
+    if(paper(panel||(n===10?'letter':focus),actions)){paint();return;}
     $('Panel').innerHTML='<small>'+label+'</small>'+(title?'<strong>'+title+'</strong>':'')+'<p>'+text+'</p>'+extra+'<div class="'+(keys?'kgKeys':'')+'">'+actions+'</div>';
     paint();
   }
   function resetView(){
-    panel=focus=digits='';angle=.61;zoom=1;cancelAnimationFrame(anim);
+    panel=focus=digits='';angle=.61;zoom=1;tilt=defaultTilt;cancelAnimationFrame(anim);
   }
   function apply(r){
     if(!active||r.revision<=revision)return;
     const peer=revision>=0&&r.author!==pb.authStore.record.id;
     n=r.step;revision=r.revision;resetView();room=n<5?0:n<7?1:2;
-    $('Status').textContent=peer?'Gemeinsam weiter · Neuer Zug empfangen':n===0?'Wischen zum Drehen · Zwei Finger zum Zoomen':'✓ Für euch beide gespeichert';
+    $('Status').textContent=peer?'Gemeinsam weiter · Neuer Zug empfangen':n===0?'Wischen dreht und neigt · Zwei Finger zoomen':'✓ Für euch beide gespeichert';
     show();
     stage.classList.remove('kgEnter');
     void stage.offsetWidth;
@@ -176,9 +214,10 @@
   function act(id){
     if(!id||busy)return;
     if(id==='retry')return load();
+    if(id==='up'||id==='down')return camera(angle,zoom,clampTilt(tilt+(id==='up'?.16:-.16)));
     if(id==='left'||id==='right')return camera(angle+(id==='left'?-1:1)*Math.PI/2,zoom);
     if(id==='plus'||id==='minus')return camera(angle,Math.max(.7,Math.min(4,zoom*(id==='plus'?1.3:1/1.3))));
-    if(id==='center')return camera(.61,focus?2.45:1);
+    if(id==='center')return camera(.61,focus?2.45:1,defaultTilt);
     if(id.startsWith('use-'))return move(id.slice(4));
     if(id.startsWith('key-')){
       digits+=id.slice(4);chime(+id.slice(4)%5);show();
@@ -190,7 +229,8 @@
     if(id==='bag'||id==='reset'||id==='hint')panel=id;
     if(id.startsWith('read-'))panel=id.slice(5);
     if(id==='travel'){room=room===1?2:1;resetView();}
-    if(names[id]){focus=id;digits='';camera(angle,2.55);chime(1);}
+    if(id==='turn'){spread=1-spread;chime(spread?2:1);}
+    if(names[id]){spread=0;focus=id;digits='';camera(angle,2.55);chime(1);}
     show();
   }
   $('Game').onclick=e=>{if(!stage.contains(e.target)||e.detail===0)act(e.target.closest('button')?.dataset.action);};
@@ -199,7 +239,7 @@
   stage.onpointerdown=e=>{
     cancelAnimationFrame(anim);
     touches.set(e.pointerId,e);stage.setPointerCapture(e.pointerId);
-    start={x:e.clientX,y:e.clientY,a:angle,z:zoom,id:!focus&&!panel&&n<10&&revision>=0?canvas.kgTarget?.(e.clientX,e.clientY):null};
+    start={x:e.clientX,y:e.clientY,a:angle,t:tilt,z:zoom,id:!focus&&!panel&&n<10&&revision>=0?canvas.kgTarget?.(e.clientX,e.clientY):null};
     drag=touches.size>1;distance=span();
   };
   function span(){
@@ -215,7 +255,7 @@
       if(Math.hypot(dx,dy)>6)drag=true;
       if(!drag)return;
       angle=start.a-dx*.011;
-      zoom=Math.min(4,Math.max(.7,start.z*Math.exp(-dy*.004)));
+      tilt=clampTilt(start.t-dy*.0045);
     }
     paint();
   };
@@ -223,7 +263,7 @@
     if(!touches.delete(e.pointerId))return;
     if(!drag&&e.type==='pointerup')act(start.id);
     const [a]=touches.values();
-    if(a)start={x:a.clientX,y:a.clientY,a:angle,z:zoom};
+    if(a)start={x:a.clientX,y:a.clientY,a:angle,t:tilt,z:zoom};
   };
   stage.onwheel=e=>{e.preventDefault();act(e.deltaY>0?'minus':'plus');};
   document.addEventListener('wir:show',async e=>{

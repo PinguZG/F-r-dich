@@ -99,3 +99,5 @@ Format-Konventionen: Deko als **WebP** (transparent), Illustrationen **PNG**, Ic
 ### Kleine Geheimnisse
 
 Die Spielbühne nutzt in allen Farbwelten eine eigene dunkle Illustrationspalette mit Messing, warmem Holz und Türkisschattierungen. Bedienelemente verwenden die lokalen Variablen in geheimnisse.css. Die PWA füllt den verfügbaren Bildschirm unter Beachtung der Safe Areas. Der Ausstieg bleibt oben links erreichbar. Bei reduzierter Bewegung entfallen Kamerafahrten und Einblendungen.
+
+Ab wir-v226 erscheinen Notenheft und Tagebuch als aufgeschlagene Bücher über dem abgedunkelten Raum. Lesezeichen, Sternenkarte und Brief haben eigene Ansichten. Die Blätteranimation entfällt bei reduzierter Bewegung.

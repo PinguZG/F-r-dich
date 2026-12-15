@@ -6,12 +6,13 @@
   function tint(hex,k) {
     return '#'+hex.slice(1).match(/../g).map(s=>Math.min(255,Math.round(parseInt(s,16)*k)).toString(16).padStart(2,'0')).join('');
   }
-  window.kgScene = (canvas,room,angle,zoom,focus,n) => {
+  window.kgScene = (canvas,room,angle,zoom,focus,n,tilt) => {
     const ctx=canvas.getContext('2d'), W=canvas.width,H=canvas.height;
-    const c=cos(angle),s=sin(angle), scale=Math.min(W/13.6,H/11)*zoom;
+    const c=cos(angle),s=sin(angle),rise=sin(tilt),up=cos(tilt);
+    const scale=Math.min(W/13.6,H/(13.6*rise+4.8*up))*zoom;
     const depth=(x,z)=>s*x+c*z;
-    let X=W/2,Y=H*.5+scale*.95;
-    function p(x,z,y=0) { return [X+scale*(c*x-s*z),Y+scale*(depth(x,z)*.51-y*.86)]; }
+    let X=W/2,Y=H*.5+scale*1.52*up;
+    function p(x,z,y=0) { return [X+scale*(c*x-s*z),Y+scale*(depth(x,z)*rise-y*up)]; }
     const items=[],lights=[],hits=[];
     // Die unsichtbare Farbkarte folgt der tatsächlichen Silhouette und Verdeckung.
     const mask=canvas.kgMask||(canvas.kgMask=document.createElement('canvas'));
@@ -355,7 +356,7 @@
     if(Math.abs(c)>.035)wall(false,c>0?-4:4);
     items.sort((a,b)=>depth(a.x-b.x,a.z-b.z));
     for(const a of items){
-      ctx.save();ctx.translate(...p(a.x,a.z));ctx.scale(1,.51);
+      ctx.save();ctx.translate(...p(a.x,a.z));ctx.scale(1,rise);
       glow(0,0,scale*Math.max(a.w,a.d)*.83,'#200c23bb');ctx.restore();
     }
     for(const a of items){
