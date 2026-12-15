@@ -488,3 +488,27 @@ html.perf .tab-shape{filter:none}
 /* Schwebender Zurück-Pfeil für Unterseiten ohne eigenen Kopf (ui.js) */
 .back-float{position:fixed;left:max(12px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;box-shadow:0 4px 14px rgba(var(--shadow),.25)}
 .back-float[hidden]{display:none!important}
+
+/* Matte Farbwelten – ausschließlich bei persönlicher Auswahl aktiv. */
+html[data-theme="hellmatt"]{
+ color-scheme:light;--bg1:#f8f2ef;--bg2:#ebdfdc;--bg3:#e7d8d5;
+ --ink:#573c46;--ink-soft:#805e69;--ink-faint:#a58a91;
+ --accent:#a75b75;--accent2:#c5869b;--accent-ink:#fff;
+ --accent3:#778b79;--accent4:#b38a64;--glass:#fffaf7;--glass-strong:#fffdfb;--glass-border:#e3d4d0;
+ --shadow:80,54,58;--input-bg:#fffaf7;--input-ink:#573c46;--placeholder:#987d85;
+ --liquid1:#d391a3;--liquid2:#a75b75;--glow:#c5869b;--glow2:#e1c4cb;
+ --paper:#fffaf7;--paper-line:#e3d4d0;--paper-ink:#573c46;--paper-margin:#d391a3;--chip:#efe3e1;
+}
+html[data-theme="dunkelmatt"]{
+ color-scheme:dark;--bg1:#242226;--bg2:#2c292e;--bg3:#363139;
+ --ink:#f3e8e9;--ink-soft:#c7b4bd;--ink-faint:#9b8993;
+ --accent:#d39aad;--accent2:#bd879e;--accent-ink:#30202a;
+ --accent3:#a1b5a2;--accent4:#d1ac85;--glass:#302c32;--glass-strong:#39343b;--glass-border:#51464e;
+ --shadow:0,0,0;--input-bg:#29262c;--input-ink:#f3e8e9;--placeholder:#aa96a1;
+ --liquid1:#d39aad;--liquid2:#a76b84;--glow:#bd879e;--glow2:#51464e;
+ --paper:#f8eeeb;--paper-line:#e3d4d0;--paper-ink:#573c46;--paper-margin:#bd879e;--chip:#40353e;
+ --ok:#a1c9a7;--warn:#e2b681;
+}
+html:is([data-theme="hellmatt"],[data-theme="dunkelmatt"]){--cloud1:transparent;--cloud2:transparent;--cloud3:transparent;--cloud4:transparent;--clock-to:var(--ink);--card:var(--glass);--card-line:var(--glass-border)}
+.swatch[data-theme="hellmatt"] i{background:linear-gradient(135deg,#fffaf7 50%,#c5869b 50%)}
+.swatch[data-theme="dunkelmatt"] i{background:linear-gradient(135deg,#302c32 50%,#d39aad 50%)}
