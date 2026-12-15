@@ -25,3 +25,59 @@
   .page.sub[data-area="games"] > *{max-width:min(900px,100%)}
   .g-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Eigenständige Breitbildansicht; unter 768px bleibt das Handy unverändert. */
+@media (min-width:768px){
+  body.in-app{--wide-rail:84px;--wide-gap:24px}
+  body.in-app .topbar{left:var(--wide-rail);padding-inline:var(--wide-gap);background:var(--bg1);border-bottom:1px solid var(--glass-border)}
+  body.in-app .page{left:var(--wide-rail);padding:calc(var(--top-h) + 24px) var(--wide-gap) 36px}
+  body.in-app .page > *{max-width:min(1200px,100%)}
+  body.in-app #tabbar{left:0;right:auto;top:0;bottom:0;width:var(--wide-rail);height:100%;max-width:none;margin:0;background:var(--bg2);border-right:1px solid var(--glass-border);pointer-events:auto;visibility:visible;transform:none;transition:none}
+  #tabbar .tab-shape,#tabbar .tab-ball{display:none}
+  #tabbar .tab-row{height:auto;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top) + 22px) 9px 16px}
+  #tabbar .tab-btn{flex:none;width:100%;height:64px;min-width:0;padding:7px 3px;border-radius:16px;justify-content:center;gap:4px}
+  #tabbar .tab-btn.on{background:var(--glass);box-shadow:inset 3px 0 var(--accent);color:var(--ink)}
+  #tabbar .tab-btn.on .tab-ico .ico-line{opacity:1;transform:none;color:var(--accent)}
+  #tabbar .tab-lbl{font-size:10px}
+  #s-home > .st-cols{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:20px;align-items:start;max-width:1200px}
+  #s-home .st-left,#s-home .st-right{gap:16px}
+  #s-home .st-clockrow{padding:12px 0}
+  #s-home .love-glass{padding:24px 18px;border-radius:24px}
+  #s-home .st-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #s-home .st-tile{min-height:74px;border-radius:18px}
+  #s-wir > .wz-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start;max-width:1200px}
+  #s-wir .wz-side{min-width:0}
+  #s-memories .photos{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
+  #s-games .g-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+  #s-games .g-card{min-height:132px;border-radius:20px;padding:16px 10px}
+  body.in-app .page.sub[data-area="games"] > *{max-width:min(720px,100%)}
+  #s-plans .hub-grid,#s-plans .tab-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  body.zh-full.in-app #s-zuhause.page{left:var(--wide-rail);bottom:0;padding:0}
+  body.in-app .chat-page.page{padding-bottom:calc(16px + env(safe-area-inset-bottom) + var(--kb,0px))}
+  body.in-app .a1-fab{bottom:28px}
+  @media (hover:hover) and (pointer:fine){
+    #tabbar .tab-btn:hover{background:var(--glass)}
+    #s-home .st-tile:hover,#s-games .g-card:hover{filter:brightness(1.04)}
+  }
+}
+@media (min-width:1100px){
+  body.in-app{--wide-rail:220px;--wide-gap:36px}
+  #tabbar .tab-row{padding:24px 14px;gap:9px}
+  #tabbar .tab-btn{flex-direction:row;justify-content:flex-start;height:54px;padding:0 12px;gap:12px}
+  #tabbar .tab-lbl{font-size:14px}
+  #tabbar .tab-ico{width:30px;flex-shrink:0}
+  #s-home > .st-cols{grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:30px}
+  #s-home .st-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #s-home .love-glass{padding:28px}
+  #s-games .g-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+  #s-memories .photos{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  body.chat-docked.in-app #s-chat{left:auto;width:360px;padding:calc(var(--top-h) + 12px) 16px 16px}
+  body.chat-docked.in-app .page:not(#s-chat){padding-right:calc(360px + var(--wide-gap))}
+  body.chat-docked.in-app #s-home > .st-cols,body.chat-docked.in-app #s-wir > .wz-grid{grid-template-columns:minmax(0,1fr)}
+  body.chat-docked.in-app #s-home .st-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1500px){
+  body.in-app{--wide-rail:244px;--wide-gap:48px}
+  #s-home > .st-cols{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  #s-games .g-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+}
