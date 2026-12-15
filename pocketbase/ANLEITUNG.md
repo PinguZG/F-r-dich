@@ -2619,3 +2619,8 @@ App und Design wurden auf `vor-einkauf-preise` zurückgesetzt (Datenbank unberü
 ## wir-v221 – Spiele, Winter und Partnerkatzen
 
 Frontend: Snake-Pixelwiese, klassische Schach-SVGs, Sudoku-Papierdesign, dezente Lichterketten und Schneeauflagen, automatische schwarze/weiße Partnerkatzen nach 0–100 %. Keine Schema- oder Hook-Änderungen. Cache wir-v221. Rücknahme: betroffene Dateien aus 89053d0 wiederherstellen, Cache erneut erhöhen und als neuen Commit pushen. Browser- und Live-Prüfung noch ausstehend.
+
+
+## Tablet, Desktop und matte Farbwelten
+
+Breitbildnavigation ab 768px, optionale Hell Matt/Dunkel Matt Farbwelten pro Nutzer. Keine Schemaänderung. Rücknahme: betroffene Dateien aus dem vorherigen main-Stand wiederherstellen und Cache erneut erhöhen. Browserprüfung ausstehend.
