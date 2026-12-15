@@ -44,3 +44,20 @@
 /* Senden-Knopf in „Wir zwei“ */
 .ibu-send.sent{filter:saturate(.7);opacity:.85}
 .ibu-send .ibu-ico{font-size:18px;line-height:1}
+
+/* Gemeinsame Katzenfigur aus pixel.js, Kopf und Schwanz separat animiert. */
+.ibu-actor{position:absolute;left:calc(10*var(--u));top:calc(30*var(--u));width:calc(130*var(--u));height:calc(140*var(--u));pointer-events:none}
+.ibu-actor svg{width:100%;height:100%;overflow:visible}
+.ibu-svg-tail{transform-box:fill-box;transform-origin:10% 85%;animation:ibuTailSoft 1.15s ease-in-out infinite alternate}
+.ibu-svg-head{transform-origin:53px 70px}
+.ibu-svg-paws{transform-origin:53px 82px}
+.ibu-fig.walking .ibu-svg-paws{animation:ibuPawSoft .48s ease-in-out infinite alternate}
+.ibu-fig.walking .ibu-walk{animation:ibuWalkSoft .48s ease-in-out infinite}
+.ibu-fig.idle .ibu-sq{animation:ibuBreathSoft 2.4s ease-in-out infinite alternate}
+.ibu-fig.kiss .ibu-sq{animation:none}
+.ibu-hit:disabled{pointer-events:none}
+@keyframes ibuTailSoft{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+@keyframes ibuPawSoft{from{transform:skewX(-7deg)}to{transform:skewX(7deg)}}
+@keyframes ibuWalkSoft{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}
+@keyframes ibuBreathSoft{from{transform:scale(1)}to{transform:scale(1.008,1.015)}}
+@media(prefers-reduced-motion:reduce){.ibu-svg-tail,.ibu-svg-paws,.ibu-fig.walking .ibu-walk,.ibu-fig.idle .ibu-sq{animation:none!important}}

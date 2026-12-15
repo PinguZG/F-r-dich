@@ -35,31 +35,31 @@
   // ---------------------------------------------------------------- Szene
   function mk(tag, cls, parent) { const e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; }
   function img(src, parent, alt) { const i = mk('img', '', parent); i.src = src; i.alt = alt || ''; i.draggable = false; i.decoding = 'async'; return i; }
-  function faceSvg() {
-    const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', `0 0 ${FW} ${FH}`); s.setAttribute('class', 'ibu-face'); s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = '<ellipse cx="66.5" cy="74.3" rx="6" ry="7.5" fill="#493C3B"/><ellipse cx="107.7" cy="70.7" rx="6" ry="7.5" fill="#493C3B"/>' +
-      '<ellipse cx="90" cy="83.3" rx="8.5" ry="11.5" fill="#4C3E3E"/>' +
-      '<path d="M62 77 Q66.5 70 71 77" fill="none" stroke="#140A0A" stroke-width="2.6" stroke-linecap="round"/>' +
-      '<path d="M103.2 73.4 Q107.7 66.4 112.2 73.4" fill="none" stroke="#140A0A" stroke-width="2.6" stroke-linecap="round"/>' +
-      '<ellipse cx="90" cy="84" rx="4.5" ry="3.5" fill="#F08A8F" stroke="#140A0A" stroke-width="1.8"/>';
-    return s;
-  }
-
   async function play(rec) {
     running = true;
     const rm = RM();
     const root = mk('div', 'ibu-root'); root.setAttribute('aria-live', 'polite');
     const fig = mk('div', 'ibu-fig walking', root);
     const walk = mk('div', 'ibu-walk', fig), bump = mk('div', 'ibu-bump', walk), sq = mk('div', 'ibu-sq', bump);
-    const tailHop = mk('div', 'ibu-part ibu-hop ibu-tail', sq); img('/assets/ibu/schwanz.webp', tailHop);
-    const bodyHop = mk('div', 'ibu-part ibu-hop', sq); img('/assets/ibu/koerper.webp', bodyHop);
+    const bodyHop = mk('div', 'ibu-part', sq);
+    const own = pb.authStore.record || pb.authStore.model;
+    const sender = window.WIR_LOOK?.partner?.();
+    const isIda = u => /(^|\s)ida(\s|$)/i.test(String(u?.name || '').trim());
+    const white = sender?.id === rec.from ? isIda(sender) || /daniel|pingu/i.test(own?.name || '') : !isIda(own);
+    const actor = mk('div', 'ibu-actor', bodyHop);
+    const uri = window.WIR_PIXEL.cat(100, white ? 'white' : 'black');
+    actor.innerHTML = decodeURIComponent(uri.slice(uri.indexOf(',')+1));
+    const parts = actor.querySelector('svg').firstElementChild.children;
+    parts[0].classList.add('ibu-svg-tail');
+    parts[2].classList.add('ibu-svg-paws');
+    const headPos = parts[3];
+    headPos.classList.add('ibu-svg-head');
     const pill = mk('div', 'ibu-pill', bodyHop);
-    const headPos = mk('div', 'ibu-headpos', sq), head = mk('div', 'ibu-head', headPos);
-    img('/assets/ibu/kopf.webp', head); head.appendChild(faceSvg());
     const hit = mk('button', 'ibu-hit', bodyHop); hit.type = 'button'; hit.setAttribute('aria-label', 'Tablette berühren');
     const ringw = mk('div', 'ibu-ringw', bodyHop); mk('div', 'ibu-ring', ringw);
     const bubble = mk('div', 'ibu-bubble', fig); bubble.textContent = 'Halte deinen Finger auf die Tablette';
-    for (const x of [pill, ringw, bubble]) x.style.opacity = '0';
+    for (const x of [ringw, bubble]) x.style.opacity = '0';
+    hit.disabled = true;
     const probe = mk('div', '', root); probe.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden';
     document.body.appendChild(root);
 
@@ -93,7 +93,8 @@
     // 2. Ankommen
     if (!rm) await anim(bump, [{ transform: 'scale(1)' }, { transform: 'scale(1.07,.93)', offset: .4 }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
     // 3. Warten auf den Finger
-    for (const x of [pill, ringw, bubble]) anim(x, [{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
+    hit.disabled = false;
+    for (const x of [ringw, bubble]) anim(x, [{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
     const hearts = [];
     const kiss = async () => {
       if (kissed) return; kissed = true;
@@ -101,13 +102,13 @@
       pb.collection('ibus').update(rec.id, { kissed_at: nowIso() }).catch(err => console.error('ibu kiss', err));
       for (const x of [pill, ringw, bubble]) anim(x, [{ opacity: 1 }, { opacity: 0 }], { duration: 100 });
       fig.classList.add('kiss');
-      const headTo = 33 * S;
-      if (rm) headPos.style.transform = `translateY(${headTo}px)`;
+      const headTo = 22 * S;
+      if (rm) headPos.style.transform = `translate(0px, ${headTo}px)`;
       else {
-        anim(headPos, [{ transform: 'translateY(0)' }, { transform: `translateY(${headTo}px)` }], { duration: 500, easing: 'ease-out' });
+        anim(headPos, [{ transform: 'translateY(0)' }, { transform: `translateY(${headTo}px)` }], { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)' });
         anim(bump, [{ transform: 'scale(1)' }, { transform: 'scale(1.08,.92)' }], { duration: 500, easing: 'ease-out' });
       }
-      await wait(rm ? 100 : 400);
+      await wait(rm ? 100 : 650);
       // Ring + drei Herzen an der Fingerstelle (Tablette)
       const kr = mk('div', 'ibu-kring', bodyHop);
       if (!rm) anim(kr, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.1)', opacity: .9, offset: .3 }, { transform: 'scale(2.2)', opacity: 0 }], { duration: 700, easing: 'ease-out' }).then(() => kr.remove());
@@ -128,6 +129,7 @@
     };
     // Kuss gleich bei pointerdown (auch wenn danach losgelassen wird)
     hit.addEventListener('pointerdown', e => { e.preventDefault(); touched = true; kiss(); });
+    hit.addEventListener('click', kiss);
     hit.addEventListener('contextmenu', e => e.preventDefault());
     // nach 45 s ohne Berührung allein weiterlaufen (Ibu bleibt offen)
     const timer = setTimeout(() => { if (!touched) done(); }, 45000);
