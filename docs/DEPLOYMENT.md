@@ -84,3 +84,6 @@ Weitere Schlüsseldateien (`pocketbase/cockpit.key`, `cowork.key`) liegen nur au
 
 ## Mein Tag
 Port 8443 verwendet mein-tag/ aus main. Der Wir-Timer ruft deploy/mein-tag.sh auf, auch ohne neue Commits zur Wiederholung nach Fehlern. Die letzte Änderung an mein-tag oder dem gemeinsamen PocketBase-SDK bestimmt die Cache-Version. Das frühere Dashboard-Repo nicht mehr deployen. Lokal die Dateien mit dem SDK aus shared unter derselben Webadresse bereitstellen und eine separate Test-PocketBase auf Port 18092 starten.
+
+## Bankdienst
+Separat vom Web-Deploy betreiben. banking/api.js und banking/server.js laufen als Kopie in ~/.mein-tag-bank mit Node 20. Verzeichnis 700, Dateien mit privaten Daten 600. Nur dort liegen private.pem, appid, accounts.json (Kontonummer zu Anzeigename), session und snapshot. Keine URL-Protokollierung. Benutzer-Cron prüft minütlich mit flock die laufende Instanz. Tailscale Serve auf Port 8443 routet nur /api/banking/ nach 127.0.0.1:18124. Keine öffentliche Freigabe. Bei Codewechsel beide JS-Dateien manuell ersetzen und die Instanz neu starten. Ohne Login muss POST status 403 liefern.

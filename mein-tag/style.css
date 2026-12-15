@@ -64,3 +64,8 @@ nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;st
 .period button{font-size:24px;padding:2px 12px;min-width:44px}
 .period input{text-align:center;font-size:17px}
 #coverage{font-size:14px;opacity:.85}
+
+#bankUpdates small{display:block}
+#bankUpdates b{margin:0;text-align:right}
+#bankUpdates span{white-space:nowrap}
+#bankUpdates details{margin-top:16px}

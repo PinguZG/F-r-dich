@@ -2680,3 +2680,6 @@ Lange Überschriften auf kleinen Displays umbrechen. Keine Datenänderung. Rück
 
 ### wir-v233 – Sudoku-Design zurück
 Das Sudoku-Brettspiel-Design aus Commit 9558f5a (nur CSS in app/games.css) wurde entfernt, Sudoku sieht wieder aus wie vor der ChatGPT-Änderung. Schach-Design bleibt. Keine Datenänderung. Rückweg: `git checkout vor-sudoku-design -- app/games.css app/sw.js` (Cache dann erhöhen).
+
+## Mein Tag – C24-Lesezugriff (wir-v234)
+Der separate Node-Dienst banking/server.js auf Loopback 18124 prüft tag_access und die Herkunft der Anfrage. Der Rücksprung prüft Browser-Cookie und zufälligen Status. Nur AIS, keine Zahlungen. Kontoabgleich über die Kontonummer aus dem Export. Gebuchte EUR-Umsätze der letzten 30 Tage werden etwa alle sechs Stunden neu geladen, ältere lokale Einträge bleiben erhalten. Die Oberfläche zieht je Konto, Buchungstag und Centbetrag bereits importierte Vorkommen ab. Die Bankdaten bleiben getrennt von den Auszügen. Keine DB-Migration. Vor Änderungen privaten Dienstordner geschützt sichern. Rückweg über vor-mein-tag-bank für mein-tag und Infoseiten, Cache weiter erhöhen. Freigabe widerrufen, nur den Bank-Cronjob entfernen und Dienst beenden. Den Callback erst nach Widerruf zurückbauen.

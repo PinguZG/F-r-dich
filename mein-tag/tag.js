@@ -79,6 +79,81 @@
       target.append(line);
     }
   }
+  // Live-Umsätze separat mit den vorhandenen Monatsdaten abgleichen.
+  let bankTimer;
+  async function bankRequest(action){
+    const res = await fetch('/api/banking/'+action,{
+      method:'POST',headers:{Authorization:pb.authStore.token},cache:'no-store'
+    });
+    if(!res.ok) throw Error('Bankdienst');
+    return res.json();
+  }
+  el('connectBank').onclick = async()=>{
+    const button = el('connectBank');
+    button.disabled = true;
+    try{
+      const data = await bankRequest('start');
+      location.assign(data.url);
+    }catch{
+      el('bankStatus').textContent = 'Freigabe konnte nicht gestartet werden. Bitte erneut anmelden und versuchen.';
+      button.disabled = false;
+    }
+  };
+  function renderUpdates(accounts){
+    const target = el('bankUpdates');
+    target.replaceChildren();
+    const updates = [];
+    for(const a of accounts){
+      const label = ['CLAV','ITAV'].includes(a.kind)?' verfügbar':' gebucht';
+      const line = node('div',a.name);
+      line.className = 'row';
+      line.append(node('b',a.balance===null?'Keine Saldoangabe':euros(a.balance)+label));
+      target.append(line);
+      const counts = new Map();
+      for(const report of statements.filter(s=>s.name===a.name)){
+        for(const entry of report.rows){
+          const key = report.month+'-'+entry.day+'/'+entry.value;
+          counts.set(key,(counts.get(key)||0)+1);
+        }
+      }
+      for(const row of a.rows){
+        const key = row.date+'/'+row.value;
+        if(counts.get(key)){
+          counts.set(key,counts.get(key)-1);
+        }else updates.push({...row,account:a.name});
+      }
+    }
+    if(!accounts.length) return;
+    const details = node('details','');
+    details.append(node('summary',updates.length+' weitere Buchungen seit dem Import'));
+    for(const r of updates.sort((a,b)=>b.date.localeCompare(a.date))){
+      const line = node('div','');
+      line.className = 'row';
+      const info = node('div',r.title);
+      info.append(node('small',r.date+' · '+r.account+(r.internal?' · Umbuchung':'')));
+      line.append(info,node('span',euros(r.value)));
+      details.append(line);
+    }
+    target.append(details);
+  }
+  async function bankStatus(){
+    clearTimeout(bankTimer);
+    const status = el('bankStatus');
+    try{
+      const data = await bankRequest('status');
+      const expired = Date.parse(data.until)<=Date.now();
+      el('connectBank').textContent = data.until?'Freigabe erneuern':'C24 verbinden';
+      const date = value=>new Date(value).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
+      status.textContent = location.search.includes('bank=fehler')?'Freigabe fehlgeschlagen. Bitte erneut versuchen.':
+        !data.until?'Nur Lesezugriff für bis zu 179 Tage. Die Bestätigung erfolgt über Enable Banking und C24.':
+        expired?'Freigabe abgelaufen.':data.syncing?'Bankdaten werden abgerufen …':
+        data.failed?'Letzter Abruf fehlgeschlagen.':'Freigabe bis '+date(data.until);
+      if(data.at) status.textContent += ' · Letzter Stand '+date(data.at);
+      renderUpdates(data.accounts);
+      if(data.syncing) bankTimer=setTimeout(bankStatus,5000);
+    }catch{status.textContent='Bankdienst aktuell nicht erreichbar.';}
+  }
+
   function finance(){
     renderBank();
     const rows = money.filter(row=>row.day.startsWith(el('month').value || today().slice(0,7)));
@@ -100,6 +175,7 @@
       if(link.pathname === location.pathname) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
+    if(active && owner && !local) bankStatus();
     window.scrollTo(0,0);
   }
   for(const id of ['homeTab','financeTab']){
@@ -183,6 +259,7 @@
     list('history',training,'tag_training',r=>short(r)+' · '+r.title+' · '+r.sets+' × '+r.reps+' · '+(r.grams/1000).toLocaleString('de-DE')+' kg');
     statements = bank.map(row=>JSON.parse(row.payload));
     money = ledger;
+    if(!local) bankStatus();
     finance();
   }
   for(const id of ['tasks','money','training']){

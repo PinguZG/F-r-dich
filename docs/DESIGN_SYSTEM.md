@@ -117,3 +117,5 @@ Eigenständige dunkle Oberfläche mit mintfarbenen Aktionen und Tagesübersicht.
 Der Finanzreiter trennt den Stand zum Auszugsdatum von manuellen Buchungen. Die Kontokarten filtern die Buchungsliste. Fehlende Auszüge bleiben als Datenlücke sichtbar.
 
 Mein Tag nutzt unten zwei feste Navigationsziele mit aktiver Markierung und Abstand zum Homeindikator. Finanzen ist über /finanzen/ direkt erreichbar. Die Monatswahl hat zusätzlich Vor- und Zurück-Tasten.
+
+Die Bankverbindung steht im Finanzreiter über den importierten Auszügen. Der letzte Abruf und die Freigabedauer bleiben sichtbar. Neue Umsätze erscheinen separat aufklappbar.
