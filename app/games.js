@@ -70,14 +70,14 @@
   // Eigene SVGs: Spiel-Icons + runde Schachfiguren
   // ======================================================================
   const NS = 'http://www.w3.org/2000/svg';
-  const BASE = '<rect x="22" y="78" width="56" height="12" rx="6"/>';
+  const BASE = '<path d="M25 79h50l7 10H18z"/><path class="dt" fill="none" d="M24 85h52"/>';
   const PIECE_SHAPES = {
-    p: '<circle cx="50" cy="30" r="13"/><path d="M38 50h24l7 28H31z"/><rect x="34" y="44" width="32" height="9" rx="4.5"/>',
-    r: '<path d="M27 18h11v8h6v-8h12v8h6v-8h11v22H27z"/><path d="M33 40h34l4 38H29z"/><path class="dt" fill="none" d="M34 52h32"/>',
-    n: '<path d="M68 78H31c0-12 6-20 14-27-6 2-13 3-18-2-5-6 0-13 6-18 4-6 8-12 14-15l2-7 7 8c11 4 18 16 17 33-1 12-6 21-5 28z"/><circle class="dtf" cx="44" cy="33" r="3.8"/>',
-    b: '<circle cx="50" cy="13" r="6"/><path d="M50 19c13 10 18 22 13 34H37c-5-12 0-24 13-34z"/><rect x="35" y="52" width="30" height="9" rx="4.5"/><path d="M41 61h18l7 17H34z"/><path class="dt" fill="none" d="M56 29l-9 11"/>',
-    q: '<circle cx="22" cy="28" r="6"/><circle cx="50" cy="17" r="6"/><circle cx="78" cy="28" r="6"/><path d="M24 34l11 30h30l11-30-14 14-12-24-12 24z"/><path d="M35 64h30l4 14H31z"/>',
-    k: '<path d="M46 5h8v8h8v8h-8v9h-8v-9h-8v-8h8z"/><path d="M50 40c-6-10-22-9-22 5 0 10 9 14 10 19h24c1-5 10-9 10-19 0-14-16-15-22-5z"/><path d="M38 64h24l5 14H33z"/>',
+    p: '<path d="M39 43a16 16 0 1 1 22 0c-2 8 2 22 12 36H27c10-14 14-28 12-36z"/><path class="dt" fill="none" d="M36 49h28"/>',
+    r: '<path d="M23 15h15v12h24V15h15v27l-10 9 4 28H29l4-28-10-9z"/><path class="dt" fill="none" d="M24 41h52M33 51h34M30 72h40"/><path d="M44 15h12v12H44z"/>',
+    n: '<path d="M26 79c0-15 12-27 24-37l-12 8-13-3-7-10 20-20 2-12 13 10c20 0 29 18 27 37l-5 27z"/><path class="dt" fill="none" d="M55 22c14 9 17 26 10 43M21 39l10 3"/><circle class="dtf" cx="43" cy="28" r="3"/>',
+    b: '<circle cx="50" cy="12" r="6"/><path d="M50 18C36 29 27 40 33 51q5 9 17 9t17-9c6-11-3-22-17-33z"/><path d="M36 60h28l-3 7 11 12H28l11-12z"/><path class="dt" fill="none" d="M55 29L44 43M36 60h28M39 67h22"/>',
+    q: '<path d="M20 26l15 19 5-24 10 23 10-23 5 24 15-19-11 38H31z"/><circle cx="20" cy="21" r="5"/><circle cx="39" cy="16" r="5"/><circle cx="61" cy="16" r="5"/><circle cx="80" cy="21" r="5"/><path d="M31 64h38l-4 6 8 9H27l8-9z"/><path class="dt" fill="none" d="M32 63h36M35 70h30"/>',
+    k: '<path d="M46 6h8v9h10v8H54v13h-8V23H36v-8h10z"/><path d="M50 38c-12-15-30-9-30 6 0 10 10 17 15 21h30c5-4 15-11 15-21 0-15-18-21-30-6z"/><path d="M35 65h30l-3 5 10 9H28l10-9z"/><path class="dt" fill="none" d="M50 38v25M35 65h30M38 71h24"/>',
   };
   (function sprite() {
     const svg = document.createElementNS(NS, 'svg');
