@@ -2671,3 +2671,6 @@ Eigener Reiter mit Monats- und Kontofilter, Suchfeld und getrennten manuellen Ei
 
 ## Mein Tag – Finanznavigation und CSV-Historie
 Eigener Einstieg /finanzen/ und feste Navigation auf Port 8443. Der Deploy kopiert dieselbe Startdatei für beide Routen. Fehlende Monate werden einmalig aus den privaten CSV-Exporten ergänzt. Bestehende Kontoauszüge bleiben vorrangig. Keine Schemaänderung. SQLite-Sicherung vor dem Import außerhalb des Webroots. Rückweg über vor-mein-tag-csv für mein-tag und deploy/mein-tag.sh per neuem Commit. Bei Datenkorrekturen nur ergänzte Monatsdatensätze mit Quelle csv gegen die Sicherung abgleichen.
+
+## Mein Tag – Registrierung der Bankanwendung (wir-v231)
+Die zwei öffentlichen Informationsseiten /datenschutz/ und /nutzungsbedingungen/ gehören zur privaten Finanzanwendung. Sie sind bewusst nicht in der Offline-Shell. Die Rückkehrseite auf Port 8443 unter /api/banking/callback/ bleibt im Tailnet und bereinigt die Browseradresse. Noch kein Codeaustausch. Vor echten Bankfreigaben einen serverseitigen Handler mit Zustandsprüfung und ohne Protokollierung der Parameter einsetzen. Keine Datenbankänderung, Sicherung über Git. Rückweg durch Revert des Einrichtungscommits und neue Cache-Version. Die statisch kopierte Rückkehrseite beim Rückbau separat deaktivieren.
