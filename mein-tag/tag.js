@@ -1,10 +1,10 @@
 // Mein Tag – nur die statische Oberfläche darf im Offline-Cache landen.
 (() => {
   const el = id => document.getElementById(id);
-  const scheme=matchMedia('(prefers-color-scheme: dark)');
   function applyTheme(){
-    const dark=(localStorage.getItem('tag-theme')|| (scheme.matches?'dark':'light'))==='dark';
+    const dark=(localStorage.getItem('tag-theme')|| 'dark')==='dark';
     document.documentElement.dataset.mode=dark?'dark':'light';
+    document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
     el('theme').textContent=dark?'☀':'☾';
     el('theme').title=dark?'Hellmodus':'Dunkelmodus';
     el('theme').setAttribute('aria-label',el('theme').title);
@@ -13,7 +13,6 @@
     localStorage.setItem('tag-theme',document.documentElement.dataset.mode==='dark'?'light':'dark');
     applyTheme();
   };
-  scheme.addEventListener('change',applyTheme);
   applyTheme();
   // Der Gateway prüft das Sitzungscookie, der Browser bekommt kein Wir-Token.
   const pb = new PocketBase(location.origin);
@@ -253,6 +252,25 @@
     };
   }
   window.addEventListener('popstate',route);
+  // Horizontale Gesten abseits von Eingaben, Kontenkarussell und Sortiergriffen.
+  let swipeStart=null;
+  const tabs=['homeTab','financeTab','gymTab'];
+  el('private').addEventListener('touchstart',event=>{
+    swipeStart=null;
+    if(event.touches.length!==1||event.target.closest('input,select,button,a,dialog,summary,#accounts,[draggable]')) return;
+    const touch=event.touches[0];
+    if(touch.clientX>32&&touch.clientX<innerWidth-32) swipeStart=touch;
+  },{passive:true});
+  el('private').addEventListener('touchcancel',()=>{swipeStart=null;});
+  el('private').addEventListener('touchend',event=>{
+    const from=swipeStart;
+    swipeStart=null;
+    if(!from||event.touches.length||busy||el('settings').open) return;
+    const to=event.changedTouches[0],dx=to.clientX-from.clientX,dy=to.clientY-from.clientY;
+    if(Math.abs(dx)<80||Math.abs(dx)<Math.abs(dy)*2.5) return;
+    const next=tabs[tabs.findIndex(id=>el(id).hasAttribute('aria-current'))-Math.sign(dx)];
+    if(next) el(next).click();
+  },{passive:true});
   route();
   el('goGym').onclick=()=>{el('gymPerson').value=owner;el('gymNow').click();el('gymTab').click();};
   function shiftMonth(delta){

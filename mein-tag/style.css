@@ -1,23 +1,24 @@
 /* Mein Tag – mobile Karten, ab Tablet zweispaltig. */
 @font-face{font-family:Q;src:url(/fonts/quicksand-latin-wght-normal.woff2);font-display:swap}
 :root{
- color-scheme:light;--bg:#f4f3fc;--panel:#fff;--soft:#efedfb;--ink:#19152d;--sub:#635e78;
- --line:#e6e3f2;--accent:#6333ca;--positive:#087257;--on:#fff;--shadow:0 6px 24px #4130780c;
- --slice0:#6834ce;--slice1:#9365ed;--slice2:#b59af5;--slice3:#78748e;
- --purple:linear-gradient(115deg,#8140e7,#4d25b8);
- --card:radial-gradient(ellipse 65% 125% at 108% -12%,#ffffff38 52%,transparent 53%),
- radial-gradient(ellipse 72% 140% at 102% 115%,#c094ff38 52%,transparent 53%),
- radial-gradient(ellipse at 2% -25%,#bc8bff,transparent 58%),linear-gradient(125deg,#7339da,#43229e 75%,#7847ed);
+ color-scheme:light;--bg:#f6efe7;--panel:#fffaf6;--soft:#efe5de;--ink:#383252;--sub:#665d72;
+ --line:#e4d8d1;--accent:#674078;--positive:#146850;--alert:#a33746;
+ --peach:#f5c48f;--plum:#362f56;--on:#362f56;--card:linear-gradient(115deg,#ffd7a9,#f2b77f);
+ --shadow:0 10px 24px #251d4712;--lift:0 5px 12px #23193e25,inset 0 1px 1px #fff3;
+ --hair:#39283c;--skin:#d99364;--coat:#8b7bcb;
+ --slice0:#674078;--slice1:#cb723f;--slice2:#9082c3;--slice3:#567773;
 }
 :root[data-mode=dark]{
- color-scheme:dark;--bg:#110f1e;--panel:#201c32;--soft:#302949;--ink:#faf8ff;--sub:#c0b9d5;
- --line:#39314f;--accent:#c0a3ff;--positive:#74e2bd;--shadow:0 8px 24px #0002;
+ color-scheme:dark;--bg:#49436c;--panel:#373257;--soft:#484168;--ink:#fff7f1;--sub:#dbd4e7;
+ --line:#554e76;--accent:#ffcf9c;--positive:#97edd3;--alert:#ffb5af;
+ --shadow:0 10px 20px #211b401f;--lift:0 6px 12px #211b4059,inset 0 1px 1px #ffffff18;
+ --slice0:var(--peach);--slice1:#b4a1ed;--slice2:#ed969d;--slice3:#88c9c3;
 }
 *{box-sizing:border-box}
 [hidden],#status:empty{display:none!important}
 body{margin:auto;max-width:1280px;padding:0 clamp(14px,4vw,48px) calc(106px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:600 15px/1.45 Q,system-ui;overflow-wrap:anywhere}
 button,input,select,a,summary{font:inherit;color:inherit;min-width:0;min-height:44px;border:0;border-radius:14px;cursor:pointer}
-button{background:var(--purple);color:var(--on);padding:10px 16px;font-weight:700;min-width:44px}
+button{background:var(--peach);color:var(--on);padding:10px 16px;font-weight:700;min-width:44px}
 button:disabled{opacity:.55}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 input,select{background:var(--soft);padding:10px 12px;width:100%;font-size:16px;accent-color:var(--accent)}
@@ -31,7 +32,7 @@ header{padding:20px 0;gap:8px}
 #logout,.row button{font-size:13px}
 nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:var(--panel);padding:9px 16px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 26px #25125410;border-radius:24px 24px 0 0}
 nav a{flex:1;justify-content:center;text-decoration:none;font-weight:700;color:var(--sub)}
-nav a[aria-current]{background:var(--purple);color:var(--on)}
+nav a[aria-current]{background:var(--peach);color:var(--on)}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round}
 h1,h2,p{margin:0 0 14px}
 h1{font-size:clamp(30px,5vw,43px);letter-spacing:-.045em;line-height:1.2}
@@ -50,7 +51,7 @@ label input:not([type=checkbox]){flex:1}
 label:has(:checked){text-decoration:line-through;color:var(--sub)}
 #todo,#history,#shared,#ledger{margin:16px 0}
 #homeView section,.card{background:var(--card);color:var(--on);padding:24px}
-#refresh{background:var(--on);color:var(--slice0)}
+#refresh{background:var(--panel);color:var(--accent)}
 .topline{justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
 .topline h2{margin:0;font-size:16px}
 .period{gap:5px;flex:1;max-width:310px;min-width:min(100%,240px)}
@@ -58,7 +59,7 @@ label:has(:checked){text-decoration:line-through;color:var(--sub)}
 #month{text-align:center;background:var(--panel);font-weight:700;flex:1}
 #asof{font-size:13px}
 #total{margin:10px 0 18px;font-family:system-ui}
-#cashflow{border-top:1px solid #ffffff47;padding-top:14px;font-size:13px}
+#cashflow{border-top:1px solid var(--plum);padding-top:14px;font-size:13px}
 #cashflow div{flex:1}
 #cashflow strong{display:block;font:650 clamp(15px,2vw,20px)/1.6 system-ui}
 small,#coverage,#bankStatus{font-size:13px;color:var(--sub);letter-spacing:0}
@@ -69,7 +70,7 @@ small,#coverage,#bankStatus{font-size:13px;color:var(--sub);letter-spacing:0}
 #accounts span{display:block;font:650 17px/1.7 system-ui}
 #bars{height:128px;display:flex;gap:5px}
 #bars button{flex:1;min-width:0;background:none;color:var(--sub);display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;padding:0;font-size:12px}
-#bars span{min-height:3px;width:76%;max-width:46px;background:linear-gradient(#b798ff,#6832ce);border-radius:8px 8px 4px 4px}
+#bars span{min-height:3px;width:76%;max-width:46px;background:linear-gradient(var(--slice1),var(--slice0));border-radius:8px 8px 4px 4px}
 #bars button:hover span,#bars button:focus span{background:var(--accent)}
 #barNote{display:block;margin-top:8px}
 #split{gap:20px}
@@ -129,7 +130,7 @@ summary{line-height:44px;font-weight:700;color:var(--accent)}
 .goalTotal{margin-top:12px}
 progress{display:block;width:100%;height:12px;border:0;border-radius:20px;overflow:hidden;background:var(--soft);accent-color:var(--slice0)}
 progress::-webkit-progress-bar{background:var(--soft)}
-progress::-webkit-progress-value{background:var(--purple)}
+progress::-webkit-progress-value{background:var(--peach)}
 #progress{margin:12px 0}
 #goalInfo,#net{color:var(--accent)}
 #plan{margin:10px 0}
@@ -163,15 +164,15 @@ body:has(dialog[open]){overflow:hidden}
 #queue i{touch-action:none;cursor:grab;font:24px/1 system-ui;display:grid;place-items:center;min-height:60px;min-width:36px;color:var(--accent)}
 #queue small,#queue b{display:block;font-size:12px}
 #queue button[aria-pressed=true],#zones button.over{box-shadow:inset 0 0 0 2px var(--accent)}
-#zones button.over{background:var(--purple);color:var(--on)}
-.ghost{position:fixed;pointer-events:none;transform:translate(-50%,-135%);background:var(--purple);color:var(--on);border-radius:12px;padding:8px 12px}
+#zones button.over{background:var(--peach);color:var(--on)}
+.ghost{position:fixed;pointer-events:none;transform:translate(-50%,-135%);background:var(--peach);color:var(--on);border-radius:12px;padding:8px 12px}
 @media(min-width:650px){#zones{display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:7px}}
 @media(min-width:760px){.activity{position:sticky;top:10px}}
 @media(max-height:700px){.activity{position:static}}
 #later{margin-top:12px}
 #newDue,.dueRow button{padding:7px 10px;font-size:13px}
 #reserved{font-size:17px;color:var(--accent);margin-bottom:5px}
-#afterDues{margin-top:12px;border-top:1px solid #ffffff47;padding-top:10px;font-size:14px}
+#afterDues{margin-top:12px;border-top:1px solid var(--plum);padding-top:10px;font-size:14px}
 .dueRow{padding:12px 0;border-bottom:1px solid var(--line)}
 .dueRow small{display:block;margin:4px 0 8px}
 .dueRow .urgent{color:var(--accent);font-weight:700}
@@ -198,7 +199,7 @@ body:has(dialog[open]){overflow:hidden}
 .gymHero small{color:inherit;letter-spacing:.13em;font-size:11px}
 .gymHero h1{margin:6px 0;font-size:clamp(23px,4vw,36px)}
 #gymPerson{width:auto;max-width:145px;background:var(--panel);color:var(--ink);font-weight:700}
-#gymScore{width:100%;border-top:1px solid #ffffff50;padding-top:12px}
+#gymScore{width:100%;border-top:1px solid var(--plum);padding-top:12px}
 .gymPeriod,.gymGrid,#metricTabs{display:flex;gap:10px;justify-content:center}
 .gymPeriod{margin:16px 0}
 .gymPeriod button:not(#gymNow){font-size:23px;background:var(--panel);color:var(--accent);padding:4px 12px}
@@ -211,10 +212,11 @@ body:has(dialog[open]){overflow:hidden}
 .days button:before{content:'';position:absolute;inset:2px;border-radius:13px;background:var(--soft);z-index:-1}
 .days button:disabled{opacity:.35}
 .days button[aria-current]:before{box-shadow:inset 0 0 0 2px var(--accent)}
-.days button[aria-pressed=true]:before{background:var(--purple)}
+.days button[aria-pressed=true]:before{background:var(--peach)}
 .days button[aria-pressed=true]{color:var(--on)}
 .days button[aria-pressed=true]:after{content:'✓';position:absolute;right:5px;top:2px;font-size:10px}
-#nutrition button[aria-pressed=true]:before{background:#087565}
+#nutrition button[aria-pressed=true]:before{background:var(--positive)}
+#nutrition button[aria-pressed=true]{color:var(--panel)}
 .metrics{margin-top:18px}
 #metricTabs button{flex:1;min-width:0;padding:12px 3px;font-size:13px}
 #metricTabs strong{display:block;font:650 clamp(14px,2vw,20px)/1.8 system-ui}
@@ -229,11 +231,8 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(min-width:1000px){nav{width:450px}}
 /* Tagesübersicht und gemeinsame Oberflächen für alle Bereiche */
-:root{--purple:linear-gradient(125deg,#7447ee,#5129be);--mist:color-mix(in srgb,var(--accent) 10%,transparent);--glass:#ffffff24;--alert:#b5304a;--shadow:0 8px 32px #3620780b}
-:root[data-mode=dark]{--alert:#ff9aaf}
-html{min-height:100%;background:radial-gradient(ellipse at 75% 0,var(--mist),transparent 580px),var(--bg)}
+html{min-height:100%;background:var(--bg)}
 body{background:none;padding-top:env(safe-area-inset-top)}
-article,nav,#login{border:1px solid var(--line)}
 nav a{border-radius:15px}
 button:active{filter:brightness(.88)}
 button,summary{touch-action:manipulation}
@@ -244,21 +243,17 @@ input:focus,select:focus{background:var(--panel)}
 .welcome h1,.dashboard article{margin:0}
 #refresh{display:grid;place-items:center;padding:0;border-radius:50%;background:var(--panel);color:var(--accent)}
 .dashboard{gap:14px;grid-template-columns:minmax(0,1fr)}
-#homeView .wallet{position:relative;isolation:isolate;overflow:hidden;padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at 100% 0,#a378ff,transparent 55%),linear-gradient(120deg,#382078,#6134ce 70%,#7243da);box-shadow:0 10px 24px #5427ae24}
-.orbit{position:absolute;inset:0;pointer-events:none;z-index:-1}
-.orbit i{position:absolute;right:-110px;top:-145px;width:260px;height:340px;transform:rotate(38deg);border:1px solid #fff5;border-radius:50%;background:linear-gradient(115deg,transparent 45%,var(--glass))}
-.orbit i+i{right:-85px;top:-110px}
-.orbit i:last-child{width:24px;height:24px;top:17%;right:10%;background:linear-gradient(#ddfff9,#a5adff);box-shadow:0 0 28px #d5faff88}
+#homeView .wallet{position:relative;padding:clamp(16px,2vw,26px);box-shadow:var(--lift)}
 .eyebrow{font-weight:700}
 #available{display:block;font:700 clamp(32px,9vw,54px)/1.3 system-ui;letter-spacing:-.055em}
 #payday,#asAt,.walletStats,.wallet details{font-size:13px}
-.walletStats{margin-top:16px;background:var(--glass);padding:11px 0;border-radius:16px}
+.walletStats{margin-top:16px;background:var(--plum);padding:11px 0;border-radius:16px}
 .walletStats div{flex:1;padding:0 14px}
 .walletStats div+div{border-left:1px solid #fff5}
 .walletStats b{display:block;color:inherit;font:650 clamp(16px,2vw,21px)/1.5 system-ui}
 .wallet summary{color:inherit;line-height:1.35;padding:13px 0}
 .wallet summary:focus-visible{outline-color:currentColor}
-#asAt{font-size:12px;opacity:.88}
+#asAt{font-size:12px}
 #breakdown p{margin-top:10px}
 .dashboard h2{margin-bottom:8px}
 .linkBtn,.dueLink{background:none;padding:0}
@@ -267,10 +262,10 @@ input:focus,select:focus{background:var(--panel)}
 .quickChecks button{flex:1;flex-direction:column;align-items:start;gap:8px;position:relative;border-radius:18px;background:var(--soft);color:var(--ink);padding:14px}
 .quickChecks svg{color:var(--accent);width:25px;height:25px}
 .quickChecks i{position:absolute;right:13px;top:14px;border:2px solid var(--sub);border-radius:50%;width:23px;height:23px}
-.quickChecks [aria-pressed=true]{background:color-mix(in srgb,var(--positive) 12%,var(--panel));color:var(--positive)}
+.quickChecks [aria-pressed=true]{background:var(--card);color:var(--plum)}
 .quickChecks [aria-pressed=true] svg{color:inherit}
-.quickChecks [aria-pressed=true] i{background:var(--positive);border-color:transparent}
-.quickChecks [aria-pressed=true] i:before{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--panel);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.quickChecks [aria-pressed=true] i{background:var(--plum);border-color:transparent}
+.quickChecks [aria-pressed=true] i:before{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--peach);border-width:0 2px 2px 0;transform:rotate(45deg)}
 #todayGym{display:block;margin-top:10px}
 .dueLink{width:100%;gap:11px;color:var(--ink);text-align:left;padding-block:10px;border-radius:0;font-size:14px}
 .dueLink+.dueLink{border-top:1px solid var(--line)}
@@ -294,7 +289,6 @@ input:focus,select:focus{background:var(--panel)}
  .homeGoal{grid-row:2}
  .homeTasks{grid-row:3}
  .homeGoal[hidden]+.homeTasks{grid-row:2/span 2}
- .orbit i{width:340px;height:410px}
 }
 @media(max-width:759px){
  header{padding:10px 0}
@@ -307,4 +301,52 @@ input:focus,select:focus{background:var(--panel)}
  .walletStats{margin-top:10px;padding-block:8px}
  #homeView .wallet{padding-block:15px}
  .upcoming h2{margin-bottom:0}
+}
+
+/* Apricot – das Budget als Beleg, dunkle Einsätze und erhabene Tasten. */
+#theme,#refresh,#openSettings{border-radius:15px;box-shadow:var(--lift)}
+#openSettings{position:relative;padding:0;width:46px;height:46px}
+.profilePic{width:39px;height:39px;stroke:none}
+#openSettings span{position:absolute;bottom:-2px;right:-2px;background:var(--peach);color:var(--plum);border-radius:50%;font:15px/20px system-ui;width:20px}
+#heading,.welcome h1,h2{letter-spacing:-.025em}
+#heading{font-size:21px}
+.welcome time{font-weight:600}
+.welcome{margin-bottom:16px}
+.welcome h1{font-size:clamp(26px,4vw,40px)}
+.ticket{position:relative;margin:-4px calc(-1 * clamp(16px,2vw,26px)) 12px;padding-bottom:11px;text-align:center;border-bottom:2px dashed color-mix(in srgb,var(--plum) 40%,transparent)}
+.ticket span{display:inline-block;background:var(--plum);color:var(--peach);padding:4px 23px;font-size:13px;border-radius:9px;box-shadow:var(--lift)}
+.ticket:before,.ticket:after{content:'';position:absolute;bottom:-10px;width:10px;height:19px;background:var(--bg);left:-1px;border-radius:0 16px 16px 0}
+.ticket:after{left:auto;right:-1px;transform:rotate(180deg)}
+.walletStats{color:var(--peach);box-shadow:var(--lift);margin-top:13px}
+.walletStats b{color:var(--peach)}
+#available,#total{font-family:Q,system-ui;font-weight:700;letter-spacing:-.04em}
+.wallet details{float:right;margin-left:6px}
+.wallet details[open]{float:none;margin:0}
+.wallet summary{font-size:12px}
+#asAt{padding:13px 0 6px}
+.wallet details[open]+#asAt{padding-top:0}
+.wallet:after{display:block;content:'';clear:both}
+.quickChecks button,.dueLink span:first-child,.row i,.period button,#accounts button,.gymPeriod button,nav a[aria-current]{box-shadow:var(--lift)}
+.quickChecks button{font-weight:700}
+#metricTabs button[aria-pressed=true]{background:var(--card);color:var(--plum)}
+.dueLink span:first-child{background:var(--peach);color:var(--plum)}
+.dueLink span:first-child small{color:var(--plum)}
+.dueLink.late span:first-child{background:var(--alert);color:var(--panel)}
+.dueLink.late span:first-child small{color:inherit}
+#cashflow,#afterDues,#gymScore{border-top:1px dashed color-mix(in srgb,var(--plum) 40%,transparent)}
+.card,.gymHero{box-shadow:var(--lift)}
+nav{background:var(--panel);box-shadow:var(--lift)}
+nav a{font-size:14px}
+@media(max-width:999px){
+ nav{bottom:calc(10px + env(safe-area-inset-bottom));width:min(94%,440px);margin:auto;border-radius:21px;padding:6px;gap:4px}
+ nav a{font-size:12px;padding:4px;gap:3px;min-height:48px}
+}
+@media(min-width:1000px){nav{width:440px}}
+@media(prefers-reduced-motion:no-preference){
+ button,nav a,.quickChecks i{transition:transform .23s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .2s}
+ button:active,nav a:active{transform:scale(.965)}
+ #homeView,#gymView,#financeView,dialog[open]{animation:tagEnter .28s ease-out}
+ .quickChecks [aria-pressed=true] i{animation:tagCheck .32s ease-out}
+ @keyframes tagEnter{from{opacity:.5;translate:0 7px}}
+ @keyframes tagCheck{0%{transform:scale(.6)}65%{transform:scale(1.13)}}
 }

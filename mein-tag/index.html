@@ -1,12 +1,22 @@
 <!doctype html>
 <html lang="de">
 <meta charset="utf-8">
+<meta name="theme-color" content="#49436c">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <base href="/"><title>Mein Tag</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="style.css">
-<header><span id="heading">◒ Mein Tag</span> <button id="theme" aria-label="Farbschema wechseln"></button><button id="openSettings" hidden aria-label="Einstellungen">⚙</button></header>
+<header><span id="heading">◒ Mein Tag</span> <button id="theme" aria-label="Farbschema wechseln"></button><button id="openSettings" hidden aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 48 48" aria-hidden="true" class="profilePic">
+<circle cx="24" cy="24" r="23" fill="var(--peach)"/>
+<path fill="var(--coat)" d="M7 43Q24 28 41 43Q24 53 7 43"/>
+<path fill="var(--hair)" d="M8 26Q3 3 24 3T40 29L24 36Z"/>
+<rect fill="var(--skin)" x="10" y="10" width="28" height="29" rx="13"/>
+<path fill="var(--hair)" d="M9 21Q7 6 22 5T39 21Q31 18 29 12Q23 19 9 21"/>
+<g fill="var(--hair)"><circle cx="18" cy="24" r="1.6"/><circle cx="30" cy="24" r="1.6"/></g>
+<path d="M20 31q4 4 8 0" stroke="var(--hair)" stroke-linecap="round"/>
+<g stroke="var(--hair)" stroke-width="1.4"><circle cx="17.5" cy="24" r="5"/><circle cx="30.5" cy="24" r="5"/><path d="M22 23h4"/></g>
+</svg><span aria-hidden="true">⚙</span></button></header>
 <p id="status" role="status"></p>
 <section id="login">
   <h1>Willkommen</h1>
@@ -36,12 +46,12 @@
 <button id="refresh" title="Übersicht aktualisieren" aria-label="Übersicht aktualisieren"><svg viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4"/></svg></button></div>
 <main class="dashboard">
 <section class="wallet">
-<div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="ticket"><span>Budget</span></div>
 <div class="eyebrow">Verfügbar bis zum Gehalt</div>
 <strong id="available" aria-live="polite">–</strong>
 <div id="payday"></div>
-<div class="walletStats"><div>Zurückhalten<b id="hold">–</b></div><div>Pro Tag<b id="daily">–</b></div></div>
-<details><summary>So setzt sich dein Budget zusammen</summary><div id="breakdown"></div></details>
+<div class="walletStats"><div>Reserviert<b id="hold">–</b></div><div>Pro Tag<b id="daily">–</b></div></div>
+<details><summary>Berechnung anzeigen</summary><div id="breakdown"></div></details>
 <div id="asAt"></div>
 </section>
 <article class="habits">

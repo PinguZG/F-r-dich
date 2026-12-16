@@ -2710,3 +2710,7 @@ Neue Collection tag_gym mit denselben geschützten Regeln wie tag_access. Je Per
 Das Hauptkonto abzüglich offener bestätigter Rechnungen und später fälliger Käufe vor dem erwarteten Gehalt ergibt den Planwert. Überfällige zählen mit. Guthaben anderer Pockets deckt nur deren eigene Posten. Am Monatsende zählen heutige Fälligkeiten bis zum erkannten Gehaltseingang. Die Übersicht zeigt Datenstand und Berechnung. Training und Ernährung speichern für das angemeldete Profil im bestehenden Gym-Kalender.
 
 Keine Schemaänderung oder Migration. Sicherung per Git-Tag vor-mein-tag-start. Zum Rücksetzen git checkout vor-mein-tag-start -- mein-tag/index.html mein-tag/style.css mein-tag/tag.js ausführen und als neuen Commit ausrollen. Bereits gespeicherte Haken bleiben erhalten.
+
+## Mein Tag · Apricot und Wischgesten
+
+Die eigene PWA nutzt ein violettes Standarddesign mit apricotfarbenen Karten und einen optionalen Hellmodus. Eine gespeicherte Auswahl bleibt wirksam. Auf freien Flächen wechselt horizontales Wischen zwischen den drei Bereichen. Datenbank, Zugriff und Berechnungen bleiben unverändert. Sicherung per Tag vor-mein-tag-apricot. Für die Rückkehr git checkout vor-mein-tag-apricot -- mein-tag/index.html mein-tag/tag.js mein-tag/style.css mein-tag/manifest.webmanifest ausführen und als neuen Commit veröffentlichen.

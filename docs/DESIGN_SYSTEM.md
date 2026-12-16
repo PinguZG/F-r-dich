@@ -139,3 +139,7 @@ Gym ist ein eigener Reiter von Mein Tag. Zwei Monatskalender für Training und E
 ## Mein Tag · Tagesübersicht
 
 Die separate PWA zeigt auf kleinen Bildschirmen zuerst Budget, Tageshaken und Fälligkeiten. Ab 760 px stehen die Haken neben der Budgetkarte. Die Zustände sind über Häkchen und aria-pressed auch ohne Farbe erkennbar. Hell- und Dunkelmodus verwenden gemeinsame Karten, Navigation und Fokusfarben.
+
+## Mein Tag · Apricot
+
+Die separate PWA startet ohne gespeicherte Wahl in mattem Violett. Apricot kennzeichnet das Budget, ausgewählte Konten und aktive Schaltflächen. Die Budgetkarte hat die Form eines Belegs. Der Profilknopf öffnet die Einstellungen. Im Hellmodus bleiben die Akzente auf hellen Flächen erhalten. Kurze Übergänge respektieren reduzierte Bewegung.
