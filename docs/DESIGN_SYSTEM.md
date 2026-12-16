@@ -143,3 +143,6 @@ Die separate PWA zeigt auf kleinen Bildschirmen zuerst Budget, Tageshaken und F�
 ## Mein Tag · Apricot
 
 Die separate PWA startet ohne gespeicherte Wahl in mattem Violett. Apricot kennzeichnet das Budget, ausgewählte Konten und aktive Schaltflächen. Die Budgetkarte hat die Form eines Belegs. Der Profilknopf öffnet die Einstellungen. Im Hellmodus bleiben die Akzente auf hellen Flächen erhalten. Kurze Übergänge respektieren reduzierte Bewegung.
+
+## Learning (wir-v237)
+Eigene Startkachel neben dem bestehenden Lernen, Unterseite im Start-Tab. Die lokale Navigation verbindet Übersicht, Tagesplan, Karten und Fokuszeit. Die violette Zielkarte mit der vorhandenen Herzkatze und die pastellfarbenen Fachsymbole sind auf #lyApp begrenzt. Flächen und Text nutzen die Weltfarben, das Tagesziel zählt fünf verschiedene Karten. Lernstand je Konto auf dem Gerät. Eine gewusste Karte kommt nach 1, 3 und anschließend 7 Tagen wieder.

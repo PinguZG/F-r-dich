@@ -2714,3 +2714,8 @@ Keine Schemaänderung oder Migration. Sicherung per Git-Tag vor-mein-tag-start. 
 ## Mein Tag · Apricot und Wischgesten
 
 Die eigene PWA nutzt ein violettes Standarddesign mit apricotfarbenen Karten und einen optionalen Hellmodus. Eine gespeicherte Auswahl bleibt wirksam. Auf freien Flächen wechselt horizontales Wischen zwischen den drei Bereichen. Datenbank, Zugriff und Berechnungen bleiben unverändert. Sicherung per Tag vor-mein-tag-apricot. Für die Rückkehr git checkout vor-mein-tag-apricot -- mein-tag/index.html mein-tag/tag.js mein-tag/style.css mein-tag/manifest.webmanifest ausführen und als neuen Commit veröffentlichen.
+
+## Learning · wir-v237
+Eigene Startkachel und Unterseite für die FOS 12 in Bayern 2026/27. Die 50 eigenen Kurzlektionen umfassen Deutsch, Englisch, Analysis und alternativ Geometrie oder Stochastik. Pro Richtung sind 44 Themen sichtbar. Das Profilfach ist offen. Die Auswahl ist keine vollständige Prüfungsvorgabe. Externe Links führen zu LehrplanPLUS, StudySmarter und Studyflix. Antwortentwürfe bleiben nur in der aktuellen Ansicht.
+Keine Datenbankänderung. Lernstand und Matheauswahl liegen unter learning:<Nutzer-ID> im lokalen Browser. Kein Serverbackup dieser Daten. Sicherung des Codes über Tag vor-learning.
+Rücksetzen durch Wiederherstellen von app/index.html und app/sw.js aus vor-learning, Entfernen der drei neuen app/learning-Dateien und Erhöhen des Cachezählers über die zuletzt ausgelieferte Version. Als neuen Commit veröffentlichen. Bei Folgeänderungen nur den Learning-Diff zurücknehmen.

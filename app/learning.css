@@ -1,0 +1,38 @@
+/* Learning · Pastellkarten auf den Farben der gewählten Welt */
+#s-learning{padding-bottom:calc(var(--nav-h,80px) + 32px + env(safe-area-inset-bottom))}
+#lyApp{--ly-v:color-mix(in srgb,mediumpurple 24%,var(--glass-strong));--ly-p:color-mix(in srgb,lightpink 20%,var(--glass-strong));max-width:620px;margin:auto;color:var(--ink);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+#lyApp :is(button,a,summary,textarea){font:inherit;color:inherit;min-height:44px;cursor:pointer}
+#lyApp :is(button,a,.ly-panel,.ly-hero,textarea){display:block;width:100%;margin:10px 0;padding:13px;border-radius:20px;border:1px solid var(--glass-border);background:var(--glass-strong);box-shadow:0 6px 20px color-mix(in srgb,var(--ink) 5%,transparent)}
+#lyApp :is(button,a,summary){font-weight:650;font-size:14px}
+#lyApp summary{padding:12px 0}
+#lyApp .ly-flex{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#lyApp .ly-flex button{flex:1 1 auto;width:auto;margin:0;padding:9px 5px}
+
+#lyApp .ly-hero{background:linear-gradient(115deg,var(--ly-v),var(--ly-p));padding:20px;position:relative;overflow:hidden;font-size:13px}
+#lyApp .ly-hero img{position:absolute;width:24%;right:4%;bottom:12%;transform:rotate(8deg)}
+#lyApp .ly-hero progress{width:68%;height:9px;margin:10px 0}
+#lyApp h3{margin:18px 0 8px;font-size:20px;line-height:1.3}
+#lyApp .ly-hero h3{margin:8px 0 0}
+#lyApp small{display:block;font-size:13px;font-weight:500;line-height:1.45}
+#lyApp .ly-row{display:flex;align-items:center;text-align:left;gap:12px;font-size:15px}
+#lyApp .ly-row span{flex:1;min-width:0}
+#lyApp i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:14px;background:var(--ly-v);font-style:normal;font-size:18px}
+#lyApp .ly-de i{background:var(--ly-p)}
+#lyApp .ly-en i{background:color-mix(in srgb,mediumaquamarine 25%,var(--glass))}
+#lyApp progress{display:block;width:100%;height:6px;margin-top:8px;appearance:none;border:0;border-radius:10px;overflow:hidden;background:var(--glass-border);accent-color:var(--accent)}
+#lyApp progress::-webkit-progress-bar{background:var(--glass-border)}
+#lyApp progress::-webkit-progress-value{background:linear-gradient(90deg,mediumpurple,var(--accent));border-radius:8px}
+#lyApp .ly-panel{padding:18px}
+#lyApp .ly-flip{text-align:center;background:linear-gradient(145deg,var(--ly-p),var(--ly-v))}
+#lyApp textarea{min-height:100px;font-size:16px;cursor:text}
+#lyApp p{margin:10px 0}
+#lyApp .ly-clock{width:min(230px,95%);aspect-ratio:1;border:8px solid var(--ly-v);border-radius:50%;display:grid;align-content:center;justify-items:center;margin:20px auto;background:var(--glass)}
+#lyApp .ly-clock img{width:45%}
+#lyApp strong{font-size:30px;font-variant-numeric:tabular-nums}
+#lyApp{--ly-lilac:color-mix(in srgb,darkslateblue 65%,mediumpurple);--ly-cream:color-mix(in srgb,white 96%,var(--bg1))}
+#lyApp .ly-hero{background:linear-gradient(120deg,var(--ly-lilac),color-mix(in srgb,var(--ly-lilac) 82%,orchid));color:var(--ly-cream)}
+#lyApp .ly-hero::before{content:'✧';position:absolute;right:28%;top:10%;font-size:24px}
+#lyApp .ly-hero progress{background:color-mix(in srgb,var(--ly-cream) 25%,transparent)}
+#lyApp .ly-hero progress::-webkit-progress-value{background:var(--ly-cream)}
+#lyApp .ly-main{background:var(--ly-lilac);color:var(--ly-cream)}
+#lyApp .ly-hero img{filter:drop-shadow(0 3px 4px var(--ly-lilac))}

@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="/layout.css">
 <link rel="stylesheet" href="/a1.css">
 <link rel="stylesheet" href="/lernen.css">
+<link rel="stylesheet" href="/learning.css">
 <link rel="stylesheet" href="/kuss.css">
 <link rel="stylesheet" href="/call-btns.css">
 <link rel="stylesheet" href="/neu-knoepfe.css">
@@ -142,6 +143,7 @@
 
     <div class="st-tiles">
       <button class="st-tile st-wide" id="lnTile" data-go="s-lernen" type="button" hidden style="--c:var(--accent3)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8v4.2c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.2M21.5 9.5v5"/></svg></span><b>Lernen</b></button>
+      <button class="st-tile st-wide" data-go="s-learning" type="button" style="--c:var(--accent3)"><span class="st-di">✦</span><b>Learning</b> Fachabi 2027</button>
       <button class="st-tile st-wide" data-go="s-plans" type="button" style="--c:var(--accent2)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b>Dates</b></button>
       <button class="st-tile" data-go="s-wir" data-scroll="owSection" type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><b>Öffne wenn</b></button>
       <button class="st-tile" data-go="s-pille" type="button" style="--c:var(--accent)"><span class="st-di"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="m9 8.5 6 7"/></svg></span><b>Pille</b></button>
@@ -946,6 +948,11 @@
 </section>
 
 <!-- Einkaufsliste (grocery.js) -->
+<section class="screen page sub" id="s-learning" data-tab="s-home" data-title="Learning">
+  <div class="sub-head"><button class="back-btn" data-go="s-home" aria-label="Zurück zum Start">←</button><h2>Learning</h2></div>
+  <div id="lyApp"></div>
+</section>
+
 <!-- ============ Lernen (lernen.js, nur Daniel) ============ -->
 
 <section class="screen page sub" id="s-lernen" data-tab="s-home" data-title="Lernen">
@@ -1668,6 +1675,8 @@
 <script src="/ibu.js"></script>
 <script src="/liebe.js"></script>
 <script src="/lernen.js"></script>
+<script src="/learning-data.js"></script>
+<script src="/learning.js"></script>
 <script src="/pixel.js"></script>
 <script src="/katzen.js"></script>
 <script src="/englisch.js"></script>
