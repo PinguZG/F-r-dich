@@ -1,22 +1,14 @@
 <!doctype html>
 <html lang="de">
 <meta charset="utf-8">
-<meta name="theme-color" content="#49436c">
+<meta name="theme-color" content="#200f26">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <base href="/"><title>Mein Tag</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="style.css">
-<header><span id="heading">◒ Mein Tag</span> <button id="theme" aria-label="Farbschema wechseln"></button><button id="openSettings" hidden aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 48 48" aria-hidden="true" class="profilePic">
-<circle cx="24" cy="24" r="23" fill="var(--peach)"/>
-<path fill="var(--coat)" d="M7 43Q24 28 41 43Q24 53 7 43"/>
-<path fill="var(--hair)" d="M8 26Q3 3 24 3T40 29L24 36Z"/>
-<rect fill="var(--skin)" x="10" y="10" width="28" height="29" rx="13"/>
-<path fill="var(--hair)" d="M9 21Q7 6 22 5T39 21Q31 18 29 12Q23 19 9 21"/>
-<g fill="var(--hair)"><circle cx="18" cy="24" r="1.6"/><circle cx="30" cy="24" r="1.6"/></g>
-<path d="M20 31q4 4 8 0" stroke="var(--hair)" stroke-linecap="round"/>
-<g stroke="var(--hair)" stroke-width="1.4"><circle cx="17.5" cy="24" r="5"/><circle cx="30.5" cy="24" r="5"/><path d="M22 23h4"/></g>
-</svg><span aria-hidden="true">⚙</span></button></header>
+<header><span id="heading">Mein Tag</span>
+<button id="openSettings" hidden aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M10 2h4l.6 2.5 2 .9L19 4l2 3.5-1.7 1.8.2 2.2L22 13l-1 3.7-2.5.1-1.5 1.7.3 2.4-3.6 1.4-1.7-2-2.2-.3-1.9 1.5-3-2.4.8-2.4-1.1-1.9-2.6-.6v-4l2.5-.7 1-2.1-.9-2.1L8 3.2l1.5 1.3Z"/></svg></button></header>
 <p id="status" role="status"></p>
 <section id="login">
   <h1>Willkommen</h1>
@@ -37,42 +29,67 @@
 </section>
 <div id="private" hidden>
 <nav aria-label="Hauptnavigation">
-<a href="/" id="homeTab"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Mein Tag</a>
+<a href="/" id="homeTab"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Heute</a>
 <a href="/finanzen/" id="financeTab"><svg viewBox="0 0 24 24"><path d="M3 5H20V20H3Z M20 10H14V15H20 M3 5L17 2V5"/></svg>Finanzen</a>
 <a href="/gym/" id="gymTab"><svg viewBox="0 0 24 24"><path d="M2 9v6m3-9v12m3-9v6m0-3h8m0-3v6m3-9v12m3-9v6"/></svg>Gym</a>
 </nav>
+<svg class="artDefs" aria-hidden="true" width="0" height="0"><defs>
+<radialGradient id="shell" cx=".49" cy=".14" r=".88">
+<stop stop-color="#98c6ff"/><stop offset=".37" stop-color="#568eff"/><stop offset=".72" stop-color="#316df9"/><stop offset=".94" stop-color="#1742ad"/><stop offset="1" stop-color="#102269"/></radialGradient>
+<radialGradient id="cheek" cx=".4" cy=".2" r=".78"><stop stop-color="#719bff"/><stop offset=".6" stop-color="#396cf5"/><stop offset="1" stop-color="#132887"/></radialGradient>
+<radialGradient id="visor"><stop stop-color="#233d7d"/><stop offset=".8" stop-color="#122766"/><stop offset="1" stop-color="#0b1644"/></radialGradient>
+<linearGradient id="edge" x2=".12" y2="1"><stop stop-color="#fff5ff"/><stop offset=".28" stop-color="#e5b3ff" stop-opacity=".6"/><stop offset=".72" stop-color="#4567ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="veil" x2=".1" y2="1"><stop stop-color="#c780ee" stop-opacity=".41"/><stop offset=".42" stop-color="#8947ad" stop-opacity=".16"/><stop offset="1" stop-color="#4f1d78" stop-opacity="0"/></linearGradient>
+<g id="waves" fill="url(#veil)" stroke="none">
+<path d="M-20 24C108 2 160 155 323 66S465 5 520 18V220H-20Z"/>
+<path d="M-20 89C110 113 128 47 246 82S402 164 520 44V207H-20Z"/>
+<path d="M-20 164C155 41 211 229 409 109Q475 70 520 65V230H-20Z"/>
+</g></defs></svg>
+<template id="friendArt">
+<svg class="mist" viewBox="0 0 500 230" preserveAspectRatio="none" aria-hidden="true"><use href="#waves"/></svg>
+<svg class="bot" aria-hidden="true" viewBox="0 0 200 224">
+<g class="float" fill="url(#shell)" stroke="none">
+<ellipse cx="82" cy="181" rx="12" ry="19"/><ellipse cx="117" cy="181" rx="12" ry="19"/>
+<g class="leftArm"><path d="M80 130Q59 127 45 150Q38 165 51 171Q61 175 66 160L83 148Z"/><circle cx="53" cy="164" r="11"/></g>
+<g class="rightArm"><path d="M121 133Q146 137 164 112L178 123Q159 158 126 151Z"/><ellipse cx="171" cy="117" rx="12" ry="14" transform="rotate(39 171 117)"/></g>
+<rect x="64" y="115" width="72" height="62" rx="29"/>
+<path d="M85 145l8 6-8 6m17-1h12" stroke="white" fill="none" stroke-width="4" stroke-linecap="round"/>
+<g class="botHead">
+<path stroke="url(#edge)" stroke-width="2" d="M36 101C11 85 17 39 52 38C56 10 92 0 113 18C133 9 156 26 156 46C184 52 189 98 164 110Q157 137 105 136C60 137 37 130 36 101Z"/>
+<path fill="url(#cheek)" d="M37 99Q43 89 61 91L149 83Q167 83 165 103Q162 136 101 136Q36 137 37 99Z"/>
+<path fill="url(#visor)" stroke="#508aff" stroke-width="2" d="M58 76Q58 51 83 51H134Q157 51 157 73V94Q157 116 135 116H82Q58 116 58 94Z"/>
+<g class="eyes" fill="none" stroke="#88ffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M82 72l13 11-13 11"/><path d="M119 92h15"/></g>
+</g>
+<path class="waveHi" d="M181 91q10 3 12 13m-10-22q16 4 19 20" fill="none" stroke="#ffb57e" stroke-width="3" stroke-linecap="round"/>
+</g></svg>
+</template>
 <div id="homeView">
-<div class="welcome"><div><time></time><h1>Hallo!</h1></div>
-<button id="refresh" title="Übersicht aktualisieren" aria-label="Übersicht aktualisieren"><svg viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4"/></svg></button></div>
-<main class="dashboard">
-<section class="wallet">
-<div class="ticket"><span>Budget</span></div>
-<div class="eyebrow">Verfügbar bis zum Gehalt</div>
-<strong id="available" aria-live="polite">–</strong>
-<div id="payday"></div>
-<div class="walletStats"><div>Reserviert<b id="hold">–</b></div><div>Pro Tag<b id="daily">–</b></div></div>
-<details><summary>Berechnung anzeigen</summary><div id="breakdown"></div></details>
-<div id="asAt"></div>
-</section>
-<article class="habits">
-<h2>Heute <button class="linkBtn" id="goGym">Zum Gym ↗</button></h2>
-<div class="quickChecks">
-<button id="doWorkout" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9v6m3-9v12m3-9v6m0-3h8m0-3v6m3-9v12m3-9v6"/></svg>Training<i></i></button>
-<button id="doNutrition" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 8C8 4 2 7 3 13s4 10 9 7c5 3 8-1 9-7S16 4 12 8ZM12 8q-1-6 5-6-1 5-5 5"/></svg>Ernährung<i></i></button>
-</div><small id="todayGym"></small>
-</article>
-<article class="upcoming">
-<h2>Demnächst fällig <button id="managePayments" class="linkBtn">Planen ↗</button></h2>
+<button id="moneyDetails" aria-label="Budget prüfen"><span>Bis zum Gehalt</span><strong id="available" aria-live="polite">–</strong><span id="perDay"></span><small id="standWarning" hidden></small></button>
+<button id="companion" class="stage" aria-label="Assistent öffnen" aria-haspopup="dialog"></button>
+<div class="homeActions">
+<button id="nextDue"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v5m8-5v5M4 11h16"/></svg><span></span><b></b><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+<div class="quickChecks"><button id="doWorkout" aria-pressed="false">Training</button><button id="doNutrition" aria-pressed="false">Ernährung</button></div>
+</div>
+<dialog id="assistant" aria-label="Assistent">
+<button class="dismiss" aria-label="Schließen">×</button>
+<div class="stage"></div>
+<div class="commands"><h2 tabindex="-1" autofocus>Was möchtest du tun?</h2>
+<button id="assistSort"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Buchungen sortieren</button>
+<button id="assistBill"><svg viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 13h6m-6 4h6"/></svg>Rechnung eintragen</button>
+<button id="assistBudget"><svg viewBox="0 0 24 24"><path d="M20 8H5a2 2 0 0 1 0-4l13-2v6M3 6v14h17V8m0 4h-5v4h5"/></svg>Budget prüfen</button>
+<button id="assistWorkout"><svg viewBox="0 0 24 24"><path d="M2 9v6m3-9v12m3-9v6m0-3h8m0-3v6m3-9v12m3-8v4"/></svg><span>Training abhaken</span></button></div>
+</dialog>
+<dialog id="budgetSheet"><div class="sortTop"><h2>Dein Budget</h2><button class="dismiss" aria-label="Schließen">×</button></div>
+<p id="payday"></p><div class="walletStats"><div>Reserviert<b id="hold"></b></div><div>Pro Tag<b id="daily"></b></div></div>
+<details><summary>Berechnung anzeigen</summary><div id="breakdown"></div></details><small id="asAt"></small>
+<button id="refresh" class="linkBtn">Aktualisieren</button>
+<h2>Fälligkeiten <button id="managePayments" class="linkBtn">Planen ↗</button></h2>
 <div id="duePreview"></div><button id="morePayments" class="linkBtn" hidden></button>
 <button id="reviewBills" hidden></button>
-</article>
-<article class="homeGoal" hidden><h2>Sparziel <button class="linkBtn" id="goalLink">Details ↗</button></h2>
-<div id="homeSaved"></div><progress id="homeBar" max="100" aria-label="Fortschritt Sparziel"></progress><small id="homePlan"></small></article>
-<article class="homeTasks"><h2>Unsere Aufgaben <span id="brief"></span></h2>
-<form id="tasks"><input name="title" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe" required maxlength="120"><button aria-label="Hinzufügen">+</button></form>
-<div id="todo"></div>
-<h2>Gemeinsam aus Wir</h2><div id="shared"></div></article>
-</main></div>
+<div class="homeGoal" hidden><h2>Sparziel <button class="linkBtn" id="goalLink">Details ↗</button></h2>
+<div id="homeSaved"></div><progress id="homeBar" max="100" aria-label="Fortschritt Sparziel"></progress><small id="homePlan"></small></div>
+</dialog>
+</div>
 <div id="gymView" hidden>
 <details id="oldTraining" hidden><summary>Bisherige Trainingseinträge</summary><div id="history"></div></details>
 <section class="gymHero">
@@ -101,6 +118,12 @@
 </article>
 </div>
 <dialog id="settings"><div class="sortTop"><h2>Einstellungen</h2><button id="closeSettings" aria-label="Schließen">×</button></div>
+<div class="settingsLinks"><button id="theme" aria-label="Farbschema wechseln"></button><button id="goGym">Zum Gym</button></div>
+<details><summary>Unsere Aufgaben · <span id="brief"></span></summary>
+<form id="tasks"><input name="title" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe" required maxlength="120"><button aria-label="Hinzufügen">+</button></form>
+<div id="todo"></div>
+<h2>Gemeinsam aus Wir</h2><div id="shared"></div>
+ </details>
 <h3>Deine Geräte</h3><small>Die letzten Anmeldungen deines Kontos. Browser und installierte App können getrennt erscheinen.</small>
 <div id="devices"></div>
 <button id="logout">Hier abmelden</button>
@@ -121,26 +144,7 @@
 <a href="/finanzen/#statistiken"><svg viewBox="0 0 24 24"><path d="M4 19V9m8 10V4m8 15v-7"/></svg>Statistiken</a>
 </div>
 <button id="finBot" type="button">
-<svg class="bot" aria-hidden="true" viewBox="0 0 112 139">
-<defs>
-<linearGradient id="botBlue" x1=".7" y1="0" x2=".28" y2="1">
-<stop stop-color="#83b3ff"/><stop offset=".44" stop-color="#638fff"/><stop offset=".8" stop-color="#4168e7"/><stop offset="1" stop-color="#213997"/></linearGradient>
-<linearGradient id="botFace" x2=".15" y2="1"><stop stop-color="#102148"/><stop offset="1" stop-color="#2c446c"/></linearGradient>
-</defs>
-<ellipse cx="56" cy="132" rx="26" ry="4" fill="#141131" opacity=".36"/>
-<g class="botFly" fill="url(#botBlue)" stroke="#172d79" stroke-width="1.6">
-<path d="M34 99l-1 13q0 8 8 8t7-7v-14zm28 0v15q0 6 7 6t7-6v-15z"/>
-<path d="M30 82Q17 85 16 103q6 8 12 1l8-14z"/>
-<path class="botHand" d="M80 82q13 4 13 20-5 9-12 2l-7-15z"/>
-<rect x="31" y="75" width="48" height="33" rx="13"/>
-<path d="M49 89l6 4-6 4m12-1h7" fill="none" stroke="#edfaff" stroke-width="2.6"/>
-<path d="M22 78Q6 77 9 61Q1 54 4 40Q7 24 24 23Q24 10 40 6Q53 1 63 8Q84 5 91 25Q109 31 105 53L102 57Q106 78 87 81Q49 87 22 78Z"/>
-<path d="M26 22Q32 3 57 7M65 9Q83 8 88 23M93 28Q103 33 104 45" stroke="#a2c6ff" stroke-width="2.3" fill="none"/>
-<path d="M8 61q3-4 12-4m82 0h-6" fill="none" stroke="#365ace"/>
-<rect x="28" y="34" width="62" height="41" rx="13" fill="url(#botFace)" stroke="#699aff" stroke-width="2"/>
-<path d="M42 47l8 7-8 7" fill="none" stroke="#8ffaff" stroke-width="4"/>
-<path class="botCursor" d="M66 60h11" stroke="#8ffaff" stroke-width="4"/>
-</g></svg>
+<span class="miniFriend"></span>
 <span><b id="botTitle">Ausgaben sortieren</b><small id="botText">Alle Monate prüfen</small></span><span aria-hidden="true">›</span>
 </button>
 </div>

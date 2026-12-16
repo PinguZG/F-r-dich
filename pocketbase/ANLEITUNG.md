@@ -2727,3 +2727,7 @@ Die Kachel „Learning“ auf dem Start ist unsichtbar (`hidden` in app/index.ht
 ## Mein Tag · Finanzseiten und Händlerregeln
 
 Unter /finanzen/ führen die Fragmente #buchungen, #rechnungen und #statistiken zu eigenständigen Ansichten. Die Startseitenlinks führen direkt zur passenden Rechnung oder zum Sparziel. Die Figur öffnet die Sortierung über alle Monate. Bei bisher unbeschrifteten Ausgaben klassifiziert die Anzeige Apple als Abos, Norma, Edeka, Lidl, Lidel, Aldi und Rewe als Lebensmittel sowie Rossmann und dm als Wohnen & Haushalt. Apple Pay allein ist kein Abo. Bestehende Kategorien und manuelle Änderungen haben Vorrang. Keine Datenmigration oder Änderung der Bankdaten. Sicherung per Tag vor-mein-tag-finanzseiten. Rücksetzen mit git checkout vor-mein-tag-finanzseiten -- mein-tag/index.html mein-tag/style.css mein-tag/tag.js und einem neuen Commit.
+
+## Mein Tag · Start mit Assistent und Stichtag
+
+Vereinfachter Start mit animierter SVG-Figur und vier Aktionen. Details einschließlich Sparziel und aller Termine öffnen über das Budget. Fälligkeiten von Monatsserien und späteren Käufen bis einschließlich 14.11.2026 gelten bei der Anzeige und Berechnung automatisch als bezahlt. Ab dem 15.11. gelten die regulären Markierungen und Abgleiche. Keine Migration und keine Änderung historischer Bankumsätze. Sicherung per Tag vor-mein-tag-nacht. Rücksetzen mit git checkout vor-mein-tag-nacht -- mein-tag/index.html mein-tag/style.css mein-tag/tag.js mein-tag/manifest.webmanifest und neuem Commit. Dadurch entfällt auch die Stichtagsregel.

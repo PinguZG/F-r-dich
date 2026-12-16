@@ -5,7 +5,7 @@
     const dark=(localStorage.getItem('tag-theme')|| 'dark')==='dark';
     document.documentElement.dataset.mode=dark?'dark':'light';
     document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-    el('theme').textContent=dark?'☀':'☾';
+    el('theme').textContent=dark?'Hellmodus':'Dunkelmodus';
     el('theme').title=dark?'Hellmodus':'Dunkelmodus';
     el('theme').setAttribute('aria-label',el('theme').title);
   }
@@ -82,6 +82,8 @@
       el('status').textContent = '';
     } catch(error) {
       if(error.status === 401 || error.status === 403 || el('private').hidden){
+        for(const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+        el('heading').textContent='Mein Tag';
         el('private').hidden = true;
         el('login').hidden = false;
         el('openSettings').hidden = true;
@@ -252,13 +254,14 @@
     el('finBack').hidden=!page;
     for(const id of Object.keys(finNames)) el(id).hidden=id!==page;
     const title=gym?'Gym':active?(finNames[page]||'Finanzen'):'Mein Tag';
-    el('heading').textContent=title;
+    el('heading').textContent=!active&&!gym&&owner?'Hallo, '+owner:title;
     document.title=active?title+' · Mein Tag':title;
     for(const id of ['homeTab','financeTab','gymTab']){
       const link = el(id);
       if(link.pathname === location.pathname) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
+    for(const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
     if(active && owner && !page) bankStatus();
     window.scrollTo(0,0);
   }
@@ -344,6 +347,8 @@
     return {start,end,estimated:!dates.has(prev)||!dates.has(m),prev,m};
   }
   // Zahlungstermine werden nur in der Planung reserviert, nie als Bankumsatz gebucht.
+  // Vor dem Stichtag gelten Fälligkeiten als erledigt. Bankumsätze bleiben unverändert.
+  const settledBefore='2026-11-15';
   let deferred=[],editingDue='';
   const dueForm=el('dueForm');
   const dueCollection=pb.collection('tag_deferred');
@@ -405,7 +410,8 @@
         await load();
       });
     };
-    actions.append(paid,edit,remove);
+    if(date>=settledBefore) actions.append(paid);
+    actions.append(edit,remove);
     row.append(caption,note,actions);
     return row;
   }
@@ -489,7 +495,7 @@
         const date=matched?.date||due;
         if(date<start||date>=end) continue;
         const manual=paidBills.find(p=>p.bill===b.id&&p.month===month);
-        list.push({...b,month,date,manual,matched,paid:!!(matched||manual)});
+        list.push({...b,month,date,manual,matched,settled:due<settledBefore,paid:due<settledBefore||!!(matched||manual)});
       }
     }
     return list.sort((a,b)=>a.date.localeCompare(b.date));
@@ -518,8 +524,8 @@
         });
       });
     }else{
-      info.append(b.matched?' · Gebucht':b.manual?' · Bezahlt':b.date<today()?' · Überfällig':' · Offen');
-      if(!b.matched) action(b.manual?'Wieder öffnen':'Bezahlt',()=>run(async()=>{
+      info.append(b.matched?' · Gebucht':b.paid?' · Bezahlt':b.date<today()?' · Überfällig':' · Offen');
+      if(!b.matched&&!b.settled) action(b.manual?'Wieder öffnen':'Bezahlt',()=>run(async()=>{
         if(b.manual) await paymentStore.delete(b.manual.id);
         else await paymentStore.create({bill:b.id,month:b.month});
         await load();
@@ -1020,6 +1026,9 @@
       gymDays=gymDays.filter(r=>r.id!==changed.id).concat(changed);
       if(!('workout' in data)&&!('nutrition' in data)) el('measureForm').hidden=true;
       drawGym();
+      if(person===owner&&date===today()&&(data.workout||data.nutrition)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        el('companion').querySelector('.bot').animate([{transform:'translateY(0)'},{transform:'translateY(-13px) rotate(7deg)'},{transform:'none'}],{duration:480});
+      }
     }catch(error){
       if(error.status===401) return location.reload();
       el('status').textContent='Speichern fehlgeschlagen. Bitte aktualisieren und erneut versuchen.';
@@ -1036,7 +1045,7 @@
     const own=gymDays.find(r=>r.person===owner&&r.day.startsWith(now));
     el('doWorkout').setAttribute('aria-pressed',String(!!own?.workout));
     el('doNutrition').setAttribute('aria-pressed',String(!!own?.nutrition));
-    el('todayGym').textContent=owner+' · '+[own?.workout,own?.nutrition].filter(Boolean).length+' von 2 erledigt';
+    el('assistWorkout').querySelector('span').textContent=own?.workout?'Training zurücknehmen':'Training abhaken';
     const both=gymRows().filter(r=>r.day.startsWith(gymMonth)&&r.workout&&r.nutrition).length;
     el('gymScore').textContent=both===1?'1 Tag mit beiden Haken':both+' Tage mit beiden Haken';
     for(const key of ['workout','nutrition']){
@@ -1130,6 +1139,22 @@
   el('gymNext').onclick=()=>{gymMonth=monthShift(gymMonth,1);drawGym();};
   // Die Startseite rechnet immer mit dem aktuellen Tag, unabhängig vom Finanzfilter.
   let bankTime=0, bankWarning='', dashboardDay='', expandedPayments=false;
+  // Eine gemeinsame Zeichnung für Start, Aktionsmenü und Sortierhilfe.
+  for(const stage of document.querySelectorAll('.stage,.miniFriend')){
+    stage.append(el('friendArt').content.cloneNode(true));
+  }
+  for(const close of document.querySelectorAll('.dismiss')) close.onclick=()=>close.closest('dialog').close();
+  el('companion').onclick=()=>el('assistant').showModal();
+  el('moneyDetails').onclick=()=>el('budgetSheet').showModal();
+  el('assistSort').onclick=()=>{
+    el('assistant').close();
+    el('sortRange').value='all';
+    drawBoard();
+    sorter.showModal();
+  };
+  el('assistBudget').onclick=()=>{el('assistant').close();el('moneyDetails').click();};
+  el('assistBill').onclick=()=>{openFinance('bills');el('newBill').click();};
+  el('assistWorkout').onclick=()=>{el('assistant').close();quickCheck('workout');};
   function openFinance(target,date){
     account='';
     chosen=true;
@@ -1180,6 +1205,7 @@
     // Am erwarteten Zahltag heutige Posten bis zum erkannten Eingang einplanen.
     const {hold,parts,main,free}=budgetFor(balances,items,days?end:monthShift(month,1)+'-01');
     el('available').textContent=free===null?'Stand fehlt':euros(free);
+    el('available').classList.toggle('wideSum',el('available').textContent.length>10);
     el('payday').textContent=days?'Noch '+days+(days===1?' Tag':' Tage')+' · voraussichtlich '+pretty(end):'Gehalt heute erwartet';
     el('daily').textContent=free===null||!days?'–':euros(Math.floor(Math.max(0,free)/days));
     el('hold').textContent=euros(hold);
@@ -1190,6 +1216,17 @@
     }
     detail.append(node('p','Reserviert sind bestätigte Rechnungen und offene Käufe vor dem erwarteten Gehalt, inklusive Rückständen. Andere Pockets decken nur ihre eigenen Zahlungen. Sparraten und unbestätigte Vorschläge sind nicht abgezogen.'));
     el('asAt').textContent=(stamp?'Stand '+stamp:'Kein Kontostand')+(bankWarning?' · '+bankWarning:'');
+    el('perDay').textContent=free===null||!days?el('payday').textContent:el('daily').textContent+' pro Tag';
+    el('standWarning').hidden=!bankWarning&&(!stamp||lastSync===now);
+    el('standWarning').textContent=bankWarning||el('asAt').textContent;
+    const nextDue=items[0],button=el('nextDue');
+    const due=nextDue?.date;
+    const when=due<now?'Überfällig':due===now?'Heute':due&&dayNumber(due)-dayNumber(now)===1?'Morgen':due?pretty(due).slice(0,5):'';
+    button.querySelector('span').textContent=nextDue?when+' · '+nextDue.title:'Keine Fälligkeiten';
+    button.querySelector('b').textContent=nextDue?euros(nextDue.cents):'';
+    button.classList.toggle('late',!!due&&due<now);
+    el('companion').classList.toggle('reminder',!!due&&dayNumber(due)-dayNumber(now)<=1);
+    button.onclick=()=>openFinance(nextDue?.provider?'later':'bills',due);
     const preview=el('duePreview');
     preview.textContent=items.length?'':'Keine offenen Termine in den nächsten Wochen.';
     for(const item of items.slice(0,expandedPayments?items.length:4)){
@@ -1241,7 +1278,6 @@
       billStore.getFullList(),paymentStore.getFullList(),gymStore.getFullList()
     ]);
     const open = [...tasks,...shared].filter(t=>!t.done);
-    document.querySelector('time').textContent = new Date().toLocaleDateString('de-DE',{dateStyle:'full',timeZone:'Europe/Berlin'});
     el('brief').textContent=open.length+' offen';
     list('todo',tasks,'tag_tasks');
     list('shared',shared,'home_todos');
@@ -1250,7 +1286,7 @@
     el('oldTraining').hidden=!training.length;
     list('history',training,'tag_training',r=>short(r)+' · '+r.title+' · '+r.sets+' × '+r.reps+' · '+(r.grams/1000).toLocaleString('de-DE')+' kg');
     statements = bank.map(row=>JSON.parse(row.payload));
-    deferred=dues;
+    deferred=dues.map(d=>d.due.slice(0,10)<settledBefore?{...d,paid:true}:d);
     bills=series;
     paidBills=marks;
     goal=goals[0];
@@ -1375,7 +1411,7 @@
     const profile=await auth('session');
     owner=profile.name;
     el('gymPerson').value=owner;
-    document.querySelector('#homeView h1').textContent='Hallo, '+owner+'!';
+    if(!el('homeView').hidden) el('heading').textContent='Hallo, '+owner;
     el('connectBank').hidden=owner!=='Daniel';
     clearSetup();
     el('factor').hidden=true;
@@ -1421,7 +1457,7 @@
   };
   dates();
   el('month').value=today().slice(0,7);
-  el('refresh').onclick=()=>run(load);
+  el('refresh').onclick=()=>{el('budgetSheet').close();run(load);};
   run(async()=>{try{await enter();}catch(e){if(e.status!==401) throw e;}});
   if('serviceWorker' in navigator){
     const sw=navigator.serviceWorker;

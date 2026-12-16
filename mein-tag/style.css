@@ -49,7 +49,7 @@ label{min-height:44px}
 label input:not([type=checkbox]){flex:1}
 label:has(:checked){text-decoration:line-through;color:var(--sub)}
 #todo,#history,#shared,#ledger{margin:16px 0}
-#homeView section,.card{background:var(--card);color:var(--on);padding:24px}
+.card{background:var(--card);color:var(--on);padding:24px}
 #refresh{background:var(--panel);color:var(--accent)}
 .topline{justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
 .topline h2{margin:0;font-size:16px}
@@ -220,43 +220,8 @@ body:has(dialog[open]){overflow:hidden}
  .gymHero{padding:17px}.metrics{padding:13px}#metricTabs{gap:5px}
 }
 @media(min-width:1000px){nav{width:450px}}
-/* Tagesübersicht und gemeinsame Oberflächen für alle Bereiche */
-html{min-height:100%;background:var(--bg)}
-body{background:none;padding-top:env(safe-area-inset-top)}
-nav a{border-radius:15px}
-button:active{filter:brightness(.88)}
-button,summary{touch-action:manipulation}
-input:focus,select:focus{background:var(--panel)}
-.welcome,.quickChecks,.walletStats,.dueLink,.quickChecks button{display:flex;align-items:center}
-.welcome{justify-content:space-between;margin-top:8px}
-.welcome time,#brief,#todayGym,#homePlan{font-size:13px;color:var(--sub);letter-spacing:0}
-.welcome h1,.dashboard article{margin:0}
-#refresh{display:grid;place-items:center;padding:0;border-radius:50%;background:var(--panel);color:var(--accent)}
-.dashboard{gap:14px;grid-template-columns:minmax(0,1fr)}
-#homeView .wallet{position:relative;padding:clamp(16px,2vw,26px);box-shadow:var(--lift)}
-.eyebrow{font-weight:700}
-#available{display:block;font:700 clamp(32px,9vw,54px)/1.3 system-ui;letter-spacing:-.055em}
-#payday,#asAt,.walletStats,.wallet details{font-size:13px}
-.walletStats{margin-top:16px;background:var(--plum);padding:11px 0;border-radius:16px}
-.walletStats div{flex:1;padding:0 14px}
-.walletStats div+div{border-left:1px solid #fff5}
-.walletStats b{display:block;color:inherit;font:650 clamp(16px,2vw,21px)/1.5 system-ui}
-.wallet summary{color:inherit;line-height:1.35;padding:13px 0}
-.wallet summary:focus-visible{outline-color:currentColor}
-#asAt{font-size:12px}
-#breakdown p{margin-top:10px}
-.dashboard h2{margin-bottom:8px}
 .linkBtn,.dueLink{background:none;padding:0}
 .linkBtn{font-size:13px;color:var(--accent)}
-.quickChecks{gap:10px}
-.quickChecks button{flex:1;flex-direction:column;align-items:start;gap:8px;position:relative;border-radius:18px;background:var(--soft);color:var(--ink);padding:14px}
-.quickChecks svg{color:var(--accent);width:25px;height:25px}
-.quickChecks i{position:absolute;right:13px;top:14px;border:2px solid var(--sub);border-radius:50%;width:23px;height:23px}
-.quickChecks [aria-pressed=true]{background:var(--card);color:var(--plum)}
-.quickChecks [aria-pressed=true] svg{color:inherit}
-.quickChecks [aria-pressed=true] i{background:var(--plum);border-color:transparent}
-.quickChecks [aria-pressed=true] i:before{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--peach);border-width:0 2px 2px 0;transform:rotate(45deg)}
-#todayGym{display:block;margin-top:10px}
 .dueLink{width:100%;gap:11px;color:var(--ink);text-align:left;padding-block:10px;border-radius:0;font-size:14px}
 .dueLink+.dueLink{border-top:1px solid var(--line)}
 .dueLink span:first-child{background:var(--soft);color:var(--accent);flex:0 0 46px;border-radius:13px;text-align:center;padding:5px;line-height:1.25}
@@ -267,80 +232,6 @@ input:focus,select:focus{background:var(--panel)}
 #tasks{grid-template-columns:1fr auto}
 #homeSaved{font-size:20px;letter-spacing:-.04em}
 #homeBar{width:100%;margin:12px 0;accent-color:var(--accent)}
-@media(min-width:760px){
- .dashboard{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:20px;align-items:start}
- .wallet,.upcoming{grid-column:1}
- .habits,.homeTasks,.homeGoal{grid-column:2}
- .habits{grid-row:1;align-self:stretch;display:grid;grid-template-rows:auto 1fr auto}
- .quickChecks{align-items:stretch}
- .quickChecks button{justify-content:center;gap:16px;font-size:18px}
- .quickChecks svg{width:34px;height:34px}
- .upcoming{grid-row:2/span 2}
- .homeGoal{grid-row:2}
- .homeTasks{grid-row:3}
- .homeGoal[hidden]+.homeTasks{grid-row:2/span 2}
-}
-@media(max-width:759px){
- header{padding:10px 0}
- .welcome{margin-top:0}
- .dashboard{margin-top:12px;gap:12px}
- .dashboard article{padding:12px 16px}
- .dashboard h2{margin-bottom:4px}
- .quickChecks button{padding:11px 12px;gap:5px}
- #todayGym{margin-top:6px}
- .walletStats{margin-top:10px;padding-block:8px}
- #homeView .wallet{padding-block:15px}
- .upcoming h2{margin-bottom:0}
-}
-
-/* Apricot – das Budget als Beleg, dunkle Einsätze und erhabene Tasten. */
-#theme,#refresh,#openSettings{border-radius:15px;box-shadow:var(--lift)}
-#openSettings{position:relative;padding:0;width:46px;height:46px}
-.profilePic{width:39px;height:39px;stroke:none}
-#openSettings span{position:absolute;bottom:-2px;right:-2px;background:var(--peach);color:var(--plum);border-radius:50%;font:15px/20px system-ui;width:20px}
-#heading,.welcome h1,h2{letter-spacing:-.025em}
-#heading{font-size:21px}
-.welcome time{font-weight:600}
-.welcome{margin-bottom:16px}
-.welcome h1{font-size:clamp(26px,4vw,40px)}
-.ticket{position:relative;margin:-4px calc(-1 * clamp(16px,2vw,26px)) 12px;padding-bottom:11px;text-align:center;border-bottom:2px dashed color-mix(in srgb,var(--plum) 40%,transparent)}
-.ticket span{display:inline-block;background:var(--plum);color:var(--peach);padding:4px 23px;font-size:13px;border-radius:9px;box-shadow:var(--lift)}
-.ticket:before,.ticket:after{content:'';position:absolute;bottom:-10px;width:10px;height:19px;background:var(--bg);left:-1px;border-radius:0 16px 16px 0}
-.ticket:after{left:auto;right:-1px;transform:rotate(180deg)}
-.walletStats{color:var(--peach);box-shadow:var(--lift);margin-top:13px}
-.walletStats b{color:var(--peach)}
-#available,#total{font-family:Q,system-ui;font-weight:700;letter-spacing:-.04em}
-.wallet details{float:right;margin-left:6px}
-.wallet details[open]{float:none;margin:0}
-.wallet summary{font-size:12px}
-#asAt{padding:13px 0 6px}
-.wallet details[open]+#asAt{padding-top:0}
-.wallet:after{display:block;content:'';clear:both}
-.quickChecks button,.dueLink span:first-child,.row i,.period button,#accounts button,.gymPeriod button,nav a[aria-current]{box-shadow:var(--lift)}
-.quickChecks button{font-weight:700}
-#metricTabs button[aria-pressed=true]{background:var(--card);color:var(--plum)}
-.dueLink span:first-child{background:var(--peach);color:var(--plum)}
-.dueLink span:first-child small{color:var(--plum)}
-.dueLink.late span:first-child{background:var(--alert);color:var(--panel)}
-.dueLink.late span:first-child small{color:inherit}
-#cashflow,#afterDues,#gymScore{border-top:1px dashed color-mix(in srgb,var(--plum) 40%,transparent)}
-.card,.gymHero{box-shadow:var(--lift)}
-nav{background:var(--panel);box-shadow:var(--lift)}
-nav a{font-size:14px}
-@media(max-width:999px){
- nav{bottom:calc(10px + env(safe-area-inset-bottom));width:min(94%,440px);margin:auto;border-radius:21px;padding:6px;gap:4px}
- nav a{font-size:12px;padding:4px;gap:3px;min-height:48px}
-}
-@media(min-width:1000px){nav{width:440px}}
-@media(prefers-reduced-motion:no-preference){
- button,nav a,.quickChecks i{transition:transform .23s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .2s}
- button:active,nav a:active{transform:scale(.965)}
- #homeView,#gymView,#financeView,dialog[open]{animation:tagEnter .28s ease-out}
- .quickChecks [aria-pressed=true] i{animation:tagCheck .32s ease-out}
- @keyframes tagEnter{from{opacity:.5;translate:0 7px}}
- @keyframes tagCheck{0%{transform:scale(.6)}65%{transform:scale(1.13)}}
-}
-
 /* Eigene Finanzseiten mit gemeinsamem Gehaltsmonat und Kontofilter. */
 #finBack,.finLinks,.finGrid,.finMenu,.finPage{display:grid;gap:14px;min-width:0}
 #finBack{grid-template-columns:auto minmax(0,240px);justify-content:space-between;margin-bottom:12px}
@@ -356,7 +247,6 @@ nav a{font-size:14px}
 #finBot small{margin-top:4px;font-size:13px;font-weight:600}
 #finBot span:last-child{margin-left:auto;color:var(--accent);font-size:26px}
 .bot{width:80px;height:96px;flex:none;stroke:none;overflow:visible}
-.botHand,.botCursor{transform-box:fill-box;transform-origin:top left}
 #finOverview .bank{margin-top:12px}
 .finPage{align-items:start}
 .finPage article,#rechnungen #bills,#statistiken #goalCard{margin:0}
@@ -374,10 +264,125 @@ nav a{font-size:14px}
  .finPage,#finOverview{animation:tagEnter .23s ease-out}
  .finLinks a{transition:transform .2s}
  .finLinks a:active{transform:scale(.96)}
- .botFly{animation:botFloat 3s ease-in-out infinite}
- .botCursor{animation:botBlink 2.4s ease-in-out infinite}
- #finBot:is(:hover,:focus-visible,:active) .botHand{animation:botWave .65s ease-in-out infinite alternate}
- @keyframes botFloat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
- @keyframes botBlink{0%,40%,60%,100%{opacity:1}50%{opacity:.08}}
- @keyframes botWave{from{transform:rotate(-73deg)}to{transform:rotate(-110deg)}}
+}
+/* Nacht – freie Bühne für den Begleiter, Detailansichten auf Abruf. */
+:root{--night:radial-gradient(ellipse at 50% 45%,#eedcf2,transparent 65%),var(--bg);--peach:#ffb18a;--plum:#28142d;--on:#271129;--card:linear-gradient(120deg,#ffbf99,#ffa87e)}
+:root[data-mode=dark]{
+ --bg:#200f26;--ink:#ffebdb;--sub:#e1cbdc;--accent:#ffb184;--panel:#321c39;--soft:#45274b;--line:#684967;
+ --night:radial-gradient(ellipse 90% 56% at 50% 48%,#42204a 0%,#301837 51%,transparent 100%),linear-gradient(165deg,#1b0e22,#25102c 60%,#1d0d24);
+}
+html{background:var(--bg);min-height:100%}
+body{overflow-x:clip;background:none;font:450 15px/1.45 system-ui,sans-serif;isolation:isolate;padding:env(safe-area-inset-top) clamp(18px,6vw,50px) calc(98px + env(safe-area-inset-bottom))}
+body:before{content:'';position:fixed;inset:0;background:var(--night);z-index:-1}
+header{height:74px;padding:0}
+#heading{font-weight:480;font-size:clamp(23px,5.7vw,28px);letter-spacing:-.03em}
+#openSettings,button.dismiss,#closeSettings{background:none;color:var(--ink);padding:0;font:300 32px/1 -apple-system,"Segoe UI",Arial,sans-serif}
+#openSettings{margin-right:-9px}
+#openSettings svg{width:24px;height:24px;stroke-width:1.55}
+#theme{font:inherit;border-radius:14px}
+.settingsLinks{display:flex;gap:12px;margin:12px 0}
+button,summary,h1,h2,.row b,nav a{font-weight:550}
+button,summary{touch-action:manipulation}
+button:active{filter:brightness(.92)}
+nav{background:linear-gradient(transparent,var(--bg) 26%);border-radius:0;box-shadow:none;padding:20px 10px calc(13px + env(safe-area-inset-bottom));gap:0}
+nav a,nav a[aria-current]{background:none;color:var(--ink);gap:6px;flex-direction:column;font-size:13px;font-weight:450;padding:0}
+nav a[aria-current]{color:var(--accent)}
+nav a svg{width:24px;height:24px}
+#homeTab[aria-current] svg{fill:currentColor}
+#homeView{display:grid;grid-template-rows:auto minmax(195px,1fr) auto;min-height:calc(100svh - 186px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-width:620px;margin:auto}
+#moneyDetails,#companion,#nextDue,.commands button,.quickChecks button{color:inherit;background:none;box-shadow:none;padding:0;font-weight:450}
+#moneyDetails{padding:clamp(10px,2.4vh,30px) 0 0;font-size:clamp(18px,4.7vw,24px)}
+#available{display:block;font:400 clamp(38px,15vw,76px)/1.3 -apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.018em;margin:5px 0}
+#available.wideSum{font-size:clamp(28px,10vw,62px)}
+#perDay{font-size:1.08em}
+#homeView .homeActions{min-width:0}
+#assistant .stage:after{top:87%}
+#standWarning{display:block;margin:auto;font-size:12px}
+#nextDue{display:flex;align-items:center;width:100%;gap:11px;text-align:left;border-bottom:1px solid var(--line);border-radius:0;min-height:59px;font-size:clamp(14px,4.4vw,18px)}
+#nextDue span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nextDue b{font-weight:450;color:inherit;white-space:nowrap}
+#nextDue svg{flex:none}
+#nextDue svg:last-child{width:16px}
+#nextDue.late svg:first-child{color:var(--alert)}
+.quickChecks{display:flex;gap:14px;margin-top:clamp(14px,3vh,26px)}
+.quickChecks button{border:1px solid currentColor;border-radius:40px;flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;font-size:clamp(15px,4.5vw,19px)}
+.quickChecks button:before{content:'';width:14px;height:14px;border:1.7px solid currentColor;border-radius:50%}
+.quickChecks button[aria-pressed=true]{background:var(--card);border-color:transparent;color:var(--on)}
+.quickChecks button[aria-pressed=true]:before{width:7px;height:14px;border-width:0 2px 2px 0;border-radius:0;transform:rotate(45deg);margin:-4px 4px 0}
+.artDefs{position:absolute;width:0;height:0;pointer-events:none}
+.stage{display:grid;place-items:center;isolation:isolate;position:relative;min-width:0}
+.stage:before{content:'';position:absolute;inset:0 -6vw;background:radial-gradient(ellipse closest-side,#f388be3b,transparent);z-index:-1}
+.stage:after{content:'';position:absolute;width:40%;height:8%;top:81%;background:radial-gradient(ellipse closest-side,#ffb2da95,#db83d045 42%,transparent)}
+.stage .mist{position:absolute;z-index:-1;top:23%;height:65%;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none}
+.stage .bot{position:absolute;width:min(45vw,245px);height:81%;overflow:visible;stroke:none;filter:drop-shadow(0 10px 10px #13072b55)}
+.bot .eyes,.botHead,.rightArm,.leftArm,.float{transform-box:fill-box;transform-origin:center}
+.botHead{transform:rotate(-3deg)}
+.bot .eyes{filter:drop-shadow(0 0 4px #28ebff80)}
+.rightArm{transform-origin:12% 25%;transform:rotate(0)}
+.leftArm{transform-origin:86% 22%}
+#assistant{padding:0 clamp(22px,6vw,54px) env(safe-area-inset-bottom);width:100%;max-width:none;height:100dvh;max-height:none;inset:0;margin:0;border-radius:0;background:var(--night);overflow-x:hidden}
+#assistant[open]{display:flex;flex-direction:column;justify-content:center}
+#assistant .dismiss{position:absolute;top:calc(19px + env(safe-area-inset-top));right:4%;z-index:2;color:var(--accent)}
+#assistant .stage{height:34svh;min-height:145px;margin-top:3svh}
+#assistant .rightArm{transform:rotate(17deg) translateX(5px)}
+#assistant .leftArm{transform:rotate(35deg) translateX(-6px)}
+#assistant .waveHi,.miniFriend .mist{display:none}
+.commands{width:min(100%,520px);margin:2vh auto 10vh}
+.commands h2:focus{outline:none}
+.commands h2{justify-content:center;text-align:center;font-size:clamp(22px,6.6vw,32px);margin-bottom:3vh;letter-spacing:-.025em}
+.commands button{display:flex;align-items:center;gap:15px;width:100%;min-height:clamp(54px,8.5svh,85px);border-radius:0;font-size:clamp(17px,4.9vw,22px);text-align:left}
+.commands button+button{border-top:1px solid var(--line)}
+.commands button:after{content:'';margin-left:auto;width:9px;height:9px;transform:rotate(45deg);border:solid var(--accent);border-width:1.5px 1.5px 0 0}
+.commands svg{color:var(--accent);width:27px;height:27px;stroke-width:1.5}
+#finBot{background:none;box-shadow:none;justify-content:center}
+#finBot span:last-child{margin:0}
+#finBot .bot{width:90px;height:108px}
+#budgetSheet{max-height:88dvh}
+#budgetSheet #asAt{display:block}
+#budgetSheet h2{margin-top:12px}
+#budgetSheet #refresh{background:none;color:var(--accent)}
+.walletStats,.dueLink{display:flex;align-items:center}
+.walletStats{background:var(--soft);border-radius:18px;padding:12px;gap:18px}
+.walletStats div{flex:1}
+.walletStats b{display:block}
+article,.bank,.gymHero,.card,.finLinks a,#accounts button{border-radius:18px;box-shadow:none}
+.card,.gymHero{background:var(--panel);color:var(--ink)}
+#cashflow,#afterDues,#gymScore{border-color:var(--line)}
+#total,.gymHero h1{font-weight:500}
+.dueLink span:first-child{color:var(--accent)}
+#finBot span:nth-child(2){min-width:0}
+@media(min-width:1000px){
+ nav{width:440px;background:none;padding:0;top:16px}
+ nav a,nav a[aria-current]{flex-direction:row;font-size:16px}
+ body{padding-bottom:40px}
+ #homeView{min-height:min(80vh,880px)}
+}
+@media(max-height:650px){
+ header{height:56px}
+ #available{font-size:38px;margin:0}
+ #moneyDetails{padding-top:2px}
+ #homeView{min-height:calc(100svh - 159px)}
+ #assistant[open]{justify-content:flex-start}
+ .quickChecks button{min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .float{animation:drift 3.8s ease-in-out infinite}
+ .stage:after{animation:shadowPulse 3.8s ease-in-out infinite}
+ .stage .mist use{animation:flow 12s ease-in-out infinite alternate}
+ .eyes{animation:glance 7s ease-in-out infinite}
+ .rightArm{animation:hello 5s ease-in-out infinite}
+ .waveHi{animation:signal 5s ease-in-out infinite}
+ #companion:not(.reminder) .waveHi{opacity:0;animation:none}
+ #assistant .rightArm{animation:none}
+ #companion:hover .botHead{transform:rotate(4deg)}
+ .botHead,.quickChecks button,nav a{transition:transform .28s ease}
+ .quickChecks button:active,nav a:active{transform:scale(.94)}
+ dialog[open],#homeView,#gymView,#financeView{animation:tagEnter .28s ease-out}
+ @keyframes tagEnter{from{opacity:.45;translate:0 6px}}
+ @keyframes drift{50%{transform:translateY(-7px)}}
+ @keyframes shadowPulse{50%{opacity:.52;transform:scaleX(.78)}}
+ @keyframes flow{to{transform:translateY(12px)}}
+ @keyframes glance{0%,32%,38%,73%,79%,100%{transform:none}35%,76%{transform:scaleY(.08)}50%,63%{transform:translateX(6px)}}
+ @keyframes hello{0%,50%,100%{transform:rotate(0deg)}65%,82%{transform:rotate(-12deg)}74%,92%{transform:rotate(8deg)}}
+ @keyframes signal{0%,52%,100%{opacity:.65}65%,85%{opacity:1}}
 }

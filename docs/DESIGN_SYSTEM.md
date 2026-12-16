@@ -150,3 +150,7 @@ Eigene Startkachel neben dem bestehenden Lernen, Unterseite im Start-Tab. Die lo
 ## Mein Tag · Finanzen
 
 Die Übersicht bündelt Saldo, Konten, Bankzugang und drei gleichwertige Links. Buchungen, Rechnungen und Statistiken teilen sich Gehaltsmonat und Kontofilter. Die blaue SVG-Figur öffnet alle offenen Zuordnungen oder bei leerer Liste die Statistik. Schweben, Blinken und Winken sind bei reduzierter Bewegung deaktiviert.
+
+## Mein Tag · Nacht
+
+Der Start zeigt die Begrüßung, das Budget, die frei schwebende SVG-Figur, den nächsten Termin und zwei Tageshaken. Aubergine, violette Wellen und Apricot verbinden die Ansichten. Ein Tipp auf die Figur öffnet vier Aktionen, ein Tipp auf den Betrag die Details. Winken, Schweben, Blickwechsel, Rückmeldung und Wellen respektieren reduzierte Bewegung. Über das Zahnrad bleiben Aufgaben, Farbschema und Geräte erreichbar.
