@@ -737,6 +737,47 @@
       container.append(button);
     }
   }
+  // Auf größeren Bildschirmen dieselben Gehaltsmonate wie im Statistikbereich zeigen.
+  const largeScreen=matchMedia('(min-width:760px)');
+  function sizePockets(){document.querySelector('.pockets').open=largeScreen.matches;}
+  sizePockets();
+  largeScreen.addEventListener('change',sizePockets);
+  el('compareLink').onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    event.preventDefault();
+    financePage('statistiken');
+    switchPanel('statsSwitch','historyPage');
+  };
+  function overviewTrend(data,peak){
+    const bars=el('trendBars'),axis=el('trendAxis');
+    const unit=10**Math.floor(Math.log10(peak));
+    const max=Math.ceil(peak/unit*2)*unit/2;
+    const label=n=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:max<400?2:0}).format(n/100)+' €';
+    axis.replaceChildren(...[1,.5,0].map(factor=>node('span',label(max*factor))));
+    bars.replaceChildren();
+    function select(button){
+      for(const b of bars.children) b.setAttribute('aria-pressed',String(b===button));
+      el('trendValues').textContent=button.title;
+    }
+    for(const entry of data){
+      const date=new Date(entry.month+'-15T12:00Z');
+      const caption=date.toLocaleDateString('de-DE',{month:'short'});
+      const button=node('button','');
+      const pair=node('span',entry.known?'':'–');
+      if(entry.known) for(const amount of [entry.income,entry.spending]){
+        const bar=node('i','');
+        bar.style.height=amount/max*100+'%';
+        pair.append(bar);
+      }
+      button.title=caption+' '+entry.month.slice(0,4)+' · '+(entry.known?euros(entry.income)+' rein · '+euros(entry.spending)+' raus':'Keine Daten');
+      button.setAttribute('aria-label',button.title);
+      button.append(pair,caption);
+      button.onfocus=button.onclick=()=>select(button);
+      button.onpointerenter=event=>{if(event.pointerType==='mouse') select(button);};
+      bars.append(button);
+    }
+    select(bars.lastElementChild);
+  }
   function stats(rows,net,m){
     const out=expenses(rows);
     showGoal();
@@ -759,6 +800,7 @@
       data.push({month,income,spending,known});
     }
     const peak=Math.max(1,...data.flatMap(r=>[r.income,r.spending]));
+    overviewTrend(data,peak);
     el('months').replaceChildren();
     for(const r of data){
       const button=node('button','');
@@ -1529,9 +1571,52 @@
   el('month').value=today().slice(0,7);
   el('refresh').onclick=()=>{el('budgetSheet').close();run(load);};
   run(async()=>{try{await enter();}catch(e){if(e.status!==401) throw e;}});
+  // Auch eine bereits geöffnete PWA soll neue Versionen bemerken.
   if('serviceWorker' in navigator){
     const sw=navigator.serviceWorker;
-    if(sw.controller) sw.addEventListener('controllerchange',()=>location.reload(),{once:true});
-    sw.register('/sw.js',{updateViaCache:'none'}).catch(()=>{});
+    let controlled=!!sw.controller, pending=false, reloading=false, checking=false;
+    let retry, registration, lastCheck=0;
+    function hasDraft(){
+      if(!el('login').hidden){
+        return !el('factor').hidden||Array.from(el('auth').querySelectorAll('input')).some(field=>field.value);
+      }
+      return ['billForm','dueForm','goalForm','measureForm'].some(id=>!el(id).hidden)||
+        !!el('tasks').elements.title.value||!!el('money').elements.title.value||!!el('money').elements.amount.value;
+    }
+    function applyUpdate(){
+      clearTimeout(retry);
+      if(!pending||reloading||document.hidden||!navigator.onLine) return;
+      if(busy||gymBusy||saving||hasDraft()||document.querySelector('dialog[open]')){
+        retry=setTimeout(applyUpdate,1000);
+        return;
+      }
+      reloading=true;
+      location.reload();
+    }
+    sw.addEventListener('controllerchange',()=>{
+      if(!sw.controller) return;
+      // Bei der Erstinstallation ist die geladene Seite bereits aktuell.
+      if(controlled) pending=true;
+      controlled=true;
+      applyUpdate();
+    });
+    async function checkUpdate(){
+      if(document.hidden||!navigator.onLine) return;
+      if(pending) return applyUpdate();
+      if(checking||Date.now()-lastCheck<3000) return;
+      checking=true;
+      lastCheck=Date.now();
+      try{
+        if(!registration) registration=await sw.register('/sw.js',{updateViaCache:'none'});
+        else await registration.update();
+      }
+      catch{lastCheck=0;} // Bei Netzfehlern die geladene Version weiterverwenden.
+      finally{checking=false;}
+    }
+    checkUpdate();
+    document.addEventListener('visibilitychange',checkUpdate);
+    window.addEventListener('focus',checkUpdate);
+    window.addEventListener('online',checkUpdate);
+    setInterval(checkUpdate,60000);
   }
 })();

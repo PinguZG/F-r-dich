@@ -158,3 +158,7 @@ Der Start zeigt die Begrüßung, das Budget, die frei schwebende SVG-Figur, den 
 ## Mein Tag · Finanzen und Gym im Nachtmodus
 
 Kontostand, offene Fixkosten und Trainingsmonat stehen frei vor den Wellen der Startseite. In den Unterseiten trennt eine Umschaltleiste Fixkosten von späteren Zahlungen, Ausgaben von Vergleich und Sparziel sowie Training von Ernährung und Verlauf. Abgehakte Fixkosten stehen gesammelt unter Bezahlt. Der Kreis schaltet manuelle Bestätigungen, der Name öffnet die Serie.
+
+## Mein Tag · Finanzen auf breiten Bildschirmen
+
+Ab 760 px steht neben dem Kontostand ein Monatsvergleich für sechs Gehaltsmonate. Tippen, Maus und Tastaturfokus zeigen die Werte, Details öffnet den Statistikvergleich. Die Pockets starten aufgeklappt. Auf kleineren Geräten bleibt das Diagramm im Statistikbereich.
