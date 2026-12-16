@@ -21,6 +21,12 @@ function cents(amount){
   return Math.round(Number(amount.amount)*100);
 }
 let syncing = false;
+// Nur die eindeutige Händlerkennung übernehmen, nie den Verwendungszweck speichern.
+function vendorHint(t,party){
+  if(!/\bpaypal\b/i.test(party?.name||'')) return {};
+  const memo=[t.remittance_information,t.remittance_information_unstructured].flat().filter(v=>typeof v==='string').join(' ');
+  return /\b(microsoft|msft)\b/i.test(memo)?{vendor:'Microsoft'}:{};
+}
 async function sync(){
   const session=get('session');
   if(!session||syncing||Date.parse(session.until)<=Date.now()) return;
@@ -49,7 +55,7 @@ async function sync(){
             const other=debit?t.creditor_account:t.debtor_account;
             const target=mapping[number(other?.iban||other?.bban)];
             account.rows.push({date:t.booking_date,value:(debit?-1:1)*Math.abs(cents(t.transaction_amount)),
-              title:target||party?.name||'Bankbuchung',internal:!!target});
+              title:target||party?.name||'Bankbuchung',internal:!!target,...(debit&&!target?vendorHint(t,party):{})});
           }
           key=data.continuation_key;
           if(key&&(seen.has(key)||seen.size>=50)) throw Error('Seitenlimit');

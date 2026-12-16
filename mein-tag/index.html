@@ -93,24 +93,25 @@
 <div id="gymView" hidden>
 <details id="oldTraining" hidden><summary>Bisherige Trainingseinträge</summary><div id="history"></div></details>
 <section class="gymHero">
-<div><small>MONATSÜBERSICHT</small><h1 id="gymMonthName"></h1></div>
+<svg class="sectionMist" viewBox="0 0 500 230" preserveAspectRatio="none" aria-hidden="true"><use href="#waves"/></svg>
+<h1 id="gymMonthName"></h1>
 <select id="gymPerson" aria-label="Profil"><option>Daniel</option><option>Ida</option></select>
 <div id="gymScore"></div>
 </section>
+<div class="switcher" id="gymSwitch"><button aria-controls="trainingPage">Training</button><button aria-controls="foodPage">Ernährung</button><button aria-controls="metricsPage">Verlauf</button></div>
 <div class="gymPeriod"><button id="gymBack" aria-label="Voriger Monat">‹</button><button id="gymNow">Heute</button><button id="gymNext" aria-label="Nächster Monat">›</button></div>
 <div class="gymGrid">
-<article><h2>Training <span id="workoutSum"></span></h2><div class="days" id="workout"></div></article>
-<article><h2>Ernährung <span id="nutritionSum"></span></h2><div class="days" id="nutrition"></div></article>
+<article id="trainingPage"><h2>Training <span id="workoutSum"></span></h2><div class="days" id="workout"></div></article>
+<article id="foodPage" hidden><h2>Ernährung <span id="nutritionSum"></span></h2><div class="days" id="nutrition"></div></article>
 </div>
-<small>Tag antippen zum Abhaken. Noch einmal tippen zum Entfernen. Beide Profile sind für euch beide sichtbar.</small>
-<article class="metrics">
+<article id="metricsPage" class="metrics" hidden>
 <h2>Dein Verlauf <button id="measureNew">+ Messung</button></h2>
 <form id="measureForm" hidden>
 <label>Datum<input name="day" type="date" required></label>
 <label>Gewicht (kg)<input name="weight" type="number" step=".1" min=".1" max="600" inputmode="decimal"></label>
 <label>Körperfett (%)<input name="fat" type="number" step=".1" min=".1" max="100" inputmode="decimal"></label>
 <label>Taille (cm)<input name="waist" type="number" step=".1" min=".1" max="400" inputmode="decimal"></label>
-<small>Alle Werte sind optional. Leere Felder entfernen den bisherigen Wert dieses Tages.</small>
+<small>Leere Felder löschen den Tageswert.</small>
 <button>Speichern</button><button id="cancelMeasure" type="button">Abbrechen</button>
 </form>
 <div id="metricTabs"></div><div id="trend"></div><small id="metricNote"></small>
@@ -130,12 +131,12 @@
 </dialog>
 <div id="financeView" hidden>
 <div id="finBack" hidden><a href="/finanzen/">‹ Übersicht</a><select id="finAccount" aria-label="Konto filtern"></select></div>
-<div class="topline"><h2>Gehaltsmonat</h2>
+<div class="topline">
 <div class="period"><button id="prev" aria-label="Voriger Monat">‹</button><input type="month" aria-label="Monat" id="month" required><button id="next" aria-label="Nächster Monat">›</button></div>
 </div>
 <div id="finOverview">
 <div class="finGrid">
-<div><section class="card"><div id="asof"></div><div class="balanceLabel">Kontostand</div><h1 id="total"></h1><div id="cashflow"></div><div id="afterDues" hidden></div></section><p id="coverage"></p>
+<div><section class="card"><svg class="sectionMist" viewBox="0 0 500 230" preserveAspectRatio="none" aria-hidden="true"><use href="#waves"/></svg><div class="balanceLabel">Kontostand</div><h1 id="total"></h1><div id="cashflow"></div></section><details class="dataNote"><summary id="dataLabel">Kontostand prüfen</summary><div id="asof"></div><p id="coverage"></p><div id="afterDues" hidden></div></details>
 </div>
 <div class="finMenu">
 <div class="finLinks">
@@ -150,14 +151,14 @@
 </div>
 
 </div>
-<h2>Konten &amp; Pockets</h2><div id="accounts"></div>
+<details class="pockets"><summary>Konten &amp; Pockets</summary><div id="accounts"></div></details>
 <article class="bank"><details id="connection"><summary>C24 · Bankverbindung</summary><p id="bankStatus" role="status"></p>
 <button id="connectBank">C24 verbinden</button>
 <div id="bankUpdates"></div></details></article>
 
 </div>
 <div id="buchungen" class="finPage" hidden>
-<article class="transactions" tabindex="-1"><h2>Buchungen <small id="count"></small></h2>
+<article class="transactions" tabindex="-1"><h2>Umsätze <small id="count"></small></h2>
 <button id="bookingSort">Ausgaben sortieren</button>
 <div class="filters"><input type="search" id="search" placeholder="Buchung suchen" aria-label="Buchung suchen">
 <select id="kind" aria-label="Buchungen filtern"><option value="">Alle Buchungen</option><option value="out">Ausgaben</option><option value="in">Einnahmen</option><option value="transfer">Umbuchungen</option></select></div>
@@ -173,16 +174,19 @@
 </form><div id="ledger"></div></details></article>
 </div>
 <div id="rechnungen" class="finPage" hidden>
+<div class="switcher" id="billSwitch"><button aria-controls="bills">Fixkosten</button><button aria-controls="later">Später bezahlen</button></div>
 <article id="bills">
-<h2>Monatliche Rechnungen <button id="newBill">+ Neu</button></h2>
-<p id="billTotal"></p>
-<small id="budget"></small>
+<div class="billHero"><svg class="sectionMist" viewBox="0 0 500 230" preserveAspectRatio="none" aria-hidden="true"><use href="#waves"/></svg><span>Noch zu zahlen</span><strong id="billTotal" aria-live="polite"></strong>
+<progress id="billProgress" max="100" aria-label="Anteil bezahlter Fixkosten"></progress>
+<small id="billSummary"></small><div id="budget"></div></div>
+<h2>Offen <button id="newBill">+ Neu</button></h2>
 <form id="billForm" hidden>
 <label>Name<input name="title" maxlength="120" placeholder="z. B. Miete" required></label>
 <label>Art<select name="kind"><option>Miete</option><option>Vertrag</option><option>Abo</option><option>Versicherung</option><option>Sonstiges</option></select></label>
 <label>Betrag (€)<input type="number" step=".01" name="amount" min=".01" max="9999999.99" inputmode="decimal" required></label>
 <label>Fälligkeitstag<input type="number" min="1" max="31" name="day" required></label>
 <small>Tag 31 steht für den letzten Tag des Monats.</small>
+<label>Rhythmus<select name="quarterly"><option value="no">Monatlich</option><option value="yes">Alle drei Monate</option></select></label>
 <label>Ab Monat<input type="month" name="start" required></label>
 <label>Konto<select name="pocket" required></select></label>
 <label>Empfänger<input name="payee" maxlength="250" placeholder="Optional für Abgleich"></label>
@@ -190,12 +194,13 @@
 <button>Speichern</button><button type="button" id="cancelBill">Abbrechen</button>
 </form>
 <div id="billList"></div>
+<details id="settledBills"><summary id="settledTitle"></summary><div id="settledList"></div></details>
 <details id="suggestions"><summary id="suggestionTitle"></summary>
 <small>Aus den letzten sechs Monaten. Erst nach deiner Bestätigung werden Beträge eingeplant.</small>
 <div id="suggestionList"></div></details>
 <details><summary>Alle Serien verwalten</summary><div id="allBills"></div></details>
 </article>
-<article id="later">
+<article id="later" hidden>
 <h2>Später bezahlen <button id="newDue">+ Neu</button></h2>
 <p id="reserved"></p><small id="forecast"></small>
 <form id="dueForm" hidden>
@@ -209,12 +214,13 @@
 <div id="dueList"></div>
 
 <details><summary id="paidTitle"></summary><div id="paidList"></div></details>
-<small>Nur Planung. Nach der Abbuchung als bezahlt markieren. Die Ausgabe zählt über die Bankbuchung.</small>
+<small>Nach der Abbuchung als bezahlt markieren.</small>
 </article>
 
 </div>
 <div id="statistiken" class="finPage" hidden>
-<article id="goalCard">
+<div class="switcher" id="statsSwitch"><button aria-controls="spending">Ausgaben</button><button aria-controls="historyPage">Vergleich</button><button aria-controls="goalCard">Sparziel</button></div>
+<article id="goalCard" hidden>
 <h2>Sparziel <button id="editGoal" type="button">Anpassen</button></h2>
 <div id="goalView">
 <small id="goalName"></small>
@@ -230,20 +236,20 @@
 </form>
 </article>
 <article id="spending">
-<h2>Wohin geht mein Geld?</h2>
+<h2>Kategorien</h2>
 <p id="net"></p>
 <div id="categories"></div>
-<button id="openSort">Buchungen sortieren</button><small id="accuracy"></small>
+<button id="openSort">Buchungen sortieren</button><details><summary>Zuordnung prüfen</summary><small id="accuracy"></small></details>
 <details><summary>Größte Zahlungsempfänger</summary><div id="recipients"></div></details>
 </article>
-<article><h2>Sechs Gehaltsmonate</h2>
+<div id="historyPage" hidden><article><h2>Sechs Gehaltsmonate</h2>
 <div class="chartKey"><span>Einnahmen</span><span>Ausgaben</span></div>
 <div id="months"></div>
 <p id="comparison"></p>
-<small>Antippen für den Monat. Fehlende Daten sind mit – markiert. Offene Monate zeigen den bisherigen Stand.</small>
+<small>– bedeutet fehlende Daten.</small>
 </article>
 <article class="chart"><h2>Ausgaben <span id="spent"></span></h2><div id="bars"></div><small id="barNote"></small></article>
-<article><h2>Nach Zahlungsart</h2><div id="split"><div id="ring"></div><div id="legend"></div></div></article>
+<article><h2>Nach Zahlungsart</h2><div id="split"><div id="ring"></div><div id="legend"></div></div></article></div>
 
 </div>
 </div></div>

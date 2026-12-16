@@ -386,3 +386,91 @@ article,.bank,.gymHero,.card,.finLinks a,#accounts button{border-radius:18px;box
  @keyframes hello{0%,50%,100%{transform:rotate(0deg)}65%,82%{transform:rotate(-12deg)}74%,92%{transform:rotate(8deg)}}
  @keyframes signal{0%,52%,100%{opacity:.65}65%,85%{opacity:1}}
 }
+
+/* Reduzierte Bereichsseiten – ein Schwerpunkt pro Ansicht. */
+#financeView,#gymView{max-width:760px;margin:auto}
+#financeView article,#gymView article,.gymHero,#finOverview .card{padding:0;background:none;box-shadow:none;border:0}
+#financeView .topline,.gymPeriod{justify-content:center;margin:8px 0 16px}
+#financeView .period,.gymPeriod{max-width:345px;margin-inline:auto;gap:12px}
+#month,.period button,.gymPeriod button:not(#gymNow),#gymNow,#gymPerson,#finAccount{background:none;color:var(--ink);box-shadow:none}
+#month,#gymNow{font-size:16px;font-weight:500;flex:1}
+#finAccount,#gymPerson{background:var(--panel);font-size:14px}
+#finBack{margin-bottom:4px;grid-template-columns:auto minmax(0,200px)}
+#finOverview .card,.billHero{text-align:center}
+#finOverview .balanceLabel{font-size:16px;color:var(--sub);margin:0}
+#finOverview #total,#billTotal{display:block;font:400 clamp(36px,10.7vw,56px)/1.35 -apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.04em;margin:4px 0 14px}
+#cashflow{border:0;padding:0;gap:0;color:var(--sub)}
+#cashflow strong{font:500 clamp(15px,4.2vw,20px)/1.6 system-ui,sans-serif;color:var(--ink)}
+#cashflow div+div{border-left:1px solid var(--line)}
+.dataNote{margin:8px 0;text-align:center;font-size:13px}
+.dataNote summary{font-weight:450;color:var(--sub)}
+#finOverview .finLinks{gap:0}
+#finOverview .finLinks a{background:none;color:var(--ink);gap:10px;font-weight:450}
+.finLinks svg{color:var(--accent)}
+#finOverview .finLinks a+a{border-left:1px solid var(--line);border-radius:0}
+#finBot{padding:2px 6px;min-height:88px;font-weight:500}
+#finBot .bot{height:92px;width:78px}
+.finGrid{margin-bottom:14px}
+.pockets,.bank,.manual,#bills>details,#later>details,#spending>details,.metrics>details{border-top:1px solid var(--line);border-radius:0}
+#financeView summary,#gymView summary{padding:5px 0;font-weight:500;line-height:1.55;display:list-item;align-content:center}
+#finOverview .bank{margin:0}
+.switcher{display:flex;gap:3px;padding:4px;border-radius:26px;background:var(--panel);margin:0 auto 18px;width:100%;max-width:520px}
+.switcher button{color:var(--sub);background:none;flex:1;border-radius:24px;padding:6px 3px;font-size:14px;font-weight:500;min-width:0}
+.switcher button[aria-pressed=true]{background:var(--card);color:var(--on)}
+#financeView .finPage,.gymGrid{display:block}
+#financeView .finPage{max-width:640px;margin:auto}
+.billHero{margin:6px 0 18px}
+.billHero>span{font-size:16px;color:var(--sub)}
+#billTotal{color:var(--ink);margin-bottom:5px}
+#billProgress{width:min(72%,320px);height:6px;margin:6px auto 10px}
+#billSummary{display:block}
+#budget{font-size:14px;margin-top:8px;color:var(--accent)}
+#billList{margin-bottom:12px;color:var(--sub);font-size:14px}
+.fixedLine{display:flex;gap:5px;align-items:center;color:var(--ink)}
+.fixedLine+.fixedLine{border-top:1px solid var(--line)}
+.fixedLine button{background:none;color:inherit;font-weight:450;padding:0}
+.billCheck{display:grid;place-items:center;position:relative;font-size:16px}
+.billCheck:before{content:'';position:absolute;width:21px;height:21px;border-radius:50%;border:1.6px solid var(--sub)}
+.billCheck[aria-pressed=true]{color:var(--positive);opacity:1}
+.billCheck[aria-pressed=true]:before{border-color:var(--positive)}
+.billInfo{display:flex;flex:1;align-items:center;justify-content:space-between;text-align:left;gap:8px;min-height:62px;font-size:16px}
+.billInfo small{display:block;margin-top:2px}
+.billInfo span:last-child{flex:none}
+#newBill,#newDue,#measureNew,#editGoal,#bookingSort,.editCategory,#openSort{background:none;color:var(--accent);box-shadow:none;padding:0;font-size:14px}
+#bookingSort{width:auto;margin:0}
+#buchungen .transactions>h2{display:inline-flex;margin-right:16px}
+.filters{margin:8px 0}
+#goalCard,#spending,#historyPage{margin-top:8px}
+#historyPage article+article{margin-top:26px}
+#financeView h2,#gymView h2{font-size:19px;letter-spacing:-.02em;margin-bottom:8px}
+#gymView .gymHero{margin:12px 0 22px;gap:5px}
+#gymView .gymHero h1{font-size:clamp(20px,5vw,29px);letter-spacing:-.03em}
+#gymScore{border:0;color:var(--sub);font-size:14px;padding:0}
+#gymPerson{max-width:110px;margin-left:auto}
+.gymGrid,.gymPeriod,.metrics{max-width:570px;margin:auto}
+#gymView .gymGrid h2{padding:0;margin:18px 0}
+.days{row-gap:5px}
+.days button:before{border-radius:50%;background:none;max-width:41px;aspect-ratio:1;margin:auto;inset:1px}
+.days button[aria-pressed=true]:after{content:none}
+.days button[aria-current]:before{outline:1px solid var(--accent);outline-offset:2px;box-shadow:none}
+#metricTabs button{background:var(--panel);color:var(--ink)}
+#metricTabs button[aria-pressed=true]{background:var(--card);color:var(--on)}
+@media(max-width:365px){.switcher button{font-size:12px}#gymPerson{max-width:94px}.billInfo{font-size:14px}}
+@media(min-width:760px){#financeView,#gymView{padding-top:4vh}.finGrid{margin:32px 0;align-items:center}.finGrid .finLinks a{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){
+ .switcher+article,#later,#historyPage,.gymGrid article,.metrics,.fixedLine{animation:tagEnter .22s ease-out}
+}
+
+.gymHero,.billHero,#finOverview .card{position:relative;isolation:isolate}
+.sectionMist{position:absolute;z-index:-1;pointer-events:none;left:50%;top:4%;transform:translateX(-50%);width:min(100vw,900px);height:105%;opacity:.48;stroke:none}
+.gymHero .sectionMist{height:135px;top:-18px}
+#gymView .metrics h2{margin-bottom:20px}
+#gymView .gymHero:has(#gymMonthName[hidden]){justify-content:end}
+#financeView .finGrid{overflow:clip;overflow-clip-margin:12px}
+#finOverview .card .sectionMist{width:100%;mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent)}
+#billList .billCheck:active,#settledList .billCheck:active{transform:scale(.92)}
+#bills details:not([open]) summary,#later details:not([open]) summary{color:var(--sub)}
+@media(prefers-reduced-motion:no-preference){.sectionMist use{animation:flow 12s ease-in-out infinite alternate}}
+
+#gymPerson,#finAccount{appearance:none;cursor:pointer;background:linear-gradient(45deg,transparent 50%,var(--accent) 50%) right 17px center / 6px 6px no-repeat,linear-gradient(135deg,var(--accent) 50%,transparent 50%) right 11px center / 6px 6px no-repeat,var(--panel);padding-right:32px;border-radius:22px}
+#gymPerson option,#finAccount option{background:var(--panel);color:var(--ink)}

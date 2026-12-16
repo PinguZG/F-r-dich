@@ -154,3 +154,7 @@ Die Übersicht bündelt Saldo, Konten, Bankzugang und drei gleichwertige Links. 
 ## Mein Tag · Nacht
 
 Der Start zeigt die Begrüßung, das Budget, die frei schwebende SVG-Figur, den nächsten Termin und zwei Tageshaken. Aubergine, violette Wellen und Apricot verbinden die Ansichten. Ein Tipp auf die Figur öffnet vier Aktionen, ein Tipp auf den Betrag die Details. Winken, Schweben, Blickwechsel, Rückmeldung und Wellen respektieren reduzierte Bewegung. Über das Zahnrad bleiben Aufgaben, Farbschema und Geräte erreichbar.
+
+## Mein Tag · Finanzen und Gym im Nachtmodus
+
+Kontostand, offene Fixkosten und Trainingsmonat stehen frei vor den Wellen der Startseite. In den Unterseiten trennt eine Umschaltleiste Fixkosten von späteren Zahlungen, Ausgaben von Vergleich und Sparziel sowie Training von Ernährung und Verlauf. Abgehakte Fixkosten stehen gesammelt unter Bezahlt. Der Kreis schaltet manuelle Bestätigungen, der Name öffnet die Serie.

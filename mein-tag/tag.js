@@ -66,7 +66,9 @@
   el('openSettings').onclick=showDevices;
   el('closeSettings').onclick=()=>el('settings').close();
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&owner) auth('session').catch(error=>{if(error.status===401) location.reload();});
+    if(!document.hidden&&owner) auth('session').then(()=>{
+      if(!busy&&!el('private').hidden&&!document.querySelector('dialog[open]')) bankStatus();
+    }).catch(error=>{if(error.status===401) location.reload();});
   });
   el('logout').onclick=logout;
   el('restart').onclick=logout;
@@ -229,6 +231,25 @@
   }
   // Auszugssalden bleiben unabhängig von den manuellen Buchungen.
   let account = '', limit = 30;
+  // Pro Bereich nur eine Ansicht zeigen. Direkte Aktionen öffnen den passenden Abschnitt.
+  function switchPanel(group,id){
+    for(const button of el(group).querySelectorAll('button')){
+      const panel=el(button.getAttribute('aria-controls'));
+      panel.hidden=panel.id!==id;
+      button.setAttribute('aria-pressed',String(!panel.hidden));
+    }
+    if(group==='gymSwitch'){
+      const metrics=id==='metricsPage';
+      document.querySelector('.gymPeriod').hidden=metrics;
+      document.querySelector('.gymGrid').hidden=metrics;
+      el('gymScore').hidden=metrics;
+      el('gymMonthName').hidden=metrics;
+    }
+  }
+  for(const group of document.querySelectorAll('.switcher')){
+    for(const b of group.querySelectorAll('button')) b.onclick=()=>switchPanel(group.id,b.getAttribute('aria-controls'));
+    group.querySelector('button').click();
+  }
   const finNames={buchungen:'Buchungen',rechnungen:'Rechnungen',statistiken:'Statistiken'};
   function financePage(page){
     const path='/finanzen/'+(page?'#'+page:'');
@@ -262,7 +283,7 @@
       else link.removeAttribute('aria-current');
     }
     for(const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
-    if(active && owner && !page) bankStatus();
+    if(active && owner && (!page||page==='rechnungen')) bankStatus();
     window.scrollTo(0,0);
   }
   for(const id of ['homeTab','financeTab','gymTab']){
@@ -294,7 +315,7 @@
     if(next) el(next).click();
   },{passive:true});
   route();
-  el('goGym').onclick=()=>{el('gymPerson').value=owner;el('gymNow').click();el('gymTab').click();};
+  el('goGym').onclick=()=>{switchPanel('gymSwitch','trainingPage');el('gymPerson').value=owner;el('gymNow').click();el('gymTab').click();};
   function shiftMonth(delta){
     const [year,month] = (el('month').value || today().slice(0,7)).split('-').map(Number);
     el('month').value = new Date(Date.UTC(year,month-1+delta,1)).toISOString().slice(0,7);
@@ -425,6 +446,21 @@
     const last=previousDay(monthShift(month,1)+'-01');
     return month+'-'+String(Math.min(day,+last.slice(8))).padStart(2,'0');
   }
+  // Händlerbezeichnungen variieren je nach Bankexport. PayPal allein identifiziert keinen Händler.
+  function billMerchant(name){
+    const text=normalized(name).replace(/[^a-zäöüß0-9]+/g,' ');
+    const brands=[/\bfit ?x\b/,/\b(db vertrieb|deutsche bahn)\b/,/\banthropics?\b/,
+      /\b(klarmobil|happy ?sim)\b/,/\b(rundfunk(beitrag)?|beitragsservice|ard zdf)\b/,
+      /\b(ver di|verdi|vereinte dienstleistungsgewerkschaft)\b/,/\b(microsoft|msft)\b/];
+    return brands.findIndex(pattern=>pattern.test(text));
+  }
+  function samePayee(b,r){
+    const name=b.payee||b.title;
+    const merchant=billMerchant(name);
+    if(merchant!==-1) return merchant===billMerchant(r.vendor||r.title);
+    if(/^paypal\b/i.test(name)&&billMerchant(b.title)!==-1) return billMerchant(b.title)===billMerchant(r.title);
+    return normalized(name)===normalized(r.title);
+  }
   function recurring(rows){
     const groups=new Map(),now=today().slice(0,7);
     for(const r of rows){
@@ -442,7 +478,7 @@
       const days=series.map(r=>+r.date.slice(8)).sort((a,b)=>a-b);
       if(days.at(-1)-days[0]>6) continue;
       const payee=latest.title,pocket=latest.account,cents=-latest.value;
-      if(bills.some(b=>b.pocket===pocket&&normalized(b.payee||b.title)===normalized(payee)&&b.cents===cents)) continue;
+      if(bills.some(b=>b.pocket===pocket&&samePayee(b,latest)&&b.cents===cents)) continue;
       const day=series.every(r=>dayNumber(billDate(r.date.slice(0,7),31))-dayNumber(r.date)<=2)?31:days[Math.floor(days.length/2)];
       const category=classify(latest);
       const kind=/miete|vermiet/i.test(payee)||(/Wohnen/.test(category)&&/überweisung/i.test(latest.type))?'Miete':
@@ -462,6 +498,7 @@
     f.payee.value=item?.payee||'';
     f.amount.value=item?item.cents/100:'';
     f.day.value=item?.day||1;
+    f.quarterly.value=item?.quarterly?'yes':'no';
     f.start.value=item?.start||el('month').value;
     f.kind.value=item?.kind||'Vertrag';
     billForm.hidden=false;
@@ -471,8 +508,8 @@
   el('cancelBill').onclick=()=>{billForm.hidden=true;};
   billForm.onsubmit=event=>{
     event.preventDefault();
-    const {amount,day,title,payee,...rest}=Object.fromEntries(new FormData(billForm));
-    const data={...rest,cents:Math.round(Number(amount)*100),day:Number(day),title:title.trim(),payee:payee.trim()};
+    const {amount,day,title,payee,quarterly,...rest}=Object.fromEntries(new FormData(billForm));
+    const data={...rest,quarterly:quarterly==='yes',cents:Math.round(Number(amount)*100),day:Number(day),title:title.trim(),payee:payee.trim()};
     run(async()=>{
       if(editingBill) await billStore.update(editingBill,data);
       else await billStore.create(data);
@@ -484,15 +521,18 @@
     const list=[],used=new Set();
     for(const b of bills){
       if(filterAccount&&filterAccount!==b.pocket) continue;
-      const title=normalized(b.payee||b.title);
+      const startMonth=+b.start.slice(0,4)*12+Number(b.start.slice(5));
       for(let month=monthShift(start.slice(0,7),-1);month<=end.slice(0,7);month=monthShift(month,1)){
         if(month<b.start) continue;
+        const offset=+month.slice(0,4)*12+Number(month.slice(5))-startMonth;
+        if(b.quarterly&&offset%3!==0) continue;
         const due=billDate(month,b.day);
         const possible=history.filter(r=>r.account===b.pocket&&r.value===-b.cents&&
-          normalized(r.title)===title&&Math.abs(dayNumber(r.date)-dayNumber(due))<=5&&!used.has(r.key));
+          Math.abs(dayNumber(r.date)-dayNumber(due))<=5&&samePayee(b,r)&&!used.has(r.key));
         const matched=possible.length===1?possible[0]:null;
         if(matched) used.add(matched.key);
-        const date=matched?.date||due;
+        // Ein früher Zahlungseingang verschiebt die Fälligkeit nicht in einen anderen Monat.
+        const date=due;
         if(date<start||date>=end) continue;
         const manual=paidBills.find(p=>p.bill===b.id&&p.month===month);
         list.push({...b,month,date,manual,matched,settled:due<settledBefore,paid:due<settledBefore||!!(matched||manual)});
@@ -501,10 +541,33 @@
     return list.sort((a,b)=>a.date.localeCompare(b.date));
   }
   function billRow(b,mode){
+    if(mode==='month'){
+      const line=node('div','');
+      line.className='fixedLine';
+      const check=node('button',b.paid?'✓':'');
+      check.className='billCheck';
+      check.setAttribute('aria-pressed',String(b.paid));
+      check.setAttribute('aria-label',b.title+(b.paid?' wieder öffnen':' als bezahlt markieren'));
+      check.disabled=!!b.matched||b.settled;
+      check.onclick=()=>run(async()=>{
+        if(b.manual) await paymentStore.delete(b.manual.id);
+        else await paymentStore.create({bill:b.id,month:b.month});
+        await load();
+      });
+      const edit=node('button','');
+      edit.className='billInfo';
+      const caption=node('span',b.title);
+      const note=b.matched?'Gebucht am '+pretty(b.matched.date).slice(0,6):b.paid?'Bezahlt':(b.date<today()?'Überfällig · ':'')+pretty(b.date).slice(0,6);
+      caption.append(node('small',note+(b.quarterly?' · Quartal':'')));
+      edit.append(caption,node('span',euros(b.cents)));
+      edit.onclick=()=>openBill(b);
+      line.append(check,edit);
+      return line;
+    }
     const row=node('div','');
     row.className='dueRow';
     const title=node('strong',b.title+' · '+euros(b.cents));
-    const info=node('small',b.kind+' · '+b.pocket+' · '+(b.date?pretty(b.date):b.day===31?'Monatsende':'Tag '+b.day));
+    const info=node('small',b.kind+(b.quarterly?' · Quartal':'')+' · '+b.pocket+' · '+(b.date?pretty(b.date):b.day===31?'Monatsende':'Tag '+b.day));
     const actions=node('div','');
     function action(text,fn){
       const button=node('button',text);
@@ -523,14 +586,6 @@
           await load();
         });
       });
-    }else{
-      info.append(b.matched?' · Gebucht':b.paid?' · Bezahlt':b.date<today()?' · Überfällig':' · Offen');
-      if(!b.matched&&!b.settled) action(b.manual?'Wieder öffnen':'Bezahlt',()=>run(async()=>{
-        if(b.manual) await paymentStore.delete(b.manual.id);
-        else await paymentStore.create({bill:b.id,month:b.month});
-        await load();
-      }));
-      action('Ändern',()=>openBill(b));
     }
     row.append(title,info,actions);
     return row;
@@ -539,13 +594,22 @@
     const list=instances(start,end,history);
     const open=owed(list.filter(b=>!b.paid));
     const suggestions=recurring(history);
-    el('billTotal').textContent=euros(owed(list))+' im Gehaltsmonat · '+euros(open)+' offen';
+    const paid=list.filter(b=>b.paid),total=owed(list);
+    el('billTotal').textContent=euros(open);
+    el('billSummary').textContent=list.length?paid.length+' von '+list.length+' bezahlt · '+euros(total)+' gesamt':'Keine Fixkosten in diesem Zeitraum';
+    el('billProgress').value=total?100*(total-open)/total:0;
+    el('billProgress').hidden=!total;
     const remaining=net-open-later;
-    el('budget').textContent=hasData?'Monatsüberschuss nach offenen Rechnungen und späteren Zahlungen: '+euros(remaining):
-      'Offen mit „Später bezahlen“: '+euros(open+later);
+    el('budget').textContent=hasData?'Monatsrest nach offenen Posten · '+euros(remaining):'Monatsrest unbekannt';
+    el('budget').title='Einnahmen minus Ausgaben, offene Fixkosten und geplante spätere Zahlungen';
     el('afterDues').textContent='Monatsüberschuss nach Vormerkungen: '+euros(remaining);
     el('afterDues').hidden=!hasData||!(open+later);
-    el('billList').replaceChildren(...list.map(b=>billRow(b,'month')));
+    el('billList').replaceChildren(...list.filter(b=>!b.paid).map(b=>billRow(b,'month')));
+    if(!open) el('billList').textContent='Keine offenen Fixkosten';
+    el('settledTitle').textContent='Bezahlt · '+paid.length;
+    el('settledBills').hidden=!paid.length;
+    el('settledList').replaceChildren(...paid.map(b=>billRow(b,'month')));
+    el('suggestions').hidden=!suggestions.length;
     el('allBills').replaceChildren(...bills.map(b=>billRow(b,'manage')));
     if(!bills.length) el('allBills').textContent='Noch keine Serien angelegt.';
     el('suggestionTitle').textContent='Vorschläge prüfen ('+suggestions.length+')';
@@ -930,13 +994,16 @@
     const reports=statements.filter(a=>a.month===prev||a.month===m);
     const inside=date=>date>=start&&date<end;
     const names=new Set([...reports.map(a=>a.name),...extra.filter(r=>inside(r.date)).map(r=>r.account)]);
+    const current=inside(today());
+    if(current) for(const a of liveAccounts) names.add(a.name);
     const all=[...names].sort((a,b)=>a.localeCompare(b,'de')).map(name=>{
       const list=reports.filter(a=>a.name===name).sort((a,b)=>a.month.localeCompare(b.month));
       const last=list.at(-1)||statements.filter(a=>a.name===name&&a.month<prev).sort((a,b)=>a.month.localeCompare(b.month)).at(-1);
       const entries=list.flatMap(a=>a.rows.map(r=>({...r,date:a.month+'-'+r.day})));
       const more=extra.filter(r=>r.account===name);
       const until=last?.until.split('.').reverse().join('-');
-      const closing=last?last.closing-entries.filter(r=>r.date>=end).reduce((s,r)=>s+r.value,0)
+      const live=current&&liveAccounts.find(a=>a.name===name);
+      const closing=Number.isInteger(live?.balance)&&lastSync>=start&&(!until||lastSync>=until)?live.balance:last?last.closing-entries.filter(r=>r.date>=end).reduce((s,r)=>s+r.value,0)
         +more.filter(r=>r.date>until&&r.date<end).reduce((s,r)=>s+r.value,0):null;
       return {name,closing,rows:entries.concat(more).filter(r=>inside(r.date)),until};
     });
@@ -956,6 +1023,7 @@
       el('cashflow').append(part);
     }
     const latest=[...selected.map(a=>a.until),lastSync].filter(Boolean).sort().at(-1);
+    el('dataLabel').textContent=(account||'Alle Konten')+(latest?' · Stand '+pretty(latest):' · Details');
     el('coverage').textContent=(hasData?'Aus vorhandenen Konten berechnet'+(latest&&latest<end?' · Stand '+pretty(latest):''):'Kein Auszug')+
       (estimated?' · Zeitraum vorläufig':'')+(reports.some(a=>a.source==='csv')?' · CSV teils unvollständig':'');
     identify(expenses(rows));
@@ -978,7 +1046,7 @@
     for(const a of all.length ? [{name:''},...all] : []){
       const button = node('button',a.name||'Alle Konten');
       button.setAttribute('aria-pressed',String(a.name===account));
-      button.append(node('span',a.name?(a.closing===null?'–':euros(a.closing)):euros(all.reduce((s,x)=>s+(x.closing||0),0))));
+      button.append(node('span',a.name?(a.closing===null?'–':euros(a.closing)):all.some(x=>x.closing===null)?'–':euros(all.reduce((s,x)=>s+x.closing,0))));
       button.onclick = ()=>{account=a.name;limit=30;renderBank();accounts.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});};
       accounts.append(button);
     }
@@ -1161,6 +1229,8 @@
     el('month').value=payMonth(date||today());
     finance();
     financePage(target==='goalCard'?'statistiken':'rechnungen');
+    if(target==='goalCard') switchPanel('statsSwitch','goalCard');
+    else switchPanel('billSwitch',target==='later'?'later':'bills');
     if(target==='suggestions') el(target).open=true;
     el(target).scrollIntoView({block:'start'});
   }
