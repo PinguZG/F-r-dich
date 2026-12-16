@@ -51,6 +51,7 @@
   const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
 
   const catalog=[
+  [16,'Glut & Schatten','Pixel-Abenteuer','ds','e8d8ff','Löst Runenrätsel, kämpft mit Schwert und Bogen und öffnet gemeinsam das nächste Tor.','Spiel öffnen|Zu zweit oder allein üben'],
   [1,'Herzstadt','Brettspiel','d','ffdccc','Kauft Straßen, baut Häuser und entdeckt eure Stadt zu zweit.','Zu zweit|Neue Stadt starten'],
   [4,'Kartenspiel','Fragen für euch','d','ffdae7','Zieht abwechselnd eine Karte und lernt euch noch besser kennen.','Fragen mischen|Ohne Trinkkarten;Erzähl mal|Zeit für eure Geschichten;Ich hab noch nie …|Gemeinsam aufdecken;Trinkkarten|Auch alkoholfrei'],
   [3,'Puzzle','Bilder legen','ds','d1f1e7','Setzt ein Foto Stück für Stück zusammen.','Zusammen puzzeln|Foto auswählen;Allein puzzeln|Eigenes Foto wählen'],
@@ -109,6 +110,8 @@
    a=card(40,49,-18,'',mint)+card(57,55,0,'',mint)+card(76,62,17,heart(0,0,1.2)+heart(-14,-22,.38))+star(28,85,.8);break
    case 14:
    a=card(41,56,-14,p('M-10 13L0-13 10 13M-7 6H7','none',5,red))+card(76,53,14,p('M-5-12H9M4-12V5Q4 19-9 9','none',5))+c(70,87,17,gold)+star(70,87,.9,milk);break
+   case 16:
+   a=star(59,22,.95)+[milk,ink].map((f,i)=>g(box(7,29,30,31,6,f)+box(0,0,44,40,12,f)+box(6,14,32,20,7,'#ffcbad')+p('M15 21v5M29 21v5')+box(5,38,34,8,2,i?red:blue),i?60:14,i?39:31)).join('');break
    case 15:
    a=p('M13 53Q38 47 60 65Q83 47 107 53V95Q76 90 60 102Q44 90 13 95Z',lilac)+p('M20 46Q42 47 60 61Q78 47 100 46V86Q76 84 60 97Q43 84 20 86Z',milk)+p('M60 62V96M29 65L46 70M29 75L46 80M74 70L91 65M74 80L91 75','none',2.7)+star(59,34,2,blue).replace('width="2.6"','width="1.6"')+star(89,25,.75)+star(31,35,.57);break
    }
@@ -117,7 +120,7 @@
 
   const hub = $('gmHub'), detail = $('gmDetail');
   const sources = new Map([...$('gmSources').querySelectorAll('.g-card')].map(b => [keyOf(b),b]));
-  const targets = {
+  const targets = {16:['ember'],
     1:['mono'],2:['chess','chessai','chesslearn'],3:['puzzle','puzzle'],
     4:['fragen','fragen','fragen','fragen'],5:['sudoku','sudoku'],6:['geheimnisse'],
     7:['snake'],8:['party'],9:['ttt','ttt'],10:['trail'],11:['trace'],
@@ -233,6 +236,7 @@
     $('s-gamemenu').scrollTop=0;
   }
   function launch(g,i,resume){
+    if(g.id===16)return window.WIR_EMBER();
     sources.get(targets[g.id][i]).click();
     if(g.id===9)document.querySelector('[data-tseg="'+(i?'ai':'pvp')+'"]').click();
     if(g.id===5)document.querySelector('#sdModes [data-mode="'+((resume?$('gbSudoku').textContent==='Zu zweit':!i)?'coop':'solo')+'"]').click();
