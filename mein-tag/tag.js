@@ -783,8 +783,6 @@
     const out=expenses(rows);
     showGoal();
     el('net').textContent='Einnahmen minus Ausgaben · '+euros(net);
-    budgetCtx={items:list.flatMap(a=>a.rows.map(r=>({...r,date:a.month+'-'+r.day}))).concat(extra.filter(r=>!account||r.account===account)),m};
-    drawBudgets(out);
     groupRows(out,'category','categories',Infinity);
     groupRows(out,'title','recipients',8);
     const unknown=out.filter(r=>classify(r)==='Nicht zugeordnet');
@@ -792,6 +790,8 @@
       'Offen: '+euros(unknown.reduce((s,r)=>s-r.value,0))+'. Kategorien antippen, um Buchungen zu prüfen. Ohne Umbuchungen und manuelle Einträge. Erstattungen zählen als Einnahmen.';
     const list=statements.filter(a=>!account||a.name===account);
     const items=list.flatMap(a=>a.rows.map(r=>({...r,date:a.month+'-'+r.day}))).concat(extra.filter(r=>!account||r.account===account));
+    budgetCtx={items,m};
+    drawBudgets(out);
     const data=[];
     for(let i=-5;i<=0;i++){
       const month=monthShift(m,i);
