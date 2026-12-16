@@ -32,10 +32,43 @@
     document.querySelectorAll('[name=day]').forEach(input => input.value = today());
   }
   async function logout(){
+    el('settings').close();
     el('private').hidden=true;
     try{ await auth('logout',{}); location.reload(); }
-    catch{el('status').textContent='Abmeldung fehlgeschlagen. Verbindung prüfen und erneut abmelden.';}
+    catch{el('settings').showModal();el('status').textContent='Abmeldung fehlgeschlagen. Verbindung prüfen und erneut abmelden.';}
   }
+  async function showDevices(){
+    const target=el('devices');
+    if(!el('settings').open) el('settings').showModal();
+    target.textContent='Geräte werden geladen …';
+    try{
+      const {devices}=await auth('devices');
+      const when=ms=>new Date(ms).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Berlin'});
+      target.replaceChildren();
+      for(const device of devices){
+        const row=node('div','');
+        row.className='device';
+        row.append(node('b',device.name+(device.current?' · Dieses Gerät':device.active?' · Angemeldet':' · Abgemeldet')),
+          node('small','Anmeldung '+when(device.created)+' · Zuletzt aktiv '+when(device.last)));
+        if(device.active&&!device.current){
+          const button=node('button','Gerät abmelden');
+          button.onclick=async()=>{
+            if(!confirm(device.name+' abmelden?'))return;
+            button.disabled=true;
+            try{await auth('revoke',{ref:device.ref});await showDevices();}
+            catch{button.disabled=false;button.textContent='Erneut versuchen';}
+          };
+          row.append(button);
+        }
+        target.append(row);
+      }
+    }catch{target.textContent='Geräteliste konnte nicht geladen werden.';}
+  }
+  el('openSettings').onclick=showDevices;
+  el('closeSettings').onclick=()=>el('settings').close();
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&owner) auth('session').catch(error=>{if(error.status===401) location.reload();});
+  });
   el('logout').onclick=logout;
   el('restart').onclick=logout;
   window.addEventListener('pageshow',e=>{if(e.persisted) location.reload();});
@@ -52,7 +85,7 @@
       if(error.status === 401 || error.status === 403 || el('private').hidden){
         el('private').hidden = true;
         el('login').hidden = false;
-        el('logout').hidden = true;
+        el('openSettings').hidden = true;
         if(error.status===401){el('auth').hidden=false;el('factor').hidden=true;clearSetup();}
         el('status').textContent = error.status===429?'Zu viele Versuche. Bitte 15 Minuten warten.':error.status===400?'Code ungültig. Bitte prüfe die Eingabe.':error.status === 0 ? 'Verbindung fehlgeschlagen.' : 'Anmeldung fehlgeschlagen oder kein Zugriff auf Mein Tag.';
       } else {
@@ -194,11 +227,13 @@
   let account = '', limit = 30;
   function route(){
     const active = location.pathname === '/finanzen/';
-    el('homeView').hidden = active;
+    const gym=location.pathname==='/gym/';
+    el('homeView').hidden=active||gym;
+    el('gymView').hidden=!gym;
     el('financeView').hidden = !active;
-    document.title = active ? 'Finanzen · Mein Tag' : 'Mein Tag';
-    el('heading').textContent = active ? 'Finanzen' : 'Mein Tag';
-    for(const id of ['homeTab','financeTab']){
+    document.title = gym ? 'Gym' : active ? 'Finanzen · Mein Tag' : 'Mein Tag';
+    el('heading').textContent = gym ? 'Gym' : active ? 'Finanzen' : 'Mein Tag';
+    for(const id of ['homeTab','financeTab','gymTab']){
       const link = el(id);
       if(link.pathname === location.pathname) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
@@ -206,7 +241,7 @@
     if(active && owner) bankStatus();
     window.scrollTo(0,0);
   }
-  for(const id of ['homeTab','financeTab']){
+  for(const id of ['homeTab','financeTab','gymTab']){
     el(id).onclick = event=>{
       if(event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
@@ -216,6 +251,7 @@
   }
   window.addEventListener('popstate',route);
   route();
+  el('goGym').onclick=()=>el('gymTab').click();
   function shiftMonth(delta){
     const [year,month] = (el('month').value || today().slice(0,7)).split('-').map(Number);
     el('month').value = new Date(Date.UTC(year,month-1+delta,1)).toISOString().slice(0,7);
@@ -478,17 +514,16 @@
       const date=r.due.slice(0,10);
       return (!account||account===r.pocket)&&date<end&&(current||date>=start);
     });
-    const other=open.filter(r=>!selected.includes(r));
+    const overdue=open.filter(r=>r.due.slice(0,10)<now);
     const paid=deferred.filter(r=>r.paid);
     const reserved=owed(selected);
-    el('reserved').textContent=euros(reserved)+' offen'+(current?' inkl. Überfälligem':' im Gehaltsmonat');
-    el('forecast').textContent='Alle offenen Käufe: '+euros(owed(open))+'.';
-    el('dueList').replaceChildren(...selected.map(dueRow));
-    el('otherTitle').textContent='Weitere offene Käufe ('+other.length+')';
-    el('otherDues').replaceChildren(...other.map(dueRow));
+    el('reserved').textContent=euros(owed(open))+' insgesamt offen · '+open.length+' Käufe';
+    el('forecast').textContent=euros(reserved)+' im gewählten Gehaltsmonat'+(current?' inkl. Überfälligem':'')+
+      (account?' · '+account:'')+' · '+euros(owed(overdue))+' insgesamt überfällig';
+    el('dueList').replaceChildren(...open.map(dueRow));
     el('paidTitle').textContent='Bezahlt ('+paid.length+')';
     el('paidList').replaceChildren(...paid.map(dueRow));
-    for(const id of ['otherDues','paidList']) el(id).parentNode.hidden=!el(id).childElementCount;
+    el('paidList').parentNode.hidden=!paid.length;
     return reserved;
   }
   // Sparziel ist unabhängig vom betrachteten historischen Gehaltsmonat.
@@ -898,21 +933,150 @@
   el('search').oninput = el('kind').onchange = ()=>{limit=30;renderBank();};
   el('month').onchange = ()=>{chosen=true;limit=30;finance();};
 
+  // Zwei Kalender je Profil. Für einzelne Haken nur das geänderte Feld übertragen.
+  const gymStore=pb.collection('tag_gym');
+  const metrics={weight:['Gewicht','kg'],fat:['KFA','%'],waist:['Taille','cm']};
+  let gymDays=[],gymMonth=today().slice(0,7),metric='weight',gymBusy=false;
+  const gymRows=()=>gymDays.filter(r=>r.person===el('gymPerson').value);
+  const gymDay=date=>gymRows().find(r=>r.day.startsWith(date));
+  const metricValue=(n,key)=>n?(n/10).toLocaleString('de-DE',{maximumFractionDigits:1})+' '+metrics[key][1]:'–';
+  async function saveGym(date,data){
+    if(gymBusy||date>today()) return;
+    gymBusy=true;
+    const person=el('gymPerson').value;
+    const old=gymDay(date);
+    el('status').textContent='';
+    el('gymView').setAttribute('aria-busy','true');
+    try{
+      const changed=old?await gymStore.update(old.id,data):
+        await gymStore.create({person,day:date+' 00:00:00.000Z',...data});
+      gymDays=gymDays.filter(r=>r.id!==changed.id).concat(changed);
+      if(!('workout' in data)&&!('nutrition' in data)) el('measureForm').hidden=true;
+      drawGym();
+    }catch(error){
+      if(error.status===401) return location.reload();
+      el('status').textContent='Speichern fehlgeschlagen. Bitte aktualisieren und erneut versuchen.';
+      el('status').scrollIntoView();
+    }finally{gymBusy=false;el('gymView').removeAttribute('aria-busy');}
+  }
+  function drawGym(){
+    const first=new Date(gymMonth+'-01T12:00:00Z');
+    const days=+previousDay(monthShift(gymMonth,1)+'-01').slice(8);
+    const offset=(first.getUTCDay()+6)%7;
+    const now=today();
+    el('gymNext').disabled=gymMonth>=now.slice(0,7);
+    el('gymMonthName').textContent=first.toLocaleDateString('de-DE',{month:'long',year:'numeric',timeZone:'UTC'});
+    const own=gymDays.find(r=>r.person===owner&&r.day.startsWith(now));
+    el('todayGym').textContent=owner+' heute · '+(own?.workout?'Training ✓':'Training offen')+' · '+(own?.nutrition?'Ernährung ✓':'Ernährung offen');
+    const both=gymRows().filter(r=>r.day.startsWith(gymMonth)&&r.workout&&r.nutrition).length;
+    el('gymScore').textContent=both===1?'1 Tag mit beiden Haken':both+' Tage mit beiden Haken';
+    for(const key of ['workout','nutrition']){
+      const box=el(key);
+      box.replaceChildren(...['Mo','Di','Mi','Do','Fr','Sa','So'].map(day=>node('small',day)));
+      for(let i=0;i<offset;i++) box.append(node('span',''));
+      let count=0;
+      for(let i=1;i<=days;i++){
+        const date=gymMonth+'-'+String(i).padStart(2,'0');
+        const done=!!gymDay(date)?.[key];
+        if(done) count++;
+        const button=node('button',String(i));
+        button.disabled=date>now;
+        if(date===now) button.setAttribute('aria-current','date');
+        button.setAttribute('aria-pressed',String(done));
+        button.setAttribute('aria-label',(key==='workout'?'Training ':'Ernährung ')+pretty(date));
+        button.onclick=()=>saveGym(date,{[key]:!done});
+        box.append(button);
+      }
+      el(key+'Sum').textContent=count+(count===1?' Tag':' Tage');
+    }
+    drawMetrics();
+  }
+  function drawMetrics(){
+    const data=gymRows().filter(r=>Object.keys(metrics).some(key=>r[key])).sort((a,b)=>a.day.localeCompare(b.day));
+    el('metricTabs').replaceChildren();
+    for(const [key,[label]] of Object.entries(metrics)){
+      const button=node('button',label);
+      button.append(node('strong',metricValue(data.filter(r=>r[key]).at(-1)?.[key],key)));
+      button.setAttribute('aria-pressed',String(key===metric));
+      button.onclick=()=>{metric=key;drawMetrics();};
+      el('metricTabs').append(button);
+    }
+    const points=data.filter(r=>r[metric]);
+    const chart=el('trend');
+    chart.textContent=points.length?'':'Noch keine Messung. Trage deinen ersten Wert ein.';
+    el('metricNote').textContent='';
+    if(points.length){
+      const values=points.map(r=>r[metric]),low=Math.min(...values),high=Math.max(...values);
+      const delta=values.at(-1)-values[0];
+      const begin=dayNumber(shortISO(points[0])),duration=dayNumber(shortISO(points.at(-1)))-begin;
+      const coords=points.map(r=>[duration?12+576*(dayNumber(shortISO(r))-begin)/duration:300,high===low?79:140-122*(r[metric]-low)/(high-low)]);
+      function svg(tag,attrs){
+        const part=document.createElementNS('http://www.w3.org/2000/svg',tag);
+        for(const [key,v] of Object.entries(attrs)) part.setAttribute(key,v);
+        return part;
+      }
+      const graph=svg('svg',{viewBox:'0 0 600 158','aria-hidden':'true'});
+      graph.append(svg('polyline',{points:coords.map(c=>c.join(',')).join(' '),fill:'none',stroke:'currentColor','stroke-width':4}));
+      coords.forEach(([cx,cy],i)=>{
+        const dot=svg('circle',{cx,cy,r:6,fill:'currentColor'});
+        const tip=svg('title',{});
+        tip.textContent=short(points[i])+' · '+metricValue(values[i],metric);
+        dot.append(tip);graph.append(dot);
+      });
+      chart.append(graph);
+      el('metricNote').textContent=points.length===1?'Erste Messung am '+short(points[0]):
+        short(points[0])+' – '+short(points.at(-1))+' · '+(delta?(delta>0?'+':'')+metricValue(delta,metric):'Unverändert');
+    }
+    const list=el('measureList');
+    list.textContent=data.length?'':'Keine Messungen';
+    for(const r of data.reverse()){
+      const button=node('button',short(r)+' · '+Object.keys(metrics).map(k=>metricValue(r[k],k)).join(' / '));
+      button.onclick=()=>openMeasure(shortISO(r));
+      list.append(button);
+    }
+  }
+  const shortISO=r=>r.day.slice(0,10);
+  const measures=el('measureForm');
+  function openMeasure(date){
+    const row=gymDay(date);
+    measures.hidden=false;
+    measures.elements.day.value=date;
+    measures.elements.day.max=today();
+    for(const key of Object.keys(metrics)) measures.elements[key].value=row?.[key]?row[key]/10:'';
+    measures.scrollIntoView({block:'nearest'});
+  }
+  measures.elements.day.onchange=e=>{if(e.target.value) openMeasure(e.target.value);};
+  measures.onsubmit=e=>{
+    e.preventDefault();
+    const date=measures.elements.day.value;
+    const data=Object.fromEntries(Object.keys(metrics).map(k=>[k,Math.round(Number(measures.elements[k].value)*10)]));
+    if(!Object.values(data).some(Boolean)&&(!gymDay(date)||!confirm('Messwerte für diesen Tag entfernen?'))) return;
+    saveGym(date,data);
+  };
+  el('measureNew').onclick=()=>openMeasure(today());
+  el('cancelMeasure').onclick=()=>{measures.hidden=true;};
+  el('gymPerson').onchange=()=>{measures.hidden=true;drawGym();};
+  el('gymNow').onclick=()=>{gymMonth=today().slice(0,7);drawGym();};
+  el('gymBack').onclick=()=>{gymMonth=monthShift(gymMonth,-1);drawGym();};
+  el('gymNext').onclick=()=>{gymMonth=monthShift(gymMonth,1);drawGym();};
   async function load(){
-    const [tasks,shared,ledger,training,bank,goals,labelsData,dues,series,marks] = await Promise.all([
+    const [tasks,shared,ledger,training,bank,goals,labelsData,dues,series,marks,gym] = await Promise.all([
       pb.collection('tag_tasks').getFullList({sort:'done,-created'}),
       pb.collection('home_todos').getFullList({filter:'list="gemeinsam"',sort:'done,-created'}),
       pb.collection('tag_money').getFullList({sort:'-day'}),
       pb.collection('tag_training').getFullList({sort:'-day'}),
       pb.collection('tag_statements').getFullList(),
       pb.collection('tag_goal').getFullList(),pb.collection('tag_categories').getFullList(),dueCollection.getFullList({sort:'due'}),
-      billStore.getFullList(),paymentStore.getFullList()
+      billStore.getFullList(),paymentStore.getFullList(),gymStore.getFullList()
     ]);
     const open = [...tasks,...shared].filter(t=>!t.done);
     document.querySelector('time').textContent = new Date().toLocaleDateString('de-DE',{dateStyle:'full',timeZone:'Europe/Berlin'});
     el('brief').textContent = open.length ? 'Offene Aufgaben: '+open.length+'. Als Nächstes: '+(open[0].title || open[0].text) : 'Keine offenen Aufgaben.';
     list('todo',tasks,'tag_tasks');
     list('shared',shared,'home_todos');
+    gymDays=gym;
+    drawGym();
+    el('oldTraining').hidden=!training.length;
     list('history',training,'tag_training',r=>short(r)+' · '+r.title+' · '+r.sets+' × '+r.reps+' · '+(r.grams/1000).toLocaleString('de-DE')+' kg');
     statements = bank.map(row=>JSON.parse(row.payload));
     deferred=dues;
@@ -926,7 +1090,7 @@
     bankStatus();
     finance();
   }
-  for(const id of ['tasks','money','training']){
+  for(const id of ['tasks','money']){
     const form = el(id);
     form.onsubmit = event=>{
       event.preventDefault();
@@ -938,12 +1102,7 @@
           data.cents = Math.round(Number(data.amount)*100);
           delete data.amount;
         }
-        if(id==='training'){
-          data.grams = Math.round(Number(data.weight)*1000);
-          data.sets = Number(data.sets);
-          data.reps = Number(data.reps);
-          delete data.weight;
-        }
+
         await pb.collection('tag_'+id).create(data);
         if(id==='money'){chosen=true;el('month').value=payMonth(data.day.slice(0,10));}
         form.reset();
@@ -1044,13 +1203,14 @@
   async function enter(){
     const profile=await auth('session');
     owner=profile.name;
+    el('gymPerson').value=owner;
     document.querySelector('#homeView h1').textContent='Hallo, '+owner+'!';
     el('connectBank').hidden=owner!=='Daniel';
     clearSetup();
     el('factor').hidden=true;
     await load();
     el('login').hidden=true;
-    el('private').hidden=el('logout').hidden=false;
+    el('private').hidden=el('openSettings').hidden=false;
   }
   el('auth').onsubmit=event=>{
     event.preventDefault();

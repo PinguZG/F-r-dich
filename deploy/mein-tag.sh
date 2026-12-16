@@ -9,7 +9,8 @@ if grep -Fq "const VERSION = '$build';" "$target/sw.js"; then exit 0; fi
 # Nur versionierte Dateien kopieren. Der Worker markiert den abgeschlossenen Stand.
 git -C mein-tag ls-files -z | rsync -ac --from0 --files-from=- --exclude=/sw.js mein-tag/ "$target/"
 rsync -ac shared/pocketbase.umd.js "$target/"
-mkdir -p "$target/finanzen"
+mkdir -p "$target/finanzen" "$target/gym"
+rsync -ac mein-tag/index.html "$target/gym/index.html"
 rsync -ac mein-tag/index.html "$target/finanzen/index.html"
 sed "s/BUILD_ID/$build/" mein-tag/sw.js > "$target/sw.js.next"
 mv "$target/sw.js.next" "$target/sw.js"

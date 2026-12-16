@@ -11,11 +11,59 @@ const origin='https://wir.geep-flops.ts.net:8443';
 const load=name=>JSON.parse(fs.readFileSync(path.join(dir,name),'utf8'));
 const gate=load('gate.json');
 const accounts=load('factors.json');
-const sessions=new Map(), challenges=new Map();
+const ttl=90*86400000;
+const deviceFile=path.join(dir,'devices.json');
+const sessions=new Map(fs.existsSync(deviceFile)?load('devices.json'):[]);
+const challenges=new Map();
+function saveDevices(){
+  fs.writeFileSync(deviceFile+'.new',JSON.stringify([...sessions]),{mode:0o600});
+  fs.renameSync(deviceFile+'.new',deviceFile);
+}
+function deviceName(ua){
+  const system=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Macintosh/.test(ua)?'Mac / iPad':/Linux/.test(ua)?'Linux':'Gerät';
+  const browser=/Edg/.test(ua)?'Edge':/Firefox|FxiOS/.test(ua)?'Firefox':/Chrome|CriOS/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'App';
+  return system+' · '+browser;
+}
+function revoke(key){
+  const s=sessions.get(key);
+  if(!s||s.ended) return;
+  s.ended=Date.now();
+  delete s.token;
+  saveDevices();
+}
+function active(s){return !!s?.token&&!s.ended&&s.until>Date.now();}
+const refreshing=new Set();
+async function maintain(){
+  for(const [key,s] of sessions){
+    if(!active(s)){
+      if(!s.ended) revoke(key);
+      if(s.ended<Date.now()-30*86400000){sessions.delete(key);saveDevices();}
+      continue;
+    }
+    if(s.refreshAt>Date.now()||refreshing.has(key)) continue;
+    refreshing.add(key);
+    try{
+      const response=await request(pb+'/api/collections/users/auth-refresh','POST',{Authorization:s.token},{});
+      if(!active(s)) continue;
+      if(response.status===401||response.status===403){revoke(key);continue;}
+      if(!response.ok) continue;
+      const result=await response.json();
+      if(active(s)&&result.record?.id===s.id&&result.token){
+        s.token=result.token;
+        s.refreshAt=Date.now()+2*86400000;
+        saveDevices();
+      }
+    }catch{ /* Bei vorübergehender Nichterreichbarkeit später erneut prüfen. */ }
+    finally{refreshing.delete(key);}
+  }
+}
+setInterval(maintain,3600000).unref();
+setImmediate(maintain);
+
 const failures=new Map();
 const random=()=>crypto.randomBytes(32).toString('hex');
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
-const ttl=7*86400000;
+
 function persist(){
   const file=path.join(dir,'factors.json');
   fs.writeFileSync(file+'.new',JSON.stringify(accounts),{mode:0o600});
@@ -41,7 +89,7 @@ function allowed(key,max){
   return ++a.count<=max;
 }
 setInterval(()=>{
-  for(const map of [sessions,challenges,failures]) for(const [id,r] of map) if(r.until<Date.now()) map.delete(id);
+  for(const map of [challenges,failures]) for(const [id,r] of map) if(r.until<Date.now()) map.delete(id);
 },60000).unref();
 const cookie=(req,name)=>req.headers.cookie?.split(/;\s*/).find(x=>x.startsWith(name+'='))?.slice(name.length+1);
 const bake=(name,value,age)=>name+'='+value+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+age;
@@ -58,7 +106,7 @@ async function request(url,method,headers,body){
   return fetch(url,{method,headers:{'Content-Type':'application/json',...headers},body:body&&JSON.stringify(body),
     redirect:'manual',signal:AbortSignal.timeout(15000)});
 }
-const shell=['/','/finanzen/','/tag/','/index.html','/manifest.webmanifest','/style.css','/tag.js','/sw.js',
+const shell=['/','/gym/','/finanzen/','/tag/','/index.html','/manifest.webmanifest','/style.css','/tag.js','/sw.js',
   '/pocketbase.umd.js','/fonts/quicksand-latin-wght-normal.woff2','/icons/icon-192.png','/icons/icon-512.png'];
 const types={html:'text/html; charset=utf-8',js:'application/javascript',css:'text/css',woff2:'font/woff2',png:'image/png',webmanifest:'application/manifest+json'};
 async function handle(req,res){
@@ -76,13 +124,13 @@ async function handle(req,res){
     res.writeHead(200,{'Content-Type':types[file.split('.').pop()]});
     return res.end(content);
   }
-  if(route==='/finanzen'&&method==='GET'){res.writeHead(302,{Location:'/finanzen/'});return res.end();}
+  if(['/gym','/finanzen'].includes(route)&&method==='GET'){res.writeHead(302,{Location:route+'/'});return res.end();}
   if(method!=='GET'&&req.headers.origin!==origin) return end(403);
   if(req.headers['sec-fetch-site']==='cross-site'&&route!=='/api/banking/callback/') return end(403);
-  const sid=cookie(req,'__Host-tag');
+  const sid=hash(cookie(req,'__Host-tag')||'');
   const session=sessions.get(sid);
   if(route==='/auth/logout'&&method==='POST'){
-    sessions.delete(sid);
+    revoke(sid);
     challenges.delete(cookie(req,'__Host-step'));
     res.setHeader('Set-Cookie',[bake('__Host-tag','',0),bake('__Host-step','',0)]);
     return end(200);
@@ -125,17 +173,41 @@ async function handle(req,res){
     challenges.delete(step);
     failures.delete(key); failures.delete(c.key);
     const id=random();
-    sessions.delete(sid);
-    sessions.set(id,{token:c.token,id:c.id,until:Date.now()+ttl});
+    revoke(sid);
+    const now=Date.now();
+    sessions.set(hash(id),{token:c.token,id:c.id,ref:random(),name:deviceName(req.headers['user-agent']||''),
+      created:now,last:now,until:now+ttl,refreshAt:now+2*86400000});
+    saveDevices();
     res.setHeader('Set-Cookie',[bake('__Host-tag',id,ttl/1000),bake('__Host-step','',0)]);
     return end(200,{ok:true});
   }
   const callback=method==='GET'&&route==='/api/banking/callback/';
-  if(!callback&&(!session||session.until<Date.now())) return end(401);
+  if(!callback&&!active(session)) return end(401);
+  if(!callback&&Date.now()-session.last>60000){
+    session.last=Date.now();
+    session.until=session.last+ttl;
+    saveDevices();
+    res.setHeader('Set-Cookie',bake('__Host-tag',cookie(req,'__Host-tag'),ttl/1000));
+  }
+  if(route==='/auth/devices'&&method==='GET'){
+    const devices=[...sessions.values()].filter(s=>s.id===session.id)
+      .sort((a,b)=>b.last-a.last).map(s=>({
+        ref:s.ref,name:s.name,created:s.created,last:s.last,current:s===session,active:active(s)
+      }));
+    return end(200,{devices});
+  }
+  if(route==='/auth/revoke'&&method==='POST'){
+    const {ref}=await input(req);
+    const entry=[...sessions].find(([,s])=>s.id===session.id&&s.ref===ref&&s!==session&&active(s));
+    if(!entry) return end(404);
+    revoke(entry[0]);
+    return end(200);
+  }
+
   const headers=callback?{}:{Authorization:session.token,'X-Tag-Gate':gate.secret};
   if(route==='/auth/session'&&method==='GET'){
     const r=await request(pb+'/api/collections/tag_access/records?fields=id','GET',headers);
-    if(!r.ok||!(await r.json()).items?.length){sessions.delete(sid);return end(401);}
+    if(!r.ok||!(await r.json()).items?.length){revoke(sid);return end(401);}
     return end(200,{name:session.id===gate.first?'Daniel':'Ida'});
   }
   if(callback||(method==='POST'&&['/api/banking/status','/api/banking/start'].includes(route))){
@@ -146,7 +218,7 @@ async function handle(req,res){
     if(callback&&bank.status===303){res.writeHead(303,{Location:bank.headers.get('location')});return res.end();}
     return end(bank.status,await bank.json());
   }
-  const match=route.match(/^\/api\/collections\/(tag_(?:tasks|money|training|statements|goal|categories|deferred|bills|billpaid)|home_todos)\/records(?:\/([a-z0-9]{15}))?$/);
+  const match=route.match(/^\/api\/collections\/(tag_(?:tasks|money|training|statements|goal|categories|deferred|bills|billpaid|gym)|home_todos)\/records(?:\/([a-z0-9]{15}))?$/);
   if(!match||!(match[2]?['PATCH','DELETE']:['GET','POST']).includes(method)) return end(404);
   if(match[1]==='home_todos'&&!['GET','PATCH'].includes(method)) return end(403);
   const q=new URLSearchParams();

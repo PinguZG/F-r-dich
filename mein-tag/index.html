@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="style.css">
-<header><span id="heading">◒ Mein Tag</span> <button id="theme" aria-label="Farbschema wechseln"></button><button id="logout" hidden>Abmelden</button></header>
+<header><span id="heading">◒ Mein Tag</span> <button id="theme" aria-label="Farbschema wechseln"></button><button id="openSettings" hidden aria-label="Einstellungen">⚙</button></header>
 <p id="status" role="status"></p>
 <section id="login">
   <h1>Willkommen</h1>
@@ -29,6 +29,7 @@
 <nav aria-label="Hauptnavigation">
 <a href="/" id="homeTab"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Mein Tag</a>
 <a href="/finanzen/" id="financeTab"><svg viewBox="0 0 24 24"><path d="M3 5H20V20H3Z M20 10H14V15H20 M3 5L17 2V5"/></svg>Finanzen</a>
+<a href="/gym/" id="gymTab"><svg viewBox="0 0 24 24"><path d="M2 9v6m3-9v12m3-9v6m0-3h8m0-3v6m3-9v12m3-9v6"/></svg>Gym</a>
 </nav>
 <div id="homeView"><section><time></time><h1>Hallo!</h1><p id="brief"></p><button id="refresh">Aktualisieren</button></section>
 <main>
@@ -36,15 +37,40 @@
 <form id="tasks"><input name="title" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe" required maxlength="120"><button>Hinzufügen</button></form>
 <div id="todo"></div>
 <h2>Gemeinsam aus Wir</h2><div id="shared"></div></article>
-<article><h2>Training</h2>
-<form id="training">
-<input name="title" placeholder="Übung" aria-label="Übung" required maxlength="120">
-<label>Sätze<input type="number" required min="1" max="100" name="sets"></label>
-<label>Wiederholungen<input type="number" required min="1" max="1000" name="reps"></label>
-<label>Gewicht (kg)<input type="number" min="0" max="2000" step=".001" value="0" name="weight"></label>
-<label>Datum<input type="date" name="day" required></label><button>Training speichern</button>
-</form><div id="history"></div></article>
+<article><h2>Gym</h2><p id="todayGym"></p><button id="goGym">Kalender öffnen</button></article>
 </main></div>
+<div id="gymView" hidden>
+<details id="oldTraining" hidden><summary>Bisherige Trainingseinträge</summary><div id="history"></div></details>
+<section class="gymHero">
+<div><small>MONATSÜBERSICHT</small><h1 id="gymMonthName"></h1></div>
+<select id="gymPerson" aria-label="Profil"><option>Daniel</option><option>Ida</option></select>
+<div id="gymScore"></div>
+</section>
+<div class="gymPeriod"><button id="gymBack" aria-label="Voriger Monat">‹</button><button id="gymNow">Heute</button><button id="gymNext" aria-label="Nächster Monat">›</button></div>
+<div class="gymGrid">
+<article><h2>Training <span id="workoutSum"></span></h2><div class="days" id="workout"></div></article>
+<article><h2>Ernährung <span id="nutritionSum"></span></h2><div class="days" id="nutrition"></div></article>
+</div>
+<small>Tag antippen zum Abhaken. Noch einmal tippen zum Entfernen. Beide Profile sind für euch beide sichtbar.</small>
+<article class="metrics">
+<h2>Dein Verlauf <button id="measureNew">+ Messung</button></h2>
+<form id="measureForm" hidden>
+<label>Datum<input name="day" type="date" required></label>
+<label>Gewicht (kg)<input name="weight" type="number" step=".1" min=".1" max="600" inputmode="decimal"></label>
+<label>Körperfett (%)<input name="fat" type="number" step=".1" min=".1" max="100" inputmode="decimal"></label>
+<label>Taille (cm)<input name="waist" type="number" step=".1" min=".1" max="400" inputmode="decimal"></label>
+<small>Alle Werte sind optional. Leere Felder entfernen den bisherigen Wert dieses Tages.</small>
+<button>Speichern</button><button id="cancelMeasure" type="button">Abbrechen</button>
+</form>
+<div id="metricTabs"></div><div id="trend"></div><small id="metricNote"></small>
+<details><summary>Messungen ansehen und ändern</summary><div id="measureList"></div></details>
+</article>
+</div>
+<dialog id="settings"><div class="sortTop"><h2>Einstellungen</h2><button id="closeSettings" aria-label="Schließen">×</button></div>
+<h3>Deine Geräte</h3><small>Die letzten Anmeldungen deines Kontos. Browser und installierte App können getrennt erscheinen.</small>
+<div id="devices"></div>
+<button id="logout">Hier abmelden</button>
+</dialog>
 <div id="financeView" hidden>
 <div class="topline"><h2>Gehaltsmonat</h2>
 <div class="period"><button id="prev" aria-label="Voriger Monat">‹</button><input type="month" aria-label="Monat" id="month" required><button id="next" aria-label="Nächster Monat">›</button></div>
@@ -84,7 +110,7 @@
 <button>Speichern</button><button type="button" id="cancelDue">Abbrechen</button>
 </form>
 <div id="dueList"></div>
-<details><summary id="otherTitle"></summary><div id="otherDues"></div></details>
+
 <details><summary id="paidTitle"></summary><div id="paidList"></div></details>
 <small>Nur Planung. Nach der Abbuchung als bezahlt markieren. Die Ausgabe zählt über die Bankbuchung.</small>
 </article>
