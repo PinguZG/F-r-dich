@@ -33,6 +33,9 @@ function revoke(key){
 }
 function active(s){return !!s?.token&&!s.ended&&s.until>Date.now();}
 const refreshing=new Set();
+// Ein einzelnes 401/403 (z. B. während eines PocketBase-Neustarts) beendet die Sitzung nicht sofort.
+const denied=new Map();
+const deniedLimit=3;
 async function maintain(){
   for(const [key,s] of sessions){
     if(!active(s)){
@@ -45,8 +48,13 @@ async function maintain(){
     try{
       const response=await request(pb+'/api/collections/users/auth-refresh','POST',{Authorization:s.token},{});
       if(!active(s)) continue;
-      if(response.status===401||response.status===403){revoke(key);continue;}
+      if(response.status===401||response.status===403){
+        const count=(denied.get(key)||0)+1;
+        if(count>=deniedLimit){denied.delete(key);revoke(key);} else denied.set(key,count);
+        continue;
+      }
       if(!response.ok) continue;
+      denied.delete(key);
       const result=await response.json();
       if(active(s)&&result.record?.id===s.id&&result.token){
         s.token=result.token;
