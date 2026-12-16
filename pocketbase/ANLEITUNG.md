@@ -2723,3 +2723,7 @@ Rücksetzen durch Wiederherstellen von app/index.html und app/sw.js aus vor-lear
 ## Learning-Kachel ausgeblendet · wir-v238
 
 Die Kachel „Learning“ auf dem Start ist unsichtbar (`hidden` in app/index.html). Der Bereich s-learning bleibt im Code. Wieder einblenden: Attribut `hidden` an der Kachel entfernen, Cache hochzählen. Rücksetzen: `git checkout vor-learning-ausblenden -- app/index.html app/sw.js` und Cache über die zuletzt ausgelieferte Version erhöhen.
+
+## Mein Tag · Finanzseiten und Händlerregeln
+
+Unter /finanzen/ führen die Fragmente #buchungen, #rechnungen und #statistiken zu eigenständigen Ansichten. Die Startseitenlinks führen direkt zur passenden Rechnung oder zum Sparziel. Die Figur öffnet die Sortierung über alle Monate. Bei bisher unbeschrifteten Ausgaben klassifiziert die Anzeige Apple als Abos, Norma, Edeka, Lidl, Lidel, Aldi und Rewe als Lebensmittel sowie Rossmann und dm als Wohnen & Haushalt. Apple Pay allein ist kein Abo. Bestehende Kategorien und manuelle Änderungen haben Vorrang. Keine Datenmigration oder Änderung der Bankdaten. Sicherung per Tag vor-mein-tag-finanzseiten. Rücksetzen mit git checkout vor-mein-tag-finanzseiten -- mein-tag/index.html mein-tag/style.css mein-tag/tag.js und einem neuen Commit.

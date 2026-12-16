@@ -106,10 +106,69 @@
 <button id="logout">Hier abmelden</button>
 </dialog>
 <div id="financeView" hidden>
+<div id="finBack" hidden><a href="/finanzen/">‹ Übersicht</a><select id="finAccount" aria-label="Konto filtern"></select></div>
 <div class="topline"><h2>Gehaltsmonat</h2>
 <div class="period"><button id="prev" aria-label="Voriger Monat">‹</button><input type="month" aria-label="Monat" id="month" required><button id="next" aria-label="Nächster Monat">›</button></div>
-</div><div class="columns"><div class="overview"><section class="card"><div id="asof"></div><div class="balanceLabel">Kontostand</div><h1 id="total"></h1><div id="cashflow"></div><div id="afterDues" hidden></div></section><p id="coverage"></p>
-<h2>Konten &amp; Pockets <button id="jump">Buchungen ↓</button></h2><div id="accounts"></div>
+</div>
+<div id="finOverview">
+<div class="finGrid">
+<div><section class="card"><div id="asof"></div><div class="balanceLabel">Kontostand</div><h1 id="total"></h1><div id="cashflow"></div><div id="afterDues" hidden></div></section><p id="coverage"></p>
+</div>
+<div class="finMenu">
+<div class="finLinks">
+<a href="/finanzen/#buchungen" id="jump"><svg viewBox="0 0 24 24"><path d="M4 7h16l-4-4M20 17H4l4 4"/></svg>Buchungen</a>
+<a href="/finanzen/#rechnungen"><svg viewBox="0 0 24 24"><path d="M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2zM9 10h6m-6 4h4"/></svg>Rechnungen</a>
+<a href="/finanzen/#statistiken"><svg viewBox="0 0 24 24"><path d="M4 19V9m8 10V4m8 15v-7"/></svg>Statistiken</a>
+</div>
+<button id="finBot" type="button">
+<svg class="bot" aria-hidden="true" viewBox="0 0 112 139">
+<defs>
+<linearGradient id="botBlue" x1=".7" y1="0" x2=".28" y2="1">
+<stop stop-color="#83b3ff"/><stop offset=".44" stop-color="#638fff"/><stop offset=".8" stop-color="#4168e7"/><stop offset="1" stop-color="#213997"/></linearGradient>
+<linearGradient id="botFace" x2=".15" y2="1"><stop stop-color="#102148"/><stop offset="1" stop-color="#2c446c"/></linearGradient>
+</defs>
+<ellipse cx="56" cy="132" rx="26" ry="4" fill="#141131" opacity=".36"/>
+<g class="botFly" fill="url(#botBlue)" stroke="#172d79" stroke-width="1.6">
+<path d="M34 99l-1 13q0 8 8 8t7-7v-14zm28 0v15q0 6 7 6t7-6v-15z"/>
+<path d="M30 82Q17 85 16 103q6 8 12 1l8-14z"/>
+<path class="botHand" d="M80 82q13 4 13 20-5 9-12 2l-7-15z"/>
+<rect x="31" y="75" width="48" height="33" rx="13"/>
+<path d="M49 89l6 4-6 4m12-1h7" fill="none" stroke="#edfaff" stroke-width="2.6"/>
+<path d="M22 78Q6 77 9 61Q1 54 4 40Q7 24 24 23Q24 10 40 6Q53 1 63 8Q84 5 91 25Q109 31 105 53L102 57Q106 78 87 81Q49 87 22 78Z"/>
+<path d="M26 22Q32 3 57 7M65 9Q83 8 88 23M93 28Q103 33 104 45" stroke="#a2c6ff" stroke-width="2.3" fill="none"/>
+<path d="M8 61q3-4 12-4m82 0h-6" fill="none" stroke="#365ace"/>
+<rect x="28" y="34" width="62" height="41" rx="13" fill="url(#botFace)" stroke="#699aff" stroke-width="2"/>
+<path d="M42 47l8 7-8 7" fill="none" stroke="#8ffaff" stroke-width="4"/>
+<path class="botCursor" d="M66 60h11" stroke="#8ffaff" stroke-width="4"/>
+</g></svg>
+<span><b id="botTitle">Ausgaben sortieren</b><small id="botText">Alle Monate prüfen</small></span><span aria-hidden="true">›</span>
+</button>
+</div>
+
+</div>
+<h2>Konten &amp; Pockets</h2><div id="accounts"></div>
+<article class="bank"><details id="connection"><summary>C24 · Bankverbindung</summary><p id="bankStatus" role="status"></p>
+<button id="connectBank">C24 verbinden</button>
+<div id="bankUpdates"></div></details></article>
+
+</div>
+<div id="buchungen" class="finPage" hidden>
+<article class="transactions" tabindex="-1"><h2>Buchungen <small id="count"></small></h2>
+<button id="bookingSort">Ausgaben sortieren</button>
+<div class="filters"><input type="search" id="search" placeholder="Buchung suchen" aria-label="Buchung suchen">
+<select id="kind" aria-label="Buchungen filtern"><option value="">Alle Buchungen</option><option value="out">Ausgaben</option><option value="in">Einnahmen</option><option value="transfer">Umbuchungen</option></select></div>
+<button id="clearGroup" hidden></button><div id="entries"></div><button id="more">Weitere anzeigen</button></article>
+<article class="manual"><details><summary>Manuelle Buchungen</summary><small>Separat geführt. Diese Einträge ändern die C24-Salden nicht.</small><br>
+
+<strong id="balance"></strong><p id="summary"></p>
+<form id="money">
+<select name="kind" aria-label="Buchungsart"><option value="out">Ausgabe</option><option value="in">Einnahme</option></select>
+<input name="title" placeholder="Beschreibung" aria-label="Beschreibung" required maxlength="120">
+<label>Betrag (€)<input type="number" step=".01" min=".01" max="9999999.99" required name="amount"></label>
+<label>Datum<input type="date" name="day" required></label><button>Buchung speichern</button>
+</form><div id="ledger"></div></details></article>
+</div>
+<div id="rechnungen" class="finPage" hidden>
 <article id="bills">
 <h2>Monatliche Rechnungen <button id="newBill">+ Neu</button></h2>
 <p id="billTotal"></p>
@@ -148,6 +207,9 @@
 <details><summary id="paidTitle"></summary><div id="paidList"></div></details>
 <small>Nur Planung. Nach der Abbuchung als bezahlt markieren. Die Ausgabe zählt über die Bankbuchung.</small>
 </article>
+
+</div>
+<div id="statistiken" class="finPage" hidden>
 <article id="goalCard">
 <h2>Sparziel <button id="editGoal" type="button">Anpassen</button></h2>
 <div id="goalView">
@@ -178,25 +240,8 @@
 </article>
 <article class="chart"><h2>Ausgaben <span id="spent"></span></h2><div id="bars"></div><small id="barNote"></small></article>
 <article><h2>Nach Zahlungsart</h2><div id="split"><div id="ring"></div><div id="legend"></div></div></article>
-</div><div class="activity">
-<article class="bank"><details id="connection"><summary>C24 · Bankverbindung</summary><p id="bankStatus" role="status"></p>
-<button id="connectBank">C24 verbinden</button>
-<div id="bankUpdates"></div></details></article>
 
-<article class="transactions" tabindex="-1"><h2>Buchungen <small id="count"></small></h2>
-<div class="filters"><input type="search" id="search" placeholder="Buchung suchen" aria-label="Buchung suchen">
-<select id="kind" aria-label="Buchungen filtern"><option value="">Alle Buchungen</option><option value="out">Ausgaben</option><option value="in">Einnahmen</option><option value="transfer">Umbuchungen</option></select></div>
-<button id="clearGroup" hidden></button><div id="entries"></div><button id="more">Weitere anzeigen</button></article>
-<article class="manual"><details><summary>Manuelle Buchungen</summary><small>Separat geführt. Diese Einträge ändern die C24-Salden nicht.</small><br>
-
-<strong id="balance"></strong><p id="summary"></p>
-<form id="money">
-<select name="kind" aria-label="Buchungsart"><option value="out">Ausgabe</option><option value="in">Einnahme</option></select>
-<input name="title" placeholder="Beschreibung" aria-label="Beschreibung" required maxlength="120">
-<label>Betrag (€)<input type="number" step=".01" min=".01" max="9999999.99" required name="amount"></label>
-<label>Datum<input type="date" name="day" required></label><button>Buchung speichern</button>
-</form><div id="ledger"></div></details></article></div></div>
-
+</div>
 </div></div>
 <dialog id="categoryDialog">
 <h2 id="categoryTitle"></h2>

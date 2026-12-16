@@ -227,27 +227,46 @@
   }
   // Auszugssalden bleiben unabhängig von den manuellen Buchungen.
   let account = '', limit = 30;
+  const finNames={buchungen:'Buchungen',rechnungen:'Rechnungen',statistiken:'Statistiken'};
+  function financePage(page){
+    const path='/finanzen/'+(page?'#'+page:'');
+    if(location.pathname+location.hash!==path) history.pushState(null,'',path);
+    route();
+  }
+  for(const link of document.querySelectorAll('.finLinks a,#finBack a')){
+    link.onclick=event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+      event.preventDefault();
+      financePage(link.hash.slice(1));
+    };
+  }
   function route(){
     const active = location.pathname === '/finanzen/';
     const gym=location.pathname==='/gym/';
     el('homeView').hidden=active||gym;
     el('gymView').hidden=!gym;
     el('financeView').hidden = !active;
-    document.title = gym ? 'Gym' : active ? 'Finanzen · Mein Tag' : 'Mein Tag';
-    el('heading').textContent = gym ? 'Gym' : active ? 'Finanzen' : 'Mein Tag';
+    const key=location.hash.slice(1);
+    const page=active&&Object.hasOwn(finNames,key)?key:'';
+    el('finOverview').hidden=!!page;
+    el('finBack').hidden=!page;
+    for(const id of Object.keys(finNames)) el(id).hidden=id!==page;
+    const title=gym?'Gym':active?(finNames[page]||'Finanzen'):'Mein Tag';
+    el('heading').textContent=title;
+    document.title=active?title+' · Mein Tag':title;
     for(const id of ['homeTab','financeTab','gymTab']){
       const link = el(id);
       if(link.pathname === location.pathname) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
-    if(active && owner) bankStatus();
+    if(active && owner && !page) bankStatus();
     window.scrollTo(0,0);
   }
   for(const id of ['homeTab','financeTab','gymTab']){
     el(id).onclick = event=>{
       if(event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
-      if(location.pathname!==el(id).pathname) history.pushState(null,'',el(id).pathname);
+      if(location.pathname!==el(id).pathname||location.hash) history.pushState(null,'',el(id).pathname);
       route();
     };
   }
@@ -278,10 +297,10 @@
     el('month').value = new Date(Date.UTC(year,month-1+delta,1)).toISOString().slice(0,7);
     el('month').onchange();
   }
-  el('jump').onclick = ()=>{
-    const panel=document.querySelector('.transactions');
-    panel.focus({preventScroll:true});
-    panel.scrollIntoView({block:'start'});
+  el('finAccount').onchange=()=>{
+    account=el('finAccount').value;
+    limit=30;
+    renderBank();
   };
   el('prev').onclick = ()=>shiftMonth(-1);
   el('next').onclick = ()=>shiftMonth(1);
@@ -421,7 +440,7 @@
       const day=series.every(r=>dayNumber(billDate(r.date.slice(0,7),31))-dayNumber(r.date)<=2)?31:days[Math.floor(days.length/2)];
       const category=classify(latest);
       const kind=/miete|vermiet/i.test(payee)||(/Wohnen/.test(category)&&/überweisung/i.test(latest.type))?'Miete':
-        /versicher/i.test(payee)?'Versicherung':/freizeit|unterhaltung/i.test(category)?'Abo':'Vertrag';
+        /versicher/i.test(payee)?'Versicherung':/freizeit|unterhaltung|^abos$/i.test(category)?'Abo':'Vertrag';
       result.push({title:payee.slice(0,120),payee,pocket,cents,kind,day,start:series.at(-1).date.slice(0,7),hits:series.length});
     }
     return result.sort((a,b)=>b.cents-a.cents);
@@ -510,8 +529,7 @@
     row.append(title,info,actions);
     return row;
   }
-  function showBills(start,end,net,hasData,later){
-    const history=allExpenses();
+  function showBills(start,end,net,hasData,later,history){
     const list=instances(start,end,history);
     const open=owed(list.filter(b=>!b.paid));
     const suggestions=recurring(history);
@@ -605,7 +623,18 @@
     });
   };
   function classify(r){
-    return overrides.get(r.key)?.label||r.category||'Nicht zugeordnet';
+    const manual=overrides.get(r.key)?.label;
+    if(manual) return manual;
+    const category=(r.category||'').trim();
+    if(category&&!/^(nicht zugeordnet|ohne kategorie|unkategorisiert)$/i.test(category)) return category;
+    // Nur bisher unbeschriftete Ausgaben ergänzen, keine Überträge oder Gutschriften.
+    if(r.value<0&&!r.internal){
+      const name=normalized(r.title).replace(/[^a-zäöüß0-9]+/g,' ');
+      if(/\b(norma|edeka|lidl|lidel|aldi|rewe)\b/.test(name)) return 'Lebensmittel';
+      if(/\b(rossmann|roßmann|dm)\b/.test(name)) return 'Wohnen & Haushalt';
+      if(/\bapple\b(?! pay\b)/.test(name)) return 'Abos';
+    }
+    return 'Nicht zugeordnet';
   }
   function expenses(rows){
     return rows.filter(r=>!r.internal&&r.value<0);
@@ -633,7 +662,7 @@
         el('kind').value='out';
         limit=30;
         renderBank();
-        document.querySelector('.transactions').scrollIntoView({block:'start'});
+        financePage('buchungen');
       };
       container.append(button);
     }
@@ -830,6 +859,16 @@
     drawBoard();
     sorter.showModal();
   };
+  el('bookingSort').onclick=()=>el('openSort').click();
+  el('finBot').onclick=()=>{
+    if(!el('finBot').classList.contains('pending')){
+      financePage('statistiken');
+      return;
+    }
+    el('sortRange').value='all';
+    drawBoard();
+    sorter.showModal();
+  };
   el('sortRange').onchange=drawBoard;
   el('closeSort').onclick=()=>sorter.close();
   sorter.onclose=finishDrag;
@@ -915,11 +954,16 @@
       (estimated?' · Zeitraum vorläufig':'')+(reports.some(a=>a.source==='csv')?' · CSV teils unvollständig':'');
     identify(expenses(rows));
     pendingRows=expenses(rows).filter(r=>classify(r)==='Nicht zugeordnet');
+    const historyRows=allExpenses();
+    const remaining=historyRows.filter(r=>classify(r)==='Nicht zugeordnet').length;
+    el('finBot').classList.toggle('pending',remaining>0);
+    el('botTitle').textContent=remaining===0?'Alles zugeordnet':remaining===1?'1 Ausgabe offen':remaining+' Ausgaben offen';
+    el('botText').textContent=remaining?'Alle Monate · Jetzt sortieren':'Statistiken ansehen';
     el('openSort').textContent=pendingRows.length?'Sortieren · '+pendingRows.length+' offen':'Buchungen sortieren';
     // Ausgänge sind bereits negativ. Nur offene Vormerkungen separat abziehen.
     const net=total('in')+total('out');
     const later=showDues(start,end);
-    showBills(start,end,net,hasData,later);
+    showBills(start,end,net,hasData,later,historyRows);
     stats(rows,net,m);
     charts(rows,start,end);
     const accounts = el('accounts');
@@ -933,6 +977,8 @@
       accounts.append(button);
     }
     accounts.scrollLeft=scroll;
+    el('finAccount').replaceChildren(new Option('Alle Konten',''),...all.map(a=>new Option(a.name,a.name)));
+    el('finAccount').value=account;
     const query = el('search').value.trim().toLowerCase();
     el('clearGroup').hidden=!focusGroup;
     if(focusGroup) el('clearGroup').textContent=focusGroup.label+' ×';
@@ -1089,7 +1135,7 @@
     chosen=true;
     el('month').value=payMonth(date||today());
     finance();
-    el('financeTab').click();
+    financePage(target==='goalCard'?'statistiken':'rechnungen');
     if(target==='suggestions') el(target).open=true;
     el(target).scrollIntoView({block:'start'});
   }

@@ -39,9 +39,8 @@ h1{font-size:clamp(30px,5vw,43px);letter-spacing:-.045em;line-height:1.2}
 h2{font-size:19px;justify-content:space-between;letter-spacing:-.035em}
 article,section{padding:clamp(16px,2vw,26px);border-radius:24px;background:var(--panel);box-shadow:var(--shadow);min-width:0}
 article+article,main,.chart{margin-top:18px}
-main,.columns{display:grid;gap:20px}
+main{display:grid;gap:20px}
 main article{margin:0}
-.overview,.activity,.columns>*{min-width:0}
 #login{max-width:430px;margin:6vh auto;padding:32px}
 #login label{display:grid;gap:6px}
 #login h1,#spent,b{color:var(--accent)}
@@ -98,12 +97,9 @@ summary{line-height:44px;font-weight:700;color:var(--accent)}
  .topline{gap:6px}.period{max-width:none;flex-basis:100%}
  .card{padding:19px}.row{gap:6px}.filters{gap:6px}
  #split{gap:12px}#legend{font-size:12px}
- .manual{order:-1}.activity{display:flex;flex-direction:column;gap:14px}.activity article{margin:0}
 }
 @media(min-width:760px){
- main,.columns{grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);align-items:start}
- .activity{display:flex;flex-direction:column;gap:16px}.activity article{margin:0}
- .transactions{order:2}#entries{max-height:68vh;overflow:auto}
+ main{grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);align-items:start}
  #accounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  #accounts button{min-width:0}
 }
@@ -112,16 +108,12 @@ summary{line-height:44px;font-weight:700;color:var(--accent)}
  nav{position:absolute;top:17px;bottom:auto;width:350px;margin:auto;padding:5px;border-radius:18px;box-shadow:var(--shadow)}
  header{padding:23px 0 32px}
  #accounts{grid-template-columns:repeat(3,minmax(0,1fr))}
- .columns{gap:30px}
  .topline{justify-content:flex-start;gap:22px}
 }
 @media(hover:hover){button:hover,nav a:hover{filter:brightness(.94)}}
 
 .balanceLabel{font-size:13px;margin-top:16px}
 #total{margin-top:0}
-#jump{padding:0 6px;color:var(--accent);font-size:13px;background:transparent}
-@media(min-width:760px){#jump{display:none}}
-@media(max-width:350px){.overview>h2{font-size:16px}#jump{font-size:12px}}
 /* Sparplan, Statistik und Sortierung mit Maus, Touchgriff oder Tastatur. */
 #goalCard{margin-top:12px}
 #editGoal,.editCategory,#clearGroup,#undoSort,#cancelCategory{background:var(--soft);color:var(--accent);font-size:13px;padding:6px 10px}
@@ -167,8 +159,6 @@ body:has(dialog[open]){overflow:hidden}
 #zones button.over{background:var(--peach);color:var(--on)}
 .ghost{position:fixed;pointer-events:none;transform:translate(-50%,-135%);background:var(--peach);color:var(--on);border-radius:12px;padding:8px 12px}
 @media(min-width:650px){#zones{display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:7px}}
-@media(min-width:760px){.activity{position:sticky;top:10px}}
-@media(max-height:700px){.activity{position:static}}
 #later{margin-top:12px}
 #newDue,.dueRow button{padding:7px 10px;font-size:13px}
 #reserved{font-size:17px;color:var(--accent);margin-bottom:5px}
@@ -349,4 +339,45 @@ nav a{font-size:14px}
  .quickChecks [aria-pressed=true] i{animation:tagCheck .32s ease-out}
  @keyframes tagEnter{from{opacity:.5;translate:0 7px}}
  @keyframes tagCheck{0%{transform:scale(.6)}65%{transform:scale(1.13)}}
+}
+
+/* Eigene Finanzseiten mit gemeinsamem Gehaltsmonat und Kontofilter. */
+#finBack,.finLinks,.finGrid,.finMenu,.finPage{display:grid;gap:14px;min-width:0}
+#finBack{grid-template-columns:auto minmax(0,240px);justify-content:space-between;margin-bottom:12px}
+#finBack a,.finLinks a{display:flex;align-items:center;text-decoration:none;color:var(--accent)}
+#finBack a{padding-right:8px}
+.finLinks{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.finLinks a{flex-direction:column;justify-content:center;gap:9px;background:var(--panel);border-radius:18px;box-shadow:var(--shadow);padding:16px 2px;font-size:clamp(12px,3.35vw,15px)}
+.finLinks svg{stroke-linecap:round;width:25px;height:25px}
+.finMenu{align-content:center}
+.finGrid{gap:4px;margin-bottom:24px}
+#finBot{display:flex;align-items:center;gap:14px;min-height:100px;border-radius:22px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);text-align:left;padding:4px 18px 4px 8px}
+#finBot b,#finBot small{display:block}
+#finBot small{margin-top:4px;font-size:13px;font-weight:600}
+#finBot span:last-child{margin-left:auto;color:var(--accent);font-size:26px}
+.bot{width:80px;height:96px;flex:none;stroke:none;overflow:visible}
+.botHand,.botCursor{transform-box:fill-box;transform-origin:top left}
+#finOverview .bank{margin-top:12px}
+.finPage{align-items:start}
+.finPage article,#rechnungen #bills,#statistiken #goalCard{margin:0}
+#bookingSort{width:100%;margin-bottom:14px;background:var(--soft);color:var(--accent)}
+#buchungen{max-width:850px;margin:auto}
+#statistiken #spending{order:-1}
+@media(min-width:760px){
+ .finGrid,#statistiken,#rechnungen{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+ #statistiken #spending{grid-row:span 2}
+ .finGrid #coverage{margin-bottom:0}
+ #finOverview #accounts{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+}
+@media(max-width:360px){.finLinks{gap:5px}.finLinks a{font-size:11px}#finBot{gap:7px}.bot{width:68px}}
+@media(prefers-reduced-motion:no-preference){
+ .finPage,#finOverview{animation:tagEnter .23s ease-out}
+ .finLinks a{transition:transform .2s}
+ .finLinks a:active{transform:scale(.96)}
+ .botFly{animation:botFloat 3s ease-in-out infinite}
+ .botCursor{animation:botBlink 2.4s ease-in-out infinite}
+ #finBot:is(:hover,:focus-visible,:active) .botHand{animation:botWave .65s ease-in-out infinite alternate}
+ @keyframes botFloat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
+ @keyframes botBlink{0%,40%,60%,100%{opacity:1}50%{opacity:.08}}
+ @keyframes botWave{from{transform:rotate(-73deg)}to{transform:rotate(-110deg)}}
 }
