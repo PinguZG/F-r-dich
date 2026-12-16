@@ -2719,3 +2719,7 @@ Die eigene PWA nutzt ein violettes Standarddesign mit apricotfarbenen Karten und
 Eigene Startkachel und Unterseite für die FOS 12 in Bayern 2026/27. Die 50 eigenen Kurzlektionen umfassen Deutsch, Englisch, Analysis und alternativ Geometrie oder Stochastik. Pro Richtung sind 44 Themen sichtbar. Das Profilfach ist offen. Die Auswahl ist keine vollständige Prüfungsvorgabe. Externe Links führen zu LehrplanPLUS, StudySmarter und Studyflix. Antwortentwürfe bleiben nur in der aktuellen Ansicht.
 Keine Datenbankänderung. Lernstand und Matheauswahl liegen unter learning:<Nutzer-ID> im lokalen Browser. Kein Serverbackup dieser Daten. Sicherung des Codes über Tag vor-learning.
 Rücksetzen durch Wiederherstellen von app/index.html und app/sw.js aus vor-learning, Entfernen der drei neuen app/learning-Dateien und Erhöhen des Cachezählers über die zuletzt ausgelieferte Version. Als neuen Commit veröffentlichen. Bei Folgeänderungen nur den Learning-Diff zurücknehmen.
+
+## Learning-Kachel ausgeblendet · wir-v238
+
+Die Kachel „Learning“ auf dem Start ist unsichtbar (`hidden` in app/index.html). Der Bereich s-learning bleibt im Code. Wieder einblenden: Attribut `hidden` an der Kachel entfernen, Cache hochzählen. Rücksetzen: `git checkout vor-learning-ausblenden -- app/index.html app/sw.js` und Cache über die zuletzt ausgelieferte Version erhöhen.
