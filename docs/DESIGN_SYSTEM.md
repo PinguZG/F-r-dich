@@ -135,3 +135,7 @@ Die Authenticator-Ersteinrichtung zeigt nach gültigem Einrichtungscode einen lo
 Im Finanzreiter stehen monatliche Rechnungen neben der separaten Planung für spätere Käufe. Der Saldo addiert vorzeichenbehaftete Beträge. Die Vorschläge werden erst durch Speichern zur Serie. Genau ein passender Umsatz in einem Fenster von fünf Tagen vor oder nach dem Termin ersetzt die Vormerkung. Die tatsächliche Buchung bestimmt dann den Gehaltsmonat.
 
 Gym ist ein eigener Reiter von Mein Tag. Zwei Monatskalender für Training und Ernährung zeigen Montag bis Sonntag und markieren heute. Die Messkurve berücksichtigt echte Zeitabstände. Das Profil ist wählbar. Im Finanzreiter ist die offene Gesamtsumme unabhängig von Monatsausschnitt und Kontofilter, die Reservierung bleibt monatsbezogen. Das Zahnrad zeigt die Sitzungen des eigenen Kontos.
+
+## Mein Tag · Tagesübersicht
+
+Die separate PWA zeigt auf kleinen Bildschirmen zuerst Budget, Tageshaken und Fälligkeiten. Ab 760 px stehen die Haken neben der Budgetkarte. Die Zustände sind über Häkchen und aria-pressed auch ohne Farbe erkennbar. Hell- und Dunkelmodus verwenden gemeinsame Karten, Navigation und Fokusfarben.

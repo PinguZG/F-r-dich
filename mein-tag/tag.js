@@ -200,6 +200,8 @@
     try{
       const data = await bankRequest('status');
       const expired = Date.parse(data.until)<=Date.now();
+      bankTime=data.at||0;
+      bankWarning=data.failed?'Abruf fehlgeschlagen':(!data.until||expired)?'Keine aktive Freigabe':'';
       el('connectBank').textContent = data.until?'Freigabe erneuern':'C24 verbinden';
       const date = value=>new Date(value).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
       status.textContent = location.search.includes('bank=fehler')?'Freigabe fehlgeschlagen. Bitte erneut versuchen.':
@@ -211,11 +213,12 @@
       if(data.failed||location.search.includes('bank=fehler')) el('connection').open=true;
       renderUpdates(data.accounts);
       if(data.syncing) bankTimer=setTimeout(bankStatus,5000);
-    }catch{status.textContent='Bankdienst aktuell nicht erreichbar.';}
+    }catch{bankWarning=status.textContent='Bankdienst aktuell nicht erreichbar.';drawHome();}
   }
 
   function finance(){
     renderBank();
+    drawHome();
     const {start,end}=period();
     const rows=money.filter(row=>row.day.slice(0,10)>=start&&row.day.slice(0,10)<end);
     const total = kind => rows.reduce((sum,row)=>sum+(row.kind===kind ? row.cents : 0),0);
@@ -251,7 +254,7 @@
   }
   window.addEventListener('popstate',route);
   route();
-  el('goGym').onclick=()=>el('gymTab').click();
+  el('goGym').onclick=()=>{el('gymPerson').value=owner;el('gymNow').click();el('gymTab').click();};
   function shiftMonth(delta){
     const [year,month] = (el('month').value || today().slice(0,7)).split('-').map(Number);
     el('month').value = new Date(Date.UTC(year,month-1+delta,1)).toISOString().slice(0,7);
@@ -434,10 +437,10 @@
       await load();
     });
   };
-  function instances(start,end,history){
+  function instances(start,end,history,filterAccount=account){
     const list=[],used=new Set();
     for(const b of bills){
-      if(account&&account!==b.pocket) continue;
+      if(filterAccount&&filterAccount!==b.pocket) continue;
       const title=normalized(b.payee||b.title);
       for(let month=monthShift(start.slice(0,7),-1);month<=end.slice(0,7);month=monthShift(month,1)){
         if(month<b.start) continue;
@@ -580,6 +583,7 @@
       goal=goal?await goals.update(goal.id,body):await goals.create(body);
       form.hidden=true;
       showGoal();
+      drawHome();
     });
   };
   function classify(r){
@@ -940,11 +944,10 @@
   const gymRows=()=>gymDays.filter(r=>r.person===el('gymPerson').value);
   const gymDay=date=>gymRows().find(r=>r.day.startsWith(date));
   const metricValue=(n,key)=>n?(n/10).toLocaleString('de-DE',{maximumFractionDigits:1})+' '+metrics[key][1]:'–';
-  async function saveGym(date,data){
+  async function saveGym(date,data,person=el('gymPerson').value){
     if(gymBusy||date>today()) return;
     gymBusy=true;
-    const person=el('gymPerson').value;
-    const old=gymDay(date);
+    const old=gymDays.find(r=>r.person===person&&r.day.startsWith(date));
     el('status').textContent='';
     el('gymView').setAttribute('aria-busy','true');
     try{
@@ -967,7 +970,9 @@
     el('gymNext').disabled=gymMonth>=now.slice(0,7);
     el('gymMonthName').textContent=first.toLocaleDateString('de-DE',{month:'long',year:'numeric',timeZone:'UTC'});
     const own=gymDays.find(r=>r.person===owner&&r.day.startsWith(now));
-    el('todayGym').textContent=owner+' heute · '+(own?.workout?'Training ✓':'Training offen')+' · '+(own?.nutrition?'Ernährung ✓':'Ernährung offen');
+    el('doWorkout').setAttribute('aria-pressed',String(!!own?.workout));
+    el('doNutrition').setAttribute('aria-pressed',String(!!own?.nutrition));
+    el('todayGym').textContent=owner+' · '+[own?.workout,own?.nutrition].filter(Boolean).length+' von 2 erledigt';
     const both=gymRows().filter(r=>r.day.startsWith(gymMonth)&&r.workout&&r.nutrition).length;
     el('gymScore').textContent=both===1?'1 Tag mit beiden Haken':both+' Tage mit beiden Haken';
     for(const key of ['workout','nutrition']){
@@ -1059,6 +1064,108 @@
   el('gymNow').onclick=()=>{gymMonth=today().slice(0,7);drawGym();};
   el('gymBack').onclick=()=>{gymMonth=monthShift(gymMonth,-1);drawGym();};
   el('gymNext').onclick=()=>{gymMonth=monthShift(gymMonth,1);drawGym();};
+  // Die Startseite rechnet immer mit dem aktuellen Tag, unabhängig vom Finanzfilter.
+  let bankTime=0, bankWarning='', dashboardDay='', expandedPayments=false;
+  function openFinance(target,date){
+    account='';
+    chosen=true;
+    el('month').value=payMonth(date||today());
+    finance();
+    el('financeTab').click();
+    if(target==='suggestions') el(target).open=true;
+    el(target).scrollIntoView({block:'start'});
+  }
+  el('managePayments').onclick=()=>openFinance('bills');
+  el('reviewBills').onclick=()=>openFinance('suggestions');
+  el('goalLink').onclick=()=>openFinance('goalCard');
+  el('morePayments').onclick=()=>{expandedPayments=!expandedPayments;drawHome();};
+  function budgetFor(balances,payments,end){
+    const held=new Map();
+    for(const row of payments){
+      if(row.date>=end) continue;
+      held.set(row.pocket,(held.get(row.pocket)||0)+row.cents);
+    }
+    const parts=[];
+    for(const [name,value] of held){
+      const cover=name==='Hauptkonto'?0:Math.min(value,Math.max(0,balances.get(name)||0));
+      parts.push({name,value,cover});
+    }
+    const hold=parts.reduce((sum,p)=>sum+p.value-p.cover,0);
+    const main=balances.get('Hauptkonto');
+    return {hold,parts,main,free:main==null?null:main-hold};
+  }
+  function drawHome(){
+    const now=today();
+    dashboardDay=now;
+    const month=now.slice(0,7);
+    const next=salaryDates.has(month)&&salaryDates.get(month)<=now?monthShift(month,1):month;
+    const end=previousDay(monthShift(next,1)+'-01');
+    const days=Math.max(0,dayNumber(end)-dayNumber(now));
+    const history=allExpenses();
+    const since=bills.reduce((start,b)=>b.start<start?b.start:start,month);
+    const scheduled=instances(since+'-01',monthShift(month,3)+'-01',history,'').filter(r=>!r.paid);
+    const items=scheduled.concat(deferred.filter(d=>!d.paid).map(d=>({...d,date:d.due.slice(0,10)})))
+      .sort((a,b)=>a.date.localeCompare(b.date));
+    const balances=new Map(liveAccounts.filter(a=>Number.isInteger(a.balance)).map(a=>[a.name,a.balance]));
+    let stamp=bankTime?new Date(bankTime).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Berlin'}):'';
+    const latest=statements.filter(s=>s.name==='Hauptkonto').sort((a,b)=>b.month.localeCompare(a.month))[0];
+    if(!balances.has('Hauptkonto')&&latest){
+      stamp='laut Auszug vom '+latest.until;
+      for(const report of statements.filter(a=>a.until===latest.until)) balances.set(report.name,report.closing);
+    }
+    // Am erwarteten Zahltag heutige Posten bis zum erkannten Eingang einplanen.
+    const {hold,parts,main,free}=budgetFor(balances,items,days?end:monthShift(month,1)+'-01');
+    el('available').textContent=free===null?'Stand fehlt':euros(free);
+    el('payday').textContent=days?'Noch '+days+(days===1?' Tag':' Tage')+' · voraussichtlich '+pretty(end):'Gehalt heute erwartet';
+    el('daily').textContent=free===null||!days?'–':euros(Math.floor(Math.max(0,free)/days));
+    el('hold').textContent=euros(hold);
+    const detail=el('breakdown');
+    detail.replaceChildren(node('div','Hauptkonto · '+(main==null?'kein Stand':euros(main))));
+    for(const part of parts){
+      detail.append(node('div',part.name+' · '+euros(part.value)+' offen'+(part.name==='Hauptkonto'?'':', davon '+euros(part.cover)+' gedeckt')));
+    }
+    detail.append(node('p','Reserviert sind bestätigte Rechnungen und offene Käufe vor dem erwarteten Gehalt, inklusive Rückständen. Andere Pockets decken nur ihre eigenen Zahlungen. Sparraten und unbestätigte Vorschläge sind nicht abgezogen.'));
+    el('asAt').textContent=(stamp?'Stand '+stamp:'Kein Kontostand')+(bankWarning?' · '+bankWarning:'');
+    const preview=el('duePreview');
+    preview.textContent=items.length?'':'Keine offenen Termine in den nächsten Wochen.';
+    for(const item of items.slice(0,expandedPayments?items.length:4)){
+      const late=item.date<now;
+      const button=node('button','');
+      button.className='dueLink'+(late?' late':'');
+      const date=node('span',item.date.slice(8));
+      date.append(node('small',new Date(item.date+'T12:00Z').toLocaleDateString('de-DE',{month:'short'})));
+      const info=node('span',item.title);
+      const when=late?'Überfällig':item.date===now?'Heute':dayNumber(item.date)-dayNumber(now)===1?'Morgen':item.pocket;
+      info.append(node('small',(item.provider||item.kind)+' · '+when));
+      button.append(date,info,node('strong',euros(item.cents)));
+      button.onclick=()=>openFinance(item.provider?'later':'bills',item.date);
+      preview.append(button);
+    }
+    el('morePayments').hidden=items.length<=4;
+    el('morePayments').textContent=expandedPayments?'Weniger anzeigen':'Alle '+items.length+' Termine anzeigen';
+    const proposals=recurring(history).length;
+    el('reviewBills').hidden=!proposals;
+    el('reviewBills').textContent=proposals+' mögliche Fixkosten prüfen ↗';
+    document.querySelector('.homeGoal').hidden=!goal;
+    if(goal){
+      el('homeSaved').textContent=el('saved').textContent+' '+el('target').textContent;
+      el('homeBar').value=el('progress').value;
+      el('homePlan').textContent=el('goalInfo').textContent;
+    }
+  }
+  function quickCheck(field){
+    const date=today();
+    const row=gymDays.find(r=>r.person===owner&&r.day.startsWith(date));
+    saveGym(date,{[field]:!row?.[field]},owner);
+  }
+  el('doWorkout').onclick=()=>quickCheck('workout');
+  el('doNutrition').onclick=()=>quickCheck('nutrition');
+  function refreshDate(){
+    if(owner&&dashboardDay&&dashboardDay!==today()&&!busy&&!gymBusy) run(load);
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) refreshDate();});
+  setInterval(refreshDate,60000);
+
   async function load(){
     const [tasks,shared,ledger,training,bank,goals,labelsData,dues,series,marks,gym] = await Promise.all([
       pb.collection('tag_tasks').getFullList({sort:'done,-created'}),
@@ -1071,7 +1178,7 @@
     ]);
     const open = [...tasks,...shared].filter(t=>!t.done);
     document.querySelector('time').textContent = new Date().toLocaleDateString('de-DE',{dateStyle:'full',timeZone:'Europe/Berlin'});
-    el('brief').textContent = open.length ? 'Offene Aufgaben: '+open.length+'. Als Nächstes: '+(open[0].title || open[0].text) : 'Keine offenen Aufgaben.';
+    el('brief').textContent=open.length+' offen';
     list('todo',tasks,'tag_tasks');
     list('shared',shared,'home_todos');
     gymDays=gym;

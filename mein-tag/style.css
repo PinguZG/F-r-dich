@@ -228,3 +228,83 @@ body:has(dialog[open]){overflow:hidden}
  .gymHero{padding:17px}.metrics{padding:13px}#metricTabs{gap:5px}
 }
 @media(min-width:1000px){nav{width:450px}}
+/* Tagesübersicht und gemeinsame Oberflächen für alle Bereiche */
+:root{--purple:linear-gradient(125deg,#7447ee,#5129be);--mist:color-mix(in srgb,var(--accent) 10%,transparent);--glass:#ffffff24;--alert:#b5304a;--shadow:0 8px 32px #3620780b}
+:root[data-mode=dark]{--alert:#ff9aaf}
+html{min-height:100%;background:radial-gradient(ellipse at 75% 0,var(--mist),transparent 580px),var(--bg)}
+body{background:none;padding-top:env(safe-area-inset-top)}
+article,nav,#login{border:1px solid var(--line)}
+nav a{border-radius:15px}
+button:active{filter:brightness(.88)}
+button,summary{touch-action:manipulation}
+input:focus,select:focus{background:var(--panel)}
+.welcome,.quickChecks,.walletStats,.dueLink,.quickChecks button{display:flex;align-items:center}
+.welcome{justify-content:space-between;margin-top:8px}
+.welcome time,#brief,#todayGym,#homePlan{font-size:13px;color:var(--sub);letter-spacing:0}
+.welcome h1,.dashboard article{margin:0}
+#refresh{display:grid;place-items:center;padding:0;border-radius:50%;background:var(--panel);color:var(--accent)}
+.dashboard{gap:14px;grid-template-columns:minmax(0,1fr)}
+#homeView .wallet{position:relative;isolation:isolate;overflow:hidden;padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at 100% 0,#a378ff,transparent 55%),linear-gradient(120deg,#382078,#6134ce 70%,#7243da);box-shadow:0 10px 24px #5427ae24}
+.orbit{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.orbit i{position:absolute;right:-110px;top:-145px;width:260px;height:340px;transform:rotate(38deg);border:1px solid #fff5;border-radius:50%;background:linear-gradient(115deg,transparent 45%,var(--glass))}
+.orbit i+i{right:-85px;top:-110px}
+.orbit i:last-child{width:24px;height:24px;top:17%;right:10%;background:linear-gradient(#ddfff9,#a5adff);box-shadow:0 0 28px #d5faff88}
+.eyebrow{font-weight:700}
+#available{display:block;font:700 clamp(32px,9vw,54px)/1.3 system-ui;letter-spacing:-.055em}
+#payday,#asAt,.walletStats,.wallet details{font-size:13px}
+.walletStats{margin-top:16px;background:var(--glass);padding:11px 0;border-radius:16px}
+.walletStats div{flex:1;padding:0 14px}
+.walletStats div+div{border-left:1px solid #fff5}
+.walletStats b{display:block;color:inherit;font:650 clamp(16px,2vw,21px)/1.5 system-ui}
+.wallet summary{color:inherit;line-height:1.35;padding:13px 0}
+.wallet summary:focus-visible{outline-color:currentColor}
+#asAt{font-size:12px;opacity:.88}
+#breakdown p{margin-top:10px}
+.dashboard h2{margin-bottom:8px}
+.linkBtn,.dueLink{background:none;padding:0}
+.linkBtn{font-size:13px;color:var(--accent)}
+.quickChecks{gap:10px}
+.quickChecks button{flex:1;flex-direction:column;align-items:start;gap:8px;position:relative;border-radius:18px;background:var(--soft);color:var(--ink);padding:14px}
+.quickChecks svg{color:var(--accent);width:25px;height:25px}
+.quickChecks i{position:absolute;right:13px;top:14px;border:2px solid var(--sub);border-radius:50%;width:23px;height:23px}
+.quickChecks [aria-pressed=true]{background:color-mix(in srgb,var(--positive) 12%,var(--panel));color:var(--positive)}
+.quickChecks [aria-pressed=true] svg{color:inherit}
+.quickChecks [aria-pressed=true] i{background:var(--positive);border-color:transparent}
+.quickChecks [aria-pressed=true] i:before{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--panel);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#todayGym{display:block;margin-top:10px}
+.dueLink{width:100%;gap:11px;color:var(--ink);text-align:left;padding-block:10px;border-radius:0;font-size:14px}
+.dueLink+.dueLink{border-top:1px solid var(--line)}
+.dueLink span:first-child{background:var(--soft);color:var(--accent);flex:0 0 46px;border-radius:13px;text-align:center;padding:5px;line-height:1.25}
+.dueLink small{display:block;color:var(--sub);font-size:12px}
+.dueLink.late small,.dueLink.late span:first-child{color:var(--alert)}
+.dueLink strong{margin-left:auto;font:650 14px system-ui;flex-shrink:0;max-width:45%}
+#reviewBills{width:100%;background:var(--soft);color:var(--accent);font-size:13px}
+#tasks{grid-template-columns:1fr auto}
+#homeSaved{font-size:20px;letter-spacing:-.04em}
+#homeBar{width:100%;margin:12px 0;accent-color:var(--accent)}
+@media(min-width:760px){
+ .dashboard{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:20px;align-items:start}
+ .wallet,.upcoming{grid-column:1}
+ .habits,.homeTasks,.homeGoal{grid-column:2}
+ .habits{grid-row:1;align-self:stretch;display:grid;grid-template-rows:auto 1fr auto}
+ .quickChecks{align-items:stretch}
+ .quickChecks button{justify-content:center;gap:16px;font-size:18px}
+ .quickChecks svg{width:34px;height:34px}
+ .upcoming{grid-row:2/span 2}
+ .homeGoal{grid-row:2}
+ .homeTasks{grid-row:3}
+ .homeGoal[hidden]+.homeTasks{grid-row:2/span 2}
+ .orbit i{width:340px;height:410px}
+}
+@media(max-width:759px){
+ header{padding:10px 0}
+ .welcome{margin-top:0}
+ .dashboard{margin-top:12px;gap:12px}
+ .dashboard article{padding:12px 16px}
+ .dashboard h2{margin-bottom:4px}
+ .quickChecks button{padding:11px 12px;gap:5px}
+ #todayGym{margin-top:6px}
+ .walletStats{margin-top:10px;padding-block:8px}
+ #homeView .wallet{padding-block:15px}
+ .upcoming h2{margin-bottom:0}
+}

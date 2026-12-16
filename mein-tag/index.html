@@ -31,13 +31,37 @@
 <a href="/finanzen/" id="financeTab"><svg viewBox="0 0 24 24"><path d="M3 5H20V20H3Z M20 10H14V15H20 M3 5L17 2V5"/></svg>Finanzen</a>
 <a href="/gym/" id="gymTab"><svg viewBox="0 0 24 24"><path d="M2 9v6m3-9v12m3-9v6m0-3h8m0-3v6m3-9v12m3-9v6"/></svg>Gym</a>
 </nav>
-<div id="homeView"><section><time></time><h1>Hallo!</h1><p id="brief"></p><button id="refresh">Aktualisieren</button></section>
-<main>
-<article><h2>Unsere Aufgaben</h2>
-<form id="tasks"><input name="title" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe" required maxlength="120"><button>Hinzufügen</button></form>
+<div id="homeView">
+<div class="welcome"><div><time></time><h1>Hallo!</h1></div>
+<button id="refresh" title="Übersicht aktualisieren" aria-label="Übersicht aktualisieren"><svg viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4"/></svg></button></div>
+<main class="dashboard">
+<section class="wallet">
+<div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="eyebrow">Verfügbar bis zum Gehalt</div>
+<strong id="available" aria-live="polite">–</strong>
+<div id="payday"></div>
+<div class="walletStats"><div>Zurückhalten<b id="hold">–</b></div><div>Pro Tag<b id="daily">–</b></div></div>
+<details><summary>So setzt sich dein Budget zusammen</summary><div id="breakdown"></div></details>
+<div id="asAt"></div>
+</section>
+<article class="habits">
+<h2>Heute <button class="linkBtn" id="goGym">Zum Gym ↗</button></h2>
+<div class="quickChecks">
+<button id="doWorkout" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9v6m3-9v12m3-9v6m0-3h8m0-3v6m3-9v12m3-9v6"/></svg>Training<i></i></button>
+<button id="doNutrition" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 8C8 4 2 7 3 13s4 10 9 7c5 3 8-1 9-7S16 4 12 8ZM12 8q-1-6 5-6-1 5-5 5"/></svg>Ernährung<i></i></button>
+</div><small id="todayGym"></small>
+</article>
+<article class="upcoming">
+<h2>Demnächst fällig <button id="managePayments" class="linkBtn">Planen ↗</button></h2>
+<div id="duePreview"></div><button id="morePayments" class="linkBtn" hidden></button>
+<button id="reviewBills" hidden></button>
+</article>
+<article class="homeGoal" hidden><h2>Sparziel <button class="linkBtn" id="goalLink">Details ↗</button></h2>
+<div id="homeSaved"></div><progress id="homeBar" max="100" aria-label="Fortschritt Sparziel"></progress><small id="homePlan"></small></article>
+<article class="homeTasks"><h2>Unsere Aufgaben <span id="brief"></span></h2>
+<form id="tasks"><input name="title" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe" required maxlength="120"><button aria-label="Hinzufügen">+</button></form>
 <div id="todo"></div>
 <h2>Gemeinsam aus Wir</h2><div id="shared"></div></article>
-<article><h2>Gym</h2><p id="todayGym"></p><button id="goGym">Kalender öffnen</button></article>
 </main></div>
 <div id="gymView" hidden>
 <details id="oldTraining" hidden><summary>Bisherige Trainingseinträge</summary><div id="history"></div></details>

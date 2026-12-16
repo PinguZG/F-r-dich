@@ -2704,3 +2704,9 @@ Neue Collections tag_bills und tag_billpaid mit denselben Zwei-Faktor-Regeln wie
 
 ## Mein Tag – Gym, Geräte und offene Käufe (wir-v236)
 Neue Collection tag_gym mit denselben geschützten Regeln wie tag_access. Je Person und Tag ein Eintrag mit zwei Haken und Messwerten in Zehnteln. Vorhandene Trainingseinträge bleiben lesbar. Alle offenen Käufe sind sichtbar, nur der fällige Teil reduziert das Monatsbudget. Sitzungsspeicherung und Geräteverwaltung siehe docs/DEPLOYMENT.md. Datenschutzseite angepasst. SQLite-Sicherung vor-mein-tag-gym außerhalb des Webroots. Rückweg über Tag vor-mein-tag-gym für mein-tag, deploy/mein-tag.sh, banking/access.js und Infoseite. Gateway separat zurücksetzen, Wir-Cache erhöhen und neu committen. Historie nicht löschen.
+
+## Mein Tag · Startseite mit Budget und Tageshaken
+
+Das Hauptkonto abzüglich offener bestätigter Rechnungen und später fälliger Käufe vor dem erwarteten Gehalt ergibt den Planwert. Überfällige zählen mit. Guthaben anderer Pockets deckt nur deren eigene Posten. Am Monatsende zählen heutige Fälligkeiten bis zum erkannten Gehaltseingang. Die Übersicht zeigt Datenstand und Berechnung. Training und Ernährung speichern für das angemeldete Profil im bestehenden Gym-Kalender.
+
+Keine Schemaänderung oder Migration. Sicherung per Git-Tag vor-mein-tag-start. Zum Rücksetzen git checkout vor-mein-tag-start -- mein-tag/index.html mein-tag/style.css mein-tag/tag.js ausführen und als neuen Commit ausrollen. Bereits gespeicherte Haken bleiben erhalten.
