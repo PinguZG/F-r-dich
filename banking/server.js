@@ -21,11 +21,20 @@ function cents(amount){
   return Math.round(Number(amount.amount)*100);
 }
 let syncing = false;
-// Nur die eindeutige Händlerkennung übernehmen, nie den Verwendungszweck speichern.
+// Nur den erkannten Händlernamen übernehmen, nie den Verwendungszweck selbst speichern.
+// PayPal: "… PP.1234.PP . Händler, Ihr Einkauf bei Händler". Klarna: "Purchase at Händler".
 function vendorHint(t,party){
-  if(!/\bpaypal\b/i.test(party?.name||'')) return {};
+  const payer=party?.name||'';
+  const isPayPal=/\bpaypal\b/i.test(payer),isKlarna=/\bklarna\b/i.test(payer);
+  if(!isPayPal&&!isKlarna) return {};
   const memo=[t.remittance_information,t.remittance_information_unstructured].flat().filter(v=>typeof v==='string').join(' ');
-  return /\b(microsoft|msft)\b/i.test(memo)?{vendor:'Microsoft'}:{};
+  let name='';
+  if(isKlarna) name=(memo.match(/Purchase at\s+(.+)$/i)||[])[1]||'';
+  else name=(memo.match(/Ihr Einkauf bei\s*(.*?)\s*(?:\/\s*ABBUCHUNG.*)?$/i)||[])[1]||'';
+  name=name.replace(/\s+/g,' ').trim().slice(0,60);
+  if(/^(klarna|paypal)\b/i.test(name)) name='';
+  if(/\b(microsoft|msft)\b/i.test(name)) name='Microsoft';
+  return name?{vendor:name}:{};
 }
 async function sync(){
   const session=get('session');
@@ -35,7 +44,7 @@ async function sync(){
   syncing=true;
   const result={session:session.id,at:Date.now(),accounts:[],failed:false};
   try{
-    const since=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
+    const since=new Date(Date.now()-90*86400000).toISOString().slice(0,10);
     for(const a of session.accounts){
       try{
         const base='accounts/'+encodeURIComponent(a.uid)+'/';
@@ -55,7 +64,7 @@ async function sync(){
             const other=debit?t.creditor_account:t.debtor_account;
             const target=mapping[number(other?.iban||other?.bban)];
             account.rows.push({date:t.booking_date,value:(debit?-1:1)*Math.abs(cents(t.transaction_amount)),
-              title:target||party?.name||'Bankbuchung',internal:!!target,...(debit&&!target?vendorHint(t,party):{})});
+              title:target||party?.name||'Bankbuchung',internal:!!target,...(!target?vendorHint(t,party):{})});
           }
           key=data.continuation_key;
           if(key&&(seen.has(key)||seen.size>=50)) throw Error('Seitenlimit');

@@ -161,6 +161,8 @@
     const target = el('bankUpdates');
     target.replaceChildren();
     const updates = [];
+    // Ältere Bankzeilen dienen nur den Händlernamen, nicht als zusätzliche Buchungen.
+    const recent = new Date(Date.now()-30*86400000).toISOString().slice(0,10);
     for(const a of accounts){
       const label = ['CLAV','ITAV'].includes(a.kind)?' verfügbar':' gebucht';
       const line = node('div',a.name);
@@ -168,17 +170,23 @@
       line.append(node('b',a.balance===null?'Keine Saldoangabe':euros(a.balance)+label));
       target.append(line);
       const counts = new Map();
+      const known = new Map();
       for(const report of statements.filter(s=>s.name===a.name)){
         for(const entry of report.rows){
           const key = report.month+'-'+entry.day+'/'+entry.value;
           counts.set(key,(counts.get(key)||0)+1);
+          if(!known.has(key)) known.set(key,[]);
+          known.get(key).push(entry);
         }
       }
       for(const row of a.rows){
         const key = row.date+'/'+row.value;
         if(counts.get(key)){
           counts.set(key,counts.get(key)-1);
-        }else updates.push({...row,account:a.name});
+          // Händlername aus dem Bankabruf an die bereits importierte Buchung hängen.
+          const entry = row.vendor&&known.get(key)?.find(e=>!e.vendor);
+          if(entry) entry.vendor=row.vendor;
+        }else if(row.date>=recent) updates.push({...row,account:a.name});
       }
     }
     extra=updates.map(r=>({...r,type:'C24'}));
@@ -190,7 +198,7 @@
     for(const r of updates.sort((a,b)=>b.date.localeCompare(a.date))){
       const line = node('div','');
       line.className = 'row';
-      const info = node('div',r.title);
+      const info = node('div',r.vendor?r.title+' · '+r.vendor:r.title);
       info.append(node('small',r.date+' · '+r.account+(r.internal?' · Umbuchung':'')));
       line.append(info,node('span',euros(r.value)));
       details.append(line);
@@ -699,7 +707,7 @@
     if(category&&!/^(nicht zugeordnet|ohne kategorie|unkategorisiert)$/i.test(category)) return category;
     // Nur bisher unbeschriftete Ausgaben ergänzen, keine Überträge oder Gutschriften.
     if(r.value<0&&!r.internal){
-      const name=normalized(r.title).replace(/[^a-zäöüß0-9]+/g,' ');
+      const name=normalized(r.title+' '+(r.vendor||'')).replace(/[^a-zäöüß0-9]+/g,' ');
       if(/\b(norma|edeka|lidl|lidel|aldi|rewe)\b/.test(name)) return 'Lebensmittel';
       if(/\b(rossmann|roßmann|dm)\b/.test(name)) return 'Wohnen & Haushalt';
       if(/\bapple\b(?! pay\b)/.test(name)) return 'Abos';
@@ -713,7 +721,7 @@
     const groups=new Map();
     const total=rows.reduce((s,r)=>s-r.value,0);
     for(const row of rows){
-      const label=field==='category'?classify(row):row.title;
+      const label=field==='category'?classify(row):(row.vendor||row.title);
       groups.set(label,(groups.get(label)||0)-row.value);
     }
     const container=el(target);
@@ -921,7 +929,7 @@
     edit.className='editCategory';
     edit.onclick=()=>{
       const dialog=el('categoryDialog');
-      el('categoryTitle').textContent=row.title+' · '+euros(row.value);
+      el('categoryTitle').textContent=(row.vendor?row.title+' · '+row.vendor:row.title)+' · '+euros(row.value);
       el('categoryValue').value=classify(row)==='Nicht zugeordnet'?'':classify(row);
       el('categoryForm').onsubmit=event=>{
         event.preventDefault();
@@ -1048,7 +1056,7 @@
     el('sortHint').textContent=pending.length+' offen · Am Griff ziehen oder Buchung und Kategorie antippen.';
     for(const row of pending){
       const button=node('button','');
-      const info=node('span',row.title);
+      const info=node('span',row.vendor?row.title+' · '+row.vendor:row.title);
       info.append(node('small',pretty(row.date)+' · '+row.account),node('b',euros(row.value)));
       button.append(node('i','⠿'),info);
       draggable(button,row);
@@ -1230,7 +1238,7 @@
     el('searchTotal').hidden=!active;
     el('clearGroup').hidden=!focusGroup;
     if(focusGroup) el('clearGroup').textContent=focusGroup.label+' ×';
-    const filtered = rows.filter(r=>(!focusGroup||(focusGroup.field==='category'?classify(r):r.title)===focusGroup.label)&&(!el('kind').value || category(r)===el('kind').value) &&
+    const filtered = rows.filter(r=>(!focusGroup||(focusGroup.field==='category'?classify(r):(r.vendor||r.title))===focusGroup.label)&&(!el('kind').value || category(r)===el('kind').value) &&
       (cents!==null?(/^[+-]/.test(number)?r.value===cents:Math.abs(r.value)===cents):
         !query||normalized([r.title,r.vendor,r.account,r.type,pretty(r.date),category(r)==='out'?classify(r):''].join(' ')).includes(query)));
     const sums={in:0,out:0,transfer:0};
@@ -1245,10 +1253,10 @@
     for(const r of filtered.slice(0,limit)){
       const line = node('div','');
       line.className = 'row '+category(r);
-      const info = node('div',r.title);
+      const info = node('div',r.vendor?r.title+' · '+r.vendor:r.title);
       info.append(node('small',(allTime?pretty(r.date):pretty(r.date).slice(0,5))+' · '+r.account+' · '+(r.internal?'Umbuchung':r.type)));
       if(r.value<0&&!r.internal) categoryEditor(r,info);
-      line.append(node('i',r.internal?'⇄':r.title.slice(0,1).toUpperCase()),info,node('span',(r.value>0?'+':'')+euros(r.value)));
+      line.append(node('i',r.internal?'⇄':(r.vendor||r.title).slice(0,1).toUpperCase()),info,node('span',(r.value>0?'+':'')+euros(r.value)));
       el('entries').append(line);
     }
     el('more').hidden = filtered.length<=limit;
