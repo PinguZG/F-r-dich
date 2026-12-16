@@ -128,7 +128,13 @@ progress::-webkit-progress-value{background:var(--peach)}
 #plan{margin:10px 0}
 .breakdown{display:grid;grid-template-columns:1fr auto 44px;gap:6px;align-items:center;width:100%;text-align:left;background:transparent;color:inherit;padding:9px 0;font-size:14px}
 .breakdown small{text-align:right}
-.breakdown.budget{grid-template-columns:1fr auto auto}
+.ovBudget{margin:14px 0}
+.ovBudget .trendTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ovBudget h2{margin:0;font-size:18px}
+.ovBudget p{margin:6px 0;font-size:13px}
+.breakdown.budget{grid-template-columns:1fr auto}
+.breakdown.budget small{grid-column:1/-1;grid-row:3;text-align:left}
+.breakdown.budget progress{grid-row:2}
 .breakdown.warn progress{accent-color:#e0a030}
 .breakdown.over progress{accent-color:#d9534f}
 .breakdown.over small{color:#d9534f}

@@ -828,13 +828,17 @@
   function drawBudgets(out){
     const spent=new Map();
     for(const r of out) spent.set(classify(r),(spent.get(classify(r))||0)-r.value);
-    const list=el('budgetList');
+    const list=el('budgetList'),short=el('ovBudgetList');
     list.replaceChildren();
+    short.replaceChildren();
     let limit=0,used=0;
-    for(const b of [...budgets].sort((a,c)=>a.category.localeCompare(c.category,'de'))){
+    const rows=[...budgets].sort((a,c)=>a.category.localeCompare(c.category,'de')).map(b=>{
       const value=spent.get(b.category)||0;
       limit+=b.cents;used+=value;
-      const left=b.cents-value,ratio=value/b.cents;
+      return {b,value,ratio:value/b.cents};
+    });
+    const row=({b,value,ratio},onclick)=>{
+      const left=b.cents-value;
       const button=node('button','');
       button.type='button';
       button.className='breakdown budget'+(ratio>1?' over':ratio>.8?' warn':'');
@@ -843,13 +847,28 @@
       const bar=node('progress','');
       bar.max=b.cents;bar.value=Math.min(value,b.cents);
       button.append(bar);
-      button.onclick=()=>editBudget(b);
-      list.append(button);
-    }
-    el('budgetSum').textContent=budgets.length?
+      button.onclick=onclick;
+      return button;
+    };
+    for(const item of rows) list.append(row(item,()=>editBudget(item.b)));
+    // Startseite: die drei am stärksten ausgeschöpften Budgets.
+    for(const item of [...rows].sort((a,c)=>c.ratio-a.ratio).slice(0,3)) short.append(row(item,openBudgets));
+    const sum=budgets.length?
       'Gesamt '+euros(used)+' von '+euros(limit)+(used>limit?' · '+euros(used-limit)+' drüber':' · '+euros(limit-used)+' frei'):
       'Noch keine Budgets. Mit „+ Neu“ ein Monatslimit für eine Kategorie festlegen.';
+    el('budgetSum').textContent=sum;
+    el('ovBudget').hidden=!budgets.length;
+    el('ovBudgetSum').textContent=sum;
   }
+  function openBudgets(event){
+    event?.preventDefault();
+    financePage('statistiken');
+    switchPanel('statsSwitch','spending');
+  }
+  el('budgetLink').onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    openBudgets(event);
+  };
   function averageSpend(category){
     if(!budgetCtx) return 0;
     let sum=0,months=0;
