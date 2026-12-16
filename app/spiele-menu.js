@@ -51,7 +51,7 @@
   const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
 
   const catalog=[
-  [16,'Glut & Schatten','Pixel-Abenteuer','ds','e8d8ff','Überlebt sechs Kammern, sammelt Splitter und schaltet neue Fähigkeiten frei.','Spiel öffnen|Zu zweit oder allein üben'],
+  [16,'Glut & Schatten','Pixel-Abenteuer','ds','e8d8ff','Löst Runenrätsel, kämpft mit Schwert und Bogen und öffnet gemeinsam das nächste Tor.','Spiel öffnen|Zu zweit oder allein üben'],
   [1,'Herzstadt','Brettspiel','d','ffdccc','Kauft Straßen, baut Häuser und entdeckt eure Stadt zu zweit.','Zu zweit|Neue Stadt starten'],
   [4,'Kartenspiel','Fragen für euch','d','ffdae7','Zieht abwechselnd eine Karte und lernt euch noch besser kennen.','Fragen mischen|Ohne Trinkkarten;Erzähl mal|Zeit für eure Geschichten;Ich hab noch nie …|Gemeinsam aufdecken;Trinkkarten|Auch alkoholfrei'],
   [3,'Puzzle','Bilder legen','ds','d1f1e7','Setzt ein Foto Stück für Stück zusammen.','Zusammen puzzeln|Foto auswählen;Allein puzzeln|Eigenes Foto wählen'],
