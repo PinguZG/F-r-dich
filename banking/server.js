@@ -11,6 +11,8 @@ function save(file,obj){
   fs.renameSync(dir+file+'.tmp',dir+file);
 }
 const mapping = get('accounts.json');
+// Von Hand ergänzte Händlernamen (Datei vendors, Schlüssel "Datum/Cent"), z. B. aus Bestätigungsmails.
+const manualVendors = get('vendors')||{};
 const number = id=>String(id||'').replace(/\s/g,'').slice(-10);
 function nameOf(a){
   const ids = [a.account_id?.iban,a.account_id?.bban,...(a.all_account_ids||[]).map(i=>i.identification)];
@@ -63,8 +65,10 @@ async function sync(){
             const party=debit?t.creditor:t.debtor;
             const other=debit?t.creditor_account:t.debtor_account;
             const target=mapping[number(other?.iban||other?.bban)];
-            account.rows.push({date:t.booking_date,value:(debit?-1:1)*Math.abs(cents(t.transaction_amount)),
-              title:target||party?.name||'Bankbuchung',internal:!!target,...(!target?vendorHint(t,party):{})});
+            const row={date:t.booking_date,value:(debit?-1:1)*Math.abs(cents(t.transaction_amount)),
+              title:target||party?.name||'Bankbuchung',internal:!!target,...(!target?vendorHint(t,party):{})};
+            if(!row.vendor&&!target&&manualVendors[row.date+'/'+row.value]) row.vendor=manualVendors[row.date+'/'+row.value];
+            account.rows.push(row);
           }
           key=data.continuation_key;
           if(key&&(seen.has(key)||seen.size>=50)) throw Error('Seitenlimit');
