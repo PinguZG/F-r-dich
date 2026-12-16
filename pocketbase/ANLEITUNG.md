@@ -2741,3 +2741,7 @@ Sicherung per Git-Tag vor-mein-tag-fixkosten und privater geprüfter SQLite-Sich
 ## Mein Tag · Automatische Updates und Finanzübersicht
 
 Die separate PWA prüft ihren Service Worker beim Öffnen, bei Rückkehr, nach Wiederverbindung und alle 60 Sekunden im Vordergrund. Nach dem Wechsel des aktiven Workers wartet die Seite bei Dialogen, laufenden Speichervorgängen und offenen Eingaben. Die Anwendung lädt die aktuelle URL neu, sobald die Eingaben abgeschlossen sind. Das Diagramm ab 760 px verwendet die sechs Gehaltsmonate aus der vorhandenen Statistik. Keine Datenbankänderung. Sicherung durch den vorherigen Commit 03c24aa. Rücksetzen mit git checkout 03c24aa -- mein-tag/index.html mein-tag/style.css mein-tag/tag.js und als neuen Commit veröffentlichen.
+
+## Mein Tag · Budgets je Kategorie
+
+Unter Finanzen › Statistiken › Ausgaben gibt es „Budgets“: Monatslimit je Kategorie, Fortschrittsbalken gegen die Ausgaben des gewählten Gehaltsmonats (gelb ab 80 %, rot darüber), Gesamtzeile und Hinweis auf den Schnitt der drei Vormonate. Die additive Migration 1798600000 legt `tag_budgets` (category, cents; eindeutig je Kategorie) mit denselben Zugriffsregeln wie `tag_goal` an. Keine Änderung bestehender Daten. Rücksetzen: `git checkout <Commit-vor-Budgets> -- mein-tag/index.html mein-tag/style.css mein-tag/tag.js` und neu committen; die Collection bleibt ungenutzt bestehen.

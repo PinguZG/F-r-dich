@@ -636,7 +636,7 @@
     return reserved;
   }
   // Sparziel ist unabhängig vom betrachteten historischen Gehaltsmonat.
-  let goal, liveAccounts=[], overrides=new Map(), focusGroup=null;
+  let budgets=[], budgetCtx=null, goal, liveAccounts=[], overrides=new Map(), focusGroup=null;
   function showGoal(){
     const form=el('goalForm');
     const names=[...new Set([...statements.map(a=>a.name),...liveAccounts.map(a=>a.name)])];
@@ -727,6 +727,7 @@
       bar.max=total;bar.value=value;
       button.append(bar);
       button.onclick=()=>{
+        allTime=false;
         focusGroup={field,label};
         el('search').value='';
         el('kind').value='out';
@@ -782,6 +783,8 @@
     const out=expenses(rows);
     showGoal();
     el('net').textContent='Einnahmen minus Ausgaben · '+euros(net);
+    budgetCtx={items:list.flatMap(a=>a.rows.map(r=>({...r,date:a.month+'-'+r.day}))).concat(extra.filter(r=>!account||r.account===account)),m};
+    drawBudgets(out);
     groupRows(out,'category','categories',Infinity);
     groupRows(out,'title','recipients',8);
     const unknown=out.filter(r=>classify(r)==='Nicht zugeordnet');
@@ -821,6 +824,79 @@
     el('comparison').textContent=last.known&&before.known?
       'Ausgaben gegenüber dem Vormonat: '+(last.spending>before.spending?'+':'')+euros(last.spending-before.spending):'';
   }
+  // Monatsbudgets: Ausgaben der Kategorie im gewählten Gehaltsmonat gegen das Limit.
+  function drawBudgets(out){
+    const spent=new Map();
+    for(const r of out) spent.set(classify(r),(spent.get(classify(r))||0)-r.value);
+    const list=el('budgetList');
+    list.replaceChildren();
+    let limit=0,used=0;
+    for(const b of [...budgets].sort((a,c)=>a.category.localeCompare(c.category,'de'))){
+      const value=spent.get(b.category)||0;
+      limit+=b.cents;used+=value;
+      const left=b.cents-value,ratio=value/b.cents;
+      const button=node('button','');
+      button.type='button';
+      button.className='breakdown budget'+(ratio>1?' over':ratio>.8?' warn':'');
+      button.append(node('span',b.category),node('b',euros(value)+' von '+euros(b.cents)),
+        node('small',left<0?euros(-left)+' drüber':euros(left)+' frei'));
+      const bar=node('progress','');
+      bar.max=b.cents;bar.value=Math.min(value,b.cents);
+      button.append(bar);
+      button.onclick=()=>editBudget(b);
+      list.append(button);
+    }
+    el('budgetSum').textContent=budgets.length?
+      'Gesamt '+euros(used)+' von '+euros(limit)+(used>limit?' · '+euros(used-limit)+' drüber':' · '+euros(limit-used)+' frei'):
+      'Noch keine Budgets. Mit „+ Neu“ ein Monatslimit für eine Kategorie festlegen.';
+  }
+  function averageSpend(category){
+    if(!budgetCtx) return 0;
+    let sum=0,months=0;
+    for(let i=-3;i<=-1;i++){
+      const {start,end}=period(monthShift(budgetCtx.m,i));
+      const part=budgetCtx.items.filter(r=>r.date>=start&&r.date<end&&!r.internal&&r.value<0&&classify(r)===category);
+      if(part.length){sum-=part.reduce((s,r)=>s+r.value,0);months++;}
+    }
+    return months?Math.round(sum/months):0;
+  }
+  function editBudget(existing){
+    const form=el('budgetForm');
+    form.reset();
+    form.elements.category.readOnly=!!existing;
+    form.elements.category.value=existing?.category||'';
+    form.elements.amount.value=existing?(existing.cents/100).toFixed(2):'';
+    el('budgetTitle').textContent=existing?existing.category:'Neues Budget';
+    el('removeBudget').hidden=!existing;
+    const hint=()=>{
+      const avg=averageSpend(form.elements.category.value.trim());
+      el('budgetHint').textContent=avg?'Schnitt der letzten Monate: '+euros(avg):'';
+      if(avg&&!form.elements.amount.value) form.elements.amount.placeholder=(Math.ceil(avg/500)*5).toFixed(0);
+    };
+    form.elements.category.oninput=hint;
+    hint();
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      const category=form.elements.category.value.trim();
+      const cents=Math.round(Number(form.elements.amount.value)*100);
+      if(!category||!Number.isInteger(cents)||cents<1) return;
+      const store=pb.collection('tag_budgets');
+      const old=existing||budgets.find(b=>b.category===category);
+      const saved=old?await store.update(old.id,{cents}):await store.create({category,cents});
+      budgets=old?budgets.map(b=>b.id===saved.id?saved:b):[...budgets,saved];
+      el('budgetDialog').close();
+      finance();
+    };
+    el('removeBudget').onclick=async()=>{
+      await pb.collection('tag_budgets').delete(existing.id);
+      budgets=budgets.filter(b=>b.id!==existing.id);
+      el('budgetDialog').close();
+      finance();
+    };
+    el('budgetDialog').showModal();
+  }
+  el('newBudget').onclick=()=>editBudget();
+  el('cancelBudget').onclick=()=>el('budgetDialog').close();
   function categoryEditor(row,info){
     const edit=node('button',classify(row)+' ✎');
     edit.className='editCategory';
@@ -971,7 +1047,12 @@
     drawBoard();
     sorter.showModal();
   };
-  el('bookingSort').onclick=()=>el('openSort').click();
+  el('bookingSort').onclick=()=>{
+    if(!allTime) return el('openSort').click();
+    el('sortRange').value='all';
+    drawBoard();
+    sorter.showModal();
+  };
   el('finBot').onclick=()=>{
     if(!el('finBot').classList.contains('pending')){
       financePage('statistiken');
@@ -1030,6 +1111,8 @@
     el('ring').style.background=total?'conic-gradient('+stops.join(',')+')':'var(--soft)';
   }
   let salaryDates=new Map();
+  let allTime=false,monthRows=[],archive=null;
+  const bookingKind=r=>r.internal?'transfer':r.value>0?'in':'out';
   function renderBank(){
     salaryDates=payroll();
     const {start,end,estimated,prev,m}=period();
@@ -1052,15 +1135,25 @@
     if(!names.has(account)) account='';
     const selected=all.filter(a=>!account||account===a.name);
     const rows=selected.flatMap(a=>a.rows.map(r=>({...r,account:a.name}))).sort((a,b)=>b.date.localeCompare(a.date));
-    const category=r=>r.internal?'transfer':r.value>0?'in':'out';
+    const category=bookingKind;
     const total=kind=>rows.reduce((sum,r)=>sum+(category(r)===kind?r.value:0),0);
     const sum=selected.reduce((s,a)=>s+(a.closing||0),0);
     const hasData=all.length&&(rows.length||all.some(a=>a.until>=start)||lastSync>=start);
     el('asof').textContent=(account||'Alle Konten')+' · '+pretty(start)+' – '+pretty(previousDay(end));
     el('total').textContent=hasData?selected.some(a=>a.closing===null)?'Saldo offen':euros(sum):'Keine Daten';
     el('cashflow').replaceChildren();
-    for(const [label,value] of [['↙ Einnahmen',total('in')],['↗ Ausgaben',-total('out')]]){
-      const part=node('div',label);
+    for(const [key,label,value] of [['in','↙ Einnahmen',total('in')],['out','↗ Ausgaben',-total('out')]]){
+      const part=node('button',label);
+      part.title='Buchungen anzeigen';
+      part.onclick=()=>{
+        allTime=false;
+        focusGroup=null;
+        el('search').value='';
+        el('kind').value=key;
+        limit=30;
+        drawEntries();
+        financePage('buchungen');
+      };
       part.append(node('strong',euros(value||0)));
       el('cashflow').append(part);
     }
@@ -1095,26 +1188,62 @@
     accounts.scrollLeft=scroll;
     el('finAccount').replaceChildren(new Option('Alle Konten',''),...all.map(a=>new Option(a.name,a.name)));
     el('finAccount').value=account;
-    const query = el('search').value.trim().toLowerCase();
+    monthRows=rows;
+    archive=null;
+    drawEntries();
+  }
+  // Eingaben filtern nur die Liste, nicht bei jedem Buchstaben alle Diagramme neu aufbauen.
+  function drawEntries(){
+    if(allTime&&!archive){
+      archive=statements.flatMap(a=>a.rows.map(r=>({...r,account:a.name,date:a.month+'-'+r.day})))
+        .concat(extra).filter(r=>!account||r.account===account).sort((a,b)=>b.date.localeCompare(a.date));
+      identify(expenses(archive));
+    }
+    const rows=allTime?archive:monthRows;
+    const category=bookingKind;
+    const query=normalized(el('search').value);
+    const number=query.replace(/[\s€]/g,'').replace(/\.(?=\d{3}(?:,|$))/g,'').replace(',','.');
+    const cents=/^[+-]?\d+(?:\.\d{1,2})?$/.test(number)?Math.round(Number(number)*100):null;
+    el('allTime').setAttribute('aria-pressed',String(allTime));
+    el('allTime').textContent=allTime?'✓ Alle Monate':'Alle Monate';
+    const active=!!(query||allTime||focusGroup||el('kind').value);
+    el('clearSearch').hidden=!active;
+    el('searchTotal').hidden=!active;
     el('clearGroup').hidden=!focusGroup;
     if(focusGroup) el('clearGroup').textContent=focusGroup.label+' ×';
     const filtered = rows.filter(r=>(!focusGroup||(focusGroup.field==='category'?classify(r):r.title)===focusGroup.label)&&(!el('kind').value || category(r)===el('kind').value) &&
-      [r.title,r.account,r.type].join(' ').toLowerCase().includes(query));
+      (cents!==null?(/^[+-]/.test(number)?r.value===cents:Math.abs(r.value)===cents):
+        !query||normalized([r.title,r.vendor,r.account,r.type,pretty(r.date),category(r)==='out'?classify(r):''].join(' ')).includes(query)));
+    const sums={in:0,out:0,transfer:0};
+    for(const r of filtered) sums[category(r)]+=r.value;
+    const totals=[];
+    if(sums.in) totals.push(euros(sums.in)+' eingegangen');
+    if(sums.out) totals.push(euros(-sums.out)+' ausgegeben');
+    if(filtered.some(r=>r.internal)) totals.push(euros(sums.transfer)+' Umbuchungssaldo');
+    el('searchTotal').textContent=totals.join(' · ');
     el('count').textContent = String(filtered.length);
     el('entries').textContent = filtered.length ? '' : 'Keine passenden Buchungen';
     for(const r of filtered.slice(0,limit)){
       const line = node('div','');
       line.className = 'row '+category(r);
       const info = node('div',r.title);
-      info.append(node('small',pretty(r.date).slice(0,5)+' · '+r.account+' · '+(r.internal?'Umbuchung':r.type)));
+      info.append(node('small',(allTime?pretty(r.date):pretty(r.date).slice(0,5))+' · '+r.account+' · '+(r.internal?'Umbuchung':r.type)));
       if(r.value<0&&!r.internal) categoryEditor(r,info);
       line.append(node('i',r.internal?'⇄':r.title.slice(0,1).toUpperCase()),info,node('span',(r.value>0?'+':'')+euros(r.value)));
       el('entries').append(line);
     }
     el('more').hidden = filtered.length<=limit;
   }
-  el('more').onclick = ()=>{limit+=30;renderBank();};
-  el('search').oninput = el('kind').onchange = ()=>{limit=30;renderBank();};
+  el('more').onclick = ()=>{limit+=30;drawEntries();};
+  el('allTime').onclick=()=>{allTime=!allTime;limit=30;drawEntries();};
+  el('clearSearch').onclick=()=>{
+    allTime=false;
+    focusGroup=null;
+    el('kind').value=el('search').value='';
+    limit=30;
+    drawEntries();
+  };
+  el('search').oninput = el('kind').onchange = ()=>{limit=30;drawEntries();};
   el('month').onchange = ()=>{chosen=true;limit=30;finance();};
 
   // Zwei Kalender je Profil. Für einzelne Haken nur das geänderte Feld übertragen.
@@ -1145,11 +1274,28 @@
       el('status').scrollIntoView();
     }finally{gymBusy=false;el('gymView').removeAttribute('aria-busy');}
   }
+  // Gleiche Wochentage vergleichen, auch über Monats- und Jahresgrenzen hinweg.
+  function drawWeek(now){
+    const todayIndex=dayNumber(now),start=todayIndex-(new Date(now+'T12:00Z').getUTCDay()+6)%7;
+    const rows=gymRows().map(r=>({...r,index:dayNumber(r.day.slice(0,10))}));
+    const box=el('weekRows');
+    box.replaceChildren();
+    for(const [key,title] of [['workout','Training'],['nutrition','Ernährung']]){
+      const count=offset=>rows.filter(r=>r[key]&&r.index>=start-offset&&r.index<=todayIndex-offset).length;
+      const line=node('div',title);
+      line.append(node('b',count(0)+' / '+(todayIndex-start+1)),node('small','Vorwoche '+count(7)));
+      box.append(line);
+    }
+    const shortDate=n=>pretty(new Date(n*86400000).toISOString().slice(0,10)).slice(0,6);
+    el('weekRange').textContent=shortDate(start)+' – '+shortDate(todayIndex)+' · Vorwoche bis zum gleichen Wochentag';
+  }
   function drawGym(){
     const first=new Date(gymMonth+'-01T12:00:00Z');
     const days=+previousDay(monthShift(gymMonth,1)+'-01').slice(8);
     const offset=(first.getUTCDay()+6)%7;
     const now=today();
+    el('gymWeek').hidden=gymMonth!==now.slice(0,7);
+    drawWeek(now);
     el('gymNext').disabled=gymMonth>=now.slice(0,7);
     el('gymMonthName').textContent=first.toLocaleDateString('de-DE',{month:'long',year:'numeric',timeZone:'UTC'});
     const own=gymDays.find(r=>r.person===owner&&r.day.startsWith(now));
@@ -1256,6 +1402,11 @@
   for(const close of document.querySelectorAll('.dismiss')) close.onclick=()=>close.closest('dialog').close();
   el('companion').onclick=()=>el('assistant').showModal();
   el('moneyDetails').onclick=()=>el('budgetSheet').showModal();
+  el('assistTasks').onclick=el('settingsTasks').onclick=()=>{
+    el('assistant').close();
+    el('settings').close();
+    el('taskSheet').showModal();
+  };
   el('assistSort').onclick=()=>{
     el('assistant').close();
     el('sortRange').value='all';
@@ -1295,6 +1446,24 @@
     const main=balances.get('Hauptkonto');
     return {hold,parts,main,free:main==null?null:main-hold};
   }
+  // Reines Rechenbeispiel. Der Betrag verlässt das Gerät nicht.
+  let trialBalance=null,trialDays=0;
+  function showTrial(){
+    const price=el('trialPrice'),out=el('trialResult');
+    if(!price.validity.valid){out.textContent='Gib einen positiven Betrag mit höchstens zwei Nachkommastellen ein.';return;}
+    if(!price.value){out.textContent='';return;}
+    if(trialBalance===null){out.textContent='Kontostand fehlt';return;}
+    const rest=trialBalance-Math.round(price.valueAsNumber*100);
+    out.textContent=rest<0?euros(-rest)+' über dem Budget':euros(rest)+' übrig'+
+      (trialDays?' · '+euros(Math.floor(rest/trialDays))+' pro Tag':'');
+  }
+  el('trialPrice').oninput=showTrial;
+  el('clearTrial').onclick=()=>{el('trialPrice').value='';showTrial();el('trialPrice').focus();};
+  el('budgetSheet').onclose=()=>{
+    el('trialPrice').value='';
+    el('trial').open=false;
+    showTrial();
+  };
   function drawHome(){
     const now=today();
     dashboardDay=now;
@@ -1316,6 +1485,9 @@
     }
     // Am erwarteten Zahltag heutige Posten bis zum erkannten Eingang einplanen.
     const {hold,parts,main,free}=budgetFor(balances,items,days?end:monthShift(month,1)+'-01');
+    trialBalance=free;
+    trialDays=days;
+    showTrial();
     el('available').textContent=free===null?'Stand fehlt':euros(free);
     el('available').classList.toggle('wideSum',el('available').textContent.length>10);
     el('payday').textContent=days?'Noch '+days+(days===1?' Tag':' Tage')+' · voraussichtlich '+pretty(end):'Gehalt heute erwartet';
@@ -1380,14 +1552,15 @@
   setInterval(refreshDate,60000);
 
   async function load(){
-    const [tasks,shared,ledger,training,bank,goals,labelsData,dues,series,marks,gym] = await Promise.all([
+    const [tasks,shared,ledger,training,bank,goals,labelsData,dues,series,marks,gym,budgetData] = await Promise.all([
       pb.collection('tag_tasks').getFullList({sort:'done,-created'}),
       pb.collection('home_todos').getFullList({filter:'list="gemeinsam"',sort:'done,-created'}),
       pb.collection('tag_money').getFullList({sort:'-day'}),
       pb.collection('tag_training').getFullList({sort:'-day'}),
       pb.collection('tag_statements').getFullList(),
       pb.collection('tag_goal').getFullList(),pb.collection('tag_categories').getFullList(),dueCollection.getFullList({sort:'due'}),
-      billStore.getFullList(),paymentStore.getFullList(),gymStore.getFullList()
+      billStore.getFullList(),paymentStore.getFullList(),gymStore.getFullList(),
+      pb.collection('tag_budgets').getFullList().catch(()=>[])
     ]);
     const open = [...tasks,...shared].filter(t=>!t.done);
     el('brief').textContent=open.length+' offen';
@@ -1402,6 +1575,7 @@
     bills=series;
     paidBills=marks;
     goal=goals[0];
+    budgets=budgetData;
     overrides=new Map(labelsData.map(item=>[item.booking,item]));
     el('knownLabels').replaceChildren(...labels().map(name=>new Option(name,name)));
     money = ledger;

@@ -77,10 +77,14 @@
 <button id="assistSort"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Buchungen sortieren</button>
 <button id="assistBill"><svg viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 13h6m-6 4h6"/></svg>Rechnung eintragen</button>
 <button id="assistBudget"><svg viewBox="0 0 24 24"><path d="M20 8H5a2 2 0 0 1 0-4l13-2v6M3 6v14h17V8m0 4h-5v4h5"/></svg>Budget prüfen</button>
+<button id="assistTasks"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM7 12l3 3 7-7"/></svg>Aufgaben <small id="brief"></small></button>
 <button id="assistWorkout"><svg viewBox="0 0 24 24"><path d="M2 9v6m3-9v12m3-9v6m0-3h8m0-3v6m3-9v12m3-8v4"/></svg><span>Training abhaken</span></button></div>
 </dialog>
 <dialog id="budgetSheet"><div class="sortTop"><h2>Dein Budget</h2><button class="dismiss" aria-label="Schließen">×</button></div>
 <p id="payday"></p><div class="walletStats"><div>Reserviert<b id="hold"></b></div><div>Pro Tag<b id="daily"></b></div></div>
+<details id="trial"><summary>Was bleibt nach einem Kauf?</summary>
+<label for="trialPrice">Kaufpreis in €</label><div class="trialLine"><input id="trialPrice" type="number" inputmode="decimal" min="0" max="9999999.99" step="0.01" placeholder="0,00"><button id="clearTrial" aria-label="Kaufpreis löschen">×</button></div>
+<output for="trialPrice" id="trialResult" aria-live="polite"></output><small>Nur Vorschau · wird nicht gebucht</small></details>
 <details><summary>Berechnung anzeigen</summary><div id="breakdown"></div></details><small id="asAt"></small>
 <button id="refresh" class="linkBtn">Aktualisieren</button>
 <h2>Fälligkeiten <button id="managePayments" class="linkBtn">Planen ↗</button></h2>
@@ -104,6 +108,8 @@
 <article id="trainingPage"><h2>Training <span id="workoutSum"></span></h2><div class="days" id="workout"></div></article>
 <article id="foodPage" hidden><h2>Ernährung <span id="nutritionSum"></span></h2><div class="days" id="nutrition"></div></article>
 </div>
+<details id="gymWeek"><summary>Diese Woche</summary>
+<div id="weekRows"></div><small id="weekRange"></small></details>
 <article id="metricsPage" class="metrics" hidden>
 <h2>Dein Verlauf <button id="measureNew">+ Messung</button></h2>
 <form id="measureForm" hidden>
@@ -118,13 +124,15 @@
 <details><summary>Messungen ansehen und ändern</summary><div id="measureList"></div></details>
 </article>
 </div>
-<dialog id="settings"><div class="sortTop"><h2>Einstellungen</h2><button id="closeSettings" aria-label="Schließen">×</button></div>
-<div class="settingsLinks"><button id="theme" aria-label="Farbschema wechseln"></button><button id="goGym">Zum Gym</button></div>
-<details><summary>Unsere Aufgaben · <span id="brief"></span></summary>
+<dialog id="taskSheet" aria-labelledby="taskHeading">
+<div class="sortTop"><h2 id="taskHeading">Unsere Aufgaben</h2><button class="dismiss" aria-label="Schließen">×</button></div>
 <form id="tasks"><input name="title" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe" required maxlength="120"><button aria-label="Hinzufügen">+</button></form>
 <div id="todo"></div>
 <h2>Gemeinsam aus Wir</h2><div id="shared"></div>
- </details>
+</dialog>
+<dialog id="settings"><div class="sortTop"><h2>Einstellungen</h2><button id="closeSettings" aria-label="Schließen">×</button></div>
+<div class="settingsLinks"><button id="theme" aria-label="Farbschema wechseln"></button><button id="goGym">Zum Gym</button></div>
+<button id="settingsTasks" class="linkBtn">Gemeinsame Aufgaben →</button>
 <h3>Deine Geräte</h3><small>Die letzten Anmeldungen deines Kontos. Browser und installierte App können getrennt erscheinen.</small>
 <div id="devices"></div>
 <button id="logout">Hier abmelden</button>
@@ -166,9 +174,10 @@
 <div id="buchungen" class="finPage" hidden>
 <article class="transactions" tabindex="-1"><h2>Umsätze <small id="count"></small></h2>
 <button id="bookingSort">Ausgaben sortieren</button>
-<div class="filters"><input type="search" id="search" placeholder="Buchung suchen" aria-label="Buchung suchen">
+<div class="filters"><input type="search" id="search" placeholder="Händler, Kategorie oder Betrag" aria-label="Buchung suchen">
 <select id="kind" aria-label="Buchungen filtern"><option value="">Alle Buchungen</option><option value="out">Ausgaben</option><option value="in">Einnahmen</option><option value="transfer">Umbuchungen</option></select></div>
-<button id="clearGroup" hidden></button><div id="entries"></div><button id="more">Weitere anzeigen</button></article>
+<div class="searchTools"><button id="allTime" aria-label="Alle Monate durchsuchen" aria-pressed="false">Alle Monate</button><button id="clearGroup" hidden></button><button class="linkBtn" id="clearSearch" hidden>Zurücksetzen</button></div>
+<div id="searchTotal" role="status" hidden></div><div id="entries"></div><button id="more">Weitere anzeigen</button></article>
 <article class="manual"><details><summary>Manuelle Buchungen</summary><small>Separat geführt. Diese Einträge ändern die C24-Salden nicht.</small><br>
 
 <strong id="balance"></strong><p id="summary"></p>
@@ -242,6 +251,9 @@
 </form>
 </article>
 <article id="spending">
+<h2>Budgets <button id="newBudget" type="button">+ Neu</button></h2>
+<p id="budgetSum"></p>
+<div id="budgetList"></div>
 <h2>Kategorien</h2>
 <p id="net"></p>
 <div id="categories"></div>
@@ -264,6 +276,14 @@
 <form id="categoryForm"><label>Kategorie<input list="knownLabels" id="categoryValue" maxlength="60" required></label>
 <datalist id="knownLabels"></datalist><button>Speichern</button>
 <button type="button" id="cancelCategory">Abbrechen</button></form>
+</dialog>
+<dialog id="budgetDialog">
+<h2 id="budgetTitle">Budget</h2>
+<form id="budgetForm"><label>Kategorie<input list="knownLabels" name="category" maxlength="60" required></label>
+<label>Monatlich (€)<input type="number" step=".01" min=".01" max="9999999.99" inputmode="decimal" name="amount" required></label>
+<small id="budgetHint"></small>
+<button>Speichern</button><button type="button" id="removeBudget" hidden>Löschen</button>
+<button type="button" id="cancelBudget">Abbrechen</button></form>
 </dialog>
 <dialog id="sortDialog">
 <div class="sortTop"><h2>Ausgaben sortieren</h2><button id="closeSort" aria-label="Schließen">×</button></div>
