@@ -2745,3 +2745,8 @@ Die separate PWA prüft ihren Service Worker beim Öffnen, bei Rückkehr, nach W
 ## Mein Tag · Budgets je Kategorie
 
 Unter Finanzen › Statistiken › Ausgaben gibt es „Budgets“: Monatslimit je Kategorie, Fortschrittsbalken gegen die Ausgaben des gewählten Gehaltsmonats (gelb ab 80 %, rot darüber), Gesamtzeile und Hinweis auf den Schnitt der drei Vormonate. Die additive Migration 1798600000 legt `tag_budgets` (category, cents; eindeutig je Kategorie) mit denselben Zugriffsregeln wie `tag_goal` an. Keine Änderung bestehender Daten. Rücksetzen: `git checkout <Commit-vor-Budgets> -- mein-tag/index.html mein-tag/style.css mein-tag/tag.js` und neu committen; die Collection bleibt ungenutzt bestehen.
+
+## Weihnachtsgeschenk (24.12.2026)
+**Neu:** Push „Frohe Weihnachten“ an Ida ab 16:00 (Daniel bekommt ihn als Probe sofort). Beim Öffnen der App erscheint ein Geschenk mit Türchen 24 (Ida ab 16:00, Daniel sofort; einmal pro Gerät). Türchen 24 ist für Ida erst ab 16:00 frei. `wir-v241`.
+**Datenbank:** keine Schema-Änderung (nur zwei Einträge in `push_queue`), daher keine Sicherung nötig.
+**Rücksetzen:** `git checkout e09c2ec -- app/advent.js app/advent.css app/sw.js pocketbase/pb_hooks/advent_lib.js pocketbase/pb_hooks/wir_advent.pb.js` (danach Cache-Version hochzählen), committen, pushen.

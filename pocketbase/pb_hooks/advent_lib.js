@@ -8,7 +8,15 @@ function unlockedUpTo() {
   const b = wl.berlin(Date.now());
   if (b.y > YEAR) return 24;
   if (b.y < YEAR || b.m < 11) return 0;
+  if (b.d === 24 && b.h < 16) return 23; // Türchen 24 ist das Weihnachtsgeschenk: erst ab 16 Uhr
   return Math.min(24, b.d);
+}
+
+// Geschenk-Ansicht: Ida ab 24.12. 16:00, Daniel sofort (Vorschau)
+function xmasReady(daniel) {
+  const b = wl.berlin(Date.now());
+  if (b.y !== YEAR || b.m !== 11) return false;
+  return daniel || unlockedUpTo() === 24;
 }
 
 // Daniel: genau ein Treffer für Name/E-Mail -> diese ID; sonst E-Mail beginnt mit „daniel“ (wie bei Lernen)
@@ -76,7 +84,7 @@ function view(app, auth) {
     }
     return o;
   });
-  return { daniel, up, doors: out };
+  return { daniel, up, xmas: xmasReady(daniel), doors: out };
 }
 
 // Ida öffnet Türchen: einmalig opened_at setzen, genau ein Push an Daniel

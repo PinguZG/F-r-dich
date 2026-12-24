@@ -41,7 +41,7 @@
     const today = st.up;
     const keep = sc.scrollTop; rowsEl.innerHTML = ''; built = true;
     let cnt = 0; st.doors.forEach(d => { if (d.opened_at) cnt++; });
-    $('avSub').textContent = cnt + ' von 24 geöffnet' + (today < 24 ? ' · nächstes in ' + hrsLeft() : '');
+    $('avSub').textContent = cnt + ' von 24 geöffnet' + (today === 23 && new Date().getDate() === 24 ? ' · das letzte um 16 Uhr' : today < 24 ? ' · nächstes in ' + hrsLeft() : '');
     for (let r = 0; r < 8; r++) {
       const row = document.createElement('div'); row.className = 'av-row';
       const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'av-w'); svg.setAttribute('viewBox', '0 0 380 150'); svg.setAttribute('preserveAspectRatio', 'none');
@@ -129,6 +129,33 @@
     vw.onclick = e => { if (e.target === vw) close(); };
     cd.querySelector('.av-xx').onclick = close;
   }
+
+  // Weihnachtsgeschenk: einmal pro Gerät beim Öffnen der App, darin das 24. Türchen
+  const seenKey = () => 'wir-xmas26-' + ((pb.authStore.record || pb.authStore.model) || {}).id;
+  let gift = null;
+  async function checkGift() {
+    try { if (gift || localStorage.getItem(seenKey())) return; } catch (_) { return; }
+    const s = await pb.send('/api/advent', {});
+    if (!s.xmas || gift) return;
+    gift = document.createElement('div'); gift.className = 'xm';
+    gift.innerHTML = '<div class="xm-in"><h2>Frohe Weihnachten</h2><button class="xm-box" type="button" aria-label="Geschenk öffnen">🎁</button><p>Tipp auf dein Geschenk</p></div>';
+    document.body.appendChild(gift);
+    const box = gift.querySelector('.xm-box');
+    box.onclick = async () => {
+      box.disabled = true;
+      try {
+        const d = s.daniel ? s.doors.find(x => x.day === 24) : await pb.send('/api/advent/open', { method: 'POST', body: { day: 24 } });
+        if (d.photo) token = await pb.files.getToken();
+        gift.innerHTML = '<div class="xm-cd"><span class="xm-n">24</span>' + (d.photo ? '<img alt="" src="' + photoUrl(d.photo) + '">' : '') + '<div class="xm-tx"></div><button class="xm-ok" type="button">Schließen</button></div>';
+        gift.querySelector('.xm-tx').textContent = d.text || '';
+        gift.querySelector('.xm-ok').onclick = () => { gift.remove(); gift = null; if (started) load().catch(() => {}); };
+        try { localStorage.setItem(seenKey(), '1'); } catch (_) {}
+      } catch (err) { console.error(err); box.disabled = false; }
+    };
+  }
+  const tryGift = () => { if (started && !document.hidden) checkGift().catch(console.error); };
+  document.addEventListener('wir:started', () => { setTimeout(tryGift, 0); setInterval(tryGift, 60000); });
+  document.addEventListener('visibilitychange', tryGift);
 
   // Hintergrund (einmalig): Schnee, Schleifen, Flocken
   (function () {
