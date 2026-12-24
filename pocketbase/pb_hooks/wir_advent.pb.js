@@ -16,3 +16,15 @@ routerAdd('POST', '/api/advent/text', (e) => {
   const b = e.requestInfo().body || {};
   return e.json(200, require(`${__hooks}/advent_lib.js`).setText(e.app, e.auth, b.day, b.text));
 }, $apis.requireAuth('users'));
+
+// Weihnachten 24.12.2026: Push an Ida ab 16:00 (einmalig), Daniel bekommt dieselbe Nachricht sofort als Probe
+cronAdd('wir_xmas', '* * * * *', () => {
+  const wl = require(`${__hooks}/wir_lib.js`);
+  const b = wl.berlin(Date.now());
+  if (b.y !== 2026 || b.m !== 11 || b.d !== 24) return;
+  const dan = require(`${__hooks}/advent_lib.js`).danielRecord($app);
+  if (!dan) return;
+  const msg = { kind: 'advent', title: '🎄 Frohe Weihnachten', body: 'In der App wartet ein Geschenk auf dich 🎁', url: '/' };
+  wl.enqueue($app, Object.assign({ user: dan.id, key: 'xmas-2026-probe' }, msg));
+  if (b.h >= 16) wl.enqueue($app, Object.assign({ user: wl.partnerOf($app, dan.id).id, key: 'xmas-2026' }, msg));
+});
