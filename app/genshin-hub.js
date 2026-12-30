@@ -15,7 +15,7 @@
 
   let started = false, loaded = false, who = 'ida', tab = 'ov', openTeam = '', editing = null, pickFor = null, pickQ = '', openChar = '';
   let owner = {}, userList = [];
-  let profiles = {}, tracker = {}, teams = [], tasks = [];
+  let profiles = {}, records = {}, tracker = {}, teams = [], tasks = [];
   let icons = {}, avatarToSlug = {};
 
   // ---------- Personen (wie im Tracker: über den Namen) ----------
@@ -78,7 +78,7 @@
       pb.collection('gi_profile').getFullList(q), pb.collection('genshin_data').getFullList(q).catch(() => []),
       pb.collection('gi_team').getFullList({ ...q, sort: 'created' }), pb.collection('gi_task').getFullList({ ...q, sort: 'sort' })]);
     profiles = {}; pr.forEach(r => { profiles[r.user] = r; });
-    tracker = {}; tr.forEach(r => { tracker[r.user] = r.chars || {}; });
+    tracker = {}; records = {}; tr.forEach(r => { tracker[r.user] = r.chars || {}; records[r.user] = r; });
     teams = tm; tasks = tk; loaded = true; render();
   }
 
@@ -105,8 +105,12 @@
     document.querySelectorAll('#ghWho .gs-seg').forEach(b => b.classList.toggle('on', b.dataset.who === who));
     document.querySelectorAll('#ghTabs .gs-chip').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
     root.textContent = '';
+    const planTab = document.querySelector('#ghTabs [data-tab="plan"]'); if (planTab) planTab.hidden = who !== 'ida';
+    if (tab === 'plan' && who !== 'ida') tab = 'ov';
+    document.querySelectorAll('#ghTabs .gs-chip').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
     if (!loaded) { root.append(el('p', 'gs-hint', 'Lade …')); return; }
-    if (tab === 'ov') overview(root); else if (tab === 'teams') { if (openTeam) teamDetail(root); else teamList(root); } else if (window.GH_DB && window.GH_DB.views[tab]) window.GH_DB.views[tab](root); else teamList(root);
+    if (tab === 'plan' && window.GH_PLAN) window.GH_PLAN.view(root, { render, toast, mine, rec: () => records[uid()], setRec: r => { records[r.user] = r; } });
+    else if (tab === 'ov') overview(root); else if (tab === 'teams') { if (openTeam) teamDetail(root); else teamList(root); } else if (window.GH_DB && window.GH_DB.views[tab]) window.GH_DB.views[tab](root); else teamList(root);
     window.scrollTo(0, y); $('s-genshinhub').scrollTop = st;
   }
 
@@ -358,7 +362,7 @@
   function start() {
     if (started) return; started = true;
     $('ghWho').querySelectorAll('.gs-seg').forEach(b => b.addEventListener('click', () => { who = b.dataset.who; openTeam = ''; editing = null; openChar = ''; render(); }));
-    $('ghTabs').querySelectorAll('.gs-chip').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; openTeam = ''; editing = null; if (window.GH_DB) window.GH_DB.reset(); render(); window.scrollTo(0, 0); }));
+    $('ghTabs').querySelectorAll('.gs-chip').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; openTeam = ''; editing = null; if (window.GH_DB) window.GH_DB.reset(); if (window.GH_PLAN) window.GH_PLAN.reset(); render(); window.scrollTo(0, 0); }));
   }
   document.addEventListener('wir:users', () => { if (!started) return; mapUsers(); if (loaded) render(); });
   document.addEventListener('wir:show', e => {

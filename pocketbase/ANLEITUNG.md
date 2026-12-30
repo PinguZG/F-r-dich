@@ -2750,3 +2750,8 @@ Unter Finanzen › Statistiken › Ausgaben gibt es „Budgets“: Monatslimit j
 **Neu:** Push „Frohe Weihnachten“ an Ida ab 16:00 (Daniel bekommt ihn als Probe sofort). Beim Öffnen der App erscheint ein Geschenk mit Türchen 24 (Ida ab 16:00, Daniel sofort; einmal pro Gerät). Türchen 24 ist für Ida erst ab 16:00 frei. `wir-v241`.
 **Datenbank:** keine Schema-Änderung (nur zwei Einträge in `push_queue`), daher keine Sicherung nötig.
 **Rücksetzen:** `git checkout e09c2ec -- app/advent.js app/advent.css app/sw.js pocketbase/pb_hooks/advent_lib.js pocketbase/pb_hooks/wir_advent.pb.js` (danach Cache-Version hochzählen), committen, pushen.
+
+## Genshin Hub: Mein Plan · wir-v242
+**Neu:** Spiele → Genshin Hub → Ida → „Mein Plan“: Teams A–E, Figuren, Artefakte und Farmtage zum Abhaken (Inhalt `app/genshin/plan.json`, Anzeige `app/genshin-plan.js`). Gleicher Punkt zählt auf allen Seiten. Abhaken kann nur Ida, Daniel sieht mit.
+**Datenbank:** keine Schema-Änderung; Haken liegen in `genshin_data.checks` als `plan:<id>`. Daher keine Sicherung nötig.
+**Rücksetzen:** `git checkout vor-genshin-plan -- app/genshin-hub.js app/genshin-hub.css app/index.html app/sw.js`, `app/genshin-plan.js` und `app/genshin/plan.json` löschen, Cache-Version hochzählen, committen, pushen.

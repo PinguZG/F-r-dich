@@ -78,3 +78,20 @@
 .gh-cr{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:13px;font-weight:600;color:var(--ink)}
 .gh-ci{flex:none;width:18px;text-align:center;font-weight:700}.gh-cr.ok .gh-ci{color:#3a9d4f}.gh-cr.no .gh-ci{color:var(--warn,#c0392b)}
 .gh-dbody .gh-card{margin-top:8px}
+
+/* Mein Plan (genshin-plan.js) */
+.gp-title{margin:6px 2px 4px;font:700 22px Quicksand,sans-serif;color:var(--ink)}
+.gp-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.gp-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 12px;border-radius:18px;border:1px solid var(--card-line);color:var(--ink);text-align:left;font-family:Quicksand,sans-serif;cursor:pointer}
+.gp-tile small{color:var(--ink-soft);font-weight:700}
+.gp-list{border-radius:20px;border:1px solid var(--card-line);padding:2px 12px;margin-bottom:8px}
+.gp-item,.gp-row{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:10px 0;color:var(--ink);font-size:14px}
+.gp-item{cursor:pointer}
+.gp-item+.gp-item,.gp-row+.gp-row{border-top:1px solid var(--card-line)}
+.gp-item input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--accent)}
+.gp-item span,.gp-row span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gp-item small,.gp-row small{color:var(--ink-soft);font-weight:600}
+.gp-item.done b{text-decoration:line-through;opacity:.6}
+.gp-steps{margin:0 0 8px;padding:10px 14px 10px 30px;border-radius:20px;border:1px solid var(--card-line);color:var(--ink);font-size:14px}
+.gp-steps li+li{margin-top:8px}
+.gp-facts{padding:12px 14px;border-radius:20px;margin:8px 0}
