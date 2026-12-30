@@ -2754,4 +2754,4 @@ Unter Finanzen › Statistiken › Ausgaben gibt es „Budgets“: Monatslimit j
 ## Genshin Hub: Mein Plan · wir-v242
 **Neu:** Spiele → Genshin Hub → Ida → „Mein Plan“: Teams A–E, Figuren, Artefakte und Farmtage zum Abhaken (Inhalt `app/genshin/plan.json`, Anzeige `app/genshin-plan.js`). Gleicher Punkt zählt auf allen Seiten. Abhaken kann nur Ida, Daniel sieht mit.
 **Datenbank:** keine Schema-Änderung; Haken liegen in `genshin_data.checks` als `plan:<id>`. Daher keine Sicherung nötig.
-**Rücksetzen:** `git checkout vor-genshin-plan -- app/genshin-hub.js app/genshin-hub.css app/index.html app/sw.js`, `app/genshin-plan.js` und `app/genshin/plan.json` löschen, Cache-Version hochzählen, committen, pushen.
+**Rücksetzen:** `git checkout 585ec4e -- app/genshin-hub.js app/genshin-hub.css app/index.html app/sw.js`, `app/genshin-plan.js` und `app/genshin/plan.json` löschen, Cache-Version hochzählen, committen, pushen.
