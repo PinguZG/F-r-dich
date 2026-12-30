@@ -1,0 +1,499 @@
+{"pages":[
+{"id":"start","nav":"Start","title":"Deine Genshin-Teams","sub":"Zuerst Varesa und Skirk für den Abgrund, danach Anastasya.","intro":"Tippe auf ein Team oder eine Aufgabe. Jeder Haken gilt auf allen verknüpften Seiten.","blocks":[
+ {"type":"info","rows":[["A Varesa","Zuerst"],["B Skirk","Zweites Team"],["C Anastasya","Danach"],["D Saccharose","Alternative zu A"],["E Mizuki","Alternative zu C"],["Farmtage","Talentbücher"]]},
+ {"type":"h","text":"Deine ersten Schritte für Team A und B"},
+ {"type":"tasks","items":[
+  {"id":"varesa-waffe-90","text":"Varesas Waffe auf Stufe 90 bringen","hint":"Hast du die Landstreichernoten, kannst du sie direkt einsetzen."},
+  {"id":"varesa-standard-8","text":"Varesas Standardangriff auf 8 bringen","hint":"Er verstärkt ihre Fallangriffe. Für Stufe 9 kannst du dir noch Zeit lassen."},
+  {"id":"skirk-waffe-90","text":"Skirks Schwert auf Stufe 90 bringen","hint":"Falls dir ein gutes Schwert fehlt, schmiede Finale in der Tiefe in Fontaine."},
+  {"id":"skirk-skill-8","text":"Skirks Elementarfähigkeit auf 8 bringen","hint":"Ihr Standardangriffstalent kann auf 1 bleiben."},
+  {"id":"ineffa-ang-2000","text":"Ineffa mit Waffe und Artefakten auf 2.000 ANG bringen","hint":"Damit schöpfst du ihren Bonus für „Mond unter Strom“ auf C1 aus."},
+  {"id":"aino-sprinkler","text":"Ainos Sprinkler zwei Runden nacheinander einsetzen","hint":"Fehlt Energie, hat eine Sanduhr mit Aufladerate Vorrang."},
+  {"id":"iansan-spezial-8","text":"Iansans Spezialfähigkeit auf 8 bringen","hint":"Ihr Angriffsbonus verstärkt Varesas Sprünge."},
+  {"id":"vodyanitsa-lp-teile","text":"Vodyanitsa drei Artefakte mit LP % geben","hint":"Sanduhr, Kelch und Krone aus deinem Inventar genügen für den Anfang."},
+  {"id":"diona-bogen-80","text":"Diona den Favonius-Jagdbogen auf Stufe 80 geben","hint":"Lass Mona die hellen Energieteilchen nach Dionas Schild einsammeln."},
+  {"id":"mona-omen","text":"Monas Omen in zwei Runden ohne Pause einsetzen","hint":"Spiele Diona vor Mona und wechsle dann direkt von Mona zu Skirk."},
+  {"id":"varesa-skirk-art-16","text":"Varesas und Skirks passende 5-Sterne-Artefakte auf +16 bringen","hint":"Beide Sets gibt es im Verfallenen gemauerten Dock in Natlan. Erst die Hauptwerte sichern."}
+ ]},
+ {"type":"note","text":"Arbeite von oben nach unten und hake Erledigtes direkt ab. Danach folgt Team C. D und E sind Alternativen. Für A + B + C oder B + D + E brauchst du keine Figur doppelt."}
+]},
+{"id":"team-a","nav":"Team A","title":"Dein Varesa-Team","sub":"Mond unter Strom mit Ineffa, Aino und Iansan","intro":"Tippe auf einen Namen für den Build. Hake die Aufgaben in der Reihenfolge von oben nach unten ab.","blocks":[
+ {"type":"info","rows":[["Varesa","Fallangriffe"],["Ineffa","Schild und Schaden"],["Aino","Hydro-Feld"],["Iansan","ANG-Bonus"]]},
+ {"type":"h","text":"In dieser Reihenfolge farmen"},
+ {"type":"tasks","items":[
+  {"id":"varesa-waffe-90","text":"Varesas Waffe auf Stufe 90 bringen","hint":"Nimm die Landstreichernoten, falls vorhanden. Die Figur ist bereits auf 90."},
+  {"id":"varesa-standard-8","text":"Varesas Standardangriff auf 8 bringen","hint":"Das ist ihr wichtigstes Talent für Fallangriffe. Danach folgt die Spezialfähigkeit."},
+  {"id":"ineffa-ang-2000","text":"Ineffa auf 2.000 ANG bringen","hint":"Mit einer ANG-Sanduhr und einem ANG-Kelch erreichst du den C1-Bonus leichter."},
+  {"id":"aino-sprinkler","text":"Ainos Sprinkler zwei Runden in Folge einsetzen","hint":"Teste zwei Runden mit Favonius-Großschwert und etwa 150–165 % Aufladerate."},
+  {"id":"iansan-spezial-8","text":"Iansans Spezialfähigkeit auf 8 bringen","hint":"Ziele dann auf 2.260 ANG im Kampf. Stufe 80 genügt dafür."},
+  {"id":"team-a-zwei-runden","text":"Zwei vollständige Runden mit Schild und Sprinkler spielen","hint":"Erst wenn der Ablauf klappt, in bessere Nebenwerte und Talentstufe 9 investieren."}
+ ]},
+ {"type":"h","text":"Eine Kampfrunde"},
+ {"type":"steps","items":[
+  {"who":"Ineffa","text":"Setze die Elementarfähigkeit für den Schild ein. Nutze die Spezialfähigkeit, wenn sie bereit ist."},
+  {"who":"Aino","text":"Nutze Elementarfähigkeit und Spezialfähigkeit. Halte die Gegner im Bereich des Sprinklers."},
+  {"who":"Iansan","text":"Triff einen nassen Gegner mit der Elementarfähigkeit. Dank C2 kannst du sofort die Spezialfähigkeit einsetzen und zu Varesa wechseln."},
+  {"who":"Varesa","text":"Elementarfähigkeit kurz antippen, angreifen und in der Luft erneut angreifen. Die Folge zweimal spielen und die kurze Spezialfähigkeit nutzen, sobald sie aufleuchtet."}
+ ]},
+ {"type":"note","text":"Du hast alle vier Figuren auf Stufe 80 oder 90. Bei mehreren Gegnern kannst du stattdessen Team D einsetzen. Ineffa und Aino behalten dabei ihre Ausrüstung."}
+]},
+{"id":"varesa","nav":"Varesa","title":"Varesa","sub":"Elektro / Fallangriffe auf dem Feld · Stufe 90 / C0","intro":"Varesas Fallangriffe zählen zum Standardangriffstalent. Investiere dort deine ersten Bücher aus der Reihe „Zwietracht“.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"varesa-waffe-90","text":"Varesas Waffe auf Stufe 90 bringen","hint":"Die Landstreichernoten sind eine gute Wahl. Fließende Reinheit aus Fontaine lohnt sich, wenn Iansans Heilung den Eid des Lebens zuverlässig abbaut."},
+  {"id":"varesa-standard-8","text":"Standardangriff auf 8 bringen","hint":"Der Angriff nach ihrer Elementarfähigkeit hebt Varesa in die Luft. Der anschließende Fallangriff profitiert vor allem von diesem Talent."},
+  {"id":"varesa-spezial-6","text":"Spezialfähigkeit auf 6 bringen","hint":"Damit verstärkst du die kurze Spezialfähigkeit nach dem Sprung. Die Elementarfähigkeit kann vorerst auf 6 bleiben."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"varesa-art-kelch","slot":"Kelch","main":"Elektro-SCH-Bonus","subs":"KT, KSCH, dann ANG %"},
+  {"id":"varesa-art-sanduhr","slot":"Sanduhr","main":"ANG %","subs":"KT, KSCH"},
+  {"id":"varesa-art-krone","slot":"Krone","main":"KT oder KSCH","subs":"Anderer Krit-Wert, dann ANG %"},
+  {"id":"varesa-art-feder","slot":"Feder","main":"ANG (fest)","subs":"KT, KSCH, dann ANG %"},
+  {"id":"varesa-art-blume","slot":"Blume","main":"LP (fest)","subs":"KT, KSCH, dann ANG %"}
+ ]},
+ {"type":"tasks","items":[{"id":"varesa-set","text":"4× Eid der Nacht","hint":"Ein guter Obsidiankodex reicht zum Start. Rechne dort die 40 Prozentpunkte KT im Kampf ein. Tausche erst, wenn die neuen Teile zusammen besser sind."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"varesa-ziel-krit","text":"Mit Eid der Nacht etwa 65 % KT und 130 % KSCH erreichen","hint":"Prüfe die Werte ohne temporäre Boni. Wenn beide Teams zwei Runden durchhalten, bring zuerst den Standardangriff auf 9 und dann die Spezialfähigkeit auf 8."}]},
+ {"type":"info","rows":[["Artefakte","Verfallenes gemauertes Dock, Atocpan (Natlan)"],["Talentbücher","Zwietracht · Mi, Sa, So · Natlan"],["Aufstieg","Wolkenfels-Spaltblatt und Geistloser Kern einer Lavadrachengestalt"]]}
+]},
+{"id":"ineffa","nav":"Ineffa","title":"Ineffa","sub":"Elektro / Schild und Mond unter Strom · Stufe 90 / C1","intro":"Ineffas Schild löst ihren C1-Bonus aus. Mit 2.000 ANG erreicht der Schadensbonus für „Mond unter Strom“ sein Maximum von 50 %. Das gilt in A und D.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"ineffa-waffe-90","text":"Schaufel des Goldgräbers auf Stufe 90 bringen","hint":"Falls du keine stärkere Waffe hast, schmiede die Lanze in Nod-Krai. Eine Kopie auf R1 genügt für den Einstieg. Sie erhöht ANG und den Reaktionsschaden."},
+  {"id":"ineffa-ang-2000","text":"Mit Waffe und vorhandenen Teilen 2.000 ANG erreichen","hint":"Probiere zuerst Sanduhr und Kelch mit ANG %. Das stärkt zugleich den Schild. Für den C1-Bonus brauchst du keinen Elektro-Kelch."},
+  {"id":"ineffa-skill-8","text":"Elementarfähigkeit auf 8 bringen","hint":"Wenn der Schild früh bricht, zieh diesen Schritt vor. Die Spezialfähigkeit darf erst einmal auf 6 bleiben. Den Standardangriff brauchst du hier nicht."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"ineffa-art-sanduhr","slot":"Sanduhr","main":"ANG %","subs":"KT, KSCH, Elementarkunde"},
+  {"id":"ineffa-art-kelch","slot":"Kelch","main":"ANG %","subs":"KT, KSCH, Elementarkunde"},
+  {"id":"ineffa-art-krone","slot":"Krone","main":"KT oder KSCH","subs":"Anderer Krit-Wert, ANG %"},
+  {"id":"ineffa-art-feder","slot":"Feder","main":"ANG (fest)","subs":"KT, KSCH, ANG %"},
+  {"id":"ineffa-art-blume","slot":"Blume","main":"LP (fest)","subs":"KT, KSCH, ANG %"}
+ ]},
+ {"type":"tasks","items":[{"id":"ineffa-set","text":"4× Gesang von Stern und Mond","hint":"Mit Aino profitiert Ineffa vom stärkeren Setbonus im Hintergrund. Bis das Set fertig ist, kannst du zwei Zweiersets mit ANG % oder Elementarkunde tragen."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"ineffa-schild","text":"Schild vor jeder neuen Runde erneuern","hint":"Nach 2.000 ANG zuerst KT und KSCH verbessern, dann ANG % und Elementarkunde. Etwa 60 % KT und 120 % KSCH sind ein gutes Zwischenziel. Die Spezialfähigkeit nutzt du, wenn sie bereit ist."}]},
+ {"type":"info","rows":[["Artefakte","Schätze des Mondkinds (Nod-Krai)"],["Talentbücher","Zwietracht · Mi, Sa, So · Natlan"],["Aufstieg","Leuchthornpilz und Geheimquellen-Luftstromakkumulator"]]}
+]},
+{"id":"aino","nav":"Aino","title":"Aino","sub":"Hydro / Sprinkler und Reaktionen · Stufe 80 / C6","intro":"Ainos Sprinkler hält Gegner nass. Mit Ineffa im Team verstärkt C6 nach der Spezialfähigkeit 15 Sekunden lang „Mond unter Strom“ der aktiven Figur um 35 %.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"aino-waffe-80","text":"Favonius-Großschwert ausrüsten und auf 80 bringen","hint":"Das Schwert liefert Aufladerate und erzeugt bei kritischen Treffern Teilchen. Ohne Favonius kannst du Katsuragikiri Nagamasa aus Inazuma nehmen."},
+  {"id":"aino-sprinkler","text":"Den Sprinkler in zwei Runden ohne Pause einsetzen","hint":"Teste mit Favonius etwa 150–165 % Aufladerate. Fehlt Energie, nimm eine Aufladerate-Sanduhr und lass Aino ihre Teilchen selbst fangen."},
+  {"id":"aino-kt","text":"Mit Favonius etwa 40–50 % KT anpeilen","hint":"Bleib für einen zusätzlichen Treffer auf dem Feld, falls nötig. Ohne Favonius nimmst du eine Krone mit Elementarkunde. Stufe 80 und niedrige Talente reichen."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"tasks","items":[{"id":"aino-set","text":"4× Serenade des seidenen Mondes","hint":"Der Viererbonus erhöht die Elementarkunde der Gruppe. Nimm vier Teile, mit denen Ainos Spezialfähigkeit rechtzeitig bereit ist."}]},
+ {"type":"arts","items":[
+  {"id":"aino-art-sanduhr","slot":"Sanduhr","main":"Aufladerate oder EK","subs":"KT, EK bzw. Aufladerate"},
+  {"id":"aino-art-krone","slot":"Krone","main":"KT oder Elementarkunde","subs":"Aufladerate, EK bzw. KT"},
+  {"id":"aino-art-kelch","slot":"Kelch","main":"Elementarkunde","subs":"Aufladerate, KT"},
+  {"id":"aino-art-blume","slot":"Blume","main":"LP (fest)","subs":"Aufladerate, KT, EK"},
+  {"id":"aino-art-feder","slot":"Feder","main":"ANG (fest)","subs":"Aufladerate, KT, EK"}
+ ]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"aino-er-pruefen","text":"Die Aufladerate im echten Kampf überprüfen","hint":"Bleibt die Spezialfähigkeit ohne Aufladerate-Sanduhr zuverlässig bereit, wechsle auf Elementarkunde. In A und D kann der Energiebedarf abweichen. Spezialfähigkeit 6 ist optional."}]},
+ {"type":"info","rows":[["Artefakte","Frostgebissene Maschinerie (Nod-Krai)"],["Talentbücher","Elysium · Di, Fr, So · Nod-Krai"],["Aufstieg","Tragbares Achslager und Präzise Kuuvahki-Entenkampf-Stanzform"]]}
+]},
+{"id":"iansan","nav":"Iansan","title":"Iansan","sub":"Elektro / Angriffsbonus für Varesa · Stufe 80 / C2","intro":"Mit C2 kannst du nach der Elementarfähigkeit direkt die Spezialfähigkeit einsetzen. Varesas Sprünge helfen, Iansans Angriffsbonus aufrechtzuerhalten.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"iansan-spezial-8","text":"Spezialfähigkeit auf 8 bringen","hint":"Sie bestimmt die Obergrenze des ANG-Bonus. Iansan ist bereits auf Stufe 80. Für dieses Ziel brauchst du noch keinen weiteren Aufstieg."},
+  {"id":"iansan-waffe-80","text":"Eine Lanze mit Aufladerate auf 80 bringen","hint":"Favonius-Lanze ist gut, wenn du mehrere hast. Bei nur einer Kopie gib sie später Alyosha und nimm hier den schmiedbaren Sternsichel-Prototyp."},
+  {"id":"iansan-spezial-runden","text":"Spezialfähigkeit in zwei Runden ohne Wartezeit auslösen","hint":"Teste zuerst deine Waffe mit drei Elektro-Figuren. Reicht die Energie, brauchst du keine Sanduhr mit Aufladerate. Bei Favonius helfen etwa 40–50 % KT."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"tasks","items":[{"id":"iansan-set","text":"4× Schriftrolle des Recken der aschenen Stadt","hint":"Löse mit Iansan eine Elektro-Reaktion auf einem nassen Gegner aus. Der vollständige Setbonus stärkt Varesas Elektro-Schaden. Vier Teile haben Vorrang."}]},
+ {"type":"arts","items":[
+  {"id":"iansan-art-sanduhr","slot":"Sanduhr","main":"ANG %","subs":"Aufladerate, KT, fester ANG"},
+  {"id":"iansan-art-kelch","slot":"Kelch","main":"ANG %","subs":"Aufladerate, KT, fester ANG"},
+  {"id":"iansan-art-krone","slot":"Krone","main":"ANG % oder KT","subs":"Aufladerate, KT bzw. ANG %"},
+  {"id":"iansan-art-feder","slot":"Feder","main":"ANG (fest)","subs":"ANG %, Aufladerate, KT"},
+  {"id":"iansan-art-blume","slot":"Blume","main":"LP (fest)","subs":"ANG %, Aufladerate, KT"}
+ ]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"iansan-ang-2260","text":"Bei Spezialfähigkeit 8 im Kampf 2.260 ANG erreichen","hint":"Das genügt bei vollem Bonus. Später bei 80 aufsteigen, die Spezialfähigkeit auf 9 bringen und etwa 2.410 ANG im Kampf anstreben. Die übrigen Talente haben niedrige Priorität."}]},
+ {"type":"info","rows":[["Artefakte","Heiligtum der Regenbogengeister (Natlan)"],["Talentbücher","Wettstreit · Mo, Do, So · Natlan"],["Aufstieg","Schuppenkristall und Fesselnder Blick"]]}
+]},
+{"id":"team-b","nav":"Team B","title":"Dein Skirk-Team","sub":"Gefroren mit Vodyanitsa, Mona und Diona","intro":"Tippe auf einen Namen für den Build. Hake die Aufgaben in der Reihenfolge von oben nach unten ab.","blocks":[
+ {"type":"info","rows":[["Skirk","Kryo-Schaden"],["Vodyanitsa","Heilung und Bonus"],["Mona","Omen"],["Diona","Schild und Energie"]]},
+ {"type":"h","text":"In dieser Reihenfolge farmen"},
+ {"type":"tasks","items":[
+  {"id":"skirk-waffe-90","text":"Skirks Schwert auf Stufe 90 bringen","hint":"Finale in der Tiefe kannst du in Fontaine schmieden. Eine Kopie genügt."},
+  {"id":"skirk-skill-8","text":"Skirks Elementarfähigkeit auf 8 bringen","hint":"Zähle die selbst gelevelte Stufe vor ihrem Teambonus. Standardangriff bleibt auf 1."},
+  {"id":"vodyanitsa-lp-teile","text":"Vodyanitsa drei Hauptwerte mit LP % geben","hint":"Statte Sanduhr, Kelch und Krone mit LP % aus. Nimm dazu den Bernstein-Prototyp."},
+  {"id":"diona-bogen-80","text":"Diona den Favonius-Jagdbogen auf Stufe 80 geben","hint":"Halte die Elementarfähigkeit gedrückt. Die fünf Pfoten helfen, Favonius auszulösen."},
+  {"id":"mona-omen","text":"Monas Omen in zwei Runden nacheinander einsetzen","hint":"Nimm das Drachenbezwinger-Buch und eine Aufladerate-Sanduhr. Teste 220–250 %."},
+  {"id":"mona-spezial-8","text":"Monas Spezialfähigkeit auf 8 bringen","hint":"Ab 7 hat das Omen die volle Grunddauer. Auf 8 steigt der Schadensbonus auf 56 %."}
+ ]},
+ {"type":"h","text":"Eine Kampfrunde"},
+ {"type":"steps","items":[
+  {"who":"Vodyanitsa","text":"Setze die Elementarfähigkeit ein. Das Horn wendet Hydro an und heilt."},
+  {"who":"Diona","text":"Halte die Elementarfähigkeit gedrückt, um den Schild zu bilden. Lass Mona die hellen Teilchen des Favonius-Jagdbogens fangen."},
+  {"who":"Mona","text":"Nutze Elementarfähigkeit und Spezialfähigkeit. Wechsle direkt zu Skirk, damit sie den ANG-Bonus des Buches bekommt."},
+  {"who":"Skirk","text":"Tippe die Elementarfähigkeit kurz an. Fünf Standardangriffe, dann die verstärkte Spezialfähigkeit. Greife weiter an und sammle Risse mit einem Sprint oder einem heftigen Schlag ein."}
+ ]},
+ {"type":"note","text":"Diona C4 ist schon auf Stufe 70. Für mehr Schaden kannst du sie später gegen Rosaria C1 tauschen, wenn du ohne Schild auskommst."}
+]},
+{"id":"skirk","nav":"Skirk","title":"Skirk","sub":"Kryo / Schaden auf dem Feld · Stufe 90 / C0","intro":"Skirk ist bereits auf Stufe 90. Ihre Angriffe nach kurzem Antippen der Elementarfähigkeit werden über dieses Talent verstärkt. Darum bleibt der Standardangriff auf 1.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"skirk-waffe-90","text":"Skirks Schwert auf Stufe 90 bringen","hint":"Finale in der Tiefe ist deine Schmiedeoption. Estelle verkauft den Bauplan in Fontaine. R1 reicht. Vodyanitsas Heilung löst den Eid des Lebens für den zusätzlichen ANG-Bonus."},
+  {"id":"skirk-skill-8","text":"Elementarfähigkeit auf 8 bringen","hint":"Zähle nur die selbst gelevelten Stufen. Skirks Teamtalent kann die Anzeige um eine Stufe erhöhen. Die Spezialfähigkeit ist für diese Spielweise zweitrangig."},
+  {"id":"skirk-kombo-ueben","text":"Die ersten fünf Angriffe und die verstärkte Spezialfähigkeit üben","hint":"Tippe die Elementarfähigkeit kurz an. Greife fünfmal an und drücke die veränderte Spezialfähigkeit. Die normale Spezialfähigkeit kannst du zunächst auf Stufe 6 lassen."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"skirk-art-kelch","slot":"Kelch","main":"Kryo-SCH-Bonus","subs":"KT, KSCH, dann ANG %"},
+  {"id":"skirk-art-sanduhr","slot":"Sanduhr","main":"ANG %","subs":"KT, KSCH"},
+  {"id":"skirk-art-krone","slot":"Krone","main":"KT oder KSCH","subs":"Anderer Krit-Wert, dann ANG %"},
+  {"id":"skirk-art-feder","slot":"Feder","main":"ANG (fest)","subs":"KT, KSCH, dann ANG %"},
+  {"id":"skirk-art-blume","slot":"Blume","main":"LP (fest)","subs":"KT, KSCH, dann ANG %"}
+ ]},
+ {"type":"tasks","items":[{"id":"skirk-set","text":"4× Finale der tiefen Korridore","hint":"Bis du vier gute Teile hast, reichen je zwei Teile mit Kryo-Schaden und ANG %. Auch vier Teile Verbeugung des Gladiators funktionieren als Übergang."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"skirk-ziel-krit","text":"Zunächst etwa 60 % KT und 120 % KSCH erreichen","hint":"Mit Diona später etwa 70 % KT und 150–170 % KSCH vor Resonanz. Gegen Ziele mit Kryo oder Gefroren kommen 15 Punkte KT hinzu. Bei Rosaria auch ihren Bonus einrechnen. Danach Elementarfähigkeit 9."}]},
+ {"type":"info","rows":[["Artefakte","Verfallenes gemauertes Dock, Atocpan (Natlan)"],["Talentbücher","Wettstreit · Mo, Do, So · Natlan"],["Aufstieg","Wolkenfels-Spaltblatt und Fesselnder Blick"]]}
+]},
+{"id":"vodyanitsa","nav":"Vodyanitsa","title":"Vodyanitsa","sub":"Hydro / Heilung und Kryo-Unterstützung · Stufe 80 / C0","intro":"Ihre Elementarfähigkeit heilt und senkt den Hydro- und Kryo-Widerstand. Auf Level 80 ist ihr zusätzlicher Bonus für hohe LP schon freigeschaltet.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"vodyanitsa-waffe-80","text":"Bernstein-Prototyp ausrüsten und auf 80 bringen","hint":"Der Katalysator aus der Schmiede gibt LP. R1 reicht. Mona bekommt in dieser Gruppe das Buch, das beim Wechsel Skirks ANG erhöht."},
+  {"id":"vodyanitsa-lp-teile","text":"Sanduhr, Kelch und Krone mit LP % anlegen","hint":"Nutze dafür zuerst vorhandene Teile. Kontrolliere ihre LP, wenn auch Mona in der Gruppe ist. Durch die Hydro-Resonanz zählt der Bonus im Team mit."},
+  {"id":"vodyanitsa-skill-8","text":"Elementarfähigkeit auf 8 bringen","hint":"Ihr Horn unterstützt Skirk während ihrer Angriffe. Standardangriff und Spezialfähigkeit dürfen zunächst auf 1 bleiben."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"vodyanitsa-art-blume","slot":"Blume","main":"LP (fest)","subs":"LP %, danach Aufladerate"},
+  {"id":"vodyanitsa-art-sanduhr","slot":"Sanduhr","main":"LP %","subs":"Feste LP, optional Aufladerate"},
+  {"id":"vodyanitsa-art-kelch","slot":"Kelch","main":"LP %","subs":"Feste LP, optional Aufladerate"},
+  {"id":"vodyanitsa-art-krone","slot":"Krone","main":"LP %","subs":"Feste LP, optional Aufladerate"},
+  {"id":"vodyanitsa-art-feder","slot":"Feder","main":"ANG (fest)","subs":"LP %, danach feste LP"}
+ ]},
+ {"type":"tasks","items":[{"id":"vodyanitsa-set","text":"4× Zähigkeit der Millelithen","hint":"Die wiederholten Treffer des Horns erneuern den ANG-Bonus für Skirk. Als Übergang eignen sich je zwei Teile Zähigkeit der Millelithen und Licht der Vourukasha-Oase."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"vodyanitsa-lp-40000","text":"Im Team mit Mona über 40.000 LP kommen","hint":"Der Bonus steigt bis 65.000 LP. Ziele zunächst auf 50.000 im Team. Dafür später Waffe und Figur auf 90 bringen, danach die Elementarfähigkeit auf 9."}]},
+ {"type":"info","rows":[["Artefakte","Gratwache, Bishui-Ebene (Liyue)"],["Talentbücher","Beharrlichkeit · Di, Fr, So · Snezhnaya"],["Aufstieg","Frostspringkraut und Unvergänglicher Blütenzweig in Flammen"]]}
+]},
+{"id":"mona","nav":"Mona","title":"Mona","sub":"Hydro / Omen und Angriffsbonus für Skirk · Stufe 80 / C0","intro":"Monas Omen erhöht den Schaden gegen markierte Gegner. Sorge zuerst dafür, dass es in jeder Runde bereit ist, bevor Skirk auf das Feld kommt.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"mona-buch","text":"Das Drachenbezwinger-Buch direkt vor Skirk einsetzen","hint":"Nutze „Von den Heldentaten der Drachenbezwinger“. Verfeinere es mit vorhandenen Kopien bis R5. Dann erhält Skirk beim direkten Wechsel 48 % ANG für 10 Sekunden."},
+  {"id":"mona-omen","text":"Monas Omen in zwei Runden hintereinander einsetzen","hint":"Teste mit einer Aufladerate-Sanduhr etwa 220–250 % Aufladerate. Lass Mona nach Dionas Schild die hellen Favonius-Teilchen fangen."},
+  {"id":"mona-spezial-8","text":"Spezialfähigkeit auf 7 und anschließend auf 8 bringen","hint":"Ab 7 hat das Omen die volle Grunddauer. Auf 8 beträgt der Schadensbonus 56 %. Die anderen beiden Talente können auf 1 bleiben."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"mona-art-sanduhr","slot":"Sanduhr","main":"Aufladerate","subs":"KT, KSCH, ANG %"},
+  {"id":"mona-art-blume","slot":"Blume","main":"LP (fest)","subs":"Aufladerate, dann KT und KSCH"},
+  {"id":"mona-art-feder","slot":"Feder","main":"ANG (fest)","subs":"Aufladerate, dann KT und KSCH"},
+  {"id":"mona-art-kelch","slot":"Kelch","main":"Hydro-SCH-Bonus","subs":"Aufladerate, KT, KSCH"},
+  {"id":"mona-art-krone","slot":"Krone","main":"KT oder KSCH","subs":"Aufladerate, anderer Krit-Wert"}
+ ]},
+ {"type":"tasks","items":[{"id":"mona-set","text":"4× Altes Hofritual","hint":"Die Spezialfähigkeit gibt der Gruppe für 12 Sekunden 20 % ANG. Bis die Energie reicht, sind auch zwei Teile Wappen des getrennten Schicksals sinnvoll."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"mona-buch-runden","text":"Skirk in zwei Runden den Angriffsbonus des Buches geben","hint":"Fehlt Energie, darfst du Mona den Favonius-Kodex geben. Dann erhält Vodyanitsa das Buch. Spiele in diesem Fall Diona, Mona, Vodyanitsa und zuletzt Skirk. Spezialfähigkeit 9 folgt erst später."}]},
+ {"type":"info","rows":[["Artefakte","Klares Wasser und felsige Höhle (Liyue)"],["Talentbücher","Widerstand · Di, Fr, So · Mondstadt"],["Aufstieg","Philanemo-Pilz und Reinigendes Herz"]]}
+]},
+{"id":"diona","nav":"Diona","title":"Diona","sub":"Kryo / Schild und Energie für Mona · Stufe 70 / C4","intro":"Halte Dionas Elementarfähigkeit gedrückt. Die fünf Pfoten bilden einen stärkeren Schild und geben dir mehrere Chancen, den Favonius-Effekt für Mona auszulösen.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"diona-bogen-80","text":"Favonius-Jagdbogen ausrüsten und auf 80 bringen","hint":"Gib diesen Bogen zuerst Diona, wenn Mona Energie braucht. Alternativ kann der Opferbogen die Abklingzeit des Schilds zurücksetzen."},
+  {"id":"diona-schild-6","text":"Dionas Schild auf Talentstufe 6 bringen","hint":"Du kannst bei Figurenstufe 70 bleiben. Nimm eine gelevelte Blume und LP % für den Schild. Vodyanitsa sorgt bereits für Heilung."},
+  {"id":"diona-kt","text":"Mit Favonius etwa 40–50 % KT erreichen","hint":"Beobachte, ob beim Treffer helle Teilchen entstehen. Wechsle dann direkt zu Mona. Mit dem Opferbogen kannst du stattdessen mehr LP einplanen."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"diona-art-blume","slot":"Blume","main":"LP (fest)","subs":"LP %, KT, dann Aufladerate"},
+  {"id":"diona-art-krone","slot":"Krone","main":"KT oder LP %","subs":"Bei KT-Krone LP %, sonst KT"},
+  {"id":"diona-art-sanduhr","slot":"Sanduhr","main":"LP %","subs":"KT, feste LP, Aufladerate"},
+  {"id":"diona-art-kelch","slot":"Kelch","main":"LP %","subs":"KT, feste LP, Aufladerate"},
+  {"id":"diona-art-feder","slot":"Feder","main":"ANG (fest)","subs":"LP %, KT, feste LP"}
+ ]},
+ {"type":"tasks","items":[{"id":"diona-set","text":"4× Schriftrolle des Recken der aschenen Stadt","hint":"Löse nach Vodyanitsa mit Diona Gefroren aus. So gibt das Set 12 % Kryo- und Hydro-Schadensbonus. Für mehr Schildstärke kannst du auch zwei LP-Zweiersets kombinieren."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"diona-schild-test","text":"Mit etwa 25.000–30.000 LP den Schild testen","hint":"Bricht er vor dem Ende von Skirks Angriffen, steige bei 70 auf und bring die Elementarfähigkeit auf 8. Erst danach lohnt sich Figurenstufe 80. Die Spezialfähigkeit dient als Reserveheilung."}]},
+ {"type":"info","rows":[["Artefakte","Heiligtum der Regenbogengeister (Natlan)"],["Talentbücher","Freiheit · Mo, Do, So · Mondstadt"],["Aufstieg","Wasserlilie und Fluxeiskern"]]}
+]},
+{"id":"rosaria","nav":"Rosaria","title":"Rosaria","sub":"Kryo / Optionaler Tausch für Diona · Stufe 1 / C1","intro":"Auf Stufe 1 ist Rosaria ein späteres Projekt. Wenn Vodyanitsas Heilung allein reicht und du mehr Schaden willst, kannst du Rosaria an Dionas Stelle einsetzen.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"rosaria-stufe-70","text":"Rosaria auf 60 bringen und auf 60/70 aufsteigen","hint":"Dieser Aufstieg schaltet die Weitergabe ihrer KT frei. Die Spezialfähigkeit teilt 15 % ihrer eigenen KT für 10 Sekunden mit den übrigen Teammitgliedern."},
+  {"id":"rosaria-waffe-80","text":"Eine Lanze mit Aufladerate auf 80 bringen","hint":"Nutze „Der Fang“ aus Inazuma oder eine freie Favonius-Lanze. Wenn du gleichzeitig Alyosha spielst, hat er bei nur einer Favonius-Lanze Vorrang."},
+  {"id":"rosaria-spezial-6","text":"Spezialfähigkeit auf 6 bringen und die Energie prüfen","hint":"Bei einer Elementarfähigkeit pro Runde zunächst 180–205 % Aufladerate testen. Fehlt Mona ohne Diona Energie, hilft Rosaria mit einer freien Favonius-Lanze."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"rosaria-art-krone","slot":"Krone","main":"KT","subs":"Aufladerate, KSCH, ANG %"},
+  {"id":"rosaria-art-sanduhr","slot":"Sanduhr","main":"Aufladerate oder ANG %","subs":"KT, KSCH, ANG % bzw. Aufladerate"},
+  {"id":"rosaria-art-blume","slot":"Blume","main":"LP (fest)","subs":"KT, Aufladerate, KSCH"},
+  {"id":"rosaria-art-feder","slot":"Feder","main":"ANG (fest)","subs":"KT, Aufladerate, KSCH"},
+  {"id":"rosaria-art-kelch","slot":"Kelch","main":"Kryo-SCH-Bonus","subs":"KT, Aufladerate, KSCH"}
+ ]},
+ {"type":"tasks","items":[{"id":"rosaria-set","text":"4× Wappen des getrennten Schicksals","hint":"Für den Einstieg genügen zwei Teile mit Aufladerate und zwei mit Kryo-Schaden. Mona trägt bereits Altes Hofritual. Ein zweiter Viererbonus davon wäre verschwendet."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"rosaria-kt-bonus","text":"Mit 70 % KT etwa 10,5 Prozentpunkte an Skirk geben","hint":"Spiele Vodyanitsa, Rosaria, Mona und dann Skirk. Mit aktiver Kryo-Resonanz und 10,5 Punkten von Rosaria reichen Skirk 74,5 % eigene KT für 100 %. Später Rosaria auf 70/80 und die Spezialfähigkeit auf 8 bringen."}]},
+ {"type":"info","rows":[["Artefakte","Momiji-Garten, Insel Yashiori (Inazuma)"],["Talentbücher","Poesie · Mi, Sa, So · Mondstadt"],["Aufstieg","Valbeere und Fluxeiskern"]]}
+]},
+{"id":"team-c","nav":"Team C","title":"Dein Anastasya-Team","sub":"Stellar-Supraleiter mit Alyosha, Qiqi und Saccharose","intro":"Tippe auf einen Namen für den Build. Hake die Aufgaben in der Reihenfolge von oben nach unten ab.","blocks":[
+ {"type":"info","rows":[["Anastasya","Kryo-Schaden"],["Alyosha","Elektro und Bonus"],["Qiqi","Heilung und Bonus"],["Saccharose","Verwirbeln"]]},
+ {"type":"h","text":"In dieser Reihenfolge farmen"},
+ {"type":"tasks","items":[
+  {"id":"anastasya-stufe-80","text":"Anastasya zuerst auf 70/80 bringen","hint":"Nutze zunächst vorhandene ANG-Teile. Für einen ersten Test reichen Fischl und Diona als Ersatz für Alyosha und Qiqi."},
+  {"id":"anastasya-waffe-90","text":"Anastasyas Bogen auf Stufe 90 bringen","hint":"Gefolgsfrau des Königs ist in Sumeru schmiedbar."},
+  {"id":"alyosha-stufe-70","text":"Alyosha auf 60/70 bringen","hint":"Nimm die Favonius-Lanze. Mit C1 zunächst 150–175 % Aufladerate für jede Runde testen."},
+  {"id":"qiqi-stufe-70","text":"Qiqi auf Stufe 70 bringen","hint":"Damit kannst du ihre persönliche Zusatzaufgabe beginnen."},
+  {"id":"qiqi-zusatztalent","text":"Qiqis Talent „Sieben Heilige Schätze“ freischalten","hint":"Der Frostbringer kann jetzt alle 15 Sekunden erneut eingesetzt werden."},
+  {"id":"saccharose-gruen-4","text":"Saccharose vier Teile Grünlicher Schatten geben","hint":"Sobald die Reaktion klappt, bring Anastasyas Elementar- und Spezialfähigkeit auf 8."}
+ ]},
+ {"type":"h","text":"Eine Kampfrunde"},
+ {"type":"steps","items":[
+  {"who":"Qiqi","text":"Aktiviere den Frostbringer mit der Elementarfähigkeit. Bleib nahe am Ziel."},
+  {"who":"Saccharose","text":"Sobald das Kryo-Symbol erscheint, löse mit der Elementarfähigkeit Verwirbelung aus. Ihr Set senkt so den Kryo-Widerstand."},
+  {"who":"Alyosha","text":"Triff den Gegner mit der Elementarfähigkeit und drücke die Spezialfähigkeit. Bleib im Sternglanzfeld."},
+  {"who":"Anastasya","text":"Halte die Elementarfähigkeit gedrückt, dann Spezialfähigkeit. Greife fünfmal an, nutze die verstärkte Elementarfähigkeit und greife wieder fünfmal an. Drücke die Elementarfähigkeit danach noch zweimal, sobald verfügbar."}
+ ]},
+ {"type":"note","text":"Anastasyas Spezialfähigkeit sperrt den Figurenwechsel kurz. Aktiviere deshalb erst die Unterstützung. A, B und C kannst du mit diesen Besetzungen gleichzeitig spielen."}
+]},
+{"id":"anastasya","nav":"Anastasya","title":"Anastasya","sub":"Kryo / Hauptschaden durch Stellar-Supraleiter · Stufe 20 / C0","intro":"Für Team C hältst du die Elementarfähigkeit gedrückt. Danach kämpft Anastasya selbst. Sammle Materialien für ihre beiden Fähigkeiten, der Standardangriff bleibt auf 1.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"anastasya-stufe-80","text":"Anastasya von Stufe 20 auf 70/80 bringen","hint":"Steige bei 70 noch einmal auf, um die Talente bis 8 zu öffnen. Gib ihr währenddessen vorhandene ANG-Teile. Danach folgt Stufe 80."},
+  {"id":"anastasya-waffe-90","text":"Gefolgsfrau des Königs auf 90 bringen","hint":"Der Bogen aus der Schmiede in Sumeru liefert ANG %. Wenn du bereits einen guten Bogen mit KT oder KSCH hast, teste diesen vor dem Schmieden."},
+  {"id":"anastasya-talente-8","text":"Elementarfähigkeit und Spezialfähigkeit auf 8 bringen","hint":"Gehe abwechselnd auf 6 und dann auf 8. Beide Talente tragen zum Schaden bei. Die normalen Angriffe im verstärkten Zustand profitieren von diesen Talenten."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"anastasya-art-sanduhr","slot":"Sanduhr","main":"ANG %","subs":"KT, KSCH, dann Aufladerate"},
+  {"id":"anastasya-art-kelch","slot":"Kelch","main":"ANG %","subs":"KT, KSCH, dann Aufladerate"},
+  {"id":"anastasya-art-krone","slot":"Krone","main":"KT oder KSCH","subs":"Anderer Krit-Wert, ANG %"},
+  {"id":"anastasya-art-feder","slot":"Feder","main":"ANG (fest)","subs":"KT, KSCH, ANG %"},
+  {"id":"anastasya-art-blume","slot":"Blume","main":"LP (fest)","subs":"KT, KSCH, ANG %"}
+ ]},
+ {"type":"tasks","items":[{"id":"anastasya-set","text":"4× Vermächtnis des Ursprungs","hint":"Bis zum Viererset genügen zwei Zweiersets mit ANG % oder Elementarkunde. Der Setbonus gibt für Kryo-Schaden durch Stellarfunkeln bis zu 40 Prozentpunkte KT."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"anastasya-er-qiqi","text":"Mit Qiqi etwa 125–140 % Aufladerate testen","hint":"Mit aktivem Set etwa 45–55 % KT vor Boni anstreben. Berücksichtige die Kryo-Resonanz, solange das Ziel von Kryo betroffen ist. Danach KSCH und ANG % verbessern. Später auf 90 und beide Talente auf 9."}]},
+ {"type":"info","rows":[["Artefakte","Schattenzerfressene Narben, Novokitezhgrad (Snezhnaya)"],["Talentbücher","Güte · Mo, Do, So · Snezhnaya"],["Aufstieg","Feenwermut und Zerbrochene Stabilitätsanker"]]}
+]},
+{"id":"alyosha","nav":"Alyosha","title":"Alyosha","sub":"Elektro / Reaktion und Angriffsbonus · Stufe 1 / C1","intro":"In Team C ist Alyosha die einzige Elektro-Figur. Auf C1 braucht er seine Spezialfähigkeit jede Runde. Die Höhe seines ANG-Bonus hängt von der Elementarfähigkeit ab.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"alyosha-stufe-70","text":"Alyosha auf 60 bringen und auf 60/70 aufsteigen","hint":"Gib ihm zunächst vorhandene Teile mit Aufladerate. Teste ihn mit Anastasya und Qiqi, bevor du nach seltenen Nebenwerten suchst."},
+  {"id":"alyosha-waffe-80","text":"Favonius-Lanze auf 80 bringen und zwei Runden testen","hint":"Mit C1 und Favonius starte bei 150–175 % Aufladerate. Ohne Favonius mit dem Sternsichel-Prototyp sind ca. 205–220 % ein sinnvoller Ausgangspunkt."},
+  {"id":"alyosha-skill-8","text":"Auf 70/80 aufsteigen und Elementarfähigkeit auf 8 bringen","hint":"Danach reicht die Spezialfähigkeit auf 6. Benutze sie trotzdem in jeder Runde. Ein normaler Treffer kann helfen, Favonius noch auszulösen."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"tasks","items":[{"id":"alyosha-set","text":"4× Im Feuer geschmolzenes Herz","hint":"Wechsle zu Alyosha, während der Gegner noch Kryo trägt. Er muss die passende Reaktion auslösen. Sichere erst seine Energie, bevor du die übrigen Werte verbesserst."}]},
+ {"type":"arts","items":[
+  {"id":"alyosha-art-sanduhr","slot":"Sanduhr","main":"Aufladerate","subs":"KT, ANG %, KSCH"},
+  {"id":"alyosha-art-krone","slot":"Krone","main":"KT oder ANG %","subs":"Aufladerate, ANG % bzw. KT"},
+  {"id":"alyosha-art-kelch","slot":"Kelch","main":"ANG %","subs":"Aufladerate, KT"},
+  {"id":"alyosha-art-blume","slot":"Blume","main":"LP (fest)","subs":"Aufladerate, KT, ANG %"},
+  {"id":"alyosha-art-feder","slot":"Feder","main":"ANG (fest)","subs":"Aufladerate, KT, ANG %"}
+ ]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"alyosha-teilchen","text":"Die Spezialfähigkeit direkt nach der Elementarfähigkeit nutzen","hint":"So fängt er die eigenen Teilchen. Mit Favonius zunächst etwa 40–50 % KT anstreben. Prüfe, ob die hellen Teilchen regelmäßig erscheinen. Für seine Heilung hilft weiterer ANG."}]},
+ {"type":"info","rows":[["Artefakte","Umgekehrter Gletscher (Snezhnaya)"],["Talentbücher","Beharrlichkeit · Di, Fr, So · Snezhnaya"],["Aufstieg","Wollgras und Abgetrennter Schweif des Himmelswanderers"]]}
+]},
+{"id":"qiqi","nav":"Qiqi","title":"Qiqi","sub":"Kryo / Heilung und Reaktionsbonus · Stufe 40 / C1","intro":"Schließe Qiqis Zusatzaufgabe ab, um ihren Reaktionsbonus freizuschalten. Dafür brauchst du kein weiteres Sternbild. In C und E bleibt ihre Ausrüstung gleich.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"qiqi-stufe-70","text":"Qiqi von Stufe 40 auf 70 bringen","hint":"Du brauchst Stufe 70 für ihre persönliche Zusatzaufgabe. Spare die Materialien für Stufe 90 vorerst für deine Hauptfiguren."},
+  {"id":"qiqi-zusatztalent","text":"Das Zusatztalent „Sieben Heilige Schätze“ freischalten","hint":"Schließe Qiqis Aufgabe bei der Hexe Barbeloth ab. Ihr Frostbringer hat danach 15 Sekunden Abklingzeit. Prüfe das Talent im Figurenmenü."},
+  {"id":"qiqi-waffe-80","text":"Einen Einhänder auf 80 und die Elementarfähigkeit auf 6 bringen","hint":"Favonius-Schwert hilft der Gruppe bei Energieproblemen. Ein Schwert mit ANG % oder dein Opferschwert geht ebenfalls. Die Spezialfähigkeit dient als Reserve."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"tasks","items":[{"id":"qiqi-set","text":"4× Zähigkeit der Millelithen","hint":"Bleib mit der aktiven Figur nahe an Gegnern, damit der Frostbringer trifft und den ANG-Bonus erneuert. Vorläufig reichen zwei Zweiersets mit ANG %."}]},
+ {"type":"arts","items":[
+  {"id":"qiqi-art-sanduhr","slot":"Sanduhr","main":"ANG %","subs":"KT bei Favonius, fester ANG"},
+  {"id":"qiqi-art-kelch","slot":"Kelch","main":"ANG %","subs":"KT bei Favonius, fester ANG"},
+  {"id":"qiqi-art-krone","slot":"Krone","main":"ANG % oder KT","subs":"KT bzw. ANG %, Aufladerate"},
+  {"id":"qiqi-art-feder","slot":"Feder","main":"ANG (fest)","subs":"ANG %, KT bei Favonius"},
+  {"id":"qiqi-art-blume","slot":"Blume","main":"LP (fest)","subs":"ANG %, KT bei Favonius"}
+ ]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"qiqi-frostbringer","text":"Frostbringer vor dem Wechsel aktivieren","hint":"Im Sternglanzfeld verursacht Team C mit Stellar-Supraleiter 50 % mehr Reaktionsschaden. In Team E verstärkt Qiqi nach einer Stellar-Verwirbelung diese Reaktion 8 Sekunden lang um 50 %."}]},
+ {"type":"info","rows":[["Artefakte","Gratwache, Bishui-Ebene (Liyue)"],["Talentbücher","Wohlstand · Mo, Do, So · Liyue"],["Aufstieg","Glasglöckchen und Fluxeiskern"]]}
+]},
+{"id":"saccharose","nav":"Saccharose","title":"Saccharose","sub":"Anemo / Verwirbeln und Elementarkunde · Stufe 80 / C3","intro":"In C wechselst du nach ihrer Kryo-Verwirbelung direkt weiter. In D bleibt sie für Standardangriffe aktiv. Für beide Varianten kannst du dieselben Artefakte benutzen.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"saccharose-gruen-4","text":"Vier Teile Grünlicher Schatten sofort anlegen","hint":"Nimm zuerst auch schwächere Teile. Verwirble in C Kryo und in D möglichst Elektro und Hydro. Saccharose muss für die Widerstandssenkung aktiv auf dem Feld sein."},
+  {"id":"saccharose-waffe-90","text":"Opferrituale auf 90 bringen","hint":"Der Katalysator erhöht die Elementarkunde und kann eine zusätzliche Elementarfähigkeit ermöglichen. Als günstige Alternative dient der 3-Sterne-Katalysator Magieführer."},
+  {"id":"saccharose-stufe-90","text":"Für Team D Saccharose auf 90 bringen","hint":"Ihr Level erhöht den Verwirbelungsschaden. In Team C reicht zunächst Stufe 80. Überspringe diesen Punkt, wenn du sie nur zur Unterstützung spielst."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"saccharose-art-sanduhr","slot":"Sanduhr","main":"Elementarkunde","subs":"Aufladerate, dann KT oder ANG %"},
+  {"id":"saccharose-art-krone","slot":"Krone","main":"Elementarkunde","subs":"Aufladerate, dann KT oder ANG %"},
+  {"id":"saccharose-art-kelch","slot":"Kelch","main":"Elementarkunde","subs":"Aufladerate, dann KT oder ANG %"},
+  {"id":"saccharose-art-blume","slot":"Blume","main":"LP (fest)","subs":"Elementarkunde, dann Aufladerate"},
+  {"id":"saccharose-art-feder","slot":"Feder","main":"ANG (fest)","subs":"Elementarkunde, dann Aufladerate"}
+ ]},
+ {"type":"tasks","items":[{"id":"saccharose-set","text":"4× Grünlicher Schatten mit Elementarkunde kombinieren","hint":"Lass den Viererbonus aktiv, wenn du neue Teile anlegst. Als fünftes Teil passt oft ein Kelch mit Elementarkunde aus einem anderen Set."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"saccharose-ek-ziel","text":"Mit Waffe etwa 700–850 Elementarkunde anpeilen","hint":"Bei drei Hauptwerten mit Elementarkunde sind Blume und Feder deine nächsten Quellen. Für D zusätzlich die Hexenaufgaben von Saccharose und Fischl abschließen. Die Spezialfähigkeit ist optional."}]},
+ {"type":"info","rows":[["Artefakte","Tal des Gedenkens (Mondstadt)"],["Talentbücher","Freiheit · Mo, Do, So · Mondstadt"],["Aufstieg","Windmühlenaster und Orkansamen"]]}
+]},
+{"id":"team-d","nav":"Team D","title":"Dein Saccharose-Team","sub":"Alternative zu A für Gruppen mit vielen kleinen Gegnern","intro":"Tippe auf einen Namen für den Build. Hake die Aufgaben in der Reihenfolge von oben nach unten ab.","blocks":[
+ {"type":"info","rows":[["Saccharose","Verwirbeln"],["Ineffa","Schild und Schaden"],["Aino","Hydro-Feld"],["Fischl","Oz und Bonus"]]},
+ {"type":"h","text":"In dieser Reihenfolge farmen"},
+ {"type":"tasks","items":[
+  {"id":"saccharose-gruen-4","text":"Saccharose vier Teile Grünlicher Schatten geben","hint":"Sie bleibt aktiv und verteilt die Elemente. Vier passende Teile sind der erste Schritt."},
+  {"id":"fischl-hexenaufgaben","text":"Fischls und Saccharoses Hexenaufgaben abschließen","hint":"Dadurch bekommen Fischl und die aktive Figur bei „Mond unter Strom“ 90 EK."},
+  {"id":"ineffa-ang-2000","text":"Ineffa auf 2.000 ANG bringen","hint":"Prüfe den Wert ohne kurzfristige Boni. Du kannst Ineffas Ausrüstung aus A übernehmen."},
+  {"id":"aino-sprinkler","text":"Ainos Sprinkler in zwei Runden nacheinander einsetzen","hint":"Ainos Ausrüstung aus A bleibt gleich. Prüfe ihre Energie auch in dieser Gruppe."},
+  {"id":"saccharose-waffe-90","text":"Saccharoses Katalysator auf 90 bringen","hint":"Opferrituale oder Magieführer geben ihr Elementarkunde."},
+  {"id":"fischl-skill-8","text":"Fischls Elementarfähigkeit auf 8 bringen","hint":"Danach Saccharose für mehr Verwirbelungsschaden auf Stufe 90 bringen."}
+ ]},
+ {"type":"h","text":"Eine Kampfrunde"},
+ {"type":"steps","items":[
+  {"who":"Ineffa","text":"Setze den Schild mit der Elementarfähigkeit ein. Die Spezialfähigkeit kannst du nutzen, sobald sie bereit ist."},
+  {"who":"Aino","text":"Setze Elementarfähigkeit und Spezialfähigkeit ein, damit der Sprinkler fortlaufend Hydro anwendet."},
+  {"who":"Fischl","text":"Rufe Oz mit der Elementarfähigkeit. Ist Oz verschwunden, rufe ihn mit der Spezialfähigkeit erneut und wechsle gleich wieder zurück."},
+  {"who":"Saccharose","text":"Nutze Elementarfähigkeit und Standardangriffe zum Verwirbeln. Die Spezialfähigkeit bündelt Gruppen. Erneuere den Schild, bevor du Treffer einstecken musst."}
+ ]},
+ {"type":"note","text":"Dieses Team hat keine eigene Heilerin. Wenn Ineffas Schild zu früh bricht, verstärke ihre Elementarfähigkeit. D teilt sich zwei Figuren mit A und eine mit C."}
+]},
+{"id":"fischl","nav":"Fischl","title":"Fischl","sub":"Elektro / Oz und Elementarkunde · Stufe 80 / C1","intro":"Fischl ruft Oz und wechselt zurück zu Saccharose. Sobald Oz verschwindet, kannst du ihn mit der jeweils anderen Fähigkeit erneut aufs Feld holen.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"fischl-hexenaufgaben","text":"Fischls und Saccharoses Hexenaufgaben abschließen","hint":"Sind beide freigeschaltet und in deiner Gruppe, gibt Fischl bei „Mond unter Strom“ sich selbst und der aktiven Figur 90 Elementarkunde. Beide sind bereits auf Stufe 80."},
+  {"id":"fischl-waffe-90","text":"Fischls Bogen auf Stufe 90 bringen","hint":"Nutze „Der Sehnenlose“ oder einen vorhandenen Bogen mit ANG oder Krit-Werten. Diona hat Vorrang beim Favonius-Jagdbogen."},
+  {"id":"fischl-skill-8","text":"Elementarfähigkeit auf 8 bringen","hint":"Sie bestimmt Oz’ regelmäßige Treffer auch dann, wenn du ihn mit der Spezialfähigkeit rufst. Die Spezialfähigkeit darf auf 6 bleiben, der Standardangriff auf 1."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"fischl-art-kelch","slot":"Kelch","main":"Elektro-SCH-Bonus","subs":"KT, KSCH, dann ANG %"},
+  {"id":"fischl-art-sanduhr","slot":"Sanduhr","main":"ANG %","subs":"KT, KSCH"},
+  {"id":"fischl-art-krone","slot":"Krone","main":"KT oder KSCH","subs":"Anderer Krit-Wert, dann ANG %"},
+  {"id":"fischl-art-feder","slot":"Feder","main":"ANG (fest)","subs":"KT, KSCH, dann ANG %"},
+  {"id":"fischl-art-blume","slot":"Blume","main":"LP (fest)","subs":"KT, KSCH, dann ANG %"}
+ ]},
+ {"type":"tasks","items":[{"id":"fischl-set","text":"4× Goldtruppe","hint":"Der Bonus unterstützt Oz, während Saccharose aktiv ist. Bis zum vollständigen Set kannst du zwei Teile ANG % mit zwei Teilen Elektro-Schaden kombinieren."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"fischl-oz-rufen","text":"Oz ohne lange Pause erneut rufen","hint":"Starte bei etwa 60 % KT und 120 % KSCH. Wenn Oz nach der Elementarfähigkeit verschwindet, nutze die Spezialfähigkeit und wechsle direkt zurück. Später bei 80 aufsteigen und Elementarfähigkeit auf 9 bringen."}]},
+ {"type":"info","rows":[["Artefakte","Das Ende der Sünde, Bezirk Belleau (Fontaine)"],["Talentbücher","Poesie · Mi, Sa, So · Mondstadt"],["Aufstieg","Lampenkraut und Blitzprisma"]]}
+]},
+{"id":"team-e","nav":"Team E","title":"Dein Mizuki-Team","sub":"Stellar-Verwirbelung mit Anastasya, Kryo-Reisender und Qiqi","intro":"Tippe auf einen Namen für den Build. Hake die Aufgaben in der Reihenfolge von oben nach unten ab.","blocks":[
+ {"type":"info","rows":[["Mizuki","Auf dem Feld"],["Anastasya","Kryo-Bonus"],["Reisende","C6-Bonus"],["Qiqi","Heilung und Bonus"]]},
+ {"type":"h","text":"In dieser Reihenfolge farmen"},
+ {"type":"tasks","items":[
+  {"id":"mizuki-stufe-70","text":"Mizuki von Stufe 60 auf 70 bringen","hint":"Das ist die Voraussetzung für ihre persönliche Zusatzaufgabe."},
+  {"id":"mizuki-zusatzaufgabe","text":"Mizukis Zusatzaufgabe abschließen","hint":"Prüfe im Talentmenü, ob der Bonus für Stellar-Verwirbelung freigeschaltet ist."},
+  {"id":"anastasya-wechsel","text":"Anastasyas Elementarfähigkeit kurz antippen üben","hint":"In E wechselt Anastasya nach der Spezialfähigkeit wieder vom Feld."},
+  {"id":"qiqi-stufe-70","text":"Qiqi auf Stufe 70 bringen","hint":"Wenn du sie für C schon aufgebaut hast, brauchst du keine zweite Ausrüstung."},
+  {"id":"qiqi-zusatztalent","text":"Qiqis Zusatztalent „Sieben Heilige Schätze“ freischalten","hint":"Dadurch verstärkt sie auch die Reaktion in dieser Gruppe."},
+  {"id":"reisende-stufe-80","text":"Die Kryo-Reisende auf 70/80 bringen","hint":"Nutze ihre Exaiphanes-Klinge und investiere zuerst in ihre Kryo-Spezialfähigkeit."}
+ ]},
+ {"type":"h","text":"Eine Kampfrunde"},
+ {"type":"steps","items":[
+  {"who":"Qiqi","text":"Nutze den Frostbringer und bleib nah genug an den Gegnern."},
+  {"who":"Anastasya","text":"Tippe die Elementarfähigkeit an und setze die Spezialfähigkeit ein. Ab der zweiten Runde kannst du zuvor die verstärkte Elementarfähigkeit nutzen."},
+  {"who":"Reisende","text":"Aktiviere ihre Elementarfähigkeit. Hebe die Spezialfähigkeit auf, bis du acht Stapel hast."},
+  {"who":"Mizuki","text":"Schwebe mit der Elementarfähigkeit an den Gegnern entlang. Wechsle erst danach zur Reisenden zurück. Nutze ihren verstärkten heftigen Schlag und bei acht Stapeln die Spezialfähigkeit."}
+ ]},
+ {"type":"note","text":"B, D und E kommen zusammen ohne doppelte Figuren aus. Falls du Anastasya bereits für C ausgerüstet hast, kann die Reisende den Viererbonus von Im Feuer geschmolzenes Herz übernehmen."}
+]},
+{"id":"mizuki","nav":"Mizuki","title":"Mizuki","sub":"Anemo / Stellar-Verwirbelung auf dem Feld · Stufe 60 / C1","intro":"Yumemizuki Mizuki kann mit ihrem Zusatztalent direkt Schaden durch Stellar-Verwirbelung verursachen. Darum sind in dieser Gruppe auch KT und KSCH wichtig.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"mizuki-stufe-70","text":"Mizuki von Stufe 60 auf 70 bringen","hint":"Steige bei 60 auf, falls noch nötig. Auf Stufe 70 kannst du ihre Zusatzaufgabe angehen. Vorher brauchst du für diesen Spielstil keine besonderen Artefakte zu farmen."},
+  {"id":"mizuki-zusatzaufgabe","text":"Mizukis Zusatzaufgabe abschließen","hint":"Schließe die persönliche Aufgabe bei Barbeloth ab. Prüfe anschließend im Talentmenü, ob der Effekt für Stellar-Verwirbelung aktiv ist."},
+  {"id":"mizuki-waffe-90","text":"Landstreichernoten oder Opferrituale auf 90 bringen","hint":"Ist Varesa gleichzeitig aktiv, lass ihr die Landstreichernoten. Ist auch Opferrituale vergeben, nimm Magieführer. Danach auf 70/80 aufsteigen und die Elementarfähigkeit auf 8 bringen."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"mizuki-art-sanduhr","slot":"Sanduhr","main":"Elementarkunde","subs":"KT, KSCH"},
+  {"id":"mizuki-art-kelch","slot":"Kelch","main":"Elementarkunde","subs":"KT, KSCH"},
+  {"id":"mizuki-art-krone","slot":"Krone","main":"KT oder KSCH","subs":"Anderer Krit-Wert, EK"},
+  {"id":"mizuki-art-blume","slot":"Blume","main":"LP (fest)","subs":"KT, KSCH, Elementarkunde"},
+  {"id":"mizuki-art-feder","slot":"Feder","main":"ANG (fest)","subs":"KT, KSCH, Elementarkunde"}
+ ]},
+ {"type":"tasks","items":[{"id":"mizuki-set","text":"4× Vergoldeter Traum oder zweimal 2× Elementarkunde","hint":"Zwei Zweiersets mit je 80 Elementarkunde funktionieren fast genauso gut. Sind ihre Nebenwerte besser, kannst du die Mischkombination behalten."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"mizuki-ek-ziel","text":"Mit mindestens 500 EK und etwa 50 % KT starten","hint":"Danach KSCH und EK verbessern. Die Spezialfähigkeit dient als zusätzliche Heilung. Aufladerate und Stufe 90 haben niedrige Priorität."}]},
+ {"type":"info","rows":[["Artefakte","Turm der einsamen Erleuchtung (Sumeru)"],["Talentbücher","Vergänglichkeit · Mo, Do, So · Inazuma"],["Aufstieg","Meereslackporling und Talisman des rätselhaften Landes"]]}
+]},
+{"id":"anastasya-e","nav":"Anastasya","title":"Anastasya","sub":"Kryo / Unterstützung für Mizuki · Stufe 20 / C0","intro":"Für Team E tippst du die Elementarfähigkeit kurz an. So unterstützt Anastasya Mizuki aus dem Hintergrund. Level und Talente aus Team C gelten weiter.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"anastasya-wechsel","text":"Den Wechsel zur Reisenden üben","hint":"Wenn du mit Team E startest, bring Anastasya auf 70/80. Tippe die Elementarfähigkeit kurz an, nutze die Spezialfähigkeit und wechsle dann zur Reisenden."},
+  {"id":"anastasya-er-kryo","text":"Mit drei Kryo-Figuren etwa 125 % Aufladerate testen","hint":"Behalte die Gefolgsfrau des Königs aus C, wenn ihre Spezialfähigkeit bereit ist. Alternativ nutze einen freien Favonius-Jagdbogen auf 80 mit genug KT."},
+  {"id":"anastasya-talente-8","text":"Spezialfähigkeit auf 8 bringen","hint":"Dann die Elementarfähigkeit auf 8 bringen. Hast du Team C fertig, kannst du beide Stufen übernehmen. Für das nächste Talentlevel ist der letzte Aufstieg nötig."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"anastasya-art-sanduhr","slot":"Sanduhr","main":"ANG %","subs":"KT, KSCH, dann Aufladerate"},
+  {"id":"anastasya-art-kelch","slot":"Kelch","main":"ANG %","subs":"KT, KSCH, dann Aufladerate"},
+  {"id":"anastasya-art-krone","slot":"Krone","main":"KT oder KSCH","subs":"Anderer Krit-Wert, ANG %"},
+  {"id":"anastasya-art-feder","slot":"Feder","main":"ANG (fest)","subs":"KT, KSCH, ANG %"},
+  {"id":"anastasya-art-blume","slot":"Blume","main":"LP (fest)","subs":"KT, KSCH, ANG %"}
+ ]},
+ {"type":"tasks","items":[{"id":"anastasya-set-herz","text":"4× Im Feuer geschmolzenes Herz auf einer Figur tragen","hint":"Die Tabelle gilt für Anastasya mit diesem Set. Behält sie Vermächtnis des Ursprungs aus C, gib stattdessen der Reisenden das Herz-Set. Der Gruppenbonus zählt nur einmal."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"anastasya-spezial-bereit","text":"Die Spezialfähigkeit vor Mizukis Wechsel bereit haben","hint":"Mit dem Herz-Set zunächst etwa 60 % KT und 120 % KSCH testen. Bei Vermächtnis des Ursprungs die zusätzlichen KT-Punkte berücksichtigen. Dann ANG % und KSCH verbessern."}]},
+ {"type":"info","rows":[["Artefakte","Umgekehrter Gletscher (Snezhnaya)"],["Talentbücher","Güte · Mo, Do, So · Snezhnaya"],["Aufstieg","Feenwermut und Zerbrochene Stabilitätsanker"]]}
+]},
+{"id":"reisende","nav":"Reisende","title":"Kryo-Reisende","sub":"Kryo / Schaden und Bonus durch C6 · Stufe 40 / C6","intro":"Deine Reisende ist bereits auf C6. Nutze ihre Kryo-Version und sammle acht Stapel für die Spezialfähigkeit. Damit verstärkst du auch die Stellarfunkeln-Reaktionen der Gruppe.","blocks":[
+ {"type":"h","text":"Figur, Waffe und Talente"},
+ {"type":"tasks","items":[
+  {"id":"reisende-stufe-80","text":"Die Reisende auf 70/80 bringen","hint":"Nutze Windmühlenastern, Masken und die Diamanten aus den Belohnungen der Abenteuerstufe. Figurenlevel gelten für alle Elemente, die Talente sind getrennt."},
+  {"id":"reisende-waffe-90","text":"Exaiphanes-Klinge auf Stufe 90 bringen","hint":"Rüste das Schwert aus der Geschichte in Snezhnaya aus. Zusammen mit C1 deckt es einen großen Teil ihres Energiebedarfs. Danach die Figur auf 80 bringen."},
+  {"id":"reisende-spezial-8","text":"Kryo-Spezialfähigkeit auf 8 bringen","hint":"Die Bücher wechseln je nach Talentstufe. Prüfe vor dem Farmen das nächste Material im Talentmenü. Die übrigen Talente haben niedrigere Priorität."}
+ ]},
+ {"type":"h","text":"Artefakte"},
+ {"type":"note","text":"Hake jedes Teil ab, sobald der Hauptwert passt."},
+ {"type":"arts","items":[
+  {"id":"reisende-art-sanduhr","slot":"Sanduhr","main":"ANG %","subs":"KT, KSCH, Elementarkunde"},
+  {"id":"reisende-art-kelch","slot":"Kelch","main":"ANG %","subs":"KT, KSCH, Elementarkunde"},
+  {"id":"reisende-art-krone","slot":"Krone","main":"KT oder KSCH","subs":"Anderer Krit-Wert, ANG %"},
+  {"id":"reisende-art-blume","slot":"Blume","main":"LP (fest)","subs":"KT, KSCH, ANG %"},
+  {"id":"reisende-art-feder","slot":"Feder","main":"ANG (fest)","subs":"KT, KSCH, ANG %"}
+ ]},
+ {"type":"tasks","items":[{"id":"reisende-set","text":"4× Vermächtnis des Ursprungs oder 2× ANG % plus 2× ANG %","hint":"Trägt Anastasya in E das Herz-Set, kannst du hier auf Schaden bauen. Andernfalls bekommt die Reisende Im Feuer geschmolzenes Herz. Die Hauptwerte bleiben gleich."}]},
+ {"type":"h","text":"Zielwerte im Team"},
+ {"type":"tasks","items":[{"id":"reisende-acht-stapel","text":"Die Spezialfähigkeit erst mit acht Stapeln auslösen","hint":"Nutze auch den verstärkten heftigen Schlag, sobald er bereit ist. Mit acht Stapeln gibt C6 bis zu 40 % Bonus. Bei Vermächtnis des Ursprungs inklusive Set, Waffe und Resonanz höchstens 100 % KT einplanen."}]},
+ {"type":"info","rows":[["Artefakte","Schattenzerfressene Narben oder Umgekehrter Gletscher (Snezhnaya)"],["Talentbücher","Güte, Beharrlichkeit und Ruhm · wechselnd · Snezhnaya"],["Aufstieg","Windmühlenaster, Masken und Diamanten aus den Stufenbelohnungen"]]}
+]},
+{"id":"farmtage","nav":"Farmtage","title":"Deine Farmwoche","sub":"Richte dich nach der ersten offenen Aufgabe auf deiner Startseite.","intro":"Wenn das Talentbuch heute verfügbar ist, farme genug für die nächste Stufe. An den anderen Tagen lohnen sich Waffen, Aufstiegsmaterialien oder eine gemeinsame Artefaktsphäre.","blocks":[
+ {"type":"h","text":"Talentbücher nach Wochentag"},
+ {"type":"table","head":["Tage","Region","Buch","Figuren in deiner Reihenfolge"],"rows":[
+  ["Mo, Do, So","Natlan","Wettstreit","Skirk und Iansan"],
+  ["","Mondstadt","Freiheit","Diona und Saccharose"],
+  ["","Snezhnaya","Güte","Anastasya, Reisende*"],
+  ["","Liyue","Wohlstand","Qiqi"],
+  ["","Inazuma","Vergänglichkeit","Mizuki"],
+  ["Di, Fr, So","Mondstadt","Widerstand","Mona"],
+  ["","Snezhnaya","Beharrlichkeit","Vodyanitsa, Alyosha, Reisende*"],
+  ["","Nod-Krai","Elysium","Aino, falls du ihre Talente levelst"],
+  ["Mi, Sa, So","Natlan","Zwietracht","Varesa und Ineffa"],
+  ["","Mondstadt","Poesie","Fischl und optional Rosaria"],
+  ["","Snezhnaya","Ruhm","Reisende*"]
+ ]},
+ {"type":"note","text":"* Die Kryo-Reisende braucht je nach Talentstufe ein anderes Buch. Am Sonntag stehen alle zur Wahl."},
+ {"type":"h","text":"Hier sparst du Harz"},
+ {"type":"note","text":"Varesa und Skirk bekommen beide ihre Sets im Verfallenen gemauerten Dock. Iansan und Diona teilen sich das Heiligtum der Regenbogengeister. Vodyanitsa und Qiqi brauchen beide Teile aus der Gratwache."},
+ {"type":"note","text":"Bei nur einer Favonius-Lanze hat Alyosha in Team C Vorrang. Iansan kann den Sternsichel-Prototyp und Rosaria „Der Fang“ nutzen. Gib Diona den Favonius-Jagdbogen, wenn Mona die Energie braucht."},
+ {"type":"h","text":"So liest du die Checklisten"},
+ {"type":"info","rows":[["Ziele","70/80 heißt Stufe 70 nach dem Aufstieg. Talentstufen zählen vor Team- und Sternbildboni. C steht für das Sternbild, R für die Waffenverfeinerung."],["Artefakte","Vier Teile aktivieren das Set. Das fünfte Teil darf aus jedem Set kommen. Passende Hauptwerte zuerst auf +16 bringen, gute Teile später auf +20."],["Werte","KT = kritische Trefferrate, KSCH = kritischer Schaden, ANG = Angriff, LP = Lebenspunkte, EK = Elementarkunde. Aufladeraten sind Startwerte für zwei Testrunden."]]}
+]}
+]}
